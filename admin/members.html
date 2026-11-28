@@ -545,6 +545,66 @@
 
 
         /* =====================================================
+           ACCOUNT INFORMATION
+        ===================================================== */
+
+        .account-info-box {
+
+            grid-column:
+                1 / -1;
+
+            padding:
+                14px 16px;
+
+            border:
+                1px solid
+                rgba(215, 25, 32, 0.25);
+
+            border-left:
+                4px solid
+                var(--red);
+
+            border-radius:
+                8px;
+
+            background:
+                #fff7f7;
+
+            color:
+                #555555;
+
+            font-size:
+                12px;
+
+            line-height:
+                1.5;
+
+        }
+
+
+        .account-info-box strong {
+
+            color:
+                var(--red);
+
+        }
+
+
+        .password-note {
+
+            margin-top:
+                6px;
+
+            color:
+                #777777;
+
+            font-size:
+                11px;
+
+        }
+
+
+        /* =====================================================
            PHOTO URL
         ===================================================== */
 
@@ -1411,6 +1471,14 @@
             }
 
 
+            .account-info-box {
+
+                grid-column:
+                    auto;
+
+            }
+
+
             .photo-area {
 
                 grid-template-columns:
@@ -1618,7 +1686,7 @@
 
         /* =====================================================
            COMPACT MEMBER CARDS
-           ADDITION ONLY - EXISTING CODE ABOVE IS UNCHANGED
+           EXISTING DESIGN RETAINED
         ===================================================== */
 
         .members-grid {
@@ -1705,6 +1773,29 @@
             .card-btn {
                 min-height: 30px;
                 font-size: 8px;
+            }
+
+        }
+
+
+        /* =====================================================
+           ACCOUNT FORM MOBILE
+        ===================================================== */
+
+        @media (max-width: 750px) {
+
+            .form-actions {
+
+                flex-direction:
+                    column;
+
+            }
+
+            .save-btn {
+
+                width:
+                    100%;
+
             }
 
         }
@@ -1846,6 +1937,8 @@
                 <div class="form-grid">
 
 
+                    <!-- DISPLAY NAME -->
+
                     <div class="form-group">
 
                         <label for="displayName">
@@ -1866,6 +1959,8 @@
                     </div>
 
 
+
+                    <!-- TIKTOK -->
 
                     <div class="form-group">
 
@@ -1888,6 +1983,8 @@
 
 
 
+                    <!-- MEMBER CODE -->
+
                     <div class="form-group">
 
                         <label for="memberCode">
@@ -1908,6 +2005,8 @@
                     </div>
 
 
+
+                    <!-- ROLE -->
 
                     <div class="form-group">
 
@@ -1953,6 +2052,8 @@
 
 
 
+                    <!-- STATUS -->
+
                     <div class="form-group">
 
                         <label for="active">
@@ -1978,8 +2079,115 @@
 
 
                     <!-- =================================================
-                         PHOTO URL
+                         ACCOUNT INFORMATION
                     ================================================== -->
+
+                    <div
+                        class="account-info-box"
+                        id="accountInfoBox"
+                    >
+
+                        <strong>
+                            🔐 MEMBER LOGIN ACCOUNT
+                        </strong>
+
+                        <br>
+
+                        For a new member, enter the email and password
+                        that the member will use to login.
+
+                        <div class="password-note">
+
+                            The password is sent securely to Firebase
+                            Authentication and is NOT saved in Firestore.
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div
+                        class="form-group"
+                        id="emailGroup"
+                    >
+
+                        <label for="email">
+
+                            Email / Login Username
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="member@email.com"
+                            maxlength="150"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+
+                    <!-- PASSWORD -->
+
+                    <div
+                        class="form-group"
+                        id="passwordGroup"
+                    >
+
+                        <label for="password">
+
+                            Password
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Minimum 6 characters"
+                            minlength="6"
+                            maxlength="128"
+                            autocomplete="new-password"
+                        >
+
+                    </div>
+
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div
+                        class="form-group"
+                        id="confirmPasswordGroup"
+                    >
+
+                        <label for="confirmPassword">
+
+                            Confirm Password
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Repeat password"
+                            minlength="6"
+                            maxlength="128"
+                            autocomplete="new-password"
+                        >
+
+                    </div>
+
+
+
+                    <!-- PHOTO URL -->
 
                     <div class="form-group full">
 
@@ -2023,9 +2231,11 @@
 
 
                                 <div class="photo-url-note">
+
                                     Firebase Storage is not used.
                                     Leave blank to use the default
                                     NIGHTFALL DEVILS avatar.
+
                                 </div>
 
                             </div>
@@ -2045,7 +2255,7 @@
                         class="save-btn"
                         id="saveMemberBtn"
                     >
-                        👿 SAVE MEMBER
+                        👿 CREATE MEMBER ACCOUNT
                     </button>
 
                 </div>
@@ -2143,8 +2353,6 @@
 
             collection,
 
-            addDoc,
-
             onSnapshot,
 
             updateDoc,
@@ -2159,22 +2367,42 @@
         "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
 
-        /*
-         * IMPORTANT:
-         * NO FIREBASE STORAGE IMPORT HERE.
-         *
-         * Spark Plan only:
-         * Authentication + Firestore
-         */
+        import {
+
+            getFunctions,
+
+            httpsCallable
+
+        } from
+        "https://www.gstatic.com/firebasejs/12.4.0/firebase-functions.js";
 
 
         import {
 
             auth,
 
-            db
+            db,
+            app
 
-        } from "../js/firebase.js";
+        } from "../firebase-config.js";
+
+
+
+        /* =================================================
+           FIREBASE FUNCTIONS
+        ================================================== */
+
+        const functions =
+            getFunctions(
+                app
+            );
+
+
+        const createMemberAccount =
+            httpsCallable(
+                functions,
+                "createMemberAccount"
+            );
 
 
 
@@ -2210,6 +2438,36 @@
         const active =
             document.getElementById(
                 "active"
+            );
+
+        const emailInput =
+            document.getElementById(
+                "email"
+            );
+
+        const passwordInput =
+            document.getElementById(
+                "password"
+            );
+
+        const confirmPasswordInput =
+            document.getElementById(
+                "confirmPassword"
+            );
+
+        const emailGroup =
+            document.getElementById(
+                "emailGroup"
+            );
+
+        const passwordGroup =
+            document.getElementById(
+                "passwordGroup"
+            );
+
+        const confirmPasswordGroup =
+            document.getElementById(
+                "confirmPasswordGroup"
             );
 
         const photoURLInput =
@@ -2290,9 +2548,6 @@
 
         let editingMemberId =
             null;
-
-        let editingPhotoURL =
-            "";
 
         let membersUnsubscribe =
             null;
@@ -2637,7 +2892,7 @@
 
 
         /* =================================================
-           SAVE MEMBER
+           FORM SUBMIT
         ================================================== */
 
         memberForm.addEventListener(
@@ -2667,9 +2922,28 @@
                     active.value === "true";
 
 
+                const email =
+                    emailInput.value
+                        .trim()
+                        .toLowerCase();
+
+
+                const password =
+                    passwordInput.value;
+
+
+                const confirmPassword =
+                    confirmPasswordInput.value;
+
+
                 const photo =
                     photoURLInput.value.trim();
 
+
+
+                /* =========================================
+                   BASIC VALIDATION
+                ========================================= */
 
                 if (
                     !name ||
@@ -2679,7 +2953,7 @@
                 ) {
 
                     showStatus(
-                        "Please complete all required fields.",
+                        "Please complete all required member fields.",
                         "error"
                     );
 
@@ -2688,33 +2962,98 @@
                 }
 
 
+
+                /* =========================================
+                   ADD MEMBER ACCOUNT
+                ========================================= */
+
+                if (!editingMemberId) {
+
+                    if (!email) {
+
+                        showStatus(
+                            "Please enter the member email / login username.",
+                            "error"
+                        );
+
+                        emailInput.focus();
+
+                        return;
+
+                    }
+
+
+                    if (!password) {
+
+                        showStatus(
+                            "Please enter a password for the member.",
+                            "error"
+                        );
+
+                        passwordInput.focus();
+
+                        return;
+
+                    }
+
+
+                    if (password.length < 6) {
+
+                        showStatus(
+                            "Password must be at least 6 characters.",
+                            "error"
+                        );
+
+                        passwordInput.focus();
+
+                        return;
+
+                    }
+
+
+                    if (
+                        password !==
+                        confirmPassword
+                    ) {
+
+                        showStatus(
+                            "Password and Confirm Password do not match.",
+                            "error"
+                        );
+
+                        confirmPasswordInput.focus();
+
+                        return;
+
+                    }
+
+                }
+
+
+
                 saveMemberBtn.disabled =
                     true;
 
 
                 saveMemberBtn.textContent =
-                    "⏳ SAVING...";
+                    editingMemberId
+                        ? "⏳ UPDATING..."
+                        : "⏳ CREATING ACCOUNT...";
 
 
                 try {
 
 
                     /* =====================================
-                       ADD MEMBER
+                       CREATE NEW MEMBER ACCOUNT
                     ===================================== */
 
                     if (
                         !editingMemberId
                     ) {
 
-                        await addDoc(
-
-                            collection(
-                                db,
-                                "members"
-                            ),
-
-                            {
+                        const result =
+                            await createMemberAccount({
 
                                 displayName:
                                     name,
@@ -2731,31 +3070,38 @@
                                 active:
                                     isActive,
 
+                                email:
+                                    email,
+
+                                password:
+                                    password,
+
                                 photoURL:
-                                    photo,
+                                    photo
 
-                                createdAt:
-                                    serverTimestamp(),
+                            });
 
-                                updatedAt:
-                                    serverTimestamp()
 
-                            }
-
+                        console.log(
+                            "Member account created:",
+                            result.data
                         );
 
 
                         showStatus(
-                            "✅ Member successfully added.",
+                            "✅ Member account created successfully. The member can now login using the email and password you created.",
                             "success"
                         );
+
+
+                        resetForm();
 
                     }
 
 
 
                     /* =====================================
-                       UPDATE MEMBER
+                       UPDATE EXISTING MEMBER
                     ===================================== */
 
                     else {
@@ -2801,10 +3147,11 @@
                             "success"
                         );
 
+
+                        resetForm();
+
                     }
 
-
-                    resetForm();
 
                 } catch (error) {
 
@@ -2830,7 +3177,9 @@
 
 
                 saveMemberBtn.textContent =
-                    "👿 SAVE MEMBER";
+                    editingMemberId
+                        ? "✏️ UPDATE MEMBER"
+                        : "👿 CREATE MEMBER ACCOUNT";
 
             }
         );
@@ -2871,6 +3220,18 @@
                 member.active === false
                     ? "INACTIVE"
                     : "ACTIVE";
+
+
+            const authStatus =
+                member.authStatus ||
+                "not-created";
+
+
+            const loginStatus =
+                authStatus === "created" ||
+                authStatus === "active"
+                    ? "LOGIN READY"
+                    : authStatus.toUpperCase();
 
 
             card.innerHTML = `
@@ -2928,6 +3289,19 @@
                             class="card-status ${statusClass}"
                         >
                             ${statusText}
+                        </div>
+
+
+                        <div
+                            class="card-status ${
+                                loginStatus === "LOGIN READY"
+                                    ? "active"
+                                    : "inactive"
+                            }"
+                        >
+                            ${escapeHTML(
+                                loginStatus
+                            )}
                         </div>
 
                     </div>
@@ -3091,11 +3465,6 @@
                 id;
 
 
-            editingPhotoURL =
-                member.photoURL ||
-                "";
-
-
             displayName.value =
                 member.displayName ||
                 "";
@@ -3125,6 +3494,47 @@
             photoURLInput.value =
                 member.photoURL ||
                 "";
+
+
+            /*
+             * Existing account credentials are NOT
+             * shown or changed during normal edit.
+             *
+             * This prevents accidentally overwriting
+             * a member's password.
+             */
+
+            emailInput.value =
+                member.email ||
+                member.authEmail ||
+                "";
+
+
+            passwordInput.value =
+                "";
+
+            confirmPasswordInput.value =
+                "";
+
+
+            emailInput.disabled =
+                true;
+
+            passwordInput.disabled =
+                true;
+
+            confirmPasswordInput.disabled =
+                true;
+
+
+            emailGroup.style.opacity =
+                "0.65";
+
+            passwordGroup.style.opacity =
+                "0.65";
+
+            confirmPasswordGroup.style.opacity =
+                "0.65";
 
 
             if (
@@ -3192,6 +3602,11 @@
                         active:
                             !currentStatus,
 
+                        status:
+                            !currentStatus
+                                ? "approved"
+                                : "inactive",
+
                         updatedAt:
                             serverTimestamp()
 
@@ -3202,8 +3617,8 @@
 
                 showStatus(
                     currentStatus
-                        ? "⚪ Member disabled."
-                        : "🟢 Member activated.",
+                        ? "⚪ Member disabled. Firebase Authentication will also disable the login account."
+                        : "🟢 Member activated. Firebase Authentication will enable the login account.",
                     "success"
                 );
 
@@ -3245,7 +3660,7 @@
                         member.displayName ||
                         "this member"
                     ) +
-                    "?"
+                    "?\n\nThe member Firestore record will be deleted."
                 );
 
 
@@ -3324,12 +3739,28 @@
                 null;
 
 
-            editingPhotoURL =
-                "";
-
-
             active.value =
                 "true";
+
+
+            emailInput.disabled =
+                false;
+
+            passwordInput.disabled =
+                false;
+
+            confirmPasswordInput.disabled =
+                false;
+
+
+            emailGroup.style.opacity =
+                "1";
+
+            passwordGroup.style.opacity =
+                "1";
+
+            confirmPasswordGroup.style.opacity =
+                "1";
 
 
             showDefaultPhotoPreview();
@@ -3344,7 +3775,7 @@
 
 
             saveMemberBtn.textContent =
-                "👿 SAVE MEMBER";
+                "👿 CREATE MEMBER ACCOUNT";
 
         }
 
@@ -3389,7 +3820,7 @@
                         "";
 
                 },
-                5000
+                7000
             );
 
         }
@@ -3435,11 +3866,72 @@
 
             if (
                 code.includes(
+                    "already-exists"
+                ) ||
+                code.includes(
+                    "already-exists"
+                )
+            ) {
+
+                return "This email already has a Firebase account.";
+
+            }
+
+
+            if (
+                code.includes(
+                    "invalid-argument"
+                )
+            ) {
+
+                return (
+                    error.message ||
+                    "Please check the member information and password."
+                );
+
+            }
+
+
+            if (
+                code.includes(
                     "failed-precondition"
                 )
             ) {
 
                 return "Firebase operation failed because a required configuration or index is missing.";
+
+            }
+
+
+            if (
+                code.includes(
+                    "functions/permission-denied"
+                )
+            ) {
+
+                return "Only an authorized NIGHTFALL DEVILS administrator can create member accounts.";
+
+            }
+
+
+            if (
+                code.includes(
+                    "functions/unauthenticated"
+                )
+            ) {
+
+                return "Your admin session has expired. Please login again.";
+
+            }
+
+
+            if (
+                code.includes(
+                    "functions/already-exists"
+                )
+            ) {
+
+                return "This email already has a Firebase account.";
 
             }
 
