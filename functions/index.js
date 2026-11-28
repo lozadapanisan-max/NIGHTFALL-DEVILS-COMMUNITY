@@ -1,10 +1,12 @@
 const {
-    onDocumentCreated
+    onDocumentCreated,
+    onDocumentUpdated
 } = require("firebase-functions/v2/firestore");
 
 const {
-    onDocumentUpdated
-} = require("firebase-functions/v2/firestore");
+    onCall,
+    HttpsError
+} = require("firebase-functions/v2/https");
 
 const {
     initializeApp
@@ -26,10 +28,733 @@ const {
 
 initializeApp();
 
-
 const db = getFirestore();
-
 const auth = getAuth();
+
+
+/* ==========================================
+   ADMIN EMAILS
+   These accounts are allowed to create
+   member accounts.
+========================================== */
+
+const ADMIN_EMAILS = [
+    "nightfalldevils@gmail.com"
+];
+
+
+/* ==========================================
+   HELPER
+   CHECK IF CALLER IS ADMIN
+========================================== */
+
+function isAuthorizedAdmin(request) {
+
+    if (!request.auth) {
+        return false;
+    }
+
+    const email =
+        String(
+            request.auth.token.email || ""
+        )
+            .trim()
+            .toLowerCase();
+
+    const tokenRole =
+        String(
+            request.auth.token.role || ""
+        )
+            .trim()
+            .toLowerCase();
+
+    const tokenAdmin =
+        request.auth.token.admin === true;
+
+    return (
+        ADMIN_EMAILS.includes(email) ||
+        tokenAdmin === true ||
+        tokenRole === "admin" ||
+        tokenRole === "super admin" ||
+        tokenRole === "founder"
+    );
+}
+
+
+/* ==========================================
+   CREATE MEMBER ACCOUNT
+   ==========================================
+   ADMIN ONLY
+
+   Creates:
+
+   1. Firebase Authentication account
+   2. members/{memberId}
+   3. users/{uid}
+
+   PASSWORD IS NEVER STORED IN FIRESTORE.
+========================================== */
+
+exports.createMemberAccount =
+    onCall(
+        async request => {
+
+            /* --------------------------------
+               CHECK AUTHENTICATION
+            -------------------------------- */
+
+            if (!request.auth) {
+
+                throw new HttpsError(
+                    "unauthenticated",
+                    "You must be logged in."
+                );
+
+            }
+
+
+            /* --------------------------------
+               CHECK ADMIN ACCESS
+            -------------------------------- */
+
+            if (!isAuthorizedAdmin(request)) {
+
+                throw new HttpsError(
+                    "permission-denied",
+                    "Only authorized administrators can create member accounts."
+                );
+
+            }
+
+
+            /* --------------------------------
+               READ REQUEST DATA
+            -------------------------------- */
+
+            const data =
+                request.data || {};
+
+
+            const displayName =
+                String(
+                    data.displayName || ""
+                )
+                    .trim();
+
+
+            const tiktokUsername =
+                String(
+                    data.tiktokUsername || ""
+                )
+                    .trim();
+
+
+            const email =
+                String(
+                    data.email || ""
+                )
+                    .trim()
+                    .toLowerCase();
+
+
+            const password =
+                String(
+                    data.password || ""
+                );
+
+
+            const memberCode =
+                String(
+                    data.memberCode || ""
+                )
+                    .trim();
+
+
+            const role =
+                String(
+                    data.role || "Member"
+                )
+                    .trim();
+
+
+            const photoURL =
+                String(
+                    data.photoURL || ""
+                )
+                    .trim();
+
+
+            const active =
+                data.active !== false;
+
+
+            const status =
+                active
+                    ? "approved"
+                    : "inactive";
+
+
+            /* --------------------------------
+               VALIDATION
+            -------------------------------- */
+
+            if (!displayName) {
+
+                throw new HttpsError(
+                    "invalid-argument",
+                    "Display name is required."
+                );
+
+            }
+
+
+            if (!email) {
+
+                throw new HttpsError(
+                    "invalid-argument",
+                    "Email / login username is required."
+                );
+
+            }
+
+
+            if (!password) {
+
+                throw new HttpsError(
+                    "invalid-argument",
+                    "Password is required."
+                );
+
+            }
+
+
+            if (password.length < 6) {
+
+                throw new HttpsError(
+                    "invalid-argument",
+                    "Password must be at least 6 characters."
+                );
+
+            }
+
+
+            if (!memberCode) {
+
+                throw new HttpsError(
+                    "invalid-argument",
+                    "Member code is required."
+                );
+
+            }
+
+
+            /* --------------------------------
+               CHECK DUPLICATE EMAIL
+            -------------------------------- */
+
+            try {
+
+                await auth.getUserByEmail(
+                    email
+                );
+
+
+                throw new HttpsError(
+                    "already-exists",
+                    "A Firebase Authentication account already exists with this email."
+                );
+
+            } catch (error) {
+
+                if (
+                    error instanceof HttpsError
+                ) {
+
+                    throw error;
+
+                }
+
+
+                if (
+                    error.code !==
+                    "auth/user-not-found"
+                ) {
+
+                    console.error(
+                        "Error checking existing user:",
+                        error
+                    );
+
+                    throw new HttpsError(
+                        "internal",
+                        "Unable to check the existing Firebase account."
+                    );
+
+                }
+
+            }
+
+
+            /* --------------------------------
+               CREATE FIREBASE AUTH ACCOUNT
+            -------------------------------- */
+
+            let userRecord;
+
+            try {
+
+                userRecord =
+                    await auth.createUser({
+
+                        email:
+                            email,
+
+                        password:
+                            password,
+
+                        emailVerified:
+                            false,
+
+                        disabled:
+                            !active,
+
+                        displayName:
+                            displayName
+
+                    });
+
+            } catch (error) {
+
+                console.error(
+                    "Failed creating Firebase Auth account:",
+                    error
+                );
+
+
+                if (
+                    error.code ===
+                    "auth/email-already-exists"
+                ) {
+
+                    throw new HttpsError(
+                        "already-exists",
+                        "An account with this email already exists."
+                    );
+
+                }
+
+
+                if (
+                    error.code ===
+                    "auth/invalid-password"
+                ) {
+
+                    throw new HttpsError(
+                        "invalid-argument",
+                        "The password does not meet Firebase requirements."
+                    );
+
+                }
+
+
+                throw new HttpsError(
+                    "internal",
+                    error.message ||
+                    "Failed to create Firebase Authentication account."
+                );
+
+            }
+
+
+            const uid =
+                userRecord.uid;
+
+
+            /* --------------------------------
+               DETERMINE ADMIN ROLE
+            -------------------------------- */
+
+            const normalizedRole =
+                role
+                    .toLowerCase();
+
+
+            const isAdmin =
+                normalizedRole === "admin" ||
+                normalizedRole === "super admin" ||
+                normalizedRole === "founder";
+
+
+            /* --------------------------------
+               SET CUSTOM CLAIMS
+            -------------------------------- */
+
+            try {
+
+                await auth.setCustomUserClaims(
+                    uid,
+                    {
+
+                        role:
+                            role,
+
+                        admin:
+                            isAdmin,
+
+                        memberId:
+                            null
+
+                    }
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Failed setting custom claims:",
+                    error
+                );
+
+
+                /*
+                 * If claims fail, delete the newly
+                 * created Auth account so we don't
+                 * leave an incomplete account.
+                 */
+
+                try {
+
+                    await auth.deleteUser(
+                        uid
+                    );
+
+                } catch (deleteError) {
+
+                    console.error(
+                        "Failed deleting incomplete Auth account:",
+                        deleteError
+                    );
+
+                }
+
+
+                throw new HttpsError(
+                    "internal",
+                    "Failed to configure the member account."
+                );
+
+            }
+
+
+            /* --------------------------------
+               CREATE MEMBER DOCUMENT ID
+            -------------------------------- */
+
+            const memberRef =
+                db
+                    .collection("members")
+                    .doc();
+
+
+            const memberId =
+                memberRef.id;
+
+
+            /* --------------------------------
+               UPDATE CLAIMS WITH MEMBER ID
+            -------------------------------- */
+
+            try {
+
+                await auth.setCustomUserClaims(
+                    uid,
+                    {
+
+                        role:
+                            role,
+
+                        admin:
+                            isAdmin,
+
+                        memberId:
+                            memberId
+
+                    }
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Failed updating member ID claims:",
+                    error
+                );
+
+
+                try {
+
+                    await auth.deleteUser(
+                        uid
+                    );
+
+                } catch (deleteError) {
+
+                    console.error(
+                        "Failed deleting Auth account:",
+                        deleteError
+                    );
+
+                }
+
+
+                throw new HttpsError(
+                    "internal",
+                    "Failed linking the member account."
+                );
+
+            }
+
+
+            /* --------------------------------
+               CREATE USERS DOCUMENT
+            -------------------------------- */
+
+            try {
+
+                await db
+                    .collection("users")
+                    .doc(uid)
+                    .set({
+
+                        uid:
+                            uid,
+
+                        email:
+                            email,
+
+                        displayName:
+                            displayName,
+
+                        tiktokUsername:
+                            tiktokUsername,
+
+                        role:
+                            role,
+
+                        status:
+                            "active",
+
+                        membershipStatus:
+                            "approved",
+
+                        memberId:
+                            memberId,
+
+                        memberCode:
+                            memberCode,
+
+                        createdAt:
+                            FieldValue.serverTimestamp(),
+
+                        updatedAt:
+                            FieldValue.serverTimestamp(),
+
+                        createdBy:
+                            request.auth.uid,
+
+                        createdByEmail:
+                            request.auth.token.email ||
+                            ""
+
+                    });
+
+            } catch (error) {
+
+                console.error(
+                    "Failed creating users document:",
+                    error
+                );
+
+
+                /*
+                 * Clean up Auth account if Firestore
+                 * user creation fails.
+                 */
+
+                try {
+
+                    await auth.deleteUser(
+                        uid
+                    );
+
+                } catch (deleteError) {
+
+                    console.error(
+                        "Failed deleting Auth account after Firestore error:",
+                        deleteError
+                    );
+
+                }
+
+
+                throw new HttpsError(
+                    "internal",
+                    "Failed creating the member user profile."
+                );
+
+            }
+
+
+            /* --------------------------------
+               CREATE MEMBERS DOCUMENT
+            -------------------------------- */
+
+            try {
+
+                await memberRef.set({
+
+                    uid:
+                        uid,
+
+                    displayName:
+                        displayName,
+
+                    tiktokUsername:
+                        tiktokUsername,
+
+                    email:
+                        email,
+
+                    memberCode:
+                        memberCode,
+
+                    role:
+                        role,
+
+                    active:
+                        active,
+
+                    status:
+                        status,
+
+                    photoURL:
+                        photoURL,
+
+                    authStatus:
+                        "created",
+
+                    authEmail:
+                        email,
+
+                    authCreatedAt:
+                        FieldValue.serverTimestamp(),
+
+                    joinedAt:
+                        FieldValue.serverTimestamp(),
+
+                    approvedAt:
+                        FieldValue.serverTimestamp(),
+
+                    approvedBy:
+                        request.auth.uid,
+
+                    approvedByEmail:
+                        request.auth.token.email ||
+                        "",
+
+                    createdAt:
+                        FieldValue.serverTimestamp(),
+
+                    updatedAt:
+                        FieldValue.serverTimestamp()
+
+                });
+
+            } catch (error) {
+
+                console.error(
+                    "Failed creating members document:",
+                    error
+                );
+
+
+                /*
+                 * Clean up both Firestore user
+                 * document and Auth account.
+                 */
+
+                try {
+
+                    await db
+                        .collection("users")
+                        .doc(uid)
+                        .delete();
+
+                } catch (deleteError) {
+
+                    console.error(
+                        "Failed deleting users document:",
+                        deleteError
+                    );
+
+                }
+
+
+                try {
+
+                    await auth.deleteUser(
+                        uid
+                    );
+
+                } catch (deleteError) {
+
+                    console.error(
+                        "Failed deleting Auth account:",
+                        deleteError
+                    );
+
+                }
+
+
+                throw new HttpsError(
+                    "internal",
+                    "Failed creating the member record."
+                );
+
+            }
+
+
+            /* --------------------------------
+               SUCCESS
+            -------------------------------- */
+
+            console.log(
+                `Member account created successfully: ${email} / ${memberId}`
+            );
+
+
+            return {
+
+                success:
+                    true,
+
+                message:
+                    "Member account created successfully.",
+
+                uid:
+                    uid,
+
+                memberId:
+                    memberId,
+
+                memberCode:
+                    memberCode,
+
+                email:
+                    email
+
+            };
+
+        }
+    );
 
 
 /* ==========================================
@@ -60,6 +785,10 @@ exports.createMemberAuthAccount =
              * If the member already has
              * a Firebase Auth UID, don't
              * create another account.
+             *
+             * This is important because
+             * createMemberAccount() above
+             * already creates the Auth account.
              */
 
             if (member.uid) {
@@ -92,6 +821,7 @@ exports.createMemberAuthAccount =
                     `Member ${memberId} has no email.`
                 );
 
+
                 await snapshot.ref.update({
 
                     authStatus:
@@ -119,6 +849,7 @@ exports.createMemberAuthAccount =
 
                 let userRecord;
 
+
                 try {
 
                     userRecord =
@@ -141,7 +872,8 @@ exports.createMemberAuthAccount =
                         userRecord =
                             await auth.createUser({
 
-                                email: email,
+                                email:
+                                    email,
 
                                 emailVerified:
                                     false,
@@ -167,9 +899,6 @@ exports.createMemberAuthAccount =
 
                 /*
                  * Set custom claims.
-                 *
-                 * These claims can later be used
-                 * for secure role-based access.
                  */
 
                 const role =
@@ -194,7 +923,8 @@ exports.createMemberAuthAccount =
                     userRecord.uid,
                     {
 
-                        role: role,
+                        role:
+                            role,
 
                         admin:
                             isAdmin,
@@ -303,6 +1033,11 @@ exports.updateMemberAuthAccount =
                 after.status;
 
 
+            const activeChanged =
+                before.active !==
+                after.active;
+
+
             const emailChanged =
                 before.email !==
                 after.email;
@@ -316,6 +1051,7 @@ exports.updateMemberAuthAccount =
             if (
                 !roleChanged &&
                 !statusChanged &&
+                !activeChanged &&
                 !emailChanged &&
                 !nameChanged
             ) {
@@ -365,6 +1101,7 @@ exports.updateMemberAuthAccount =
 
 
                 const shouldDisable =
+                    after.active === false ||
                     normalizedStatus === "rejected" ||
                     normalizedStatus === "inactive" ||
                     normalizedStatus === "suspended" ||
@@ -391,8 +1128,16 @@ exports.updateMemberAuthAccount =
 
                 if (
                     after.email &&
-                    after.email !==
-                    userRecord.email
+                    String(
+                        after.email
+                    )
+                        .trim()
+                        .toLowerCase() !==
+                    String(
+                        userRecord.email || ""
+                    )
+                        .trim()
+                        .toLowerCase()
                 ) {
 
                     updateData.email =
