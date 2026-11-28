@@ -1,1551 +1,595 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
 
-    <meta
-        name="description"
-        content="NIGHTFALL DEVILS Admin Login"
-    >
-
-    <meta
-        name="theme-color"
-        content="#d71920"
-    >
-
-    <title>Admin Login | NIGHTFALL DEVILS</title>
-
+    <title>NIGHTFALL DEVILS — Admin Login</title>
 
     <style>
-
-        :root {
-
-            --red: #d71920;
-            --red-dark: #9f1016;
-
-            --gold: #f5c542;
-            --gold-light: #ffe89a;
-
-            --white: #ffffff;
-
-            --black: #070707;
-            --dark: #0d0d0d;
-            --dark-2: #151515;
-
-            --gray: #aaaaaa;
-            --gray-dark: #666666;
-
-        }
-
-
         * {
             box-sizing: border-box;
-        }
-
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-
-        body {
-
             margin: 0;
             padding: 0;
+        }
 
+        body {
             min-height: 100vh;
-
-            font-family:
-                "Segoe UI",
-                Arial,
-                Helvetica,
-                sans-serif;
-
-            background:
-
-                radial-gradient(
-                    circle at top center,
-                    rgba(215, 25, 32, 0.20),
-                    transparent 38%
-                ),
-
-                radial-gradient(
-                    circle at bottom right,
-                    rgba(245, 197, 66, 0.08),
-                    transparent 30%
-                ),
-
-                var(--black);
-
-            color: var(--white);
-
-        }
-
-
-        button,
-        input {
-            font-family: inherit;
-        }
-
-
-        a {
-            -webkit-tap-highlight-color: transparent;
-        }
-
-
-        .login-page {
-
-            width: 100%;
-            min-height: 100vh;
-
             display: flex;
-
             align-items: center;
             justify-content: center;
+            padding: 20px;
 
-            padding: 30px 16px;
-
-            position: relative;
-
-        }
-
-
-        .back-home {
-
-            position: fixed;
-
-            top: 20px;
-            left: 20px;
-
-            display: inline-flex;
-
-            align-items: center;
-
-            gap: 7px;
-
-            padding: 10px 14px;
-
-            color: var(--white);
+            font-family: "Segoe UI", Arial, sans-serif;
 
             background:
-                rgba(255, 255, 255, 0.05);
+                radial-gradient(
+                    circle at top,
+                    rgba(215, 25, 32, .15),
+                    transparent 35%
+                ),
+                #050505;
 
-            border:
-                1px solid
-                rgba(245, 197, 66, 0.35);
+            color: #fff;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .login-card {
+            background: #111;
+            border: 1px solid #292929;
+            border-top: 3px solid #d71920;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, .5);
+        }
+
+        .logo-wrapper {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        .title {
+            text-align: center;
+            color: #f5c542;
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: .5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin-top: 6px;
+            margin-bottom: 25px;
+        }
+
+        .admin-badge {
+            display: table;
+            margin: 0 auto 22px;
+
+            padding: 7px 12px;
+
+            background: rgba(215, 25, 32, .12);
+            border: 1px solid rgba(215, 25, 32, .4);
+
+            color: #ff8589;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .message {
+            display: none;
+
+            padding: 12px 14px;
+            margin-bottom: 18px;
 
             border-radius: 8px;
 
-            text-decoration: none;
-
             font-size: 13px;
-            font-weight: 700;
-
-            transition: 0.25s ease;
-
-            z-index: 20;
-
+            line-height: 1.45;
         }
 
-
-        .back-home:hover {
-
-            color: var(--gold);
-
-            background:
-                rgba(215, 25, 32, 0.12);
-
-            border-color: var(--gold);
-
-            transform: translateY(-2px);
-
-        }
-
-
-        .login-card {
-
-            width: 100%;
-            max-width: 430px;
-
-            padding: 38px 34px;
-
-            background:
-                linear-gradient(
-                    180deg,
-                    #151515,
-                    #0e0e0e
-                );
-
-            border:
-                1px solid
-                rgba(245, 197, 66, 0.45);
-
-            border-radius: 18px;
-
-            box-shadow:
-
-                0 25px 70px
-                rgba(0, 0, 0, 0.65),
-
-                0 0 45px
-                rgba(215, 25, 32, 0.10);
-
-            position: relative;
-
-            overflow: hidden;
-
-        }
-
-
-        .login-card::before {
-
-            content: "";
-
-            position: absolute;
-
-            top: 0;
-            left: 0;
-
-            width: 100%;
-            height: 4px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    var(--red),
-                    var(--gold),
-                    var(--red)
-                );
-
-        }
-
-
-        .login-logo {
-
-            width: 92px;
-            height: 92px;
-
-            margin:
-                0 auto 18px;
-
+        .message.error {
             display: block;
 
-            object-fit: contain;
+            background: rgba(215, 25, 32, .12);
+            border: 1px solid rgba(215, 25, 32, .5);
 
-            border-radius: 18px;
-
-            box-shadow:
-
-                0 0 25px
-                rgba(215, 25, 32, 0.25),
-
-                0 0 35px
-                rgba(245, 197, 66, 0.08);
-
+            color: #ff9296;
         }
 
-
-        .login-header {
-
-            text-align: center;
-
-            margin-bottom: 28px;
-
-        }
-
-
-        .login-badge {
-
-            display: inline-block;
-
-            margin-bottom: 12px;
-
-            padding: 6px 12px;
-
-            color: var(--gold);
-
-            background:
-                rgba(245, 197, 66, 0.07);
-
-            border:
-                1px solid
-                rgba(245, 197, 66, 0.35);
-
-            border-radius: 30px;
-
-            font-size: 10px;
-
-            font-weight: 900;
-
-            letter-spacing: 1.5px;
-
-            text-transform: uppercase;
-
-        }
-
-
-        .login-header h1 {
-
-            margin: 0 0 7px;
-
-            color: var(--white);
-
-            font-size: 28px;
-
-            font-weight: 900;
-
-            letter-spacing: 1px;
-
-        }
-
-
-        .login-header h1 span {
-            color: var(--red);
-        }
-
-
-        .login-header p {
-
-            margin: 0;
-
-            color: var(--gray);
-
-            font-size: 13px;
-
-            line-height: 1.6;
-
-        }
-
-
-        .login-form {
-            width: 100%;
-        }
-
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-
-        .form-label {
-
+        .message.success {
             display: block;
 
-            margin-bottom: 8px;
+            background: rgba(40, 167, 69, .12);
+            border: 1px solid rgba(40, 167, 69, .5);
 
-            color: #eeeeee;
+            color: #82ff9b;
+        }
 
+        .field {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            color: #ddd;
             font-size: 13px;
-
-            font-weight: 800;
-
-        }
-
-
-        .input-wrapper {
-
-            position: relative;
-
-            width: 100%;
-
-        }
-
-
-        .input-icon {
-
-            position: absolute;
-
-            left: 14px;
-            top: 50%;
-
-            transform:
-                translateY(-50%);
-
-            font-size: 16px;
-
-            opacity: 0.85;
-
-            pointer-events: none;
-
-        }
-
-
-        .form-input {
-
-            width: 100%;
-
-            height: 50px;
-
-            padding:
-                0 45px 0 42px;
-
-            border:
-                1px solid
-                rgba(255, 255, 255, 0.12);
-
-            border-radius: 9px;
-
-            outline: none;
-
-            background: #0a0a0a;
-
-            color: #ffffff;
-
-            font-size: 14px;
-
-            transition: 0.25s ease;
-
-        }
-
-
-        .form-input::placeholder {
-            color: #666666;
-        }
-
-
-        .form-input:focus {
-
-            border-color: var(--gold);
-
-            background: #0d0d0d;
-
-            box-shadow:
-                0 0 0 3px
-                rgba(245, 197, 66, 0.08);
-
-        }
-
-
-        .password-toggle {
-
-            position: absolute;
-
-            top: 50%;
-            right: 10px;
-
-            transform:
-                translateY(-50%);
-
-            width: 34px;
-            height: 34px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            border: none;
-
-            border-radius: 6px;
-
-            background: transparent;
-
-            color: #aaaaaa;
-
-            cursor: pointer;
-
-            font-size: 16px;
-
-        }
-
-
-        .password-toggle:hover {
-
-            color: var(--gold);
-
-            background:
-                rgba(245, 197, 66, 0.08);
-
-        }
-
-
-        .login-options {
-
-            display: flex;
-
-            align-items: center;
-            justify-content: space-between;
-
-            gap: 10px;
-
-            margin: 4px 0 22px;
-
-        }
-
-
-        .remember-me {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 7px;
-
-            color: #aaaaaa;
-
-            font-size: 12px;
-
-            cursor: pointer;
-
-        }
-
-
-        .remember-me input {
-
-            width: 15px;
-            height: 15px;
-
-            accent-color: var(--red);
-
-            cursor: pointer;
-
-        }
-
-
-        .forgot-password {
-
-            color: var(--gold);
-
-            font-size: 12px;
-
             font-weight: 700;
-
-            text-decoration: none;
-
+            margin-bottom: 7px;
         }
 
-
-        .forgot-password:hover {
-
-            color: var(--gold-light);
-
-            text-decoration: underline;
-
-        }
-
-
-        .login-button {
-
+        input {
             width: 100%;
-
-            min-height: 52px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            gap: 8px;
-
-            border: none;
-
-            border-radius: 9px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #d71920,
-                    #a80f15
-                );
-
-            color: #ffffff;
-
-            font-size: 14px;
-
-            font-weight: 900;
-
-            letter-spacing: 0.4px;
-
-            cursor: pointer;
-
-            box-shadow:
-                0 8px 25px
-                rgba(215, 25, 32, 0.25);
-
-            transition: 0.25s ease;
-
-        }
-
-
-        .login-button:hover {
-
-            transform:
-                translateY(-2px);
-
-            box-shadow:
-                0 12px 30px
-                rgba(215, 25, 32, 0.38);
-
-        }
-
-
-        .login-button:active {
-
-            transform:
-                translateY(0);
-
-        }
-
-
-        .login-button:disabled {
-
-            opacity: 0.65;
-
-            cursor: wait;
-
-            transform: none;
-
-        }
-
-
-        .security-notice {
-
-            margin-top: 22px;
 
             padding: 13px 14px;
 
-            display: flex;
+            background: #080808;
+            color: #fff;
 
-            align-items: flex-start;
+            border: 1px solid #333;
+            border-radius: 8px;
 
-            gap: 10px;
+            outline: none;
 
-            background:
-                rgba(245, 197, 66, 0.05);
-
-            border:
-                1px solid
-                rgba(245, 197, 66, 0.20);
-
-            border-radius: 9px;
-
+            font-size: 14px;
         }
 
+        input:focus {
+            border-color: #d71920;
 
-        .security-icon {
-
-            flex-shrink: 0;
-
-            font-size: 17px;
-
+            box-shadow:
+                0 0 0 2px
+                rgba(215, 25, 32, .12);
         }
 
+        .password-wrapper {
+            position: relative;
+        }
 
-        .security-notice p {
+        .password-wrapper input {
+            padding-right: 75px;
+        }
 
-            margin: 0;
+        .show-password {
+            position: absolute;
 
-            color: #999999;
+            right: 8px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            background: transparent;
+            border: 0;
+
+            color: #f5c542;
 
             font-size: 11px;
+            font-weight: 800;
 
-            line-height: 1.6;
-
+            cursor: pointer;
         }
 
+        .login-btn {
+            width: 100%;
 
-        .security-notice strong {
-            color: var(--gold);
+            border: 0;
+            border-radius: 8px;
+
+            padding: 13px;
+
+            background: #d71920;
+            color: #fff;
+
+            font-size: 14px;
+            font-weight: 900;
+
+            cursor: pointer;
+
+            transition: .2s;
         }
 
+        .login-btn:hover {
+            background: #b8141a;
+        }
 
-        .login-footer {
+        .login-btn:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
 
-            margin-top: 25px;
+        .back-link {
+            display: block;
 
-            padding-top: 18px;
-
-            border-top:
-                1px solid
-                rgba(255, 255, 255, 0.07);
+            margin-top: 20px;
 
             text-align: center;
 
-        }
+            color: #888;
 
-
-        .login-footer p {
-
-            margin: 3px 0;
-
-            color: #666666;
-
-            font-size: 10px;
-
-            line-height: 1.5;
-
-        }
-
-
-        .login-footer p:first-child {
-
-            color: #999999;
-
-            font-weight: 700;
-
-        }
-
-
-        .login-message {
-
-            display: none;
-
-            margin-bottom: 18px;
-
-            padding: 12px 14px;
-
-            border-radius: 8px;
+            text-decoration: none;
 
             font-size: 12px;
-
-            line-height: 1.5;
-
         }
 
-
-        .login-message.show {
-            display: block;
+        .back-link:hover {
+            color: #f5c542;
         }
 
-
-        .login-message.error {
-
-            color: #ffb4b4;
-
-            background:
-                rgba(215, 25, 32, 0.10);
-
-            border:
-                1px solid
-                rgba(215, 25, 32, 0.35);
-
-        }
-
-
-        .login-message.success {
-
-            color: #d9ffd9;
-
-            background:
-                rgba(46, 160, 67, 0.10);
-
-            border:
-                1px solid
-                rgba(46, 160, 67, 0.35);
-
-        }
-
-
-        .login-message.info {
-
-            color: #fff1b5;
-
-            background:
-                rgba(245, 197, 66, 0.08);
-
-            border:
-                1px solid
-                rgba(245, 197, 66, 0.25);
-
-        }
-
-
-        .admin-debug {
-
-            display: none;
-
-            margin-top: 15px;
+        .security-info {
+            margin-top: 22px;
 
             padding: 12px;
 
-            border:
-                1px solid
-                rgba(255,255,255,0.10);
+            background: rgba(245, 197, 66, .04);
 
-            border-radius: 8px;
+            border-left: 3px solid #f5c542;
 
-            background:
-                rgba(0,0,0,0.35);
+            border-radius: 5px;
 
-            color: #777777;
+            color: #777;
 
-            font-size: 10px;
+            font-size: 11px;
+            line-height: 1.5;
 
-            line-height: 1.6;
-
-            word-break: break-word;
-
+            text-align: left;
         }
 
-
-        .admin-debug.show {
-            display: block;
+        .security-info strong {
+            color: #aaa;
         }
 
+        .loading-screen {
+            position: fixed;
 
-        @media (max-width: 600px) {
+            inset: 0;
 
-            .login-page {
+            background: #050505;
 
-                padding:
-                    70px 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
+            z-index: 9999;
+        }
+
+        .loading-content {
+            text-align: center;
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .spinner {
+            width: 35px;
+            height: 35px;
+
+            margin: 0 auto 12px;
+
+            border: 3px solid #292929;
+            border-top-color: #d71920;
+
+            border-radius: 50%;
+
+            animation:
+                spin .8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
             }
+        }
 
+        @media (max-width: 500px) {
 
-            .back-home {
-
-                top: 14px;
-                left: 14px;
-
-                padding:
-                    9px 12px;
-
-                font-size: 12px;
-
+            body {
+                padding: 14px;
             }
-
 
             .login-card {
-
-                max-width: 100%;
-
-                padding:
-                    32px 22px;
-
-                border-radius: 15px;
-
+                padding: 23px 18px;
             }
 
-
-            .login-logo {
-
-                width: 78px;
-                height: 78px;
-
+            .logo {
+                width: 85px;
+                height: 85px;
             }
 
-
-            .login-header h1 {
-
-                font-size: 24px;
-
-            }
-
-
-            .login-header p {
-
-                font-size: 12px;
-
+            .title {
+                font-size: 21px;
             }
 
         }
-
-
-        @media (max-width: 380px) {
-
-            .login-card {
-
-                padding:
-                    28px 18px;
-
-            }
-
-
-            .login-logo {
-
-                width: 70px;
-                height: 70px;
-
-            }
-
-
-            .login-header h1 {
-
-                font-size: 22px;
-
-            }
-
-        }
-
     </style>
-
 </head>
-
 
 <body>
 
+<!-- =====================================================
+     LOADING
+====================================================== -->
 
-    <a
-        href="../index.html"
-        class="back-home"
-    >
+<div
+    class="loading-screen"
+    id="loadingScreen"
+>
 
-        ← Back to Website
+    <div class="loading-content">
 
-    </a>
+        <div class="spinner"></div>
+
+        Checking administrator session...
+
+    </div>
+
+</div>
 
 
-    <main class="login-page">
+<!-- =====================================================
+     LOGIN
+====================================================== -->
 
+<div class="login-container">
 
-        <section class="login-card">
+    <div class="login-card">
 
+        <div class="logo-wrapper">
 
             <img
                 src="../assets/logo/nightfall-devils-logo.png"
-                alt="NIGHTFALL DEVILS Official Logo"
-                class="login-logo"
+                class="logo"
+                alt="NIGHTFALL DEVILS"
             >
 
-
-            <div class="login-header">
-
-                <div class="login-badge">
-                    🔐 ADMIN ACCESS
-                </div>
+        </div>
 
 
-                <h1>
-
-                    NIGHTFALL
-                    <span>DEVILS</span>
-
-                </h1>
+        <div class="title">
+            NIGHTFALL DEVILS
+        </div>
 
 
-                <p>
-
-                    Sign in to access the
-                    community administration panel.
-
-                </p>
-
-            </div>
+        <div class="subtitle">
+            Administrator Panel
+        </div>
 
 
-            <div
-                class="login-message error"
-                id="loginMessage"
-            ></div>
+        <div class="admin-badge">
+            🔐 ADMINISTRATOR ACCESS
+        </div>
 
 
-            <div
-                class="admin-debug"
-                id="adminDebug"
-            ></div>
+        <div
+            id="message"
+            class="message"
+        ></div>
 
 
-            <form
-                class="login-form"
-                id="loginForm"
-            >
+        <form id="loginForm">
 
+            <!-- EMAIL -->
 
-                <div class="form-group">
+            <div class="field">
 
-                    <label
-                        for="adminEmail"
-                        class="form-label"
-                    >
+                <label for="email">
+                    Admin Email
+                </label>
 
-                        Admin Email
-
-                    </label>
-
-
-                    <div class="input-wrapper">
-
-                        <span class="input-icon">
-                            👤
-                        </span>
-
-
-                        <input
-                            type="email"
-                            id="adminEmail"
-                            class="form-input"
-                            placeholder="Enter admin email"
-                            autocomplete="email"
-                            required
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label
-                        for="adminPassword"
-                        class="form-label"
-                    >
-
-                        Password
-
-                    </label>
-
-
-                    <div class="input-wrapper">
-
-                        <span class="input-icon">
-                            🔒
-                        </span>
-
-
-                        <input
-                            type="password"
-                            id="adminPassword"
-                            class="form-input"
-                            placeholder="Enter your password"
-                            autocomplete="current-password"
-                            required
-                        >
-
-
-                        <button
-                            type="button"
-                            class="password-toggle"
-                            id="passwordToggle"
-                            aria-label="Show password"
-                        >
-
-                            👁️
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <div class="login-options">
-
-                    <label class="remember-me">
-
-                        <input
-                            type="checkbox"
-                            id="rememberMe"
-                        >
-
-                        <span>
-                            Remember me
-                        </span>
-
-                    </label>
-
-
-                    <a
-                        href="#"
-                        class="forgot-password"
-                        id="forgotPassword"
-                    >
-
-                        Forgot Password?
-
-                    </a>
-
-                </div>
-
-
-                <button
-                    type="submit"
-                    class="login-button"
-                    id="loginButton"
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter admin email"
+                    autocomplete="username"
+                    required
                 >
 
-                    🔐
-
-                    <span>
-                        LOGIN TO ADMIN PANEL
-                    </span>
-
-                </button>
+            </div>
 
 
-            </form>
+            <!-- PASSWORD -->
 
+            <div class="field">
 
-            <div class="security-notice">
+                <label for="password">
+                    Password
+                </label>
 
-                <div class="security-icon">
-                    🛡️
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        id="showPasswordBtn"
+                    >
+                        SHOW
+                    </button>
+
                 </div>
 
-
-                <p>
-
-                    <strong>Admin Area</strong><br>
-
-                    This section is intended only
-                    for authorized NIGHTFALL DEVILS
-                    administrators.
-
-                </p>
-
             </div>
 
 
-            <div class="login-footer">
+            <!-- LOGIN -->
 
-                <p>
-                    NIGHTFALL DEVILS • ADMIN PANEL
-                </p>
+            <button
+                type="submit"
+                class="login-btn"
+                id="loginBtn"
+            >
+                🔐 ADMIN LOGIN
+            </button>
 
-
-                <p>
-                    Established October 18, 2026
-                </p>
-
-
-                <p>
-                    Formerly TEAM MALALA
-                </p>
-
-            </div>
+        </form>
 
 
-        </section>
-
-    </main>
-
-
-
-    <script type="module">
-
-
-        /* =====================================================
-           FIREBASE IMPORTS
-        ===================================================== */
-
-        import {
-
-            signInWithEmailAndPassword,
-
-            sendPasswordResetEmail
-
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+        <a
+            href="../index.html"
+            class="back-link"
+        >
+            ← Back to NIGHTFALL DEVILS
+        </a>
 
 
-        import {
+        <div class="security-info">
 
-            doc,
+            🔒 <strong>Security:</strong>
 
-            getDoc,
+            Only Firebase accounts with the
+            <strong>administrator permission</strong>
+            can access this panel.
 
-            collection,
+            Regular members cannot enter the Admin Dashboard.
 
-            query,
+        </div>
 
-            where,
+    </div>
 
-            getDocs
-
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
-
-
-        import {
-
-            auth,
-
-            db
-
-        } from "../firebase-config.js";
+</div>
 
 
+<script type="module">
 
-        /* =====================================================
-           ADMIN EMAILS
-           
-           IMPORTANT:
-           These are authorized ADMIN emails.
-           
-           You can add more later.
-        ===================================================== */
+    /* =====================================================
+       FIREBASE
+    ====================================================== */
 
-        const ADMIN_EMAILS = [
+    import {
+        auth
+    } from "../js/firebase.js";
 
-            "nightfalldevils@gmail.com"
 
-        ].map(
-            email => email.toLowerCase()
+    import {
+        signInWithEmailAndPassword,
+        onAuthStateChanged,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+
+
+    /* =====================================================
+       ELEMENTS
+    ====================================================== */
+
+    const loginForm =
+        document.getElementById(
+            "loginForm"
         );
 
 
+    const emailInput =
+        document.getElementById(
+            "email"
+        );
 
-        /* =====================================================
-           ADMIN ROLES
-        ===================================================== */
 
-        const ADMIN_ROLES = [
+    const passwordInput =
+        document.getElementById(
+            "password"
+        );
 
-            "admin",
-            "super admin",
-            "superadmin",
-            "founder",
-            "administrator"
 
-        ];
+    const loginBtn =
+        document.getElementById(
+            "loginBtn"
+        );
 
 
+    const messageBox =
+        document.getElementById(
+            "message"
+        );
 
-        /* =====================================================
-           DOM
-        ===================================================== */
 
-        const loginForm =
-            document.getElementById(
-                "loginForm"
-            );
+    const showPasswordBtn =
+        document.getElementById(
+            "showPasswordBtn"
+        );
 
 
-        const adminEmail =
-            document.getElementById(
-                "adminEmail"
-            );
+    const loadingScreen =
+        document.getElementById(
+            "loadingScreen"
+        );
 
 
-        const adminPassword =
-            document.getElementById(
-                "adminPassword"
-            );
+    /* =====================================================
+       MESSAGE
+    ====================================================== */
 
+    function showMessage(
+        text,
+        type = "error"
+    ) {
 
-        const passwordToggle =
-            document.getElementById(
-                "passwordToggle"
-            );
+        messageBox.textContent =
+            text;
 
+        messageBox.className =
+            "message " + type;
 
-        const loginMessage =
-            document.getElementById(
-                "loginMessage"
-            );
+    }
 
 
-        const forgotPassword =
-            document.getElementById(
-                "forgotPassword"
-            );
+    function clearMessage() {
 
+        messageBox.textContent =
+            "";
 
-        const rememberMe =
-            document.getElementById(
-                "rememberMe"
-            );
+        messageBox.className =
+            "message";
 
+    }
 
-        const loginButton =
-            document.getElementById(
-                "loginButton"
-            );
 
+    /* =====================================================
+       CHECK EXISTING SESSION
+    ====================================================== */
 
-        const adminDebug =
-            document.getElementById(
-                "adminDebug"
-            );
-
-
-
-        /* =====================================================
-           SHOW MESSAGE
-        ===================================================== */
-
-        function showMessage(
-            message,
-            type = "error"
-        ) {
-
-            loginMessage.textContent =
-                message;
-
-            loginMessage.className =
-                "login-message show " +
-                type;
-
-        }
-
-
-
-        /* =====================================================
-           HIDE MESSAGE
-        ===================================================== */
-
-        function hideMessage() {
-
-            loginMessage.className =
-                "login-message error";
-
-            loginMessage.textContent =
-                "";
-
-        }
-
-
-
-        /* =====================================================
-           DEBUG
-        ===================================================== */
-
-        function showDebug(
-            data
-        ) {
-
-            if (!adminDebug) {
-                return;
-            }
-
-            adminDebug.innerHTML =
-                data;
-
-            adminDebug.classList.add(
-                "show"
-            );
-
-        }
-
-
-
-        /* =====================================================
-           RESET BUTTON
-        ===================================================== */
-
-        function resetButton() {
-
-            if (!loginButton) {
-                return;
-            }
-
-            loginButton.disabled =
-                false;
-
-            const span =
-                loginButton.querySelector(
-                    "span"
-                );
-
-            if (span) {
-
-                span.textContent =
-                    "LOGIN TO ADMIN PANEL";
-
-            }
-
-        }
-
-
-
-        /* =====================================================
-           LOADING BUTTON
-        ===================================================== */
-
-        function loadingButton() {
-
-            if (!loginButton) {
-                return;
-            }
-
-            loginButton.disabled =
-                true;
-
-            const span =
-                loginButton.querySelector(
-                    "span"
-                );
-
-            if (span) {
-
-                span.textContent =
-                    "VERIFYING ADMIN...";
-
-            }
-
-        }
-
-
-
-        /* =====================================================
-           NORMALIZE ROLE
-        ===================================================== */
-
-        function normalizeRole(
-            role
-        ) {
-
-            return String(
-                role || ""
-            )
-            .trim()
-            .toLowerCase();
-
-        }
-
-
-
-        /* =====================================================
-           CHECK ADMIN ROLE
-        ===================================================== */
-
-        function isAdminRole(
-            role
-        ) {
-
-            return ADMIN_ROLES.includes(
-                normalizeRole(role)
-            );
-
-        }
-
-
-
-        /* =====================================================
-           FIND MEMBER BY UID
-        ===================================================== */
-
-        async function findMemberByUID(
-            uid
-        ) {
-
-            if (!uid) {
-                return null;
-            }
+    onAuthStateChanged(
+        auth,
+        async (user) => {
 
             try {
 
-                const memberRef =
-                    doc(
-                        db,
-                        "members",
-                        uid
-                    );
+                if (!user) {
 
+                    loadingScreen.style.display =
+                        "none";
 
-                const memberSnap =
-                    await getDoc(
-                        memberRef
-                    );
-
-
-                if (
-                    memberSnap.exists()
-                ) {
-
-                    return {
-
-                        id:
-                            memberSnap.id,
-
-                        ...memberSnap.data()
-
-                    };
-
+                    return;
                 }
 
-            } catch (error) {
 
-                console.error(
-                    "UID member lookup error:",
-                    error
-                );
-
-            }
-
-            return null;
-
-        }
-
-
-
-        /* =====================================================
-           FIND MEMBER BY EMAIL
-        ===================================================== */
-
-        async function findMemberByEmail(
-            email
-        ) {
-
-            if (!email) {
-                return null;
-            }
-
-            try {
-
-                const membersRef =
-                    collection(
-                        db,
-                        "members"
-                    );
-
-
-                const q =
-                    query(
-                        membersRef,
-                        where(
-                            "email",
-                            "==",
-                            email
-                        )
-                    );
-
-
-                const snapshot =
-                    await getDocs(q);
-
-
-                if (
-                    !snapshot.empty
-                ) {
-
-                    const memberDoc =
-                        snapshot.docs[0];
-
-
-                    return {
-
-                        id:
-                            memberDoc.id,
-
-                        ...memberDoc.data()
-
-                    };
-
-                }
-
-            } catch (error) {
-
-                console.error(
-                    "Email member lookup error:",
-                    error
-                );
-
-            }
-
-            return null;
-
-        }
-
-
-
-        /* =====================================================
-           CHECK FIREBASE CUSTOM CLAIMS
-        ===================================================== */
-
-        async function getAdminClaims(
-            user
-        ) {
-
-            try {
+                /*
+                 * Force refresh so the latest
+                 * custom claims are loaded.
+                 */
 
                 const tokenResult =
                     await user.getIdTokenResult(
@@ -1553,868 +597,296 @@
                     );
 
 
-                const claims =
-                    tokenResult.claims || {};
+                const isAdmin =
+                    tokenResult.claims.admin === true;
 
 
-                const claimRole =
-                    normalizeRole(
-                        claims.role
-                    );
+                if (isAdmin) {
+
+                    window.location.href =
+                        "dashboard.html";
+
+                    return;
+
+                }
 
 
-                const claimAdmin =
-                    claims.admin === true;
+                /*
+                 * Logged in but NOT admin.
+                 */
+
+                await signOut(auth);
 
 
-                const claimFounder =
-                    claims.founder === true;
+                loadingScreen.style.display =
+                    "none";
 
 
-                const claimSuperAdmin =
-                    claims.superAdmin === true ||
-                    claims.super_admin === true;
+                showMessage(
+                    "This account does not have administrator permission.",
+                    "error"
+                );
 
-
-                return {
-
-                    claims,
-
-                    isAdmin:
-                        claimAdmin ||
-                        claimFounder ||
-                        claimSuperAdmin ||
-                        isAdminRole(
-                            claimRole
-                        )
-
-                };
 
             } catch (error) {
 
                 console.error(
-                    "Custom claims error:",
+                    "Session check error:",
                     error
                 );
 
+                loadingScreen.style.display =
+                    "none";
 
-                return {
-
-                    claims: {},
-
-                    isAdmin: false
-
-                };
+                showMessage(
+                    "Unable to verify administrator access.",
+                    "error"
+                );
 
             }
 
         }
+    );
 
 
+    /* =====================================================
+       LOGIN
+    ====================================================== */
 
-        /* =====================================================
-           SAVE ADMIN SESSION
-        ===================================================== */
+    loginForm.addEventListener(
+        "submit",
+        async (event) => {
 
-        function saveAdminSession(
-            user,
-            member
-        ) {
+            event.preventDefault();
 
-            const session = {
+            clearMessage();
 
-                uid:
-                    user.uid,
-
-                email:
-                    user.email || "",
-
-                displayName:
-                    user.displayName ||
-                    member?.displayName ||
-                    "NIGHTFALL DEVILS Admin",
-
-                memberId:
-                    member?.id ||
-                    user.uid,
-
-                memberCode:
-                    member?.memberCode ||
-                    "ADMIN",
-
-                role:
-                    member?.role ||
-                    "Admin",
-
-                status:
-                    member?.status ||
-                    "active",
-
-                loginAt:
-                    new Date().toISOString()
-
-            };
-
-
-            localStorage.setItem(
-                "nightfallAdminSession",
-                JSON.stringify(session)
-            );
-
-
-            localStorage.setItem(
-                "nightfallAdminUID",
-                user.uid
-            );
-
-
-            localStorage.setItem(
-                "nightfallAdminEmail",
-                user.email || ""
-            );
-
-
-            localStorage.setItem(
-                "nightfallAdminRole",
-                session.role
-            );
-
-
-            localStorage.setItem(
-                "nightfallAdmin",
-                "true"
-            );
-
-        }
-
-
-
-        /* =====================================================
-           VERIFY ADMIN
-        ===================================================== */
-
-        async function verifyAdmin(
-            user
-        ) {
 
             const email =
-                String(
-                    user.email || ""
-                )
-                .trim()
-                .toLowerCase();
+                emailInput.value
+                    .trim()
+                    .toLowerCase();
+
+
+            const password =
+                passwordInput.value;
 
 
             if (!email) {
 
-                return {
-
-                    allowed: false,
-
-                    reason:
-                        "Firebase account has no email address."
-
-                };
-
-            }
-
-
-
-            /* =================================================
-               1. CHECK MEMBER BY UID
-            ================================================= */
-
-            let member =
-                await findMemberByUID(
-                    user.uid
+                showMessage(
+                    "Please enter your admin email.",
+                    "error"
                 );
 
-
-            /* =================================================
-               2. CHECK MEMBER BY EMAIL
-            ================================================= */
-
-            if (!member) {
-
-                member =
-                    await findMemberByEmail(
-                        email
-                    );
-
+                return;
             }
 
 
+            if (!password) {
 
-            /* =================================================
-               3. CHECK CUSTOM CLAIMS
-            ================================================= */
-
-            const claimResult =
-                await getAdminClaims(
-                    user
+                showMessage(
+                    "Please enter your password.",
+                    "error"
                 );
 
-
-            const claims =
-                claimResult.claims;
-
-
-
-            /* =================================================
-               4. CHECK MEMBER ROLE
-            ================================================= */
-
-            if (member) {
-
-                const role =
-                    normalizeRole(
-                        member.role
-                    );
-
-
-                const status =
-                    normalizeRole(
-                        member.status
-                    );
-
-
-                if (
-                    isAdminRole(role)
-                ) {
-
-                    if (
-                        status === "rejected" ||
-                        status === "disabled" ||
-                        status === "suspended" ||
-                        status === "inactive"
-                    ) {
-
-                        return {
-
-                            allowed: false,
-
-                            reason:
-                                "Your admin member account is currently " +
-                                status +
-                                "."
-
-                        };
-
-                    }
-
-
-                    return {
-
-                        allowed: true,
-
-                        member,
-
-                        source:
-                            "member-role"
-
-                    };
-
-                }
-
+                return;
             }
 
 
+            try {
 
-            /* =================================================
-               5. CHECK CUSTOM CLAIMS
-            ================================================= */
+                loginBtn.disabled =
+                    true;
 
-            if (
-                claimResult.isAdmin
-            ) {
+                loginBtn.textContent =
+                    "⏳ VERIFYING...";
 
-                return {
 
-                    allowed: true,
+                /*
+                 * Firebase Authentication login
+                 */
 
-                    member,
-
-                    source:
-                        "firebase-custom-claims",
-
-                    claims
-
-                };
-
-            }
-
-
-
-            /* =================================================
-               6. OFFICIAL ADMIN EMAIL FALLBACK
-               
-               This fixes the current situation where the
-               Firebase Auth account exists but the members
-               document has not yet been created.
-            ================================================= */
-
-            if (
-                ADMIN_EMAILS.includes(
-                    email
-                )
-            ) {
-
-                return {
-
-                    allowed: true,
-
-                    member,
-
-                    source:
-                        "authorized-admin-email",
-
-                    claims
-
-                };
-
-            }
-
-
-
-            /* =================================================
-               DENIED
-            ================================================= */
-
-            return {
-
-                allowed: false,
-
-                reason:
-                    "Firebase login succeeded, but this account is not registered as an authorized administrator."
-
-            };
-
-        }
-
-
-
-        /* =====================================================
-           PASSWORD TOGGLE
-        ===================================================== */
-
-        if (
-            passwordToggle &&
-            adminPassword
-        ) {
-
-            passwordToggle.addEventListener(
-                "click",
-                function () {
-
-                    if (
-                        adminPassword.type ===
-                        "password"
-                    ) {
-
-                        adminPassword.type =
-                            "text";
-
-                        passwordToggle.textContent =
-                            "🙈";
-
-                        passwordToggle.setAttribute(
-                            "aria-label",
-                            "Hide password"
-                        );
-
-                    } else {
-
-                        adminPassword.type =
-                            "password";
-
-                        passwordToggle.textContent =
-                            "👁️";
-
-                        passwordToggle.setAttribute(
-                            "aria-label",
-                            "Show password"
-                        );
-
-                    }
-
-                }
-            );
-
-        }
-
-
-
-        /* =====================================================
-           LOGIN
-        ===================================================== */
-
-        loginForm.addEventListener(
-            "submit",
-            async function (event) {
-
-                event.preventDefault();
-
-
-                hideMessage();
-
-
-                if (adminDebug) {
-
-                    adminDebug.classList.remove(
-                        "show"
-                    );
-
-                }
-
-
-                const email =
-                    adminEmail.value
-                    .trim()
-                    .toLowerCase();
-
-
-                const password =
-                    adminPassword.value;
-
-
-                if (
-                    email === "" ||
-                    password === ""
-                ) {
-
-                    showMessage(
-                        "⚠️ Please enter your admin email and password.",
-                        "error"
-                    );
-
-                    return;
-
-                }
-
-
-                loadingButton();
-
-
-                try {
-
-
-                    /* =========================================
-                       FIREBASE LOGIN
-                    ========================================= */
-
-                    const credential =
-                        await signInWithEmailAndPassword(
-                            auth,
-                            email,
-                            password
-                        );
-
-
-                    const user =
-                        credential.user;
-
-
-                    console.log(
-                        "Firebase login successful:",
-                        user.uid,
-                        user.email
-                    );
-
-
-
-                    /* =========================================
-                       VERIFY ADMIN
-                    ========================================= */
-
-                    showMessage(
-                        "🔐 Login successful. Verifying administrator access...",
-                        "info"
-                    );
-
-
-                    const verification =
-                        await verifyAdmin(
-                            user
-                        );
-
-
-                    console.log(
-                        "Admin verification:",
-                        verification
-                    );
-
-
-
-                    /* =========================================
-                       DENIED
-                    ========================================= */
-
-                    if (
-                        !verification.allowed
-                    ) {
-
-                        showMessage(
-                            "🚫 ACCESS DENIED: " +
-                            verification.reason,
-                            "error"
-                        );
-
-
-                        showDebug(
-
-                            "<strong>Login Debug</strong><br><br>" +
-
-                            "Email: " +
-                            (
-                                user.email ||
-                                "No email"
-                            ) +
-
-                            "<br>" +
-
-                            "UID: " +
-                            (
-                                user.uid ||
-                                "No UID"
-                            ) +
-
-                            "<br><br>" +
-
-                            "Member record: " +
-                            (
-                                verification.member
-                                    ? "Found"
-                                    : "Not found"
-                            ) +
-
-                            "<br>" +
-
-                            "Custom admin claim: " +
-                            (
-                                verification.claims?.admin === true
-                                    ? "Yes"
-                                    : "No"
-                            ) +
-
-                            "<br><br>" +
-
-                            "Reason: " +
-                            verification.reason
-
-                        );
-
-
-                        resetButton();
-
-                        return;
-
-                    }
-
-
-
-                    /* =========================================
-                       SAVE ADMIN SESSION
-                    ========================================= */
-
-                    saveAdminSession(
-                        user,
-                        verification.member
-                    );
-
-
-
-                    /* =========================================
-                       REMEMBER EMAIL
-                    ========================================= */
-
-                    if (
-                        rememberMe &&
-                        rememberMe.checked
-                    ) {
-
-                        localStorage.setItem(
-                            "nightfallAdminEmail",
-                            email
-                        );
-
-                    } else {
-
-                        localStorage.removeItem(
-                            "nightfallAdminEmail"
-                        );
-
-                    }
-
-
-
-                    /* =========================================
-                       SUCCESS MESSAGE
-                    ========================================= */
-
-                    showMessage(
-                        "✅ Administrator verified. Opening Admin Dashboard...",
-                        "success"
-                    );
-
-
-
-                    /* =========================================
-                       REDIRECT
-                    ========================================= */
-
-                    setTimeout(
-                        function () {
-
-                            window.location.href =
-                                "dashboard.html";
-
-                        },
-                        700
-                    );
-
-
-                } catch (error) {
-
-                    console.error(
-                        "Firebase Authentication Error:",
-                        error
-                    );
-
-
-                    let errorMessage =
-                        "⚠️ Invalid admin email or password.";
-
-
-                    if (
-                        error.code ===
-                        "auth/invalid-credential"
-                    ) {
-
-                        errorMessage =
-                            "⚠️ Invalid admin email or password.";
-
-                    }
-
-
-                    else if (
-                        error.code ===
-                        "auth/invalid-email"
-                    ) {
-
-                        errorMessage =
-                            "⚠️ Please enter a valid admin email.";
-
-                    }
-
-
-                    else if (
-                        error.code ===
-                        "auth/user-disabled"
-                    ) {
-
-                        errorMessage =
-                            "⚠️ This admin account has been disabled.";
-
-                    }
-
-
-                    else if (
-                        error.code ===
-                        "auth/too-many-requests"
-                    ) {
-
-                        errorMessage =
-                            "⚠️ Too many login attempts. Please try again later.";
-
-                    }
-
-
-                    else if (
-                        error.code ===
-                        "auth/network-request-failed"
-                    ) {
-
-                        errorMessage =
-                            "⚠️ Network error. Please check your internet connection.";
-
-                    }
-
-
-                    else if (
-                        error.code ===
-                        "auth/operation-not-allowed"
-                    ) {
-
-                        errorMessage =
-                            "⚠️ Email/Password authentication is not enabled in Firebase.";
-
-                    }
-
-
-                    showMessage(
-                        errorMessage,
-                        "error"
-                    );
-
-
-                    resetButton();
-
-                }
-
-            }
-        );
-
-
-
-        /* =====================================================
-           FORGOT PASSWORD
-        ===================================================== */
-
-        forgotPassword.addEventListener(
-            "click",
-            async function (event) {
-
-                event.preventDefault();
-
-
-                const email =
-                    adminEmail.value
-                    .trim()
-                    .toLowerCase();
-
-
-                if (!email) {
-
-                    showMessage(
-                        "⚠️ Enter your admin email first.",
-                        "error"
-                    );
-
-                    adminEmail.focus();
-
-                    return;
-
-                }
-
-
-                try {
-
-                    await sendPasswordResetEmail(
+                const credential =
+                    await signInWithEmailAndPassword(
                         auth,
-                        email
+                        email,
+                        password
                     );
+
+
+                const user =
+                    credential.user;
+
+
+                /*
+                 * Force refresh the ID token.
+                 *
+                 * This is important because the
+                 * admin custom claim may have just
+                 * been created.
+                 */
+
+                const tokenResult =
+                    await user.getIdTokenResult(
+                        true
+                    );
+
+
+                const isAdmin =
+                    tokenResult.claims.admin === true;
+
+
+                if (!isAdmin) {
+
+                    await signOut(auth);
 
 
                     showMessage(
-                        "✅ Password reset email sent. Please check your email.",
-                        "success"
-                    );
-
-
-                } catch (error) {
-
-                    console.error(
-                        "Password Reset Error:",
-                        error
-                    );
-
-
-                    let message =
-                        "⚠️ Unable to send password reset email.";
-
-
-                    if (
-                        error.code ===
-                        "auth/invalid-email"
-                    ) {
-
-                        message =
-                            "⚠️ Please enter a valid admin email.";
-
-                    }
-
-
-                    else if (
-                        error.code ===
-                        "auth/user-not-found"
-                    ) {
-
-                        message =
-                            "⚠️ No Firebase Authentication account was found with this email.";
-
-                    }
-
-
-                    else if (
-                        error.code ===
-                        "auth/network-request-failed"
-                    ) {
-
-                        message =
-                            "⚠️ Network error. Please check your internet connection.";
-
-                    }
-
-
-                    showMessage(
-                        message,
+                        "❌ Login successful, but this account is not an administrator.",
                         "error"
                     );
 
+
+                    return;
                 }
 
+
+                showMessage(
+                    "✅ Administrator verified. Opening dashboard...",
+                    "success"
+                );
+
+
+                setTimeout(
+                    () => {
+
+                        window.location.href =
+                            "dashboard.html";
+
+                    },
+                    500
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Admin login error:",
+                    error
+                );
+
+
+                let errorMessage =
+                    "Unable to login.";
+
+
+                switch (
+                    error.code
+                ) {
+
+                    case "auth/invalid-credential":
+
+                        errorMessage =
+                            "Invalid email or password.";
+
+                        break;
+
+
+                    case "auth/invalid-email":
+
+                        errorMessage =
+                            "Invalid email address.";
+
+                        break;
+
+
+                    case "auth/user-disabled":
+
+                        errorMessage =
+                            "This account has been disabled.";
+
+                        break;
+
+
+                    case "auth/too-many-requests":
+
+                        errorMessage =
+                            "Too many login attempts. Please try again later.";
+
+                        break;
+
+
+                    case "auth/network-request-failed":
+
+                        errorMessage =
+                            "Network error. Please check your internet connection.";
+
+                        break;
+
+
+                    default:
+
+                        errorMessage =
+                            error.message ||
+                            "Unable to login.";
+
+                }
+
+
+                showMessage(
+                    errorMessage,
+                    "error"
+                );
+
+
+            } finally {
+
+                loginBtn.disabled =
+                    false;
+
+                loginBtn.textContent =
+                    "🔐 ADMIN LOGIN";
+
             }
-        );
-
-
-
-        /* =====================================================
-           REMEMBER EMAIL
-        ===================================================== */
-
-        const savedEmail =
-            localStorage.getItem(
-                "nightfallAdminEmail"
-            );
-
-
-        if (savedEmail) {
-
-            adminEmail.value =
-                savedEmail;
-
-            rememberMe.checked =
-                true;
 
         }
+    );
 
 
+    /* =====================================================
+       SHOW / HIDE PASSWORD
+    ====================================================== */
 
-        /* =====================================================
-           CLEAR MESSAGE WHILE TYPING
-        ===================================================== */
+    showPasswordBtn.addEventListener(
+        "click",
+        () => {
 
-        adminEmail.addEventListener(
-            "input",
-            function () {
+            if (
+                passwordInput.type ===
+                "password"
+            ) {
 
-                hideMessage();
+                passwordInput.type =
+                    "text";
+
+                showPasswordBtn.textContent =
+                    "HIDE";
+
+            } else {
+
+                passwordInput.type =
+                    "password";
+
+                showPasswordBtn.textContent =
+                    "SHOW";
 
             }
-        );
 
+        }
+    );
 
-        adminPassword.addEventListener(
-            "input",
-            function () {
-
-                hideMessage();
-
-            }
-        );
-
-    </script>
+</script>
 
 </body>
-
 </html>
