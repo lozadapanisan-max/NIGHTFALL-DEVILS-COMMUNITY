@@ -1,1141 +1,692 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="NIGHTFALL DEVILS Member Login">
 
-    <meta
-        name="theme-color"
-        content="#050505"
-    >
+    <title>Member Login | NIGHTFALL DEVILS</title>
 
-    <title>NIGHTFALL DEVILS - Member Login</title>
+    <link rel="icon" href="../assets/icon-192.png">
 
     <style>
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
-        }
-
-        :root {
-            --red: #d71920;
-            --red-dark: #a90f15;
-            --gold: #f5c542;
-            --black: #050505;
-            --card: #111111;
-            --border: #292929;
-            --text: #ffffff;
-            --muted: #999999;
+            box-sizing: border-box;
         }
 
         body {
             font-family: "Segoe UI", Arial, sans-serif;
-            min-height: 100vh;
-
             background:
-                radial-gradient(
-                    circle at top right,
-                    rgba(215, 25, 32, 0.15),
-                    transparent 35%
-                ),
-                radial-gradient(
-                    circle at bottom left,
-                    rgba(245, 197, 66, 0.07),
-                    transparent 35%
-                ),
-                var(--black);
-
-            color: var(--text);
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .page {
+                radial-gradient(circle at top, rgba(215,25,32,.18), transparent 35%),
+                #050505;
+            color: #fff;
             min-height: 100vh;
-
             display: flex;
-            justify-content: center;
             align-items: center;
-
-            padding: 20px 14px;
+            justify-content: center;
+            padding: 20px;
         }
 
-        .wrapper {
+        .login-wrapper {
             width: 100%;
-            max-width: 430px;
+            max-width: 440px;
         }
 
-        /* =========================
-           BRAND
-        ========================= */
-
-        .brand {
-            text-align: center;
-            margin-bottom: 22px;
-        }
-
-        .brand img {
-            width: 78px;
-            height: 78px;
-            object-fit: contain;
-            margin-bottom: 8px;
-        }
-
-        .brand-title {
-            color: var(--gold);
-            font-size: 22px;
-            font-weight: 900;
-            letter-spacing: 1.5px;
-        }
-
-        .brand-subtitle {
-            color: var(--muted);
-            font-size: 10px;
-            letter-spacing: 2px;
-            margin-top: 4px;
-        }
-
-        /* =========================
-           CARD
-        ========================= */
-
-        .card {
-            background: var(--card);
-
-            border: 1px solid var(--border);
-            border-radius: 17px;
-
-            padding: 25px;
-
+        .login-card {
+            background: rgba(15,15,15,.97);
+            border: 1px solid rgba(215,25,32,.45);
+            border-radius: 22px;
+            padding: 32px;
             box-shadow:
-                0 20px 60px rgba(0, 0, 0, 0.45);
+                0 0 40px rgba(215,25,32,.12),
+                0 20px 60px rgba(0,0,0,.55);
         }
 
-        .title {
-            font-size: 21px;
+        .logo-area {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-area img {
+            width: 95px;
+            height: 95px;
+            object-fit: contain;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 18px rgba(215,25,32,.35));
+        }
+
+        .logo-area h1 {
+            font-size: 25px;
             font-weight: 900;
-            margin-bottom: 6px;
+            letter-spacing: 1px;
+            color: #fff;
         }
 
-        .description {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.5;
-            margin-bottom: 22px;
+        .logo-area h1 span {
+            color: #d71920;
         }
 
-        /* =========================
-           MESSAGE
-        ========================= */
+        .logo-area p {
+            margin-top: 6px;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ddd;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 50px;
+            border: 1px solid #333;
+            border-radius: 12px;
+            background: #0b0b0b;
+            color: #fff;
+            padding: 0 15px;
+            font-size: 15px;
+            outline: none;
+            transition: .2s ease;
+        }
+
+        .password-input {
+            padding-right: 52px;
+        }
+
+        .form-control:focus {
+            border-color: #d71920;
+            box-shadow: 0 0 0 3px rgba(215,25,32,.12);
+        }
+
+        .form-control::placeholder {
+            color: #666;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 19px;
+            width: 34px;
+            height: 34px;
+        }
+
+        .show-password:hover {
+            color: #f5c542;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 52px;
+            border: 0;
+            border-radius: 12px;
+            background: linear-gradient(
+                135deg,
+                #d71920,
+                #a90f15
+            );
+            color: #fff;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: .2s ease;
+            box-shadow: 0 8px 20px rgba(215,25,32,.22);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 25px rgba(215,25,32,.35);
+        }
+
+        .login-btn:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+            transform: none;
+        }
 
         .message {
             display: none;
-
-            padding: 12px;
-            border-radius: 9px;
-
-            margin-bottom: 15px;
-
-            font-size: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 13px;
             line-height: 1.5;
         }
 
         .message.error {
             display: block;
-
-            background:
-                rgba(215, 25, 32, 0.10);
-
-            border:
-                1px solid rgba(215, 25, 32, 0.35);
-
-            color: #ff8b8b;
+            background: rgba(215,25,32,.12);
+            border: 1px solid rgba(215,25,32,.35);
+            color: #ff8d91;
         }
 
         .message.success {
             display: block;
-
-            background:
-                rgba(34, 197, 94, 0.10);
-
-            border:
-                1px solid rgba(34, 197, 94, 0.35);
-
-            color: #6ee7a0;
+            background: rgba(40,167,69,.12);
+            border: 1px solid rgba(40,167,69,.35);
+            color: #8ce99a;
         }
 
-        /* =========================
-           FORM
-        ========================= */
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-
-            color: #ccc;
-
-            font-size: 11px;
-            font-weight: 800;
-
-            margin-bottom: 7px;
-        }
-
-        input {
-            width: 100%;
-
-            padding: 12px 13px;
-
-            border-radius: 9px;
-
-            border:
-                1px solid #303030;
-
-            outline: none;
-
-            background: #090909;
-
-            color: #fff;
-
-            font-size: 13px;
-        }
-
-        input::placeholder {
-            color: #555;
-        }
-
-        input:focus {
-            border-color: var(--gold);
-        }
-
-        /* =========================
-           FORGOT PASSWORD
-        ========================= */
-
-        .forgot {
-            text-align: right;
-
-            margin-top: -5px;
-            margin-bottom: 17px;
-        }
-
-        .forgot button {
-            background: none;
-            border: 0;
-
-            color: var(--gold);
-
-            cursor: pointer;
-
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        /* =========================
-           LOGIN BUTTON
-        ========================= */
-
-        .login-btn {
-            width: 100%;
-
-            padding: 13px;
-
-            border:
-                1px solid #6b1818;
-
-            border-radius: 9px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--red),
-                    var(--red-dark)
-                );
-
-            color: #fff;
-
-            font-weight: 900;
-            font-size: 13px;
-
-            cursor: pointer;
-
-            transition: 0.2s;
-        }
-
-        .login-btn:hover {
-            transform: translateY(-1px);
-
-            box-shadow:
-                0 8px 20px rgba(215, 25, 32, 0.20);
-        }
-
-        .login-btn:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        /* =========================
-           CREATE ACCOUNT
-        ========================= */
-
-        .register-box {
-            text-align: center;
-
+        .info-box {
             margin-top: 20px;
-            padding-top: 18px;
-
-            border-top:
-                1px solid #222;
-
-            color: #777;
-
+            padding: 14px;
+            border-radius: 12px;
+            background: rgba(245,197,66,.06);
+            border: 1px solid rgba(245,197,66,.18);
+            color: #aaa;
             font-size: 12px;
-        }
-
-        .register-title {
-            margin-bottom: 10px;
-        }
-
-        .register-btn {
-            display: block;
-
-            width: 100%;
-
-            padding: 12px;
-
-            border-radius: 9px;
-
-            border:
-                1px solid rgba(245, 197, 66, 0.45);
-
-            background:
-                rgba(245, 197, 66, 0.08);
-
-            color: var(--gold);
-
-            font-size: 12px;
-            font-weight: 900;
-
+            line-height: 1.6;
             text-align: center;
-
-            cursor: pointer;
-
-            transition: 0.2s;
         }
 
-        .register-btn:hover {
-            background:
-                rgba(245, 197, 66, 0.15);
-
-            border-color:
-                var(--gold);
-
-            transform: translateY(-1px);
+        .info-box strong {
+            color: #f5c542;
         }
 
-        .home-link {
+        .back-link {
             display: block;
-
             text-align: center;
+            margin-top: 20px;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 13px;
+        }
 
-            margin-top: 17px;
+        .back-link:hover {
+            color: #f5c542;
+        }
 
-            color: #777;
-
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #555;
             font-size: 11px;
         }
-
-        .home-link:hover {
-            color: var(--gold);
-        }
-
-        /* =========================
-           LOADING
-        ========================= */
 
         .loading {
-            display: none;
-
-            position: fixed;
-            inset: 0;
-
-            z-index: 9999;
-
-            background:
-                rgba(5, 5, 5, 0.94);
-
-            justify-content: center;
+            display: inline-flex;
             align-items: center;
-
-            flex-direction: column;
-
-            gap: 12px;
-        }
-
-        .loading.show {
-            display: flex;
+            justify-content: center;
+            gap: 8px;
         }
 
         .spinner {
-            width: 35px;
-            height: 35px;
-
-            border:
-                4px solid #292929;
-
-            border-top-color:
-                var(--red);
-
-            border-right-color:
-                var(--gold);
-
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,.3);
+            border-top-color: #fff;
             border-radius: 50%;
-
-            animation:
-                spin .8s linear infinite;
-        }
-
-        .loading-text {
-            color: #aaa;
-            font-size: 12px;
+            animation: spin .7s linear infinite;
         }
 
         @keyframes spin {
-
             to {
                 transform: rotate(360deg);
             }
-
         }
 
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 500px) {
-
-            .card {
-                padding: 20px 16px;
+        @media (max-width: 480px) {
+            body {
+                padding: 14px;
             }
 
-            .brand img {
-                width: 65px;
-                height: 65px;
+            .login-card {
+                padding: 24px 18px;
+                border-radius: 18px;
             }
 
-            .brand-title {
-                font-size: 20px;
+            .logo-area img {
+                width: 78px;
+                height: 78px;
             }
 
-            .title {
-                font-size: 19px;
+            .logo-area h1 {
+                font-size: 21px;
             }
 
+            .form-control {
+                height: 48px;
+            }
+
+            .login-btn {
+                height: 50px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- =========================
-         LOADING
-    ========================= -->
+<div class="login-wrapper">
 
-    <div
-        id="loading"
-        class="loading"
-    >
+    <div class="login-card">
 
-        <div class="spinner"></div>
+        <div class="logo-area">
+            <img
+                src="../assets/logo/nightfall-devils-logo.png"
+                alt="NIGHTFALL DEVILS"
+                onerror="this.src='../assets/icon-192.png'"
+            >
 
-        <div class="loading-text">
-            Signing in...
+            <h1>
+                NIGHTFALL <span>DEVILS</span>
+            </h1>
+
+            <p>Member Portal Login</p>
         </div>
 
-    </div>
+        <div id="message" class="message"></div>
 
+        <form id="loginForm">
 
-    <!-- =========================
-         PAGE
-    ========================= -->
+            <div class="form-group">
 
-    <main class="page">
+                <label for="email">
+                    LOGIN EMAIL
+                </label>
 
-        <div class="wrapper">
-
-            <!-- =========================
-                 BRAND
-            ========================= -->
-
-            <div class="brand">
-
-                <img
-                    src="../assets/logo.png"
-                    alt="NIGHTFALL DEVILS"
+                <input
+                    type="email"
+                    id="email"
+                    class="form-control"
+                    placeholder="Enter your registered email"
+                    autocomplete="username"
+                    required
                 >
 
-                <div class="brand-title">
-                    NIGHTFALL DEVILS
-                </div>
+            </div>
 
-                <div class="brand-subtitle">
-                    MEMBER PORTAL
+            <div class="form-group">
+
+                <label for="password">
+                    PASSWORD
+                </label>
+
+                <div class="input-wrap">
+
+                    <input
+                        type="password"
+                        id="password"
+                        class="form-control password-input"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        id="togglePassword"
+                        aria-label="Show password"
+                    >
+                        👁
+                    </button>
+
                 </div>
 
             </div>
 
+            <button
+                type="submit"
+                class="login-btn"
+                id="loginBtn"
+            >
+                👿 MEMBER LOGIN
+            </button>
 
-            <!-- =========================
-                 LOGIN CARD
-            ========================= -->
+        </form>
 
-            <section class="card">
-
-                <h1 class="title">
-                    MEMBER LOGIN
-                </h1>
-
-                <p class="description">
-                    Login to access your NIGHTFALL DEVILS
-                    Member Dashboard.
-                </p>
-
-
-                <!-- MESSAGE -->
-
-                <div
-                    id="message"
-                    class="message"
-                ></div>
-
-
-                <!-- LOGIN FORM -->
-
-                <form id="loginForm">
-
-                    <!-- EMAIL -->
-
-                    <div class="form-group">
-
-                        <label for="email">
-                            EMAIL ADDRESS
-                        </label>
-
-                        <input
-                            type="email"
-                            id="email"
-                            placeholder="you@example.com"
-                            autocomplete="email"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- PASSWORD -->
-
-                    <div class="form-group">
-
-                        <label for="password">
-                            PASSWORD
-                        </label>
-
-                        <input
-                            type="password"
-                            id="password"
-                            placeholder="Enter your password"
-                            autocomplete="current-password"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- FORGOT -->
-
-                    <div class="forgot">
-
-                        <button
-                            type="button"
-                            id="forgotBtn"
-                        >
-                            Forgot Password?
-                        </button>
-
-                    </div>
-
-
-                    <!-- LOGIN -->
-
-                    <button
-                        type="submit"
-                        id="loginBtn"
-                        class="login-btn"
-                    >
-                        LOGIN
-                    </button>
-
-                </form>
-
-
-                <!-- =========================
-                     CREATE ACCOUNT
-                ========================= -->
-
-                <div class="register-box">
-
-                    <div class="register-title">
-                        Don't have a NIGHTFALL DEVILS account?
-                    </div>
-
-                    <!--
-                        IMPORTANT:
-                        member-login.html is inside /pages/
-                        member-register.html is in ROOT
-                    -->
-
-                    <a
-                        href="../member-register.html"
-                        class="register-btn"
-                    >
-                        CREATE ACCOUNT
-                    </a>
-
-                </div>
-
-
-                <!-- HOME -->
-
-                <a
-                    href="../index.html"
-                    class="home-link"
-                >
-                    ← Back to Home
-                </a>
-
-            </section>
-
+        <div class="info-box">
+            <strong>IMPORTANT</strong><br>
+            Your account and password are created by the
+            NIGHTFALL DEVILS Admin.
+            <br><br>
+            If you don't have login credentials,
+            please contact an authorized Admin.
         </div>
 
-    </main>
+        <a href="../index.html" class="back-link">
+            ← Back to NIGHTFALL DEVILS
+        </a>
+
+        <div class="footer">
+            NIGHTFALL DEVILS © 2026
+        </div>
+
+    </div>
+
+</div>
 
 
-    <!-- =========================
-         FIREBASE
-    ========================= -->
+<script type="module">
 
-    <script type="module">
+    import {
+        signInWithEmailAndPassword,
+        onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 
-        import {
-            initializeApp
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+    import {
+        doc,
+        getDoc
+    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
-
-        import {
-            getAuth,
-            signInWithEmailAndPassword,
-            sendPasswordResetEmail,
-            onAuthStateChanged
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+    import {
+        auth,
+        db
+    } from "../js/firebase.js";
 
 
-        import {
-            getFirestore,
-            doc,
-            getDoc
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+    const loginForm = document.getElementById("loginForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const loginBtn = document.getElementById("loginBtn");
+    const messageBox = document.getElementById("message");
+    const togglePassword = document.getElementById("togglePassword");
 
 
-        /* =========================
-           FIREBASE CONFIG
-        ========================= */
+    function showMessage(message, type = "error") {
 
-        const firebaseConfig = {
+        messageBox.textContent = message;
 
-            apiKey:
-                "AIzaSyBLmbuGW9dUPCFBrkPFqGDKwZYvRkHqxQ",
+        messageBox.className = "message " + type;
 
-            authDomain:
-                "nightfall-devils-b0d77.firebaseapp.com",
-
-            projectId:
-                "nightfall-devils-b0d77",
-
-            storageBucket:
-                "nightfall-devils-b0d77.firebasestorage.app",
-
-            messagingSenderId:
-                "758952684668",
-
-            appId:
-                "1:758952684668:web:5be641ca90c9d5134f2df9",
-
-            measurementId:
-                "G-R6MZ05M4DR"
-
-        };
+    }
 
 
-        /* =========================
-           INITIALIZE FIREBASE
-        ========================= */
+    function clearMessage() {
 
-        const app =
-            initializeApp(
-                firebaseConfig
-            );
+        messageBox.textContent = "";
 
-        const auth =
-            getAuth(app);
+        messageBox.className = "message";
 
-        const db =
-            getFirestore(app);
+    }
 
 
-        /* =========================
-           ELEMENTS
-        ========================= */
+    function setLoading(loading) {
 
-        const loginForm =
-            document.getElementById(
-                "loginForm"
-            );
+        loginBtn.disabled = loading;
 
-        const emailInput =
-            document.getElementById(
-                "email"
-            );
+        if (loading) {
 
-        const passwordInput =
-            document.getElementById(
-                "password"
-            );
+            loginBtn.innerHTML = `
+                <span class="loading">
+                    <span class="spinner"></span>
+                    LOGGING IN...
+                </span>
+            `;
 
-        const loginBtn =
-            document.getElementById(
-                "loginBtn"
-            );
+        } else {
 
-        const forgotBtn =
-            document.getElementById(
-                "forgotBtn"
-            );
-
-        const message =
-            document.getElementById(
-                "message"
-            );
-
-        const loading =
-            document.getElementById(
-                "loading"
-            );
-
-
-        /* =========================
-           MESSAGE
-        ========================= */
-
-        function showMessage(
-            text,
-            type = "error"
-        ) {
-
-            message.textContent =
-                text;
-
-            message.className =
-                "message " + type;
+            loginBtn.innerHTML = "👿 MEMBER LOGIN";
 
         }
 
-
-        function clearMessage() {
-
-            message.textContent =
-                "";
-
-            message.className =
-                "message";
-
-        }
+    }
 
 
-        /* =========================
-           LOADING
-        ========================= */
+    /*
+     * SHOW / HIDE PASSWORD
+     */
 
-        function setLoading(
-            state,
-            text = "Signing in..."
-        ) {
+    togglePassword.addEventListener("click", () => {
 
-            if (state) {
+        const isPassword =
+            passwordInput.type === "password";
 
-                loading
-                    .querySelector(
-                        ".loading-text"
-                    )
-                    .textContent = text;
+        passwordInput.type =
+            isPassword ? "text" : "password";
 
-                loading.classList.add(
-                    "show"
-                );
+        togglePassword.textContent =
+            isPassword ? "🙈" : "👁";
 
-                loginBtn.disabled =
-                    true;
-
-            } else {
-
-                loading.classList.remove(
-                    "show"
-                );
-
-                loginBtn.disabled =
-                    false;
-
-            }
-
-        }
-
-
-        /* =========================
-           FIREBASE ERROR
-        ========================= */
-
-        function firebaseError(
-            error
-        ) {
-
-            switch (
-                error?.code
-            ) {
-
-                case "auth/invalid-credential":
-
-                case "auth/invalid-login-credentials":
-
-                case "auth/user-not-found":
-
-                case "auth/wrong-password":
-
-                    return (
-                        "Incorrect email or password."
-                    );
-
-
-                case "auth/invalid-email":
-
-                    return (
-                        "Please enter a valid email address."
-                    );
-
-
-                case "auth/too-many-requests":
-
-                    return (
-                        "Too many login attempts. Please try again later."
-                    );
-
-
-                case "auth/network-request-failed":
-
-                    return (
-                        "Network error. Please check your internet connection."
-                    );
-
-
-                default:
-
-                    return (
-                        error?.message ||
-                        "Unable to login. Please try again."
-                    );
-
-            }
-
-        }
-
-
-        /* =========================
-           ALREADY LOGGED IN
-        ========================= */
-
-        onAuthStateChanged(
-            auth,
-            (user) => {
-
-                if (user) {
-
-                    window.location.replace(
-                        "member-dashboard.html"
-                    );
-
-                }
-
-            }
+        togglePassword.setAttribute(
+            "aria-label",
+            isPassword
+                ? "Hide password"
+                : "Show password"
         );
 
-
-        /* =========================
-           LOGIN
-        ========================= */
-
-        loginForm.addEventListener(
-            "submit",
-            async (event) => {
-
-                event.preventDefault();
-
-                clearMessage();
+    });
 
 
-                const email =
-                    emailInput.value
-                        .trim()
-                        .toLowerCase();
+    /*
+     * CHECK CURRENT LOGIN
+     */
+
+    onAuthStateChanged(auth, async (user) => {
+
+        if (!user) return;
+
+        /*
+         * If already logged in,
+         * check member record first.
+         */
+
+        try {
+
+            const memberQuery = doc(
+                db,
+                "members",
+                user.uid
+            );
+
+            const memberSnapshot =
+                await getDoc(memberQuery);
+
+            if (memberSnapshot.exists()) {
+
+                window.location.href =
+                    "member-dashboard.html";
+
+                return;
+            }
+
+            /*
+             * Some member records may use
+             * auto-generated document IDs.
+             *
+             * Search by UID using collection query
+             * if needed.
+             */
+
+        } catch (error) {
+
+            console.error(
+                "Existing login check failed:",
+                error
+            );
+
+        }
+
+    });
 
 
-                const password =
-                    passwordInput.value;
+    /*
+     * MEMBER LOGIN
+     */
 
+    loginForm.addEventListener(
+        "submit",
+        async (event) => {
+
+            event.preventDefault();
+
+            clearMessage();
+
+            const email =
+                emailInput.value.trim().toLowerCase();
+
+            const password =
+                passwordInput.value;
+
+            if (!email || !password) {
+
+                showMessage(
+                    "Please enter your email and password."
+                );
+
+                return;
+            }
+
+            setLoading(true);
+
+            try {
+
+                const credential =
+                    await signInWithEmailAndPassword(
+                        auth,
+                        email,
+                        password
+                    );
+
+                const user =
+                    credential.user;
+
+                /*
+                 * Check users collection.
+                 */
+
+                const userDoc =
+                    await getDoc(
+                        doc(db, "users", user.uid)
+                    );
 
                 if (
-                    !email ||
-                    !password
+                    userDoc.exists()
                 ) {
 
-                    showMessage(
-                        "Please enter your email and password."
-                    );
+                    const userData =
+                        userDoc.data();
 
-                    return;
+                    const status =
+                        String(
+                            userData.status || "active"
+                        ).toLowerCase();
 
-                }
-
-
-                try {
-
-                    setLoading(
-                        true,
-                        "Signing in..."
-                    );
-
-
-                    const credential =
-                        await
-                        signInWithEmailAndPassword(
-                            auth,
-                            email,
-                            password
-                        );
-
-
-                    const user =
-                        credential.user;
-
-
-                    /* =========================
-                       READ USER PROFILE
-                    ========================= */
-
-                    let userData =
-                        null;
-
-
-                    try {
-
-                        const userSnap =
-                            await getDoc(
-                                doc(
-                                    db,
-                                    "users",
-                                    user.uid
-                                )
-                            );
-
-
-                        if (
-                            userSnap.exists()
-                        ) {
-
-                            userData =
-                                userSnap.data();
-
-                        }
-
-                    } catch (
-                        firestoreError
+                    if (
+                        status === "inactive" ||
+                        status === "suspended" ||
+                        status === "disabled" ||
+                        status === "rejected"
                     ) {
 
-                        console.warn(
-                            "Unable to read user profile:",
-                            firestoreError
+                        await auth.signOut();
+
+                        showMessage(
+                            "Your NIGHTFALL DEVILS account is currently inactive or disabled. Please contact an Admin."
                         );
 
+                        setLoading(false);
+
+                        return;
                     }
 
-
-                    /* =========================
-                       LOCAL SESSION
-                    ========================= */
-
-                    localStorage.setItem(
-                        "nightfallMemberEmail",
-                        user.email ||
-                        email
-                    );
+                }
 
 
-                    localStorage.setItem(
-                        "nightfallMemberName",
-                        user.displayName ||
-                        userData?.displayName ||
-                        ""
-                    );
+                /*
+                 * Login successful.
+                 */
+
+                showMessage(
+                    "Login successful. Opening your member dashboard...",
+                    "success"
+                );
+
+                setTimeout(() => {
+
+                    window.location.href =
+                        "member-dashboard.html";
+
+                }, 700);
 
 
-                    localStorage.setItem(
-                        "nightfallMemberStatus",
-                        userData?.membershipStatus ||
-                        "not_requested"
-                    );
+            } catch (error) {
 
+                console.error(
+                    "Login error:",
+                    error
+                );
 
-                    /* =========================
-                       DASHBOARD
-                    ========================= */
+                let message =
+                    "Unable to login. Please check your email and password.";
 
-                    window.location.replace(
-                        "member-dashboard.html"
-                    );
+                switch (error.code) {
 
+                    case "auth/invalid-credential":
+                        message =
+                            "Invalid email or password.";
+                        break;
 
-                } catch (error) {
+                    case "auth/invalid-email":
+                        message =
+                            "Please enter a valid email address.";
+                        break;
 
-                    console.error(
-                        "Login error:",
-                        error
-                    );
+                    case "auth/user-disabled":
+                        message =
+                            "This account has been disabled. Please contact an Admin.";
+                        break;
 
+                    case "auth/too-many-requests":
+                        message =
+                            "Too many login attempts. Please wait a while and try again.";
+                        break;
 
-                    setLoading(
-                        false
-                    );
+                    case "auth/network-request-failed":
+                        message =
+                            "Network error. Please check your internet connection.";
+                        break;
 
+                    case "auth/user-not-found":
+                        message =
+                            "No member account was found for this email.";
+                        break;
 
-                    showMessage(
-                        firebaseError(error),
-                        "error"
-                    );
+                    case "auth/wrong-password":
+                        message =
+                            "Incorrect password.";
+                        break;
+
+                    default:
+                        message =
+                            error.message ||
+                            message;
 
                 }
+
+                showMessage(message);
+
+                setLoading(false);
 
             }
-        );
 
+        }
+    );
 
-        /* =========================
-           FORGOT PASSWORD
-        ========================= */
-
-        forgotBtn.addEventListener(
-            "click",
-            async () => {
-
-                clearMessage();
-
-
-                const email =
-                    emailInput.value
-                        .trim()
-                        .toLowerCase();
-
-
-                if (!email) {
-
-                    showMessage(
-                        "Enter your email address first, then click Forgot Password."
-                    );
-
-                    emailInput.focus();
-
-                    return;
-
-                }
-
-
-                try {
-
-                    setLoading(
-                        true,
-                        "Sending password reset email..."
-                    );
-
-
-                    await
-                    sendPasswordResetEmail(
-                        auth,
-                        email
-                    );
-
-
-                    setLoading(
-                        false
-                    );
-
-
-                    showMessage(
-                        "If the email is registered, a password reset email has been sent.",
-                        "success"
-                    );
-
-
-                } catch (error) {
-
-                    console.error(
-                        "Password reset error:",
-                        error
-                    );
-
-
-                    setLoading(
-                        false
-                    );
-
-
-                    /*
-                     * Generic response
-                     * for account privacy.
-                     */
-
-                    showMessage(
-                        "If the email is registered, a password reset email has been sent.",
-                        "success"
-                    );
-
-                }
-
-            }
-        );
-
-    </script>
+</script>
 
 </body>
-
 </html>
