@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>NIGHTFALL DEVILS - Old Member Recovery</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #050505;
+            color: #fff;
+        }
+
+        header {
+            background: #111;
+            border-bottom: 1px solid #292929;
+            padding: 16px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #d71920;
+        }
+
+        .brand-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #f5c542;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 2px;
+        }
+
+        .back-btn {
+            border: 1px solid #333;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            border-color: #f5c542;
+            color: #f5c542;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: auto;
+            padding: 25px 20px 50px;
+        }
+
+        .page-title {
+            margin-bottom: 20px;
+        }
+
+        .page-title h1 {
+            margin: 0;
+            color: #f5c542;
+            font-size: 28px;
+        }
+
+        .page-title p {
+            margin: 8px 0 0;
+            color: #aaa;
+        }
+
+        .warning {
+            background: rgba(245, 197, 66, 0.08);
+            border: 1px solid rgba(245, 197, 66, 0.35);
+            color: #ddd;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .warning strong {
+            color: #f5c542;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .card h2 {
+            margin: 0 0 16px;
+            font-size: 19px;
+            color: #f5c542;
+        }
+
+        .search {
+            width: 100%;
+            background: #080808;
+            color: #fff;
+            border: 1px solid #333;
+            border-radius: 9px;
+            padding: 12px 14px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .search:focus {
+            border-color: #d71920;
+        }
+
+        .members-list {
+            max-height: 620px;
+            overflow-y: auto;
+        }
+
+        .member-row {
+            background: #0b0b0b;
+            border: 1px solid #252525;
+            border-radius: 10px;
+            padding: 13px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .member-row:hover {
+            border-color: #d71920;
+            background: #111;
+        }
+
+        .member-row.selected {
+            border-color: #f5c542;
+            box-shadow: 0 0 0 1px rgba(245, 197, 66, 0.2);
+        }
+
+        .member-name {
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        .member-code {
+            color: #f5c542;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .member-tiktok {
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .linked {
+            display: inline-block;
+            margin-top: 7px;
+            background: rgba(34, 197, 94, 0.12);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            padding: 3px 7px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .not-linked {
+            display: inline-block;
+            margin-top: 7px;
+            background: rgba(215, 25, 32, 0.12);
+            color: #ff7378;
+            border: 1px solid rgba(215, 25, 32, 0.3);
+            padding: 3px 7px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .selected-member {
+            background: #080808;
+            border: 1px solid #292929;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 18px;
+        }
+
+        .selected-member .label {
+            color: #888;
+            font-size: 11px;
+            margin-top: 9px;
+        }
+
+        .selected-member .value {
+            font-size: 14px;
+            margin-top: 2px;
+            word-break: break-word;
+        }
+
+        label {
+            display: block;
+            color: #bbb;
+            font-size: 12px;
+            margin: 13px 0 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #080808;
+            color: #fff;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #d71920;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 80px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 7px;
+            top: 7px;
+            height: 34px;
+            border: 0;
+            background: #222;
+            color: #aaa;
+            border-radius: 6px;
+            cursor: pointer;
+            padding: 0 10px;
+        }
+
+        .show-password:hover {
+            color: #f5c542;
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 13px;
+            border: 0;
+            border-radius: 9px;
+            background: #d71920;
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #b9151b;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: #777;
+        }
+
+        .status {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .status.success {
+            display: block;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+        }
+
+        .status.error {
+            display: block;
+            background: rgba(215, 25, 32, 0.1);
+            border: 1px solid rgba(215, 25, 32, 0.3);
+            color: #ff7378;
+        }
+
+        .status.info {
+            display: block;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+        }
+
+        .no-selection {
+            color: #777;
+            text-align: center;
+            padding: 50px 10px;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .members-list {
+                max-height: 420px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 12px;
+            }
+
+            main {
+                padding: 18px 12px 40px;
+            }
+
+            .brand-title {
+                font-size: 16px;
+            }
+
+            .brand-subtitle {
+                font-size: 10px;
+            }
+
+            .brand img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .back-btn {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+
+            .page-title h1 {
+                font-size: 23px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+
+        <div class="brand">
+
+            <img
+                src="../assets/logo.png"
+                alt="NIGHTFALL DEVILS"
+                onerror="this.style.display='none'"
+            >
+
+            <div>
+                <div class="brand-title">
+                    NIGHTFALL DEVILS
+                </div>
+
+                <div class="brand-subtitle">
+                    Old Member Account Recovery
+                </div>
+            </div>
+
+        </div>
+
+        <button
+            class="back-btn"
+            id="backBtn"
+        >
+            ← Admin Dashboard
+        </button>
+
+    </div>
+</header>
+
+
+<main>
+
+    <div class="page-title">
+        <h1>Old Member Recovery</h1>
+
+        <p>
+            Link existing NIGHTFALL DEVILS member records
+            to Firebase Authentication.
+        </p>
+    </div>
+
+
+    <div class="warning">
+        <strong>Important:</strong>
+        This page does NOT delete your old member records.
+        Existing member information such as member code,
+        name, TikTok username, role and photo will remain.
+        Only authentication information will be added.
+    </div>
+
+
+    <div class="layout">
+
+        <!-- MEMBERS -->
+        <div class="card">
+
+            <h2>Existing Members</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                class="search"
+                placeholder="Search member name, code or TikTok username..."
+            >
+
+            <div
+                id="membersList"
+                class="members-list"
+            >
+                <div class="empty">
+                    Loading members...
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- RECOVERY -->
+        <div class="card">
+
+            <h2>Link Account</h2>
+
+            <div id="noSelection" class="no-selection">
+                Select an old member from the list.
+            </div>
+
+
+            <div
+                id="recoveryPanel"
+                style="display:none;"
+            >
+
+                <div
+                    id="selectedMember"
+                    class="selected-member"
+                ></div>
+
+
+                <label for="email">
+                    Login Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="member@email.com"
+                    autocomplete="off"
+                >
+
+
+                <label for="password">
+                    Login Password
+                </label>
+
+                <div class="password-wrap">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Minimum 6 characters"
+                        autocomplete="new-password"
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        id="showPassword"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+
+                <button
+                    class="btn"
+                    id="linkBtn"
+                >
+                    LINK ACCOUNT
+                </button>
+
+
+                <div
+                    id="statusBox"
+                    class="status"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script type="module">
+
+    import {
+        auth,
+        db
+    } from "../js/firebase.js";
+
+
+    import {
+        onAuthStateChanged,
+        getIdTokenResult
+    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+
+
+    import {
+        collection,
+        getDocs,
+        query,
+        orderBy
+    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+
+    import {
+        getFunctions,
+        httpsCallable
+    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-functions.js";
+
+
+    // ==========================================
+    // ELEMENTS
+    // ==========================================
+
+    const membersList =
+        document.getElementById("membersList");
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    const noSelection =
+        document.getElementById("noSelection");
+
+    const recoveryPanel =
+        document.getElementById("recoveryPanel");
+
+    const selectedMember =
+        document.getElementById("selectedMember");
+
+    const emailInput =
+        document.getElementById("email");
+
+    const passwordInput =
+        document.getElementById("password");
+
+    const showPassword =
+        document.getElementById("showPassword");
+
+    const linkBtn =
+        document.getElementById("linkBtn");
+
+    const statusBox =
+        document.getElementById("statusBox");
+
+    const backBtn =
+        document.getElementById("backBtn");
+
+
+    // ==========================================
+    // VARIABLES
+    // ==========================================
+
+    let allMembers = [];
+
+    let selected = null;
+
+
+    // ==========================================
+    // FIREBASE FUNCTIONS
+    // ==========================================
+
+    const functions =
+        getFunctions();
+
+    const linkOldMemberAccount =
+        httpsCallable(
+            functions,
+            "linkOldMemberAccount"
+        );
+
+
+    // ==========================================
+    // ADMIN CHECK
+    // ==========================================
+
+    onAuthStateChanged(
+        auth,
+        async (user) => {
+
+            if (!user) {
+
+                window.location.href =
+                    "login.html";
+
+                return;
+            }
+
+            try {
+
+                const tokenResult =
+                    await getIdTokenResult(
+                        user,
+                        true
+                    );
+
+                if (
+                    tokenResult.claims.admin !== true
+                ) {
+
+                    alert(
+                        "Administrator access required."
+                    );
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+                }
+
+                await loadMembers();
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "Unable to verify administrator account."
+                );
+
+                window.location.href =
+                    "login.html";
+            }
+        }
+    );
+
+
+    // ==========================================
+    // LOAD MEMBERS
+    // ==========================================
+
+    async function loadMembers() {
+
+        try {
+
+            membersList.innerHTML =
+                `<div class="empty">
+                    Loading members...
+                </div>`;
+
+            const membersRef =
+                collection(
+                    db,
+                    "members"
+                );
+
+            let snapshot;
+
+            try {
+
+                const q =
+                    query(
+                        membersRef,
+                        orderBy("displayName")
+                    );
+
+                snapshot =
+                    await getDocs(q);
+
+            } catch (error) {
+
+                console.warn(
+                    "Ordered query failed. Loading without order.",
+                    error
+                );
+
+                snapshot =
+                    await getDocs(
+                        membersRef
+                    );
+            }
+
+
+            allMembers =
+                snapshot.docs.map(
+                    doc => ({
+                        id: doc.id,
+                        ...doc.data()
+                    })
+                );
+
+
+            renderMembers(
+                allMembers
+            );
+
+        } catch (error) {
+
+            console.error(error);
+
+            membersList.innerHTML =
+                `<div class="empty">
+                    Failed to load members.
+                    <br><br>
+                    ${escapeHtml(
+                        error.message ||
+                        "Unknown error"
+                    )}
+                </div>`;
+        }
+    }
+
+
+    // ==========================================
+    // RENDER MEMBERS
+    // ==========================================
+
+    function renderMembers(
+        members
+    ) {
+
+        if (!members.length) {
+
+            membersList.innerHTML =
+                `<div class="empty">
+                    No members found.
+                </div>`;
+
+            return;
+        }
+
+
+        membersList.innerHTML =
+            members.map(
+                member => {
+
+                    const name =
+                        member.displayName ||
+                        "Unnamed Member";
+
+                    const code =
+                        member.memberCode ||
+                        "No member code";
+
+                    const tiktok =
+                        member.tiktokUsername ||
+                        "No TikTok username";
+
+                    const linked =
+                        !!member.uid;
+
+                    return `
+                        <div
+                            class="member-row ${
+                                selected &&
+                                selected.id === member.id
+                                    ? "selected"
+                                    : ""
+                            }"
+                            data-id="${escapeAttribute(
+                                member.id
+                            )}"
+                        >
+
+                            <div class="member-name">
+                                ${escapeHtml(name)}
+                            </div>
+
+                            <div class="member-code">
+                                ${escapeHtml(code)}
+                            </div>
+
+                            <div class="member-tiktok">
+                                ${escapeHtml(tiktok)}
+                            </div>
+
+                            ${
+                                linked
+                                    ? `
+                                        <span class="linked">
+                                            ✓ LINKED
+                                        </span>
+                                      `
+                                    : `
+                                        <span class="not-linked">
+                                            NOT LINKED
+                                        </span>
+                                      `
+                            }
+
+                        </div>
+                    `;
+                }
+            ).join("");
+
+
+        document
+            .querySelectorAll(".member-row")
+            .forEach(row => {
+
+                row.addEventListener(
+                    "click",
+                    () => {
+
+                        const id =
+                            row.dataset.id;
+
+                        const member =
+                            allMembers.find(
+                                item =>
+                                    item.id === id
+                            );
+
+                        selectMember(
+                            member
+                        );
+                    }
+                );
+
+            });
+    }
+
+
+    // ==========================================
+    // SELECT MEMBER
+    // ==========================================
+
+    function selectMember(
+        member
+    ) {
+
+        if (!member) {
+            return;
+        }
+
+        selected = member;
+
+
+        noSelection.style.display =
+            "none";
+
+        recoveryPanel.style.display =
+            "block";
+
+
+        selectedMember.innerHTML = `
+
+            <div class="label">
+                MEMBER DOCUMENT ID
+            </div>
+
+            <div class="value">
+                ${escapeHtml(
+                    member.id
+                )}
+            </div>
+
+
+            <div class="label">
+                MEMBER NAME
+            </div>
+
+            <div class="value">
+                ${escapeHtml(
+                    member.displayName ||
+                    "—"
+                )}
+            </div>
+
+
+            <div class="label">
+                MEMBER CODE
+            </div>
+
+            <div class="value">
+                ${escapeHtml(
+                    member.memberCode ||
+                    "—"
+                )}
+            </div>
+
+
+            <div class="label">
+                TIKTOK
+            </div>
+
+            <div class="value">
+                ${escapeHtml(
+                    member.tiktokUsername ||
+                    "—"
+                )}
+            </div>
+
+
+            <div class="label">
+                ROLE
+            </div>
+
+            <div class="value">
+                ${escapeHtml(
+                    member.role ||
+                    "Member"
+                )}
+            </div>
+
+
+            <div class="label">
+                CURRENT STATUS
+            </div>
+
+            <div class="value">
+                ${
+                    member.uid
+                        ? "Already linked"
+                        : "Not linked"
+                }
+            </div>
+
+        `;
+
+
+        statusBox.className =
+            "status";
+
+        statusBox.textContent =
+            "";
+
+
+        emailInput.value =
+            member.email ||
+            "";
+
+
+        passwordInput.value =
+            "";
+
+
+        if (member.uid) {
+
+            linkBtn.disabled =
+                true;
+
+            linkBtn.textContent =
+                "ALREADY LINKED";
+
+            showStatus(
+                "This member is already linked to Firebase Authentication.",
+                "info"
+            );
+
+        } else {
+
+            linkBtn.disabled =
+                false;
+
+            linkBtn.textContent =
+                "LINK ACCOUNT";
+        }
+
+
+        renderMembers(
+            filteredMembers()
+        );
+    }
+
+
+    // ==========================================
+    // SEARCH
+    // ==========================================
+
+    searchInput.addEventListener(
+        "input",
+        () => {
+
+            renderMembers(
+                filteredMembers()
+            );
+
+        }
+    );
+
+
+    function filteredMembers() {
+
+        const search =
+            searchInput.value
+                .trim()
+                .toLowerCase();
+
+
+        if (!search) {
+            return allMembers;
+        }
+
+
+        return allMembers.filter(
+            member => {
+
+                const name =
+                    String(
+                        member.displayName || ""
+                    ).toLowerCase();
+
+                const code =
+                    String(
+                        member.memberCode || ""
+                    ).toLowerCase();
+
+                const tiktok =
+                    String(
+                        member.tiktokUsername || ""
+                    ).toLowerCase();
+
+                const email =
+                    String(
+                        member.email || ""
+                    ).toLowerCase();
+
+                return (
+                    name.includes(search) ||
+                    code.includes(search) ||
+                    tiktok.includes(search) ||
+                    email.includes(search)
+                );
+            }
+        );
+    }
+
+
+    // ==========================================
+    // SHOW PASSWORD
+    // ==========================================
+
+    showPassword.addEventListener(
+        "click",
+        () => {
+
+            if (
+                passwordInput.type ===
+                "password"
+            ) {
+
+                passwordInput.type =
+                    "text";
+
+                showPassword.textContent =
+                    "Hide";
+
+            } else {
+
+                passwordInput.type =
+                    "password";
+
+                showPassword.textContent =
+                    "Show";
+            }
+        }
+    );
+
+
+    // ==========================================
+    // LINK ACCOUNT
+    // ==========================================
+
+    linkBtn.addEventListener(
+        "click",
+        async () => {
+
+            if (!selected) {
+
+                showStatus(
+                    "Please select a member first.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            if (selected.uid) {
+
+                showStatus(
+                    "This member is already linked.",
+                    "info"
+                );
+
+                return;
+            }
+
+
+            const email =
+                emailInput.value
+                    .trim()
+                    .toLowerCase();
+
+
+            const password =
+                passwordInput.value;
+
+
+            if (!email) {
+
+                showStatus(
+                    "Please enter the login email.",
+                    "error"
+                );
+
+                emailInput.focus();
+
+                return;
+            }
+
+
+            if (password.length < 6) {
+
+                showStatus(
+                    "Password must contain at least 6 characters.",
+                    "error"
+                );
+
+                passwordInput.focus();
+
+                return;
+            }
+
+
+            const confirmed =
+                confirm(
+                    "Link this existing member record to Firebase Authentication?\n\n" +
+                    "Existing member data will NOT be deleted."
+                );
+
+
+            if (!confirmed) {
+                return;
+            }
+
+
+            try {
+
+                linkBtn.disabled =
+                    true;
+
+                linkBtn.textContent =
+                    "LINKING...";
+
+
+                showStatus(
+                    "Creating Firebase Authentication account...",
+                    "info"
+                );
+
+
+                const result =
+                    await linkOldMemberAccount({
+                        memberId:
+                            selected.id,
+
+                        email:
+                            email,
+
+                        password:
+                            password
+                    });
+
+
+                const data =
+                    result.data;
+
+
+                showStatus(
+                    "✓ Account successfully linked!\n\n" +
+                    "Member ID: " +
+                    data.memberId +
+                    "\nUID: " +
+                    data.uid +
+                    "\nEmail: " +
+                    data.email,
+                    "success"
+                );
+
+
+                // Update local record
+                selected.uid =
+                    data.uid;
+
+                selected.email =
+                    data.email;
+
+                selected.authEmail =
+                    data.email;
+
+                selected.authStatus =
+                    "linked";
+
+
+                allMembers =
+                    allMembers.map(
+                        member =>
+                            member.id ===
+                            selected.id
+                                ? selected
+                                : member
+                    );
+
+
+                renderMembers(
+                    filteredMembers()
+                );
+
+
+                linkBtn.textContent =
+                    "ALREADY LINKED";
+
+                passwordInput.value =
+                    "";
+
+
+            } catch (error) {
+
+                console.error(
+                    "Linking error:",
+                    error
+                );
+
+
+                let message =
+                    error?.message ||
+                    "Failed to link account.";
+
+
+                if (
+                    error?.code ===
+                    "functions/already-exists"
+                ) {
+
+                    message =
+                        "This member is already linked.";
+
+                } else if (
+                    error?.code ===
+                    "functions/permission-denied"
+                ) {
+
+                    message =
+                        "Administrator permission required.";
+
+                } else if (
+                    error?.code ===
+                    "functions/invalid-argument"
+                ) {
+
+                    message =
+                        error.message;
+
+                }
+
+
+                showStatus(
+                    message,
+                    "error"
+                );
+
+
+                linkBtn.disabled =
+                    false;
+
+                linkBtn.textContent =
+                    "LINK ACCOUNT";
+            }
+        }
+    );
+
+
+    // ==========================================
+    // STATUS
+    // ==========================================
+
+    function showStatus(
+        message,
+        type
+    ) {
+
+        statusBox.textContent =
+            message;
+
+        statusBox.className =
+            "status " + type;
+    }
+
+
+    // ==========================================
+    // BACK
+    // ==========================================
+
+    backBtn.addEventListener(
+        "click",
+        () => {
+
+            window.location.href =
+                "dashboard.html";
+        }
+    );
+
+
+    // ==========================================
+    // SECURITY HELPERS
+    // ==========================================
+
+    function escapeHtml(
+        value
+    ) {
+
+        return String(value ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+
+    function escapeAttribute(
+        value
+    ) {
+
+        return escapeHtml(value);
+    }
+
+</script>
+
+</body>
+</html>
