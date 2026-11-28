@@ -896,3 +896,295 @@ exports.updateMemberAuthAccount =
             }
         }
     );
+exports.linkOldMemberAccount = onCall(
+    async (request) => {
+
+        // ==============================
+        // ADMIN ONLY
+        // ==============================
+
+        if (!request.auth) {
+            throw new HttpsError(
+                "unauthenticated",
+                "You must be logged in."
+            );
+        }
+
+        const callerToken = request.auth.token || {};
+
+        if (callerToken.admin !== true) {
+            throw new HttpsError(
+                "permission-denied",
+                "Only administrators can link old member accounts."
+            );
+        }
+
+        // ==============================
+        // INPUT
+        // ==============================
+
+        const memberId = String(
+            request.data?.memberId || ""
+        ).trim();
+
+        const email = String(
+            request.data?.email || ""
+        ).trim().toLowerCase();
+
+        const password = String(
+            request.data?.password || ""
+        );
+
+        if (!memberId) {
+            throw new HttpsError(
+                "invalid-argument",
+                "Member ID is required."
+            );
+        }
+
+        if (!email) {
+            throw new HttpsError(
+                "invalid-argument",
+                "Email is required."
+            );
+        }
+
+        if (password.length < 6) {
+            throw new HttpsError(
+                "invalid-argument",
+                "Password must contain at least 6 characters."
+            );
+        }
+
+        // ==============================
+        // GET EXISTING MEMBER
+        // ==============================
+
+        const memberRef = db
+            .collection("members")
+            .doc(memberId);
+
+        const memberSnap = await memberRef.get();
+
+        if (!memberSnap.exists) {
+            throw new HttpsError(
+                "not-found",
+                "Old member record was not found."
+            );
+        }
+
+        const member = memberSnap.data();
+
+        // ==============================
+        // PREVENT DUPLICATE LINK
+        // ==============================
+
+        if (member.uid) {
+            throw new HttpsError(
+                "already-exists",
+                "This member is already linked to a Firebase Authentication account."
+            );
+        }
+
+        // ==============================
+        // CHECK EMAIL
+        // ==============================
+
+        let userRecord;
+
+        try {
+
+            try {
+
+                // Check whether email already exists
+                userRecord = await auth.getUserByEmail(email);
+
+            } catch (error) {
+
+                if (error.code === "auth/user-not-found") {
+
+                    // Create new Firebase Auth account
+                    userRecord = await auth.createUser({
+                        email: email,
+                        password: password,
+                        emailVerified: false,
+                        disabled: false,
+                        displayName:
+                            member.displayName ||
+                            member.tiktokUsername ||
+                            "NIGHTFALL DEVILS Member"
+                    });
+
+                } else {
+
+                    throw error;
+
+                }
+            }
+
+            // ==============================
+            // ROLE
+            // ==============================
+
+            const role = String(
+                member.role || "Member"
+            ).trim();
+
+            const normalizedRole =
+                role.toLowerCase();
+
+            const isAdmin =
+                normalizedRole === "admin" ||
+                normalizedRole === "super admin" ||
+                normalizedRole === "founder";
+
+            // ==============================
+            // STATUS
+            // ==============================
+
+            const normalizedStatus =
+                String(
+                    member.status ||
+                    (member.active === false
+                        ? "inactive"
+                        : "active")
+                ).toLowerCase();
+
+            const shouldDisable =
+                normalizedStatus === "inactive" ||
+                normalizedStatus === "suspended" ||
+                normalizedStatus === "disabled" ||
+                normalizedStatus === "rejected";
+
+            // ==============================
+            // CUSTOM CLAIMS
+            // ==============================
+
+            await auth.setCustomUserClaims(
+                userRecord.uid,
+                {
+                    role: role,
+                    admin: isAdmin,
+                    memberId: memberId
+                }
+            );
+
+            // ==============================
+            // UPDATE EXISTING MEMBER
+            // ==============================
+
+            await memberRef.update({
+
+                uid: userRecord.uid,
+
+                email: email,
+
+                authEmail: email,
+
+                authStatus:
+                    shouldDisable
+                        ? "disabled"
+                        : "linked",
+
+                status:
+                    member.status ||
+                    (member.active === false
+                        ? "inactive"
+                        : "active"),
+
+                active:
+                    member.active !== false,
+
+                authLinkedAt:
+                    FieldValue.serverTimestamp(),
+
+                updatedAt:
+                    FieldValue.serverTimestamp()
+
+            });
+
+            // ==============================
+            // USERS DOCUMENT
+            // ==============================
+
+            await db
+                .collection("users")
+                .doc(userRecord.uid)
+                .set(
+                    {
+                        uid: userRecord.uid,
+
+                        memberId: memberId,
+
+                        displayName:
+                            member.displayName ||
+                            member.tiktokUsername ||
+                            "NIGHTFALL DEVILS Member",
+
+                        email: email,
+
+                        role: role,
+
+                        admin: isAdmin,
+
+                        active:
+                            member.active !== false,
+
+                        createdAt:
+                            FieldValue.serverTimestamp(),
+
+                        updatedAt:
+                            FieldValue.serverTimestamp()
+                    },
+                    {
+                        merge: true
+                    }
+                );
+
+            // ==============================
+            // UPDATE AUTH STATUS
+            // ==============================
+
+            if (shouldDisable) {
+
+                await auth.updateUser(
+                    userRecord.uid,
+                    {
+                        disabled: true
+                    }
+                );
+
+            }
+
+            console.log(
+                `Old member successfully linked: ${memberId} → ${userRecord.uid}`
+            );
+
+            return {
+                success: true,
+
+                memberId: memberId,
+
+                uid: userRecord.uid,
+
+                email: email,
+
+                message:
+                    "Old member record successfully linked to Firebase Authentication."
+            };
+
+        } catch (error) {
+
+            console.error(
+                "Old member linking failed:",
+                error
+            );
+
+            throw new HttpsError(
+                "internal",
+                error.message ||
+                "Failed to link old member account."
+            );
+        }
+    }
+);
