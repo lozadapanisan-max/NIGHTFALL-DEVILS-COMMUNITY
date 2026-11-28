@@ -1,4067 +1,1884 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="NIGHTFALL DEVILS Admin Member Management"
-    >
-
-    <meta
-        name="theme-color"
-        content="#d71920"
-    >
-
-    <title>Members Management | NIGHTFALL DEVILS</title>
-
+    <title>NIGHTFALL DEVILS — Members</title>
 
     <style>
-
         * {
             box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-
-            margin: 0;
-
-            background:
-                #090909;
-
-            color:
-                #ffffff;
-
-            font-family:
-                "Segoe UI",
-                Arial,
-                sans-serif;
-
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #050505;
+            color: #fff;
+            min-height: 100vh;
         }
 
-        button,
-        input,
-        select {
-            font-family: inherit;
+        header {
+            background: linear-gradient(135deg, #111, #1a0000);
+            border-bottom: 2px solid #d71920;
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
         }
 
-
-        :root {
-
-            --red:
-                #d71920;
-
-            --red-dark:
-                #a80f15;
-
-            --gold:
-                #f5c542;
-
-            --gold-light:
-                #fff9e5;
-
-            --white:
-                #ffffff;
-
-            --black:
-                #090909;
-
-            --dark:
-                #111111;
-
-            --gray:
-                #666666;
-
-            --green:
-                #198754;
-
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
 
-
-        /* =====================================================
-           HEADER
-        ===================================================== */
-
-        .admin-header {
-
-            position:
-                sticky;
-
-            top:
-                0;
-
-            z-index:
-                1000;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #d71920,
-                    #a80f15
-                );
-
-            border-bottom:
-                2px solid var(--gold);
-
-            box-shadow:
-                0 5px 20px
-                rgba(0, 0, 0, 0.35);
-
+        .header-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
         }
 
-
-        .header-inner {
-
-            width:
-                100%;
-
-            max-width:
-                1200px;
-
-            margin:
-                0 auto;
-
-            padding:
-                14px 20px;
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                space-between;
-
-            gap:
-                15px;
-
+        header h1 {
+            color: #f5c542;
+            font-size: 22px;
         }
 
-
-        .brand {
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            gap:
-                10px;
-
+        header p {
+            color: #aaa;
+            font-size: 13px;
+            margin-top: 3px;
         }
 
-
-        .brand-icon {
-
-            font-size:
-                25px;
-
+        .back-btn {
+            background: #d71920;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
         }
 
-
-        .brand-text strong {
-
-            display:
-                block;
-
-            color:
-                var(--white);
-
-            font-size:
-                17px;
-
-            font-weight:
-                900;
-
+        .back-btn:hover {
+            background: #b8141a;
         }
 
-
-        .brand-text span {
-
-            display:
-                block;
-
-            margin-top:
-                2px;
-
-            color:
-                var(--gold-light);
-
-            font-size:
-                11px;
-
-            font-weight:
-                600;
-
+        .container {
+            width: min(1200px, 94%);
+            margin: 25px auto 50px;
         }
 
-
-        .header-actions {
-
-            display:
-                flex;
-
-            gap:
-                8px;
-
+        .page-title {
+            margin-bottom: 20px;
         }
 
-
-        .header-btn {
-
-            min-height:
-                38px;
-
-            padding:
-                7px 13px;
-
-            border:
-                1px solid var(--gold);
-
-            border-radius:
-                8px;
-
-            background:
-                transparent;
-
-            color:
-                var(--white);
-
-            font-size:
-                12px;
-
-            font-weight:
-                700;
-
-            cursor:
-                pointer;
-
+        .page-title h2 {
+            color: #f5c542;
+            font-size: 25px;
         }
 
-
-        .header-btn:hover {
-
-            background:
-                var(--gold);
-
-            color:
-                #171717;
-
+        .page-title p {
+            color: #aaa;
+            margin-top: 5px;
+            font-size: 14px;
         }
 
-
-        /* =====================================================
-           MAIN
-        ===================================================== */
-
-        .admin-main {
-
-            width:
-                100%;
-
-            max-width:
-                1200px;
-
-            margin:
-                0 auto;
-
-            padding:
-                35px 20px 70px;
-
+        .message {
+            display: none;
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-weight: 600;
+            font-size: 14px;
         }
 
-
-        .page-heading {
-
-            margin-bottom:
-                25px;
-
+        .message.success {
+            display: block;
+            background: rgba(40, 167, 69, .15);
+            border: 1px solid #28a745;
+            color: #7dff9a;
         }
 
-
-        .page-heading h1 {
-
-            margin:
-                0 0 7px;
-
-            color:
-                var(--white);
-
-            font-size:
-                clamp(28px, 5vw, 42px);
-
-            font-weight:
-                900;
-
+        .message.error {
+            display: block;
+            background: rgba(215, 25, 32, .15);
+            border: 1px solid #d71920;
+            color: #ff8b8f;
         }
 
-
-        .page-heading h1 span {
-
-            color:
-                var(--gold);
-
+        .card {
+            background: #111;
+            border: 1px solid #2a2a2a;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.25);
         }
 
-
-        .page-heading p {
-
-            margin:
-                0;
-
-            color:
-                #bbbbbb;
-
-            font-size:
-                14px;
-
+        .card-title {
+            color: #f5c542;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 18px;
         }
-
-
-        /* =====================================================
-           FORM CARD
-        ===================================================== */
-
-        .member-form-card {
-
-            margin-bottom:
-                30px;
-
-            padding:
-                25px;
-
-            background:
-                var(--white);
-
-            border:
-                2px solid var(--gold);
-
-            border-radius:
-                16px;
-
-            box-shadow:
-                0 15px 40px
-                rgba(0, 0, 0, 0.30);
-
-        }
-
-
-        .form-heading {
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                space-between;
-
-            gap:
-                15px;
-
-            margin-bottom:
-                22px;
-
-        }
-
-
-        .form-heading h2 {
-
-            margin:
-                0;
-
-            color:
-                #171717;
-
-            font-size:
-                22px;
-
-            font-weight:
-                900;
-
-        }
-
-
-        .form-heading h2 span {
-
-            color:
-                var(--red);
-
-        }
-
-
-        .cancel-edit {
-
-            display:
-                none;
-
-            border:
-                1px solid #cccccc;
-
-            border-radius:
-                7px;
-
-            background:
-                #f5f5f5;
-
-            color:
-                #555555;
-
-            padding:
-                8px 12px;
-
-            font-size:
-                12px;
-
-            font-weight:
-                700;
-
-            cursor:
-                pointer;
-
-        }
-
-
-        /* =====================================================
-           FORM GRID
-        ===================================================== */
 
         .form-grid {
-
-            display:
-                grid;
-
-            grid-template-columns:
-                repeat(2, minmax(0, 1fr));
-
-            gap:
-                18px;
-
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
         }
 
-
-        .form-group {
-
-            width:
-                100%;
-
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
         }
 
-
-        .form-group.full {
-
-            grid-column:
-                1 / -1;
-
+        .field.full {
+            grid-column: 1 / -1;
         }
 
-
-        .form-group label {
-
-            display:
-                block;
-
-            margin-bottom:
-                7px;
-
-            color:
-                #222222;
-
-            font-size:
-                14px;
-
-            font-weight:
-                800;
-
+        label {
+            color: #ddd;
+            font-size: 13px;
+            font-weight: 700;
         }
 
-
-        .required {
-
-            color:
-                var(--red);
-
+        input,
+        select {
+            width: 100%;
+            background: #080808;
+            color: #fff;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 12px 13px;
+            outline: none;
+            font-size: 14px;
         }
 
-
-        .form-group input,
-        .form-group select {
-
-            width:
-                100%;
-
-            height:
-                48px;
-
-            padding:
-                0 13px;
-
-            border:
-                2px solid #dddddd;
-
-            border-radius:
-                8px;
-
-            background:
-                #ffffff;
-
-            color:
-                #171717;
-
-            font-size:
-                14px;
-
-            outline:
-                none;
-
+        input:focus,
+        select:focus {
+            border-color: #d71920;
+            box-shadow: 0 0 0 2px rgba(215,25,32,.12);
         }
 
-
-        .form-group input:focus,
-        .form-group select:focus {
-
-            border-color:
-                var(--red);
-
-            box-shadow:
-                0 0 0 3px
-                rgba(215, 25, 32, 0.10);
-
+        select option {
+            background: #111;
+            color: #fff;
         }
 
-
-        /* =====================================================
-           ACCOUNT INFORMATION
-        ===================================================== */
-
-        .account-info-box {
-
-            grid-column:
-                1 / -1;
-
-            padding:
-                14px 16px;
-
-            border:
-                1px solid
-                rgba(215, 25, 32, 0.25);
-
-            border-left:
-                4px solid
-                var(--red);
-
-            border-radius:
-                8px;
-
-            background:
-                #fff7f7;
-
-            color:
-                #555555;
-
-            font-size:
-                12px;
-
-            line-height:
-                1.5;
-
+        .password-wrap {
+            position: relative;
         }
 
-
-        .account-info-box strong {
-
-            color:
-                var(--red);
-
+        .password-wrap input {
+            padding-right: 85px;
         }
 
-
-        .password-note {
-
-            margin-top:
-                6px;
-
-            color:
-                #777777;
-
-            font-size:
-                11px;
-
+        .show-password {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: #f5c542;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
         }
 
-
-        /* =====================================================
-           PHOTO URL
-        ===================================================== */
-
-        .photo-area {
-
-            display:
-                grid;
-
-            grid-template-columns:
-                150px 1fr;
-
-            gap:
-                20px;
-
-            align-items:
-                center;
-
+        .hint {
+            color: #777;
+            font-size: 11px;
+            line-height: 1.4;
         }
-
-
-        .photo-preview {
-
-            width:
-                150px;
-
-            height:
-                150px;
-
-            overflow:
-                hidden;
-
-            border:
-                3px solid var(--gold);
-
-            border-radius:
-                14px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--red),
-                    var(--red-dark)
-                );
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-        }
-
-
-        .photo-preview img {
-
-            width:
-                100%;
-
-            height:
-                100%;
-
-            object-fit:
-                cover;
-
-        }
-
-
-        .photo-placeholder {
-
-            padding:
-                15px;
-
-            text-align:
-                center;
-
-            color:
-                #ffffff;
-
-            font-size:
-                32px;
-
-        }
-
-
-        .upload-info p {
-
-            margin:
-                0 0 10px;
-
-            color:
-                #555555;
-
-            font-size:
-                13px;
-
-            line-height:
-                1.5;
-
-        }
-
-
-        .photo-url-input {
-
-            width:
-                100%;
-
-            height:
-                48px;
-
-            padding:
-                0 13px;
-
-            border:
-                2px solid #dddddd;
-
-            border-radius:
-                8px;
-
-            background:
-                #ffffff;
-
-            color:
-                #171717;
-
-            font-size:
-                13px;
-
-            outline:
-                none;
-
-        }
-
-
-        .photo-url-input:focus {
-
-            border-color:
-                var(--red);
-
-            box-shadow:
-                0 0 0 3px
-                rgba(215, 25, 32, 0.10);
-
-        }
-
-
-        .photo-url-note {
-
-            margin-top:
-                8px;
-
-            color:
-                #777777;
-
-            font-size:
-                11px;
-
-            line-height:
-                1.4;
-
-        }
-
-
-        /* =====================================================
-           BUTTONS
-        ===================================================== */
 
         .form-actions {
-
-            display:
-                flex;
-
-            gap:
-                10px;
-
-            margin-top:
-                22px;
-
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
         }
 
+        .save-btn,
+        .cancel-btn {
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 13px;
+        }
 
         .save-btn {
-
-            min-height:
-                48px;
-
-            padding:
-                0 22px;
-
-            border:
-                none;
-
-            border-radius:
-                8px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--red),
-                    var(--red-dark)
-                );
-
-            color:
-                #ffffff;
-
-            font-size:
-                14px;
-
-            font-weight:
-                800;
-
-            cursor:
-                pointer;
-
-            box-shadow:
-                0 7px 18px
-                rgba(215, 25, 32, 0.25);
-
+            background: #d71920;
+            color: #fff;
         }
-
 
         .save-btn:hover {
-
-            opacity:
-                0.9;
-
+            background: #b8141a;
         }
-
 
         .save-btn:disabled {
-
-            opacity:
-                0.6;
-
-            cursor:
-                not-allowed;
-
+            opacity: .55;
+            cursor: not-allowed;
         }
 
-
-        /* =====================================================
-           STATUS
-        ===================================================== */
-
-        .form-status {
-
-            display:
-                none;
-
-            margin-top:
-                15px;
-
-            padding:
-                12px 14px;
-
-            border-radius:
-                8px;
-
-            font-size:
-                13px;
-
-            font-weight:
-                700;
-
+        .cancel-btn {
+            background: #333;
+            color: #fff;
         }
 
-
-        .form-status.success {
-
-            display:
-                block;
-
-            background:
-                #eaf8ed;
-
-            border:
-                1px solid #58a96a;
-
-            color:
-                #24703a;
-
+        .cancel-btn:hover {
+            background: #444;
         }
 
-
-        .form-status.error {
-
-            display:
-                block;
-
-            background:
-                #fff0f0;
-
-            border:
-                1px solid var(--red);
-
-            color:
-                var(--red-dark);
-
+        .search-box {
+            margin-bottom: 18px;
         }
 
-
-        /* =====================================================
-           MEMBERS HEADER
-        ===================================================== */
-
-        .members-heading {
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                space-between;
-
-            gap:
-                15px;
-
-            margin-bottom:
-                18px;
-
+        .search-box input {
+            background: #0c0c0c;
         }
-
-
-        .members-heading h2 {
-
-            margin:
-                0;
-
-            color:
-                #ffffff;
-
-            font-size:
-                24px;
-
-            font-weight:
-                900;
-
-        }
-
-
-        .members-count {
-
-            padding:
-                7px 13px;
-
-            border:
-                1px solid var(--gold);
-
-            border-radius:
-                20px;
-
-            background:
-                rgba(245, 197, 66, 0.10);
-
-            color:
-                var(--gold);
-
-            font-size:
-                12px;
-
-            font-weight:
-                800;
-
-        }
-
-
-        /* =====================================================
-           MEMBERS GRID
-        ===================================================== */
 
         .members-grid {
-
-            display:
-                grid;
-
-            grid-template-columns:
-                repeat(2, minmax(0, 1fr));
-
-            gap:
-                20px;
-
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
         }
-
-
-        /* =====================================================
-           MEMBER CARD
-        ===================================================== */
 
         .member-card {
-
-            overflow:
-                hidden;
-
-            background:
-                #ffffff;
-
-            border:
-                2px solid var(--gold);
-
-            border-radius:
-                15px;
-
-            box-shadow:
-                0 12px 30px
-                rgba(0, 0, 0, 0.25);
-
+            background: #0b0b0b;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 17px;
+            display: flex;
+            gap: 14px;
+            min-width: 0;
         }
 
-
-        .member-card-top {
-
-            display:
-                grid;
-
-            grid-template-columns:
-                110px 1fr;
-
-            gap:
-                15px;
-
-            padding:
-                15px;
-
+        .member-card:hover {
+            border-color: #d71920;
         }
 
-
-        .member-card-photo {
-
-            width:
-                110px;
-
-            height:
-                110px;
-
-            overflow:
-                hidden;
-
-            border:
-                2px solid var(--gold);
-
-            border-radius:
-                10px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--red),
-                    var(--red-dark)
-                );
-
+        .member-photo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #d71920;
+            background: #181818;
+            flex: 0 0 auto;
         }
 
-
-        .member-card-photo img {
-
-            width:
-                100%;
-
-            height:
-                100%;
-
-            object-fit:
-                cover;
-
+        .member-info {
+            flex: 1;
+            min-width: 0;
         }
 
-
-        .member-details h3 {
-
-            margin:
-                0 0 5px;
-
-            color:
-                #171717;
-
-            font-size:
-                18px;
-
-            font-weight:
-                900;
-
+        .member-name {
+            color: #f5c542;
+            font-weight: 800;
+            font-size: 17px;
+            word-break: break-word;
         }
 
-
-        .member-details .username {
-
-            margin-bottom:
-                7px;
-
-            color:
-                var(--red);
-
-            font-size:
-                12px;
-
-            font-weight:
-                800;
-
+        .member-tiktok {
+            color: #aaa;
+            margin-top: 3px;
+            font-size: 13px;
+            word-break: break-word;
         }
 
-
-        .member-details .code {
-
-            display:
-                inline-block;
-
-            margin-bottom:
-                7px;
-
-            padding:
-                4px 7px;
-
-            background:
-                var(--gold-light);
-
-            border:
-                1px solid var(--gold);
-
-            border-radius:
-                5px;
-
-            color:
-                #765c00;
-
-            font-family:
-                monospace;
-
-            font-size:
-                10px;
-
+        .member-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
         }
 
-
-        .member-details .role {
-
-            color:
-                #666666;
-
-            font-size:
-                11px;
-
-            font-weight:
-                800;
-
-            text-transform:
-                uppercase;
-
+        .badge {
+            padding: 5px 8px;
+            border-radius: 6px;
+            background: #191919;
+            border: 1px solid #333;
+            color: #ddd;
+            font-size: 11px;
+            font-weight: 700;
         }
 
-
-        .card-status {
-
-            display:
-                inline-block;
-
-            margin-top:
-                8px;
-
-            padding:
-                4px 8px;
-
-            border-radius:
-                12px;
-
-            font-size:
-                9px;
-
-            font-weight:
-                900;
-
-            text-transform:
-                uppercase;
-
+        .badge.role {
+            color: #f5c542;
+            border-color: rgba(245,197,66,.35);
         }
 
-
-        .card-status.active {
-
-            background:
-                #eaf8ed;
-
-            color:
-                #198754;
-
+        .badge.active {
+            color: #7dff9a;
+            border-color: rgba(40,167,69,.45);
         }
 
-
-        .card-status.inactive {
-
-            background:
-                #fff0f0;
-
-            color:
-                var(--red);
-
+        .badge.inactive {
+            color: #ff8b8f;
+            border-color: rgba(215,25,32,.45);
         }
 
-
-        /* =====================================================
-           CARD ACTIONS
-        ===================================================== */
+        .member-email {
+            color: #888;
+            font-size: 12px;
+            margin-top: 8px;
+            word-break: break-word;
+        }
 
         .member-actions {
-
-            display:
-                grid;
-
-            grid-template-columns:
-                1fr 1fr 1fr;
-
-            gap:
-                7px;
-
-            padding:
-                10px;
-
-            border-top:
-                1px solid #eeeeee;
-
-            background:
-                #fafafa;
-
+            display: flex;
+            gap: 7px;
+            margin-top: 13px;
+            flex-wrap: wrap;
         }
 
-
-        .card-btn {
-
-            min-height:
-                38px;
-
-            border:
-                1px solid #dddddd;
-
-            border-radius:
-                7px;
-
-            background:
-                #ffffff;
-
-            color:
-                #333333;
-
-            font-size:
-                11px;
-
-            font-weight:
-                800;
-
-            cursor:
-                pointer;
-
+        .action-btn {
+            border: 0;
+            border-radius: 6px;
+            padding: 8px 10px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 800;
         }
 
-
-        .card-btn:hover {
-
-            border-color:
-                var(--gold);
-
+        .edit-btn {
+            background: #f5c542;
+            color: #111;
         }
 
-
-        .card-btn.edit:hover {
-
-            background:
-                var(--gold-light);
-
+        .delete-btn {
+            background: #d71920;
+            color: #fff;
         }
 
-
-        .card-btn.delete:hover {
-
-            background:
-                #fff0f0;
-
-            border-color:
-                var(--red);
-
-            color:
-                var(--red);
-
+        .empty-state {
+            text-align: center;
+            color: #777;
+            padding: 35px 15px;
+            border: 1px dashed #333;
+            border-radius: 10px;
         }
 
-
-        .card-btn.toggle:hover {
-
-            background:
-                #eaf8ed;
-
-            border-color:
-                var(--green);
-
-            color:
-                var(--green);
-
+        .loading {
+            text-align: center;
+            color: #aaa;
+            padding: 25px;
         }
 
-
-        /* =====================================================
-           LOADING / EMPTY
-        ===================================================== */
-
-        .loading-box,
-        .empty-box {
-
-            padding:
-                45px 20px;
-
-            border:
-                2px solid var(--gold);
-
-            border-radius:
-                15px;
-
-            background:
-                #ffffff;
-
-            color:
-                #555555;
-
-            text-align:
-                center;
-
+        .security-note {
+            margin-top: 15px;
+            padding: 12px;
+            border-left: 3px solid #f5c542;
+            background: rgba(245,197,66,.06);
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.5;
+            border-radius: 5px;
         }
 
-
-        .empty-box {
-
-            display:
-                none;
-
+        @media (max-width: 850px) {
+            .members-grid {
+                grid-template-columns: 1fr;
+            }
         }
-
-
-        .empty-icon {
-
-            margin-bottom:
-                10px;
-
-            font-size:
-                40px;
-
-        }
-
-
-        /* =====================================================
-           FIREBASE STATUS
-        ===================================================== */
-
-        .firebase-status {
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            gap:
-                8px;
-
-            margin-bottom:
-                20px;
-
-            padding:
-                10px 13px;
-
-            border:
-                1px solid rgba(245, 197, 66, 0.35);
-
-            border-radius:
-                8px;
-
-            background:
-                rgba(245, 197, 66, 0.06);
-
-            color:
-                #bbbbbb;
-
-            font-size:
-                12px;
-
-            font-weight:
-                700;
-
-        }
-
-
-        .firebase-dot {
-
-            width:
-                9px;
-
-            height:
-                9px;
-
-            border-radius:
-                50%;
-
-            background:
-                #999999;
-
-            box-shadow:
-                0 0 8px
-                rgba(153, 153, 153, 0.5);
-
-        }
-
-
-        .firebase-dot.connected {
-
-            background:
-                #22c55e;
-
-            box-shadow:
-                0 0 10px
-                rgba(34, 197, 94, 0.75);
-
-        }
-
-
-        .firebase-dot.error {
-
-            background:
-                var(--red);
-
-            box-shadow:
-                0 0 10px
-                rgba(215, 25, 32, 0.75);
-
-        }
-
-
-        /* =====================================================
-           RESPONSIVE
-        ===================================================== */
 
         @media (max-width: 750px) {
 
-            .admin-main {
-
-                padding:
-                    25px 14px 50px;
-
+            header {
+                padding: 15px;
             }
 
+            header h1 {
+                font-size: 18px;
+            }
+
+            .header-logo {
+                width: 42px;
+                height: 42px;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 18px;
+            }
 
             .form-grid {
-
-                grid-template-columns:
-                    1fr;
-
-            }
-
-
-            .form-group.full {
-
-                grid-column:
-                    auto;
-
-            }
-
-
-            .account-info-box {
-
-                grid-column:
-                    auto;
-
-            }
-
-
-            .photo-area {
-
-                grid-template-columns:
-                    110px 1fr;
-
-            }
-
-
-            .photo-preview {
-
-                width:
-                    110px;
-
-                height:
-                    110px;
-
-            }
-
-
-            .members-grid {
-
-                grid-template-columns:
-                    repeat(2, minmax(0, 1fr));
-
-                gap:
-                    10px;
-
-            }
-
-
-            .member-card-top {
-
-                grid-template-columns:
-                    1fr;
-
-                text-align:
-                    center;
-
-                padding:
-                    10px;
-
-            }
-
-
-            .member-card-photo {
-
-                width:
-                    100%;
-
-                height:
-                    auto;
-
-                aspect-ratio:
-                    1 / 1;
-
-            }
-
-
-            .member-details h3 {
-
-                font-size:
-                    14px;
-
-            }
-
-
-            .member-details .username {
-
-                font-size:
-                    10px;
-
-            }
-
-
-            .member-details .code {
-
-                font-size:
-                    8px;
-
-                max-width:
-                    100%;
-
-                overflow:
-                    hidden;
-
-                text-overflow:
-                    ellipsis;
-
-                white-space:
-                    nowrap;
-
-            }
-
-
-            .member-details .role {
-
-                font-size:
-                    8px;
-
-            }
-
-
-            .member-actions {
-
-                grid-template-columns:
-                    1fr;
-
-            }
-
-
-            .card-btn {
-
-                min-height:
-                    34px;
-
-            }
-
-        }
-
-
-        @media (max-width: 430px) {
-
-            .header-inner {
-
-                padding:
-                    12px;
-
-            }
-
-
-            .brand-text strong {
-
-                font-size:
-                    14px;
-
-            }
-
-
-            .brand-text span {
-
-                font-size:
-                    9px;
-
-            }
-
-
-            .header-btn {
-
-                padding:
-                    6px 8px;
-
-                font-size:
-                    10px;
-
-            }
-
-
-            .member-form-card {
-
-                padding:
-                    17px;
-
-            }
-
-
-            .form-heading h2 {
-
-                font-size:
-                    18px;
-
-            }
-
-
-            .photo-area {
-
-                grid-template-columns:
-                    90px 1fr;
-
-                gap:
-                    12px;
-
-            }
-
-
-            .photo-preview {
-
-                width:
-                    90px;
-
-                height:
-                    90px;
-
-            }
-
-
-            .members-heading h2 {
-
-                font-size:
-                    19px;
-
-            }
-
-        }
-
-
-        /* =====================================================
-           COMPACT MEMBER CARDS
-           EXISTING DESIGN RETAINED
-        ===================================================== */
-
-        .members-grid {
-            gap: 10px;
-        }
-
-        .member-card-top {
-            grid-template-columns: 85px 1fr;
-            gap: 10px;
-            padding: 10px;
-        }
-
-        .member-card-photo {
-            width: 85px;
-            height: 85px;
-        }
-
-        .member-actions {
-            gap: 5px;
-            padding: 7px;
-        }
-
-        .card-btn {
-            min-height: 32px;
-            border-radius: 6px;
-            font-size: 10px;
-        }
-
-
-        /* =====================================================
-           COMPACT MOBILE MEMBER CARDS
-        ===================================================== */
-
-        @media (max-width: 750px) {
-
-            .members-grid {
-                gap: 8px;
-            }
-
-            .member-card-top {
                 grid-template-columns: 1fr;
-                gap: 6px;
-                padding: 7px;
             }
 
-            .member-card-photo {
-                width: 100%;
-                height: auto;
-                aspect-ratio: 1 / 1;
+            .field.full {
+                grid-column: auto;
             }
 
-            .member-actions {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 4px;
-                padding: 6px;
+            .card {
+                padding: 17px;
             }
 
-            .card-btn {
-                min-height: 32px;
-                padding: 2px;
-                font-size: 9px;
+            .member-card {
+                padding: 13px;
             }
 
+            .member-photo {
+                width: 58px;
+                height: 58px;
+            }
+
+            .page-title h2 {
+                font-size: 22px;
+            }
         }
 
+        @media (max-width: 500px) {
 
-        @media (max-width: 430px) {
-
-            .members-grid {
-                gap: 6px;
+            header {
+                align-items: flex-start;
             }
 
-            .member-card-top {
-                padding: 6px;
-                gap: 5px;
+            .back-btn {
+                padding: 8px 10px;
+                font-size: 11px;
             }
 
-            .member-actions {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 3px;
-                padding: 5px;
+            .header-left {
+                gap: 9px;
             }
 
-            .card-btn {
-                min-height: 30px;
-                font-size: 8px;
+            .member-card {
+                flex-direction: column;
             }
 
-        }
-
-
-        /* =====================================================
-           ACCOUNT FORM MOBILE
-        ===================================================== */
-
-        @media (max-width: 750px) {
+            .member-photo {
+                width: 65px;
+                height: 65px;
+            }
 
             .form-actions {
-
-                flex-direction:
-                    column;
-
+                flex-direction: column;
             }
 
-            .save-btn {
-
-                width:
-                    100%;
-
+            .save-btn,
+            .cancel-btn {
+                width: 100%;
             }
-
         }
-
     </style>
-
 </head>
-
 
 <body>
 
+<header>
 
-    <!-- =====================================================
-         HEADER
-    ====================================================== -->
+    <div class="header-left">
 
-    <header class="admin-header">
+        <img
+            src="../assets/logo/nightfall-devils-logo.png"
+            class="header-logo"
+            alt="NIGHTFALL DEVILS"
+        >
 
-        <div class="header-inner">
-
-            <div class="brand">
-
-                <div class="brand-icon">
-                    👿
-                </div>
-
-                <div class="brand-text">
-
-                    <strong>
-                        NIGHTFALL DEVILS
-                    </strong>
-
-                    <span>
-                        ADMIN • MEMBER MANAGEMENT
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <div class="header-actions">
-
-                <button
-                    class="header-btn"
-                    id="dashboardBtn"
-                    type="button"
-                >
-                    Dashboard
-                </button>
-
-
-                <button
-                    class="header-btn"
-                    id="logoutBtn"
-                    type="button"
-                >
-                    Logout
-                </button>
-
-            </div>
-
+        <div>
+            <h1>NIGHTFALL DEVILS</h1>
+            <p>Admin Panel — Members Management</p>
         </div>
 
-    </header>
+    </div>
 
+    <a
+        href="dashboard.html"
+        class="back-btn"
+    >
+        ← DASHBOARD
+    </a>
+
+</header>
+
+
+<div class="container">
+
+    <div class="page-title">
+
+        <h2>👿 MEMBERS</h2>
+
+        <p>
+            Create and manage NIGHTFALL DEVILS member accounts.
+        </p>
+
+    </div>
+
+
+    <div
+        id="message"
+        class="message"
+    ></div>
 
 
     <!-- =====================================================
-         MAIN
+         MEMBER FORM
     ====================================================== -->
 
-    <main class="admin-main">
+    <div class="card">
 
-
-        <div class="page-heading">
-
-            <h1>
-                MEMBER
-                <span>MANAGEMENT</span>
-            </h1>
-
-            <p>
-                Add, edit and manage NIGHTFALL DEVILS members.
-            </p>
-
+        <div
+            class="card-title"
+            id="formTitle"
+        >
+            👿 CREATE MEMBER ACCOUNT
         </div>
 
 
-        <!-- FIREBASE STATUS -->
+        <form id="memberForm">
 
-        <div class="firebase-status">
+            <div class="form-grid">
 
-            <span
-                class="firebase-dot"
-                id="firebaseDot"
-            ></span>
 
-            <span id="firebaseStatusText">
-                Firebase: Checking connection...
-            </span>
+                <!-- NAME -->
 
-        </div>
+                <div class="field">
 
+                    <label for="displayName">
+                        Member Name *
+                    </label>
 
-
-        <!-- =================================================
-             ADD / EDIT FORM
-        ================================================== -->
-
-        <section class="member-form-card">
-
-
-            <div class="form-heading">
-
-                <h2>
-                    👤
-                    <span id="formTitle">
-                        ADD MEMBER
-                    </span>
-                </h2>
-
-
-                <button
-                    type="button"
-                    class="cancel-edit"
-                    id="cancelEditBtn"
-                >
-                    Cancel Edit
-                </button>
-
-            </div>
-
-
-
-            <form id="memberForm">
-
-
-                <div class="form-grid">
-
-
-                    <!-- DISPLAY NAME -->
-
-                    <div class="form-group">
-
-                        <label for="displayName">
-
-                            Display Name
-                            <span class="required">*</span>
-
-                        </label>
-
-                        <input
-                            type="text"
-                            id="displayName"
-                            placeholder="JIN-WOO"
-                            maxlength="100"
-                            required
-                        >
-
-                    </div>
-
-
-
-                    <!-- TIKTOK -->
-
-                    <div class="form-group">
-
-                        <label for="tiktokUsername">
-
-                            TikTok Username
-                            <span class="required">*</span>
-
-                        </label>
-
-                        <input
-                            type="text"
-                            id="tiktokUsername"
-                            placeholder="@username"
-                            maxlength="80"
-                            required
-                        >
-
-                    </div>
-
-
-
-                    <!-- MEMBER CODE -->
-
-                    <div class="form-group">
-
-                        <label for="memberCode">
-
-                            Member Code
-                            <span class="required">*</span>
-
-                        </label>
-
-                        <input
-                            type="text"
-                            id="memberCode"
-                            placeholder="NFD-26-MEM-001"
-                            maxlength="50"
-                            required
-                        >
-
-                    </div>
-
-
-
-                    <!-- ROLE -->
-
-                    <div class="form-group">
-
-                        <label for="role">
-
-                            Role
-                            <span class="required">*</span>
-
-                        </label>
-
-                        <select
-                            id="role"
-                            required
-                        >
-
-                            <option value="">
-                                Select Role
-                            </option>
-
-                            <option value="FOUNDER">
-                                FOUNDER
-                            </option>
-
-                            <option value="ADMIN">
-                                ADMIN
-                            </option>
-
-                            <option value="MODERATOR">
-                                MODERATOR
-                            </option>
-
-                            <option value="STREAMER">
-                                STREAMER
-                            </option>
-
-                            <option value="MEMBER">
-                                MEMBER
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-
-                    <!-- STATUS -->
-
-                    <div class="form-group">
-
-                        <label for="active">
-
-                            Member Status
-
-                        </label>
-
-                        <select id="active">
-
-                            <option value="true">
-                                ACTIVE
-                            </option>
-
-                            <option value="false">
-                                INACTIVE
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-
-                    <!-- =================================================
-                         ACCOUNT INFORMATION
-                    ================================================== -->
-
-                    <div
-                        class="account-info-box"
-                        id="accountInfoBox"
+                    <input
+                        type="text"
+                        id="displayName"
+                        placeholder="Enter member name"
+                        required
                     >
 
-                        <strong>
-                            🔐 MEMBER LOGIN ACCOUNT
-                        </strong>
-
-                        <br>
-
-                        For a new member, enter the email and password
-                        that the member will use to login.
-
-                        <div class="password-note">
-
-                            The password is sent securely to Firebase
-                            Authentication and is NOT saved in Firestore.
-
-                        </div>
-
-                    </div>
+                </div>
 
 
+                <!-- TIKTOK -->
 
-                    <!-- EMAIL -->
+                <div class="field">
 
-                    <div
-                        class="form-group"
-                        id="emailGroup"
+                    <label for="tiktokUsername">
+                        TikTok Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="tiktokUsername"
+                        placeholder="@username"
                     >
 
-                        <label for="email">
-
-                            Email / Login Username
-                            <span class="required">*</span>
-
-                        </label>
-
-                        <input
-                            type="email"
-                            id="email"
-                            placeholder="member@email.com"
-                            maxlength="150"
-                            autocomplete="off"
-                        >
-
-                    </div>
+                </div>
 
 
+                <!-- MEMBER CODE -->
 
-                    <!-- PASSWORD -->
+                <div class="field">
 
-                    <div
-                        class="form-group"
-                        id="passwordGroup"
+                    <label for="memberCode">
+                        Member Code
+                    </label>
+
+                    <input
+                        type="text"
+                        id="memberCode"
+                        placeholder="NFD-26-MEM-001"
                     >
 
-                        <label for="password">
+                </div>
 
-                            Password
-                            <span class="required">*</span>
 
-                        </label>
+                <!-- ROLE -->
+
+                <div class="field">
+
+                    <label for="role">
+                        Role
+                    </label>
+
+                    <select id="role">
+
+                        <option value="Member">
+                            Member
+                        </option>
+
+                        <option value="Streamer">
+                            Streamer
+                        </option>
+
+                        <option value="Moderator">
+                            Moderator
+                        </option>
+
+                        <option value="Admin">
+                            Admin
+                        </option>
+
+                        <option value="Super Admin">
+                            Super Admin
+                        </option>
+
+                        <option value="Founder">
+                            Founder
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="field">
+
+                    <label for="email">
+                        Login Email *
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="member@email.com"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="field">
+
+                    <label for="password">
+                        Login Password *
+                    </label>
+
+                    <div class="password-wrap">
 
                         <input
                             type="password"
                             id="password"
                             placeholder="Minimum 6 characters"
-                            minlength="6"
-                            maxlength="128"
                             autocomplete="new-password"
+                            minlength="6"
                         >
 
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="showPasswordBtn"
+                        >
+                            SHOW
+                        </button>
+
                     </div>
-
-
-
-                    <!-- CONFIRM PASSWORD -->
 
                     <div
-                        class="form-group"
-                        id="confirmPasswordGroup"
+                        class="hint"
+                        id="passwordHint"
                     >
-
-                        <label for="confirmPassword">
-
-                            Confirm Password
-                            <span class="required">*</span>
-
-                        </label>
-
-                        <input
-                            type="password"
-                            id="confirmPassword"
-                            placeholder="Repeat password"
-                            minlength="6"
-                            maxlength="128"
-                            autocomplete="new-password"
-                        >
-
-                    </div>
-
-
-
-                    <!-- PHOTO URL -->
-
-                    <div class="form-group full">
-
-                        <label for="photoURL">
-                            Member Photo
-                        </label>
-
-
-                        <div class="photo-area">
-
-
-                            <div
-                                class="photo-preview"
-                                id="photoPreview"
-                            >
-
-                                <div
-                                    class="photo-placeholder"
-                                    id="photoPlaceholder"
-                                >
-                                    👿
-                                </div>
-
-                            </div>
-
-
-                            <div class="upload-info">
-
-                                <p>
-                                    Use a direct image URL for the
-                                    member profile photo.
-                                </p>
-
-
-                                <input
-                                    type="url"
-                                    id="photoURL"
-                                    class="photo-url-input"
-                                    placeholder="https://example.com/member-photo.jpg"
-                                >
-
-
-                                <div class="photo-url-note">
-
-                                    Firebase Storage is not used.
-                                    Leave blank to use the default
-                                    NIGHTFALL DEVILS avatar.
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
+                        Required when creating a new member account.
                     </div>
 
                 </div>
 
 
+                <!-- PHOTO -->
 
-                <div class="form-actions">
+                <div class="field full">
 
-                    <button
-                        type="submit"
-                        class="save-btn"
-                        id="saveMemberBtn"
+                    <label for="photoURL">
+                        Photo URL
+                    </label>
+
+                    <input
+                        type="url"
+                        id="photoURL"
+                        placeholder="https://..."
                     >
-                        👿 CREATE MEMBER ACCOUNT
-                    </button>
 
                 </div>
 
 
+                <!-- ACTIVE -->
 
-                <div
-                    id="formStatus"
-                    class="form-status"
-                ></div>
+                <div class="field">
 
+                    <label for="active">
+                        Account Status
+                    </label>
 
-            </form>
+                    <select id="active">
 
-        </section>
+                        <option value="true">
+                            Active
+                        </option>
 
+                        <option value="false">
+                            Inactive
+                        </option>
 
+                    </select>
 
-        <!-- =================================================
-             MEMBERS LIST
-        ================================================== -->
+                </div>
 
-        <div class="members-heading">
-
-            <h2>
-                👿 MEMBERS
-            </h2>
-
-            <div
-                class="members-count"
-                id="membersCount"
-            >
-                0 MEMBERS
             </div>
 
-        </div>
 
+            <div class="security-note">
 
+                🔐 <strong>Security:</strong>
+                Passwords are sent directly to Firebase Authentication
+                and are <strong>not stored in Firestore</strong>.
 
-        <div
-            class="loading-box"
-            id="loadingBox"
-        >
-            ⏳ Loading members...
-        </div>
-
-
-        <div
-            class="empty-box"
-            id="emptyBox"
-        >
-
-            <div class="empty-icon">
-                👿
             </div>
 
-            <strong>
-                No members yet.
-            </strong>
 
-            <p>
-                Add your first member above.
-            </p>
+            <div class="form-actions">
 
-        </div>
+                <button
+                    type="submit"
+                    class="save-btn"
+                    id="saveMemberBtn"
+                >
+                    👿 SAVE MEMBER
+                </button>
 
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelBtn"
+                    style="display:none;"
+                >
+                    CANCEL EDIT
+                </button>
 
-        <div
-            class="members-grid"
-            id="membersGrid"
-        ></div>
+            </div>
 
+        </form>
 
-    </main>
-
+    </div>
 
 
     <!-- =====================================================
-         FIREBASE
+         MEMBER LIST
     ====================================================== -->
 
-    <script type="module">
+    <div class="card">
 
-        import {
+        <div class="card-title">
+            👥 MEMBER LIST
+        </div>
 
-            onAuthStateChanged,
 
-            signOut
+        <div class="search-box">
 
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search name, TikTok, code, email..."
+            >
 
+        </div>
 
-        import {
 
-            collection,
+        <div
+            id="membersContainer"
+            class="members-grid"
+        >
 
-            onSnapshot,
+            <div class="loading">
+                Loading members...
+            </div>
 
-            updateDoc,
+        </div>
 
-            deleteDoc,
+    </div>
 
-            doc,
+</div>
 
-            serverTimestamp
 
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+<script type="module">
 
+    import {
+        auth,
+        db
+    } from "../js/firebase.js";
 
-        import {
 
-            getFunctions,
+    import {
+        onAuthStateChanged,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 
-            httpsCallable
 
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-functions.js";
+    import {
+        collection,
+        onSnapshot,
+        doc,
+        updateDoc,
+        deleteDoc
+    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
 
-        import {
+    import {
+        getFunctions,
+        httpsCallable
+    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-functions.js";
 
-            auth,
 
-            db,
-            app
+    /* =====================================================
+       ELEMENTS
+    ====================================================== */
 
-        } from "../firebase-config.js";
+    const memberForm =
+        document.getElementById("memberForm");
 
+    const displayNameInput =
+        document.getElementById("displayName");
 
+    const tiktokUsernameInput =
+        document.getElementById("tiktokUsername");
 
-        /* =================================================
-           FIREBASE FUNCTIONS
-        ================================================== */
+    const memberCodeInput =
+        document.getElementById("memberCode");
 
-        const functions =
-            getFunctions(
-                app
-            );
+    const roleInput =
+        document.getElementById("role");
 
+    const emailInput =
+        document.getElementById("email");
 
-        const createMemberAccount =
-            httpsCallable(
-                functions,
-                "createMemberAccount"
-            );
+    const passwordInput =
+        document.getElementById("password");
 
+    const photoURLInput =
+        document.getElementById("photoURL");
 
+    const activeInput =
+        document.getElementById("active");
 
-        /* =================================================
-           ELEMENTS
-        ================================================== */
+    const saveMemberBtn =
+        document.getElementById("saveMemberBtn");
 
-        const memberForm =
-            document.getElementById(
-                "memberForm"
-            );
+    const cancelBtn =
+        document.getElementById("cancelBtn");
 
-        const displayName =
-            document.getElementById(
-                "displayName"
-            );
+    const formTitle =
+        document.getElementById("formTitle");
 
-        const tiktokUsername =
-            document.getElementById(
-                "tiktokUsername"
-            );
+    const passwordHint =
+        document.getElementById("passwordHint");
 
-        const memberCode =
-            document.getElementById(
-                "memberCode"
-            );
+    const showPasswordBtn =
+        document.getElementById("showPasswordBtn");
 
-        const role =
-            document.getElementById(
-                "role"
-            );
+    const messageBox =
+        document.getElementById("message");
 
-        const active =
-            document.getElementById(
-                "active"
-            );
-
-        const emailInput =
-            document.getElementById(
-                "email"
-            );
-
-        const passwordInput =
-            document.getElementById(
-                "password"
-            );
-
-        const confirmPasswordInput =
-            document.getElementById(
-                "confirmPassword"
-            );
-
-        const emailGroup =
-            document.getElementById(
-                "emailGroup"
-            );
-
-        const passwordGroup =
-            document.getElementById(
-                "passwordGroup"
-            );
+    const membersContainer =
+        document.getElementById("membersContainer");
 
-        const confirmPasswordGroup =
-            document.getElementById(
-                "confirmPasswordGroup"
-            );
+    const searchInput =
+        document.getElementById("searchInput");
 
-        const photoURLInput =
-            document.getElementById(
-                "photoURL"
-            );
 
-        const photoPreview =
-            document.getElementById(
-                "photoPreview"
-            );
+    /* =====================================================
+       FIREBASE FUNCTIONS
+    ====================================================== */
 
-        const saveMemberBtn =
-            document.getElementById(
-                "saveMemberBtn"
-            );
+    const functions =
+        getFunctions();
 
-        const formStatus =
-            document.getElementById(
-                "formStatus"
-            );
 
-        const membersGrid =
-            document.getElementById(
-                "membersGrid"
-            );
+    const createMemberAccount =
+        httpsCallable(
+            functions,
+            "createMemberAccount"
+        );
 
-        const loadingBox =
-            document.getElementById(
-                "loadingBox"
-            );
 
-        const emptyBox =
-            document.getElementById(
-                "emptyBox"
-            );
+    /* =====================================================
+       VARIABLES
+    ====================================================== */
 
-        const membersCount =
-            document.getElementById(
-                "membersCount"
-            );
+    let currentAdmin = null;
 
-        const formTitle =
-            document.getElementById(
-                "formTitle"
-            );
+    let members = [];
 
-        const cancelEditBtn =
-            document.getElementById(
-                "cancelEditBtn"
-            );
+    let editingMemberId = null;
 
-        const logoutBtn =
-            document.getElementById(
-                "logoutBtn"
-            );
 
-        const dashboardBtn =
-            document.getElementById(
-                "dashboardBtn"
-            );
+    /* =====================================================
+       DEFAULT PHOTO
+    ====================================================== */
 
-        const firebaseDot =
-            document.getElementById(
-                "firebaseDot"
-            );
+    const defaultPhoto =
+        "../assets/logo/nightfall-devils-logo.png";
 
-        const firebaseStatusText =
-            document.getElementById(
-                "firebaseStatusText"
-            );
 
+    /* =====================================================
+       MESSAGE
+    ====================================================== */
 
+    function showMessage(
+        text,
+        type = "success"
+    ) {
 
-        /* =================================================
-           VARIABLES
-        ================================================== */
+        messageBox.textContent = text;
 
-        let editingMemberId =
-            null;
+        messageBox.className =
+            "message " + type;
 
-        let membersUnsubscribe =
-            null;
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
 
+    }
 
 
-        /* =================================================
-           DEFAULT PHOTO
-        ================================================== */
+    function clearMessage() {
 
-        const defaultPhoto =
-            "../assets/logo/nightfall-devils-logo.png";
+        messageBox.textContent = "";
 
+        messageBox.className =
+            "message";
 
+    }
 
-        /* =================================================
-           AUTH CHECK
-        ================================================== */
 
-        onAuthStateChanged(
-            auth,
-            function(user) {
+    /* =====================================================
+       AUTH CHECK
+    ====================================================== */
 
-                if (!user) {
+    onAuthStateChanged(
+        auth,
+        async (user) => {
+
+            if (!user) {
+
+                window.location.href =
+                    "login.html";
+
+                return;
+            }
+
+
+            try {
+
+                /*
+                 * Force refresh token so the latest
+                 * admin custom claim is available.
+                 */
+
+                const tokenResult =
+                    await user.getIdTokenResult(
+                        true
+                    );
+
+
+                if (
+                    tokenResult.claims.admin !== true
+                ) {
+
+                    alert(
+                        "Access denied. Administrator account required."
+                    );
 
                     window.location.href =
-                        "login.html";
+                        "dashboard.html";
 
                     return;
-
                 }
 
 
-                firebaseStatusText.textContent =
-                    "Firebase Authentication: Connected • Loading members...";
-
-
-                firebaseDot.classList.add(
-                    "connected"
-                );
-
+                currentAdmin = user;
 
                 listenToMembers();
 
-            }
-        );
 
+            } catch (error) {
 
-
-        /* =================================================
-           REALTIME MEMBERS LISTENER
-        ================================================== */
-
-        function listenToMembers() {
-
-            loadingBox.style.display =
-                "block";
-
-            emptyBox.style.display =
-                "none";
-
-
-            if (membersUnsubscribe) {
-
-                membersUnsubscribe();
-
-            }
-
-
-            membersUnsubscribe =
-                onSnapshot(
-
-                    collection(
-                        db,
-                        "members"
-                    ),
-
-                    function(snapshot) {
-
-                        loadingBox.style.display =
-                            "none";
-
-
-                        firebaseStatusText.textContent =
-                            "Firebase: Connected • Members data synced";
-
-
-                        firebaseDot.classList.remove(
-                            "error"
-                        );
-
-                        firebaseDot.classList.add(
-                            "connected"
-                        );
-
-
-                        const members =
-                            [];
-
-
-                        snapshot.forEach(
-                            function(documentSnapshot) {
-
-                                members.push({
-
-                                    id:
-                                        documentSnapshot.id,
-
-                                    ...documentSnapshot.data()
-
-                                });
-
-                            }
-                        );
-
-
-                        members.sort(
-                            function(a, b) {
-
-                                return (
-                                    String(
-                                        a.displayName ||
-                                        ""
-                                    ).localeCompare(
-                                        String(
-                                            b.displayName ||
-                                            ""
-                                        )
-                                    )
-                                );
-
-                            }
-                        );
-
-
-                        membersCount.textContent =
-                            members.length +
-                            (
-                                members.length === 1
-                                    ? " MEMBER"
-                                    : " MEMBERS"
-                            );
-
-
-                        membersGrid.innerHTML =
-                            "";
-
-
-                        if (
-                            members.length === 0
-                        ) {
-
-                            emptyBox.style.display =
-                                "block";
-
-                            emptyBox.innerHTML = `
-
-                                <div class="empty-icon">
-                                    👿
-                                </div>
-
-                                <strong>
-                                    No members yet.
-                                </strong>
-
-                                <p>
-                                    Add your first member above.
-                                </p>
-
-                            `;
-
-                            return;
-
-                        }
-
-
-                        emptyBox.style.display =
-                            "none";
-
-
-                        members.forEach(
-                            function(member) {
-
-                                renderMember(
-                                    member.id,
-                                    member
-                                );
-
-                            }
-                        );
-
-                    },
-
-                    function(error) {
-
-                        console.error(
-                            "Members realtime listener error:",
-                            error
-                        );
-
-
-                        loadingBox.style.display =
-                            "none";
-
-
-                        membersGrid.innerHTML =
-                            "";
-
-
-                        membersCount.textContent =
-                            "0 MEMBERS";
-
-
-                        emptyBox.style.display =
-                            "block";
-
-
-                        emptyBox.innerHTML = `
-
-                            <div class="empty-icon">
-                                ⚠️
-                            </div>
-
-                            <strong>
-                                Unable to load members.
-                            </strong>
-
-                            <p>
-                                ${escapeHTML(
-                                    getFirebaseErrorMessage(
-                                        error
-                                    )
-                                )}
-                            </p>
-
-                        `;
-
-
-                        firebaseDot.classList.remove(
-                            "connected"
-                        );
-
-                        firebaseDot.classList.add(
-                            "error"
-                        );
-
-
-                        firebaseStatusText.textContent =
-                            "Firebase: Firestore connection error";
-
-                    }
-
+                console.error(
+                    "Admin verification error:",
+                    error
                 );
+
+                alert(
+                    "Unable to verify administrator access."
+                );
+
+                window.location.href =
+                    "login.html";
+            }
 
         }
+    );
 
 
+    /* =====================================================
+       LOAD MEMBERS
+    ====================================================== */
 
-        /* =================================================
-           PHOTO URL PREVIEW
-        ================================================== */
+    function listenToMembers() {
 
-        photoURLInput.addEventListener(
-            "input",
-            function() {
-
-                const url =
-                    this.value.trim();
-
-
-                if (!url) {
-
-                    showDefaultPhotoPreview();
-
-                    return;
-
-                }
-
-
-                showPhotoPreview(
-                    url
-                );
-
-            }
-        );
-
-
-
-        /* =================================================
-           SHOW PHOTO PREVIEW
-        ================================================== */
-
-        function showPhotoPreview(
-            url
-        ) {
-
-            photoPreview.innerHTML = `
-
-                <img
-                    src="${escapeHTML(url)}"
-                    alt="Photo Preview"
-                >
-
-            `;
-
-
-            const image =
-                photoPreview.querySelector(
-                    "img"
-                );
-
-
-            image.addEventListener(
-                "error",
-                function() {
-
-                    showDefaultPhotoPreview();
-
-                }
+        const membersRef =
+            collection(
+                db,
+                "members"
             );
 
-        }
+
+        onSnapshot(
+            membersRef,
+            (snapshot) => {
+
+                members =
+                    snapshot.docs.map(
+                        item => ({
+
+                            id: item.id,
+
+                            ...item.data()
+
+                        })
+                    );
 
 
+                members.sort(
+                    (a, b) =>
+                        String(
+                            a.displayName || ""
+                        ).localeCompare(
+                            String(
+                                b.displayName || ""
+                            )
+                        )
+                );
 
-        /* =================================================
-           DEFAULT PHOTO PREVIEW
-        ================================================== */
 
-        function showDefaultPhotoPreview() {
+                renderMembers();
 
-            photoPreview.innerHTML = `
+            },
+            (error) => {
 
-                <div class="photo-placeholder">
-                    👿
+                console.error(
+                    "Members loading error:",
+                    error
+                );
+
+                membersContainer.innerHTML = `
+                    <div class="empty-state">
+                        ❌ Unable to load members.<br>
+                        ${escapeHtml(error.message || "")}
+                    </div>
+                `;
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       RENDER MEMBERS
+    ====================================================== */
+
+    function renderMembers() {
+
+        const search =
+            searchInput.value
+                .trim()
+                .toLowerCase();
+
+
+        const filtered =
+            members.filter(member => {
+
+                const text = [
+
+                    member.displayName,
+
+                    member.tiktokUsername,
+
+                    member.memberCode,
+
+                    member.email,
+
+                    member.role
+
+                ]
+                .filter(Boolean)
+                .join(" ")
+                .toLowerCase();
+
+
+                return text.includes(search);
+
+            });
+
+
+        if (!filtered.length) {
+
+            membersContainer.innerHTML = `
+                <div class="empty-state">
+                    👿 No members found.
                 </div>
-
             `;
 
+            return;
         }
 
 
-
-        /* =================================================
-           FORM SUBMIT
-        ================================================== */
-
-        memberForm.addEventListener(
-            "submit",
-            async function(event) {
-
-                event.preventDefault();
+        membersContainer.innerHTML =
+            filtered.map(
+                member =>
+                    createMemberCard(member)
+            ).join("");
 
 
-                const name =
-                    displayName.value.trim();
+        document
+            .querySelectorAll(".edit-btn")
+            .forEach(button => {
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        const id =
+                            button.dataset.id;
+
+                        editMember(id);
+                    }
+                );
+
+            });
 
 
-                const username =
-                    tiktokUsername.value.trim();
+        document
+            .querySelectorAll(".delete-btn")
+            .forEach(button => {
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        const id =
+                            button.dataset.id;
+
+                        deleteMember(id);
+                    }
+                );
+
+            });
+
+    }
 
 
-                const code =
-                    memberCode.value.trim();
+    /* =====================================================
+       MEMBER CARD
+    ====================================================== */
+
+    function createMemberCard(member) {
+
+        const name =
+            member.displayName ||
+            "Unnamed Member";
+
+        const tiktok =
+            member.tiktokUsername ||
+            "No TikTok username";
+
+        const code =
+            member.memberCode ||
+            "No code";
+
+        const role =
+            member.role ||
+            "Member";
+
+        const email =
+            member.email ||
+            "No email";
+
+        const isActive =
+            member.active !== false;
+
+        const photo =
+            member.photoURL ||
+            defaultPhoto;
 
 
-                const selectedRole =
-                    role.value;
+        return `
+
+            <div class="member-card">
+
+                <img
+                    class="member-photo"
+                    src="${escapeAttribute(photo)}"
+                    alt="${escapeAttribute(name)}"
+                    onerror="this.src='../assets/logo/nightfall-devils-logo.png'"
+                >
 
 
-                const isActive =
-                    active.value === "true";
+                <div class="member-info">
+
+                    <div class="member-name">
+                        ${escapeHtml(name)}
+                    </div>
+
+                    <div class="member-tiktok">
+                        🎵 ${escapeHtml(tiktok)}
+                    </div>
 
 
-                const email =
-                    emailInput.value
-                        .trim()
-                        .toLowerCase();
+                    <div class="member-meta">
+
+                        <span class="badge">
+                            ${escapeHtml(code)}
+                        </span>
+
+                        <span class="badge role">
+                            ${escapeHtml(role)}
+                        </span>
+
+                        <span class="badge ${
+                            isActive
+                                ? "active"
+                                : "inactive"
+                        }">
+
+                            ${
+                                isActive
+                                    ? "ACTIVE"
+                                    : "INACTIVE"
+                            }
+
+                        </span>
+
+                    </div>
 
 
-                const password =
-                    passwordInput.value;
+                    <div class="member-email">
+                        📧 ${escapeHtml(email)}
+                    </div>
 
 
-                const confirmPassword =
-                    confirmPasswordInput.value;
+                    <div class="member-actions">
+
+                        <button
+                            type="button"
+                            class="action-btn edit-btn"
+                            data-id="${escapeAttribute(member.id)}"
+                        >
+                            ✏️ EDIT
+                        </button>
 
 
-                const photo =
-                    photoURLInput.value.trim();
+                        <button
+                            type="button"
+                            class="action-btn delete-btn"
+                            data-id="${escapeAttribute(member.id)}"
+                        >
+                            🗑️ DELETE
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+    }
 
 
+    /* =====================================================
+       CREATE / EDIT MEMBER
+    ====================================================== */
 
-                /* =========================================
-                   BASIC VALIDATION
-                ========================================= */
+    memberForm.addEventListener(
+        "submit",
+        async (event) => {
 
-                if (
-                    !name ||
-                    !username ||
-                    !code ||
-                    !selectedRole
-                ) {
+            event.preventDefault();
 
-                    showStatus(
-                        "Please complete all required member fields.",
+            clearMessage();
+
+
+            const displayName =
+                displayNameInput.value.trim();
+
+            const tiktokUsername =
+                tiktokUsernameInput.value.trim();
+
+            const memberCode =
+                memberCodeInput.value.trim();
+
+            const role =
+                roleInput.value;
+
+            const email =
+                emailInput.value
+                    .trim()
+                    .toLowerCase();
+
+            const password =
+                passwordInput.value;
+
+            const photoURL =
+                photoURLInput.value.trim();
+
+            const active =
+                activeInput.value === "true";
+
+
+            if (!displayName) {
+
+                showMessage(
+                    "Member name is required.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            /* =================================================
+               EDIT EXISTING MEMBER
+            ================================================= */
+
+            if (editingMemberId) {
+
+                try {
+
+                    saveMemberBtn.disabled =
+                        true;
+
+                    saveMemberBtn.textContent =
+                        "⏳ SAVING...";
+
+
+                    const memberRef =
+                        doc(
+                            db,
+                            "members",
+                            editingMemberId
+                        );
+
+
+                    await updateDoc(
+                        memberRef,
+                        {
+
+                            displayName:
+                                displayName,
+
+                            tiktokUsername:
+                                tiktokUsername,
+
+                            memberCode:
+                                memberCode,
+
+                            role:
+                                role,
+
+                            email:
+                                email,
+
+                            active:
+                                active,
+
+                            status:
+                                active
+                                    ? "active"
+                                    : "inactive",
+
+                            photoURL:
+                                photoURL,
+
+                            updatedAt:
+                                new Date()
+
+                        }
+                    );
+
+
+                    showMessage(
+                        "Member updated successfully.",
+                        "success"
+                    );
+
+
+                    resetForm();
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Update member error:",
+                        error
+                    );
+
+
+                    showMessage(
+                        error.message ||
+                        "Failed to update member.",
                         "error"
                     );
 
-                    return;
+                } finally {
 
+                    saveMemberBtn.disabled =
+                        false;
+
+                    saveMemberBtn.textContent =
+                        "👿 SAVE MEMBER";
                 }
 
 
-
-                /* =========================================
-                   ADD MEMBER ACCOUNT
-                ========================================= */
-
-                if (!editingMemberId) {
-
-                    if (!email) {
-
-                        showStatus(
-                            "Please enter the member email / login username.",
-                            "error"
-                        );
-
-                        emailInput.focus();
-
-                        return;
-
-                    }
+                return;
+            }
 
 
-                    if (!password) {
+            /* =================================================
+               CREATE NEW MEMBER
+            ================================================= */
 
-                        showStatus(
-                            "Please enter a password for the member.",
-                            "error"
-                        );
+            if (!email) {
 
-                        passwordInput.focus();
+                showMessage(
+                    "Login email is required.",
+                    "error"
+                );
 
-                        return;
-
-                    }
-
-
-                    if (password.length < 6) {
-
-                        showStatus(
-                            "Password must be at least 6 characters.",
-                            "error"
-                        );
-
-                        passwordInput.focus();
-
-                        return;
-
-                    }
+                return;
+            }
 
 
-                    if (
-                        password !==
-                        confirmPassword
-                    ) {
+            if (!password) {
 
-                        showStatus(
-                            "Password and Confirm Password do not match.",
-                            "error"
-                        );
+                showMessage(
+                    "Password is required when creating a member.",
+                    "error"
+                );
 
-                        confirmPasswordInput.focus();
-
-                        return;
-
-                    }
-
-                }
+                return;
+            }
 
 
+            if (password.length < 6) {
+
+                showMessage(
+                    "Password must be at least 6 characters.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            try {
 
                 saveMemberBtn.disabled =
                     true;
 
-
                 saveMemberBtn.textContent =
-                    editingMemberId
-                        ? "⏳ UPDATING..."
-                        : "⏳ CREATING ACCOUNT...";
+                    "⏳ CREATING ACCOUNT...";
 
 
-                try {
+                const result =
+                    await createMemberAccount({
+
+                        displayName:
+                            displayName,
+
+                        tiktokUsername:
+                            tiktokUsername,
+
+                        memberCode:
+                            memberCode,
+
+                        role:
+                            role,
+
+                        email:
+                            email,
+
+                        password:
+                            password,
+
+                        active:
+                            active,
+
+                        photoURL:
+                            photoURL
+
+                    });
 
 
-                    /* =====================================
-                       CREATE NEW MEMBER ACCOUNT
-                    ===================================== */
-
-                    if (
-                        !editingMemberId
-                    ) {
-
-                        const result =
-                            await createMemberAccount({
-
-                                displayName:
-                                    name,
-
-                                tiktokUsername:
-                                    username,
-
-                                memberCode:
-                                    code,
-
-                                role:
-                                    selectedRole,
-
-                                active:
-                                    isActive,
-
-                                email:
-                                    email,
-
-                                password:
-                                    password,
-
-                                photoURL:
-                                    photo
-
-                            });
+                console.log(
+                    "Account creation result:",
+                    result.data
+                );
 
 
-                        console.log(
-                            "Member account created:",
-                            result.data
-                        );
+                showMessage(
+                    "👿 Member account created successfully!",
+                    "success"
+                );
 
 
-                        showStatus(
-                            "✅ Member account created successfully. The member can now login using the email and password you created.",
-                            "success"
-                        );
+                resetForm();
 
 
-                        resetForm();
+            } catch (error) {
 
-                    }
-
-
-
-                    /* =====================================
-                       UPDATE EXISTING MEMBER
-                    ===================================== */
-
-                    else {
-
-                        await updateDoc(
-
-                            doc(
-                                db,
-                                "members",
-                                editingMemberId
-                            ),
-
-                            {
-
-                                displayName:
-                                    name,
-
-                                tiktokUsername:
-                                    username,
-
-                                memberCode:
-                                    code,
-
-                                role:
-                                    selectedRole,
-
-                                active:
-                                    isActive,
-
-                                photoURL:
-                                    photo,
-
-                                updatedAt:
-                                    serverTimestamp()
-
-                            }
-
-                        );
+                console.error(
+                    "Create member error:",
+                    error
+                );
 
 
-                        showStatus(
-                            "✅ Member successfully updated.",
-                            "success"
-                        );
+                let errorMessage =
+                    error.message ||
+                    "Failed to create member account.";
 
 
-                        resetForm();
+                if (
+                    error.code ===
+                    "functions/already-exists"
+                ) {
 
-                    }
+                    errorMessage =
+                        "This email address is already registered.";
 
+                } else if (
+                    error.code ===
+                    "functions/permission-denied"
+                ) {
 
-                } catch (error) {
+                    errorMessage =
+                        "You do not have administrator permission.";
 
-                    console.error(
-                        "Save member error:",
-                        error
-                    );
+                } else if (
+                    error.code ===
+                    "functions/unauthenticated"
+                ) {
 
-
-                    showStatus(
-                        "❌ " +
-                        getFirebaseErrorMessage(
-                            error
-                        ),
-                        "error"
-                    );
+                    errorMessage =
+                        "Your admin session has expired. Please login again.";
 
                 }
 
+
+                showMessage(
+                    errorMessage,
+                    "error"
+                );
+
+            } finally {
 
                 saveMemberBtn.disabled =
                     false;
 
-
                 saveMemberBtn.textContent =
-                    editingMemberId
-                        ? "✏️ UPDATE MEMBER"
-                        : "👿 CREATE MEMBER ACCOUNT";
-
+                    "👿 SAVE MEMBER";
             }
-        );
+
+        }
+    );
 
 
+    /* =====================================================
+       EDIT MEMBER
+    ====================================================== */
 
-        /* =================================================
-           RENDER MEMBER
-        ================================================== */
+    function editMember(id) {
 
-        function renderMember(
-            id,
-            member
-        ) {
-
-            const card =
-                document.createElement(
-                    "article"
-                );
-
-
-            card.className =
-                "member-card";
-
-
-            const photo =
-                member.photoURL ||
-                defaultPhoto;
-
-
-            const statusClass =
-                member.active === false
-                    ? "inactive"
-                    : "active";
-
-
-            const statusText =
-                member.active === false
-                    ? "INACTIVE"
-                    : "ACTIVE";
-
-
-            const authStatus =
-                member.authStatus ||
-                "not-created";
-
-
-            const loginStatus =
-                authStatus === "created" ||
-                authStatus === "active"
-                    ? "LOGIN READY"
-                    : authStatus.toUpperCase();
-
-
-            card.innerHTML = `
-
-                <div class="member-card-top">
-
-                    <div class="member-card-photo">
-
-                        <img
-                            src="${escapeHTML(photo)}"
-                            alt="${escapeHTML(
-                                member.displayName ||
-                                "Member"
-                            )}"
-                        >
-
-                    </div>
-
-
-                    <div class="member-details">
-
-                        <h3>
-                            ${escapeHTML(
-                                member.displayName ||
-                                "NIGHTFALL DEVIL"
-                            )}
-                        </h3>
-
-
-                        <div class="username">
-                            ${escapeHTML(
-                                member.tiktokUsername ||
-                                ""
-                            )}
-                        </div>
-
-
-                        <div class="code">
-                            ${escapeHTML(
-                                member.memberCode ||
-                                "NFD-MEMBER"
-                            )}
-                        </div>
-
-
-                        <div class="role">
-                            ${escapeHTML(
-                                member.role ||
-                                "MEMBER"
-                            )}
-                        </div>
-
-
-                        <div
-                            class="card-status ${statusClass}"
-                        >
-                            ${statusText}
-                        </div>
-
-
-                        <div
-                            class="card-status ${
-                                loginStatus === "LOGIN READY"
-                                    ? "active"
-                                    : "inactive"
-                            }"
-                        >
-                            ${escapeHTML(
-                                loginStatus
-                            )}
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="member-actions">
-
-                    <button
-                        type="button"
-                        class="card-btn edit"
-                        data-action="edit"
-                    >
-                        ✏️ Edit
-                    </button>
-
-
-                    <button
-                        type="button"
-                        class="card-btn toggle"
-                        data-action="toggle"
-                    >
-                        ${
-                            member.active === false
-                                ? "🟢 Activate"
-                                : "⚪ Disable"
-                        }
-                    </button>
-
-
-                    <button
-                        type="button"
-                        class="card-btn delete"
-                        data-action="delete"
-                    >
-                        🗑️ Delete
-                    </button>
-
-                </div>
-
-            `;
-
-
-            membersGrid.appendChild(
-                card
+        const member =
+            members.find(
+                item => item.id === id
             );
 
 
+        if (!member) {
 
-            /* =============================================
-               EDIT
-            ============================================= */
+            showMessage(
+                "Member not found.",
+                "error"
+            );
 
-            card
-                .querySelector(
-                    '[data-action="edit"]'
+            return;
+        }
+
+
+        editingMemberId =
+            member.id;
+
+
+        displayNameInput.value =
+            member.displayName || "";
+
+        tiktokUsernameInput.value =
+            member.tiktokUsername || "";
+
+        memberCodeInput.value =
+            member.memberCode || "";
+
+        roleInput.value =
+            member.role || "Member";
+
+        emailInput.value =
+            member.email || "";
+
+        photoURLInput.value =
+            member.photoURL || "";
+
+        activeInput.value =
+            member.active === false
+                ? "false"
+                : "true";
+
+
+        /*
+         * Password is intentionally cleared.
+         *
+         * We do not edit/store passwords
+         * inside Firestore.
+         */
+
+        passwordInput.value = "";
+
+        passwordInput.required = false;
+
+        passwordHint.textContent =
+            "Password is not changed when editing a member.";
+
+
+        formTitle.textContent =
+            "✏️ EDIT MEMBER";
+
+
+        saveMemberBtn.textContent =
+            "💾 UPDATE MEMBER";
+
+
+        cancelBtn.style.display =
+            "block";
+
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    /* =====================================================
+       DELETE MEMBER
+    ====================================================== */
+
+    async function deleteMember(id) {
+
+        const member =
+            members.find(
+                item => item.id === id
+            );
+
+
+        if (!member) return;
+
+
+        const name =
+            member.displayName ||
+            "this member";
+
+
+        const confirmed =
+            confirm(
+                `Delete ${name} from Firestore?\n\n` +
+                `Important: This removes the member record. ` +
+                `The Firebase Authentication account is not automatically deleted by this button.`
+            );
+
+
+        if (!confirmed) return;
+
+
+        try {
+
+            await deleteDoc(
+                doc(
+                    db,
+                    "members",
+                    id
                 )
-                .addEventListener(
-                    "click",
-                    function() {
-
-                        editMember(
-                            id,
-                            member
-                        );
-
-                    }
-                );
+            );
 
 
-
-            /* =============================================
-               TOGGLE
-            ============================================= */
-
-            card
-                .querySelector(
-                    '[data-action="toggle"]'
-                )
-                .addEventListener(
-                    "click",
-                    function() {
-
-                        toggleMember(
-                            id,
-                            member.active !== false
-                        );
-
-                    }
-                );
+            showMessage(
+                "Member record deleted.",
+                "success"
+            );
 
 
+        } catch (error) {
 
-            /* =============================================
-               DELETE
-            ============================================= */
-
-            card
-                .querySelector(
-                    '[data-action="delete"]'
-                )
-                .addEventListener(
-                    "click",
-                    function() {
-
-                        deleteMember(
-                            id,
-                            member
-                        );
-
-                    }
-                );
+            console.error(
+                "Delete member error:",
+                error
+            );
 
 
-
-            /* =============================================
-               IMAGE ERROR
-            ============================================= */
-
-            const image =
-                card.querySelector(
-                    "img"
-                );
-
-
-            image.addEventListener(
-                "error",
-                function() {
-
-                    if (
-                        this.src !==
-                        new URL(
-                            defaultPhoto,
-                            window.location.href
-                        ).href
-                    ) {
-
-                        this.src =
-                            defaultPhoto;
-
-                    }
-
-                }
+            showMessage(
+                error.message ||
+                "Failed to delete member.",
+                "error"
             );
 
         }
 
+    }
 
 
-        /* =================================================
-           EDIT MEMBER
-        ================================================== */
+    /* =====================================================
+       CANCEL EDIT
+    ====================================================== */
 
-        function editMember(
-            id,
-            member
-        ) {
+    cancelBtn.addEventListener(
+        "click",
+        () => {
 
-            editingMemberId =
-                id;
+            resetForm();
 
-
-            displayName.value =
-                member.displayName ||
-                "";
+        }
+    );
 
 
-            tiktokUsername.value =
-                member.tiktokUsername ||
-                "";
+    /* =====================================================
+       RESET FORM
+    ====================================================== */
+
+    function resetForm() {
+
+        editingMemberId =
+            null;
 
 
-            memberCode.value =
-                member.memberCode ||
-                "";
+        memberForm.reset();
 
 
-            role.value =
-                member.role ||
-                "";
+        activeInput.value =
+            "true";
 
 
-            active.value =
-                member.active === false
-                    ? "false"
-                    : "true";
+        passwordInput.required =
+            true;
 
 
-            photoURLInput.value =
-                member.photoURL ||
-                "";
+        passwordHint.textContent =
+            "Required when creating a new member account.";
 
 
-            /*
-             * Existing account credentials are NOT
-             * shown or changed during normal edit.
-             *
-             * This prevents accidentally overwriting
-             * a member's password.
-             */
-
-            emailInput.value =
-                member.email ||
-                member.authEmail ||
-                "";
+        formTitle.textContent =
+            "👿 CREATE MEMBER ACCOUNT";
 
 
-            passwordInput.value =
-                "";
-
-            confirmPasswordInput.value =
-                "";
+        saveMemberBtn.textContent =
+            "👿 SAVE MEMBER";
 
 
-            emailInput.disabled =
-                true;
-
-            passwordInput.disabled =
-                true;
-
-            confirmPasswordInput.disabled =
-                true;
+        cancelBtn.style.display =
+            "none";
 
 
-            emailGroup.style.opacity =
-                "0.65";
+        clearMessage();
 
-            passwordGroup.style.opacity =
-                "0.65";
+    }
 
-            confirmPasswordGroup.style.opacity =
-                "0.65";
 
+    /* =====================================================
+       SHOW / HIDE PASSWORD
+    ====================================================== */
+
+    showPasswordBtn.addEventListener(
+        "click",
+        () => {
 
             if (
-                member.photoURL
+                passwordInput.type ===
+                "password"
             ) {
 
-                showPhotoPreview(
-                    member.photoURL
-                );
+                passwordInput.type =
+                    "text";
+
+                showPasswordBtn.textContent =
+                    "HIDE";
 
             } else {
 
-                showDefaultPhotoPreview();
+                passwordInput.type =
+                    "password";
 
-            }
-
-
-            formTitle.textContent =
-                "EDIT MEMBER";
-
-
-            cancelEditBtn.style.display =
-                "block";
-
-
-            saveMemberBtn.textContent =
-                "✏️ UPDATE MEMBER";
-
-
-            window.scrollTo({
-
-                top:
-                    0,
-
-                behavior:
-                    "smooth"
-
-            });
-
-        }
-
-
-
-        /* =================================================
-           TOGGLE MEMBER
-        ================================================== */
-
-        async function toggleMember(
-            id,
-            currentStatus
-        ) {
-
-            try {
-
-                await updateDoc(
-
-                    doc(
-                        db,
-                        "members",
-                        id
-                    ),
-
-                    {
-
-                        active:
-                            !currentStatus,
-
-                        status:
-                            !currentStatus
-                                ? "approved"
-                                : "inactive",
-
-                        updatedAt:
-                            serverTimestamp()
-
-                    }
-
-                );
-
-
-                showStatus(
-                    currentStatus
-                        ? "⚪ Member disabled. Firebase Authentication will also disable the login account."
-                        : "🟢 Member activated. Firebase Authentication will enable the login account.",
-                    "success"
-                );
-
-            } catch (error) {
-
-                console.error(
-                    "Toggle member error:",
-                    error
-                );
-
-
-                showStatus(
-                    "❌ " +
-                    getFirebaseErrorMessage(
-                        error
-                    ),
-                    "error"
-                );
-
+                showPasswordBtn.textContent =
+                    "SHOW";
             }
 
         }
+    );
 
 
+    /* =====================================================
+       SEARCH
+    ====================================================== */
 
-        /* =================================================
-           DELETE MEMBER
-        ================================================== */
+    searchInput.addEventListener(
+        "input",
+        () => {
 
-        async function deleteMember(
-            id,
-            member
-        ) {
-
-            const confirmed =
-                confirm(
-                    "Are you sure you want to delete " +
-                    (
-                        member.displayName ||
-                        "this member"
-                    ) +
-                    "?\n\nThe member Firestore record will be deleted."
-                );
-
-
-            if (!confirmed) {
-
-                return;
-
-            }
-
-
-            try {
-
-                await deleteDoc(
-
-                    doc(
-                        db,
-                        "members",
-                        id
-                    )
-
-                );
-
-
-                showStatus(
-                    "✅ Member deleted successfully.",
-                    "success"
-                );
-
-            } catch (error) {
-
-                console.error(
-                    "Delete member error:",
-                    error
-                );
-
-
-                showStatus(
-                    "❌ " +
-                    getFirebaseErrorMessage(
-                        error
-                    ),
-                    "error"
-                );
-
-            }
+            renderMembers();
 
         }
+    );
 
 
+    /* =====================================================
+       ESCAPE HTML
+    ====================================================== */
 
-        /* =================================================
-           CANCEL EDIT
-        ================================================== */
+    function escapeHtml(value) {
 
-        cancelEditBtn.addEventListener(
-            "click",
-            function() {
+        return String(value ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
 
-                resetForm();
+    }
 
-            }
-        );
 
+    function escapeAttribute(value) {
 
+        return escapeHtml(value);
 
-        /* =================================================
-           RESET FORM
-        ================================================== */
+    }
 
-        function resetForm() {
 
-            memberForm.reset();
+    /* =====================================================
+       LOGOUT ON PAGE UNLOAD IS NOT NEEDED
+    ====================================================== */
 
-
-            editingMemberId =
-                null;
-
-
-            active.value =
-                "true";
-
-
-            emailInput.disabled =
-                false;
-
-            passwordInput.disabled =
-                false;
-
-            confirmPasswordInput.disabled =
-                false;
-
-
-            emailGroup.style.opacity =
-                "1";
-
-            passwordGroup.style.opacity =
-                "1";
-
-            confirmPasswordGroup.style.opacity =
-                "1";
-
-
-            showDefaultPhotoPreview();
-
-
-            formTitle.textContent =
-                "ADD MEMBER";
-
-
-            cancelEditBtn.style.display =
-                "none";
-
-
-            saveMemberBtn.textContent =
-                "👿 CREATE MEMBER ACCOUNT";
-
-        }
-
-
-
-        /* =================================================
-           STATUS
-        ================================================== */
-
-        function showStatus(
-            message,
-            type
-        ) {
-
-            formStatus.textContent =
-                message;
-
-
-            formStatus.className =
-                "form-status " +
-                type;
-
-
-            formStatus.scrollIntoView({
-
-                behavior:
-                    "smooth",
-
-                block:
-                    "center"
-
-            });
-
-
-            setTimeout(
-                function() {
-
-                    formStatus.className =
-                        "form-status";
-
-                    formStatus.textContent =
-                        "";
-
-                },
-                7000
-            );
-
-        }
-
-
-
-        /* =================================================
-           FIREBASE ERROR MESSAGE
-        ================================================== */
-
-        function getFirebaseErrorMessage(
-            error
-        ) {
-
-            const code =
-                error &&
-                error.code
-                    ? error.code
-                    : "";
-
-
-            if (
-                code.includes(
-                    "permission-denied"
-                )
-            ) {
-
-                return "Firebase permission denied. Please check your Firestore Rules.";
-
-            }
-
-
-            if (
-                code.includes(
-                    "unauthenticated"
-                )
-            ) {
-
-                return "Your admin session has expired. Please login again.";
-
-            }
-
-
-            if (
-                code.includes(
-                    "already-exists"
-                ) ||
-                code.includes(
-                    "already-exists"
-                )
-            ) {
-
-                return "This email already has a Firebase account.";
-
-            }
-
-
-            if (
-                code.includes(
-                    "invalid-argument"
-                )
-            ) {
-
-                return (
-                    error.message ||
-                    "Please check the member information and password."
-                );
-
-            }
-
-
-            if (
-                code.includes(
-                    "failed-precondition"
-                )
-            ) {
-
-                return "Firebase operation failed because a required configuration or index is missing.";
-
-            }
-
-
-            if (
-                code.includes(
-                    "functions/permission-denied"
-                )
-            ) {
-
-                return "Only an authorized NIGHTFALL DEVILS administrator can create member accounts.";
-
-            }
-
-
-            if (
-                code.includes(
-                    "functions/unauthenticated"
-                )
-            ) {
-
-                return "Your admin session has expired. Please login again.";
-
-            }
-
-
-            if (
-                code.includes(
-                    "functions/already-exists"
-                )
-            ) {
-
-                return "This email already has a Firebase account.";
-
-            }
-
-
-            if (
-                error &&
-                error.message
-            ) {
-
-                return error.message;
-
-            }
-
-
-            return "Firebase operation failed. Please check your Firebase configuration.";
-
-        }
-
-
-
-        /* =================================================
-           HTML ESCAPE
-        ================================================== */
-
-        function escapeHTML(
-            value
-        ) {
-
-            return String(
-                value
-            )
-
-                .replace(
-                    /&/g,
-                    "&amp;"
-                )
-
-                .replace(
-                    /</g,
-                    "&lt;"
-                )
-
-                .replace(
-                    />/g,
-                    "&gt;"
-                )
-
-                .replace(
-                    /"/g,
-                    "&quot;"
-                )
-
-                .replace(
-                    /'/g,
-                    "&#039;"
-                );
-
-        }
-
-
-
-        /* =================================================
-           DASHBOARD
-        ================================================= */
-
-        dashboardBtn.addEventListener(
-            "click",
-            function() {
-
-                window.location.href =
-                    "dashboard.html";
-
-            }
-        );
-
-
-
-        /* =================================================
-           LOGOUT
-        ================================================= */
-
-        logoutBtn.addEventListener(
-            "click",
-            async function() {
-
-                try {
-
-                    await signOut(
-                        auth
-                    );
-
-
-                    window.location.href =
-                        "login.html";
-
-                } catch (error) {
-
-                    console.error(
-                        "Logout error:",
-                        error
-                    );
-
-                }
-
-            }
-        );
-
-
-
-        /* =================================================
-           CLEANUP
-        ================================================= */
-
-        window.addEventListener(
-            "beforeunload",
-            function() {
-
-                if (
-                    membersUnsubscribe
-                ) {
-
-                    membersUnsubscribe();
-
-                }
-
-            }
-        );
-
-    </script>
+</script>
 
 </body>
-
 </html>
