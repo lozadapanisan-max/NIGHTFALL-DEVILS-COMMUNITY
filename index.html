@@ -5273,7 +5273,7 @@
 
 
 
-        /* =====================================================
+              /* =====================================================
            GET ROLE
         ===================================================== */
 
@@ -5282,10 +5282,12 @@
         ) {
 
             const organizationPosition =
+                node &&
                 node.position;
 
 
             const memberRole =
+                node &&
                 node.member &&
                 node.member.role;
 
@@ -5331,6 +5333,10 @@
             );
 
 
+            /* =================================================
+               ROLE TITLE
+            ================================================= */
+
             const title =
                 document.createElement(
                     "div"
@@ -5349,6 +5355,10 @@
                 title
             );
 
+
+            /* =================================================
+               MEMBERS ROW
+            ================================================= */
 
             const membersRow =
                 document.createElement(
@@ -5376,6 +5386,10 @@
 
             }
 
+
+            /* =================================================
+               MEMBER CARDS
+            ================================================= */
 
             roleMembers.forEach(
                 function (node) {
@@ -5414,6 +5428,10 @@
                 membersRow
             );
 
+
+            /* =================================================
+               MEMBER COUNT
+            ================================================= */
 
             const count =
                 document.createElement(
@@ -5470,8 +5488,15 @@
 
 
             const member =
-                node.member;
+                node &&
+                node.member
+                    ? node.member
+                    : {};
 
+
+            /* =================================================
+               MEMBER NAME
+            ================================================= */
 
             const displayName =
                 member.displayName ||
@@ -5479,28 +5504,51 @@
                 "Unknown Member";
 
 
+            /* =================================================
+               TIKTOK USERNAME
+            ================================================= */
+
             const username =
                 member.tiktokUsername ||
                 "";
 
+
+            /* =================================================
+               MEMBER CODE
+            ================================================= */
 
             const memberCode =
                 member.memberCode ||
                 "";
 
 
+            /* =================================================
+               PROFILE PHOTO
+            ================================================= */
+
             const photo =
                 member.photoURL ||
+                member.photoUrl ||
                 "assets/logo/nightfall-devils-logo.png";
 
 
+            /* =================================================
+               MEMBER CARD
+            ================================================= */
+
             card.innerHTML = `
 
-                <div class="organization-photo">
+                <div
+                    class="organization-photo"
+                >
 
                     <img
-                        src="${escapeHTML(photo)}"
-                        alt="${escapeHTML(displayName)}"
+                        src="${escapeHTML(
+                            photo
+                        )}"
+                        alt="${escapeHTML(
+                            displayName
+                        )}"
                         onerror="
                             this.onerror=null;
                             this.src='assets/logo/nightfall-devils-logo.png';
@@ -5510,7 +5558,9 @@
                 </div>
 
 
-                <div class="organization-name">
+                <div
+                    class="organization-name"
+                >
 
                     ${escapeHTML(
                         displayName
@@ -5528,7 +5578,9 @@
                             >
 
                                 @${escapeHTML(
-                                    String(username)
+                                    String(
+                                        username
+                                    )
                                         .replace(
                                             /^@/,
                                             ""
@@ -5589,7 +5641,7 @@
         ) {
 
             return String(
-                value
+                value ?? ""
             )
 
                 .replace(
@@ -5618,7 +5670,6 @@
                 );
 
         }
-
 
 
         /* =====================================================
