@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
@@ -10,6 +11,7 @@
     <title>NIGHTFALL DEVILS — Admin Login</title>
 
     <style>
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -18,12 +20,17 @@
 
         body {
             min-height: 100vh;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             padding: 20px;
 
-            font-family: "Segoe UI", Arial, sans-serif;
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
 
             background:
                 radial-gradient(
@@ -43,12 +50,19 @@
 
         .login-card {
             background: #111;
+
             border: 1px solid #292929;
-            border-top: 3px solid #d71920;
+
+            border-top:
+                3px solid #d71920;
+
             border-radius: 16px;
+
             padding: 30px;
+
             box-shadow:
-                0 20px 60px rgba(0, 0, 0, .5);
+                0 20px 60px
+                rgba(0, 0, 0, .5);
         }
 
         .logo-wrapper {
@@ -59,60 +73,85 @@
         .logo {
             width: 100px;
             height: 100px;
+
             object-fit: contain;
         }
 
         .title {
             text-align: center;
+
             color: #f5c542;
+
             font-size: 25px;
+
             font-weight: 900;
+
             letter-spacing: .5px;
         }
 
         .subtitle {
             text-align: center;
+
             color: #888;
+
             font-size: 13px;
+
             margin-top: 6px;
+
             margin-bottom: 25px;
         }
 
         .admin-badge {
             display: table;
-            margin: 0 auto 22px;
 
-            padding: 7px 12px;
+            margin:
+                0 auto 22px;
 
-            background: rgba(215, 25, 32, .12);
-            border: 1px solid rgba(215, 25, 32, .4);
+            padding:
+                7px 12px;
+
+            background:
+                rgba(215, 25, 32, .12);
+
+            border:
+                1px solid
+                rgba(215, 25, 32, .4);
 
             color: #ff8589;
 
             border-radius: 20px;
 
             font-size: 11px;
+
             font-weight: 800;
+
             letter-spacing: .5px;
         }
 
         .message {
             display: none;
 
-            padding: 12px 14px;
+            padding:
+                12px 14px;
+
             margin-bottom: 18px;
 
             border-radius: 8px;
 
             font-size: 13px;
+
             line-height: 1.45;
         }
 
         .message.error {
             display: block;
 
-            background: rgba(215, 25, 32, .12);
-            border: 1px solid rgba(215, 25, 32, .5);
+            background:
+                rgba(215, 25, 32, .12);
+
+            border:
+                1px solid
+                rgba(215, 25, 32, .5);
 
             color: #ff9296;
         }
@@ -120,10 +159,27 @@
         .message.success {
             display: block;
 
-            background: rgba(40, 167, 69, .12);
-            border: 1px solid rgba(40, 167, 69, .5);
+            background:
+                rgba(40, 167, 69, .12);
+
+            border:
+                1px solid
+                rgba(40, 167, 69, .5);
 
             color: #82ff9b;
+        }
+
+        .message.warning {
+            display: block;
+
+            background:
+                rgba(245, 197, 66, .08);
+
+            border:
+                1px solid
+                rgba(245, 197, 66, .45);
+
+            color: #f5c542;
         }
 
         .field {
@@ -132,21 +188,29 @@
 
         label {
             display: block;
+
             color: #ddd;
+
             font-size: 13px;
+
             font-weight: 700;
+
             margin-bottom: 7px;
         }
 
         input {
             width: 100%;
 
-            padding: 13px 14px;
+            padding:
+                13px 14px;
 
             background: #080808;
+
             color: #fff;
 
-            border: 1px solid #333;
+            border:
+                1px solid #333;
+
             border-radius: 8px;
 
             outline: none;
@@ -174,16 +238,20 @@
             position: absolute;
 
             right: 8px;
+
             top: 50%;
 
-            transform: translateY(-50%);
+            transform:
+                translateY(-50%);
 
             background: transparent;
+
             border: 0;
 
             color: #f5c542;
 
             font-size: 11px;
+
             font-weight: 800;
 
             cursor: pointer;
@@ -193,14 +261,17 @@
             width: 100%;
 
             border: 0;
+
             border-radius: 8px;
 
             padding: 13px;
 
             background: #d71920;
+
             color: #fff;
 
             font-size: 14px;
+
             font-weight: 900;
 
             cursor: pointer;
@@ -214,6 +285,81 @@
 
         .login-btn:disabled {
             opacity: .55;
+
+            cursor: not-allowed;
+        }
+
+        /* =================================================
+           BOOTSTRAP BUTTON
+        ================================================= */
+
+        .bootstrap-section {
+            display: none;
+
+            margin-top: 18px;
+
+            padding-top: 18px;
+
+            border-top:
+                1px solid #292929;
+        }
+
+        .bootstrap-section.show {
+            display: block;
+        }
+
+        .bootstrap-title {
+            color: #f5c542;
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            margin-bottom: 7px;
+        }
+
+        .bootstrap-text {
+            color: #777;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+
+            margin-bottom: 12px;
+        }
+
+        .bootstrap-btn {
+            width: 100%;
+
+            border:
+                1px solid #f5c542;
+
+            border-radius: 8px;
+
+            padding: 11px;
+
+            background:
+                rgba(245, 197, 66, .06);
+
+            color: #f5c542;
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .bootstrap-btn:hover {
+            background:
+                rgba(245, 197, 66, .15);
+        }
+
+        .bootstrap-btn:disabled {
+            opacity: .5;
+
             cursor: not-allowed;
         }
 
@@ -240,15 +386,18 @@
 
             padding: 12px;
 
-            background: rgba(245, 197, 66, .04);
+            background:
+                rgba(245, 197, 66, .04);
 
-            border-left: 3px solid #f5c542;
+            border-left:
+                3px solid #f5c542;
 
             border-radius: 5px;
 
             color: #777;
 
             font-size: 11px;
+
             line-height: 1.5;
 
             text-align: left;
@@ -266,7 +415,9 @@
             background: #050505;
 
             display: flex;
+
             align-items: center;
+
             justify-content: center;
 
             z-index: 9999;
@@ -274,18 +425,25 @@
 
         .loading-content {
             text-align: center;
+
             color: #aaa;
+
             font-size: 13px;
         }
 
         .spinner {
             width: 35px;
+
             height: 35px;
 
-            margin: 0 auto 12px;
+            margin:
+                0 auto 12px;
 
-            border: 3px solid #292929;
-            border-top-color: #d71920;
+            border:
+                3px solid #292929;
+
+            border-top-color:
+                #d71920;
 
             border-radius: 50%;
 
@@ -294,9 +452,12 @@
         }
 
         @keyframes spin {
+
             to {
-                transform: rotate(360deg);
+                transform:
+                    rotate(360deg);
             }
+
         }
 
         @media (max-width: 500px) {
@@ -306,7 +467,8 @@
             }
 
             .login-card {
-                padding: 23px 18px;
+                padding:
+                    23px 18px;
             }
 
             .logo {
@@ -319,13 +481,15 @@
             }
 
         }
+
     </style>
 </head>
 
 <body>
 
+
 <!-- =====================================================
-     LOADING
+     LOADING SCREEN
 ====================================================== -->
 
 <div
@@ -344,13 +508,17 @@
 </div>
 
 
+
 <!-- =====================================================
-     LOGIN
+     LOGIN CONTAINER
 ====================================================== -->
 
 <div class="login-container">
 
     <div class="login-card">
+
+
+        <!-- LOGO -->
 
         <div class="logo-wrapper">
 
@@ -363,20 +531,34 @@
         </div>
 
 
+
+        <!-- TITLE -->
+
         <div class="title">
+
             NIGHTFALL DEVILS
+
         </div>
+
 
 
         <div class="subtitle">
+
             Administrator Panel
+
         </div>
+
 
 
         <div class="admin-badge">
+
             🔐 ADMINISTRATOR ACCESS
+
         </div>
 
+
+
+        <!-- MESSAGE -->
 
         <div
             id="message"
@@ -384,14 +566,22 @@
         ></div>
 
 
+
+        <!-- =================================================
+             LOGIN FORM
+        ================================================== -->
+
         <form id="loginForm">
+
 
             <!-- EMAIL -->
 
             <div class="field">
 
                 <label for="email">
+
                     Admin Email
+
                 </label>
 
                 <input
@@ -405,12 +595,15 @@
             </div>
 
 
+
             <!-- PASSWORD -->
 
             <div class="field">
 
                 <label for="password">
+
                     Password
+
                 </label>
 
                 <div class="password-wrapper">
@@ -428,7 +621,9 @@
                         class="show-password"
                         id="showPasswordBtn"
                     >
+
                         SHOW
+
                     </button>
 
                 </div>
@@ -436,26 +631,76 @@
             </div>
 
 
-            <!-- LOGIN -->
+
+            <!-- LOGIN BUTTON -->
 
             <button
                 type="submit"
                 class="login-btn"
                 id="loginBtn"
             >
+
                 🔐 ADMIN LOGIN
+
             </button>
 
         </form>
 
 
+
+        <!-- =================================================
+             ONE-TIME ADMIN BOOTSTRAP
+        ================================================== -->
+
+        <div
+            class="bootstrap-section"
+            id="bootstrapSection"
+        >
+
+            <div class="bootstrap-title">
+
+                ⚠️ ADMINISTRATOR SETUP
+
+            </div>
+
+            <div class="bootstrap-text">
+
+                This account is authorized for the
+                initial administrator setup.
+
+                Use this only if the account does not
+                yet have administrator permission.
+
+            </div>
+
+            <button
+                type="button"
+                class="bootstrap-btn"
+                id="bootstrapBtn"
+            >
+
+                🛠️ GRANT ADMINISTRATOR PERMISSION
+
+            </button>
+
+        </div>
+
+
+
+        <!-- BACK -->
+
         <a
             href="../index.html"
             class="back-link"
         >
+
             ← Back to NIGHTFALL DEVILS
+
         </a>
 
+
+
+        <!-- SECURITY -->
 
         <div class="security-info">
 
@@ -465,16 +710,24 @@
             <strong>administrator permission</strong>
             can access this panel.
 
-            Regular members cannot enter the Admin Dashboard.
+            Regular members cannot enter the
+            Admin Dashboard.
 
         </div>
+
 
     </div>
 
 </div>
 
 
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
 <script type="module">
+
 
     /* =====================================================
        FIREBASE
@@ -490,6 +743,38 @@
         onAuthStateChanged,
         signOut
     } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+
+
+    import {
+        getFunctions,
+        httpsCallable
+    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-functions.js";
+
+
+
+    /* =====================================================
+       FIREBASE FUNCTIONS
+    ====================================================== */
+
+    const functions =
+        getFunctions();
+
+
+    const bootstrapAdmin =
+        httpsCallable(
+            functions,
+            "bootstrapAdmin"
+        );
+
+
+
+    /* =====================================================
+       ADMIN EMAIL
+    ====================================================== */
+
+    const BOOTSTRAP_EMAIL =
+        "nightfalldevils@gmail.com";
+
 
 
     /* =====================================================
@@ -538,6 +823,19 @@
         );
 
 
+    const bootstrapSection =
+        document.getElementById(
+            "bootstrapSection"
+        );
+
+
+    const bootstrapBtn =
+        document.getElementById(
+            "bootstrapBtn"
+        );
+
+
+
     /* =====================================================
        MESSAGE
     ====================================================== */
@@ -556,6 +854,7 @@
     }
 
 
+
     function clearMessage() {
 
         messageBox.textContent =
@@ -565,6 +864,47 @@
             "message";
 
     }
+
+
+
+    /* =====================================================
+       CHECK BOOTSTRAP EMAIL
+    ====================================================== */
+
+    function checkBootstrapEmail() {
+
+        const email =
+            emailInput.value
+                .trim()
+                .toLowerCase();
+
+
+        if (
+            email ===
+            BOOTSTRAP_EMAIL
+        ) {
+
+            bootstrapSection.classList.add(
+                "show"
+            );
+
+        } else {
+
+            bootstrapSection.classList.remove(
+                "show"
+            );
+
+        }
+
+    }
+
+
+
+    emailInput.addEventListener(
+        "input",
+        checkBootstrapEmail
+    );
+
 
 
     /* =====================================================
@@ -582,13 +922,15 @@
                     loadingScreen.style.display =
                         "none";
 
+                    checkBootstrapEmail();
+
                     return;
                 }
 
 
+
                 /*
-                 * Force refresh so the latest
-                 * custom claims are loaded.
+                 * Force refresh.
                  */
 
                 const tokenResult =
@@ -597,8 +939,10 @@
                     );
 
 
+
                 const isAdmin =
                     tokenResult.claims.admin === true;
+
 
 
                 if (isAdmin) {
@@ -611,8 +955,56 @@
                 }
 
 
+
                 /*
-                 * Logged in but NOT admin.
+                 * User is logged in,
+                 * but not admin.
+                 */
+
+                const userEmail =
+                    String(
+                        user.email || ""
+                    )
+                    .trim()
+                    .toLowerCase();
+
+
+
+                /*
+                 * Keep the user signed in
+                 * temporarily if this is the
+                 * authorized bootstrap account.
+                 */
+
+                if (
+                    userEmail ===
+                    BOOTSTRAP_EMAIL
+                ) {
+
+                    emailInput.value =
+                        userEmail;
+
+                    bootstrapSection.classList.add(
+                        "show"
+                    );
+
+                    loadingScreen.style.display =
+                        "none";
+
+                    showMessage(
+                        "⚠️ This account is authenticated but does not yet have administrator permission. You can use the administrator setup button below.",
+                        "warning"
+                    );
+
+                    return;
+
+                }
+
+
+
+                /*
+                 * Other authenticated
+                 * accounts are signed out.
                  */
 
                 await signOut(auth);
@@ -635,8 +1027,10 @@
                     error
                 );
 
+
                 loadingScreen.style.display =
                     "none";
+
 
                 showMessage(
                     "Unable to verify administrator access.",
@@ -649,8 +1043,9 @@
     );
 
 
+
     /* =====================================================
-       LOGIN
+       NORMAL ADMIN LOGIN
     ====================================================== */
 
     loginForm.addEventListener(
@@ -680,7 +1075,9 @@
                 );
 
                 return;
+
             }
+
 
 
             if (!password) {
@@ -691,7 +1088,9 @@
                 );
 
                 return;
+
             }
+
 
 
             try {
@@ -703,8 +1102,9 @@
                     "⏳ VERIFYING...";
 
 
+
                 /*
-                 * Firebase Authentication login
+                 * Firebase Authentication
                  */
 
                 const credential =
@@ -719,12 +1119,9 @@
                     credential.user;
 
 
+
                 /*
-                 * Force refresh the ID token.
-                 *
-                 * This is important because the
-                 * admin custom claim may have just
-                 * been created.
+                 * Force refresh token.
                  */
 
                 const tokenResult =
@@ -737,7 +1134,35 @@
                     tokenResult.claims.admin === true;
 
 
+
                 if (!isAdmin) {
+
+                    /*
+                     * If this is the
+                     * authorized bootstrap
+                     * account, keep it signed in
+                     * and show the setup button.
+                     */
+
+                    if (
+                        email ===
+                        BOOTSTRAP_EMAIL
+                    ) {
+
+                        bootstrapSection.classList.add(
+                            "show"
+                        );
+
+                        showMessage(
+                            "⚠️ Login successful, but administrator permission is not yet enabled. Click the Administrator Setup button below.",
+                            "warning"
+                        );
+
+                        return;
+
+                    }
+
+
 
                     await signOut(auth);
 
@@ -749,8 +1174,14 @@
 
 
                     return;
+
                 }
 
+
+
+                /*
+                 * Admin verified.
+                 */
 
                 showMessage(
                     "✅ Administrator verified. Opening dashboard...",
@@ -854,6 +1285,193 @@
     );
 
 
+
+    /* =====================================================
+       BOOTSTRAP ADMINISTRATOR
+    ====================================================== */
+
+    bootstrapBtn.addEventListener(
+        "click",
+        async () => {
+
+            clearMessage();
+
+
+            try {
+
+                bootstrapBtn.disabled =
+                    true;
+
+                bootstrapBtn.textContent =
+                    "⏳ GRANTING ADMIN...";
+
+
+
+                /*
+                 * Make sure the correct
+                 * Firebase account is logged in.
+                 */
+
+                const user =
+                    auth.currentUser;
+
+
+                if (!user) {
+
+                    throw new Error(
+                        "Please login first."
+                    );
+
+                }
+
+
+
+                const email =
+                    String(
+                        user.email || ""
+                    )
+                    .trim()
+                    .toLowerCase();
+
+
+
+                if (
+                    email !==
+                    BOOTSTRAP_EMAIL
+                ) {
+
+                    throw new Error(
+                        "This account is not authorized for initial administrator setup."
+                    );
+
+                }
+
+
+
+                /*
+                 * Call Cloud Function.
+                 */
+
+                const result =
+                    await bootstrapAdmin();
+
+
+                console.log(
+                    "Bootstrap result:",
+                    result.data
+                );
+
+
+
+                /*
+                 * Force Firebase to download
+                 * the new custom claims.
+                 */
+
+                await user.getIdToken(
+                    true
+                );
+
+
+                const tokenResult =
+                    await user.getIdTokenResult(
+                        true
+                    );
+
+
+                const isAdmin =
+                    tokenResult.claims.admin === true;
+
+
+
+                if (!isAdmin) {
+
+                    throw new Error(
+                        "Administrator permission was not detected after setup. Please refresh the page and try again."
+                    );
+
+                }
+
+
+
+                showMessage(
+                    "✅ Administrator permission successfully granted! Opening dashboard...",
+                    "success"
+                );
+
+
+                bootstrapSection.classList.remove(
+                    "show"
+                );
+
+
+                setTimeout(
+                    () => {
+
+                        window.location.href =
+                            "dashboard.html";
+
+                    },
+                    800
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Bootstrap admin error:",
+                    error
+                );
+
+
+                let message =
+                    error.message ||
+                    "Unable to grant administrator permission.";
+
+
+                if (
+                    error.code ===
+                    "functions/permission-denied"
+                ) {
+
+                    message =
+                        "❌ Permission denied. Only the authorized administrator account can perform this setup.";
+
+                }
+
+
+                if (
+                    error.code ===
+                    "functions/unauthenticated"
+                ) {
+
+                    message =
+                        "❌ Firebase session expired. Please login again.";
+
+                }
+
+
+                showMessage(
+                    message,
+                    "error"
+                );
+
+
+            } finally {
+
+                bootstrapBtn.disabled =
+                    false;
+
+                bootstrapBtn.textContent =
+                    "🛠️ GRANT ADMINISTRATOR PERMISSION";
+
+            }
+
+        }
+    );
+
+
+
     /* =====================================================
        SHOW / HIDE PASSWORD
     ====================================================== */
@@ -885,6 +1503,7 @@
 
         }
     );
+
 
 </script>
 
