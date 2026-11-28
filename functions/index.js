@@ -1188,3 +1188,57 @@ exports.linkOldMemberAccount = onCall(
         }
     }
 );
+exports.bootstrapAdmin = onCall(
+    async (request) => {
+
+        if (!request.auth) {
+            throw new HttpsError(
+                "unauthenticated",
+                "You must be logged in first."
+            );
+        }
+
+        const email =
+            String(request.auth.token.email || "")
+                .trim()
+                .toLowerCase();
+
+        // ONLY THIS ACCOUNT CAN BE BOOTSTRAPPED
+        if (email !== "nightfalldevils@gmail.com") {
+            throw new HttpsError(
+                "permission-denied",
+                "This account is not authorized to become administrator."
+            );
+        }
+
+        const uid = request.auth.uid;
+
+        await auth.setCustomUserClaims(uid, {
+            admin: true,
+            role: "ADMIN",
+            memberId: null
+        });
+
+        await db
+            .collection("users")
+            .doc(uid)
+            .set(
+                {
+                    uid: uid,
+                    email: email,
+                    role: "ADMIN",
+                    admin: true,
+                    active: true,
+                    updatedAt: FieldValue.serverTimestamp()
+                },
+                {
+                    merge: true
+                }
+            );
+
+        return {
+            success: true,
+            message: "Administrator permission successfully granted."
+        };
+    }
+);
