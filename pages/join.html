@@ -750,9 +750,7 @@
                 </div>
 
 
-                <!-- =================================================
-                     TIKTOK USERNAME
-                ================================================= -->
+                <!-- TIKTOK USERNAME -->
 
                 <div class="form-group">
 
@@ -779,9 +777,7 @@
                 </div>
 
 
-                <!-- =================================================
-                     DISPLAY NAME
-                ================================================= -->
+                <!-- DISPLAY NAME -->
 
                 <div class="form-group">
 
@@ -808,9 +804,7 @@
                 </div>
 
 
-                <!-- =================================================
-                     EMAIL
-                ================================================= -->
+                <!-- EMAIL -->
 
                 <div class="form-group">
 
@@ -838,9 +832,7 @@
                 </div>
 
 
-                <!-- =================================================
-                     REFERRED BY
-                ================================================= -->
+                <!-- REFERRED BY -->
 
                 <div class="form-group">
 
@@ -867,9 +859,7 @@
                 </div>
 
 
-                <!-- =================================================
-                     MESSAGE
-                ================================================= -->
+                <!-- MESSAGE -->
 
                 <div class="form-group">
 
@@ -891,18 +881,14 @@
                     ></textarea>
 
                     <div class="character-count">
-                        <span id="messageCount">
-                            0
-                        </span>
+                        <span id="messageCount">0</span>
                         / 500 characters
                     </div>
 
                 </div>
 
 
-                <!-- =================================================
-                     AGREEMENT
-                ================================================= -->
+                <!-- AGREEMENT -->
 
                 <div class="agreement-box">
 
@@ -935,9 +921,7 @@
                 </div>
 
 
-                <!-- =================================================
-                     PRIVACY
-                ================================================= -->
+                <!-- PRIVACY -->
 
                 <div class="privacy-notice">
 
@@ -947,9 +931,7 @@
                 </div>
 
 
-                <!-- =================================================
-                     SUBMIT
-                ================================================= -->
+                <!-- SUBMIT -->
 
                 <button
                     type="submit"
@@ -957,18 +939,13 @@
                     id="submitJoinBtn"
                 >
 
-                    <span>
-                        👿
-                    </span>
-
+                    <span>👿</span>
                     SUBMIT REQUEST
 
                 </button>
 
 
-                <!-- =================================================
-                     STATUS
-                ================================================= -->
+                <!-- STATUS -->
 
                 <div
                     id="formStatus"
@@ -1007,9 +984,7 @@
     </footer>
 
 
-    <!-- =====================================================
-         MAIN JAVASCRIPT
-    ===================================================== -->
+    <!-- EXISTING SITE JAVASCRIPT -->
 
     <script src="../js/script.js"></script>
 
@@ -1023,10 +998,7 @@
         import {
             collection,
             addDoc,
-            serverTimestamp,
-            query,
-            where,
-            getDocs
+            serverTimestamp
         } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
 
@@ -1040,29 +1012,19 @@
         ================================================= */
 
         const joinForm =
-            document.getElementById(
-                "joinForm"
-            );
+            document.getElementById("joinForm");
 
         const formStatus =
-            document.getElementById(
-                "formStatus"
-            );
+            document.getElementById("formStatus");
 
         const submitButton =
-            document.getElementById(
-                "submitJoinBtn"
-            );
+            document.getElementById("submitJoinBtn");
 
         const messageInput =
-            document.getElementById(
-                "message"
-            );
+            document.getElementById("message");
 
         const messageCount =
-            document.getElementById(
-                "messageCount"
-            );
+            document.getElementById("messageCount");
 
 
         /* =================================================
@@ -1082,7 +1044,7 @@
         if (!db) {
 
             console.error(
-                "NIGHTFALL DEVILS FIREBASE ERROR: Firestore DB is not initialized."
+                "Firestore DB is not initialized."
             );
 
             showStatus(
@@ -1090,9 +1052,7 @@
                 "error"
             );
 
-            submitButton.disabled =
-                true;
-
+            submitButton.disabled = true;
         }
 
 
@@ -1104,7 +1064,7 @@
 
             messageInput.addEventListener(
                 "input",
-                function() {
+                function () {
 
                     messageCount.textContent =
                         messageInput.value.length;
@@ -1116,7 +1076,7 @@
 
 
         /* =================================================
-           REMOVE ERROR STATE
+           REMOVE ERROR STATE WHEN USER TYPES
         ================================================= */
 
         [
@@ -1125,31 +1085,25 @@
             "email",
             "referredBy",
             "message"
-        ].forEach(
-            function(id) {
+        ].forEach(function (id) {
 
-                const element =
-                    document.getElementById(
-                        id
-                    );
+            const element =
+                document.getElementById(id);
 
-                if (element) {
+            if (!element) return;
 
-                    element.addEventListener(
-                        "input",
-                        function() {
+            element.addEventListener(
+                "input",
+                function () {
 
-                            element.classList.remove(
-                                "input-error"
-                            );
-
-                        }
+                    element.classList.remove(
+                        "input-error"
                     );
 
                 }
+            );
 
-            }
-        );
+        });
 
 
         /* =================================================
@@ -1158,17 +1112,11 @@
 
         joinForm.addEventListener(
             "submit",
-            async function(event) {
+            async function (event) {
 
                 event.preventDefault();
 
-
-                /* -----------------------------------------
-                   CLEAR STATUS
-                ----------------------------------------- */
-
                 hideStatus();
-
 
                 /* -----------------------------------------
                    GET VALUES
@@ -1176,66 +1124,53 @@
 
                 const tiktokUsername =
                     document
-                        .getElementById(
-                            "tiktokUsername"
-                        )
+                        .getElementById("tiktokUsername")
                         .value
                         .trim();
 
                 const displayName =
                     document
-                        .getElementById(
-                            "displayName"
-                        )
+                        .getElementById("displayName")
                         .value
                         .trim();
 
                 const email =
                     document
-                        .getElementById(
-                            "email"
-                        )
+                        .getElementById("email")
                         .value
                         .trim()
                         .toLowerCase();
 
                 const referredBy =
                     document
-                        .getElementById(
-                            "referredBy"
-                        )
+                        .getElementById("referredBy")
                         .value
                         .trim();
 
                 const message =
                     document
-                        .getElementById(
-                            "message"
-                        )
+                        .getElementById("message")
                         .value
                         .trim();
 
                 const agreement =
                     document
-                        .getElementById(
-                            "agreement"
-                        )
+                        .getElementById("agreement")
                         .checked;
 
 
                 /* -----------------------------------------
-                   RESET ERROR STATES
+                   CLEAR OLD ERRORS
                 ----------------------------------------- */
 
                 clearInputErrors();
 
 
                 /* -----------------------------------------
-                   REQUIRED FIELD VALIDATION
+                   REQUIRED FIELDS
                 ----------------------------------------- */
 
-                let hasError =
-                    false;
+                let hasError = false;
 
 
                 if (!tiktokUsername) {
@@ -1244,8 +1179,7 @@
                         "tiktokUsername"
                     );
 
-                    hasError =
-                        true;
+                    hasError = true;
 
                 }
 
@@ -1256,8 +1190,7 @@
                         "displayName"
                     );
 
-                    hasError =
-                        true;
+                    hasError = true;
 
                 }
 
@@ -1268,8 +1201,7 @@
                         "email"
                     );
 
-                    hasError =
-                        true;
+                    hasError = true;
 
                 }
 
@@ -1280,8 +1212,7 @@
                         "referredBy"
                     );
 
-                    hasError =
-                        true;
+                    hasError = true;
 
                 }
 
@@ -1307,39 +1238,13 @@
 
 
                 if (
-                    !emailPattern.test(
-                        email
-                    )
+                    !emailPattern.test(email)
                 ) {
 
-                    markInputError(
-                        "email"
-                    );
+                    markInputError("email");
 
                     showStatus(
                         "❌ Please enter a valid email address.",
-                        "error"
-                    );
-
-                    return;
-
-                }
-
-
-                /* -----------------------------------------
-                   EMAIL LENGTH
-                ----------------------------------------- */
-
-                if (
-                    email.length > 150
-                ) {
-
-                    markInputError(
-                        "email"
-                    );
-
-                    showStatus(
-                        "❌ Email address is too long.",
                         "error"
                     );
 
@@ -1384,8 +1289,7 @@
                    DISABLE BUTTON
                 ----------------------------------------- */
 
-                submitButton.disabled =
-                    true;
+                submitButton.disabled = true;
 
                 submitButton.innerHTML =
                     "⏳ SUBMITTING...";
@@ -1394,88 +1298,7 @@
                 try {
 
                     /* =====================================
-                       CHECK EXISTING EMAIL
-                    ===================================== */
-
-                    const emailQuery =
-                        query(
-                            collection(
-                                db,
-                                "memberRequests"
-                            ),
-                            where(
-                                "email",
-                                "==",
-                                email
-                            )
-                        );
-
-
-                    const emailSnapshot =
-                        await getDocs(
-                            emailQuery
-                        );
-
-
-                    if (
-                        !emailSnapshot.empty
-                    ) {
-
-                        const existingRequests =
-                            emailSnapshot.docs.map(
-                                function(docSnap) {
-
-                                    return docSnap.data();
-
-                                }
-                            );
-
-
-                        const activeRequest =
-                            existingRequests.find(
-                                function(request) {
-
-                                    const status =
-                                        String(
-                                            request.status ||
-                                            "pending"
-                                        )
-                                            .trim()
-                                            .toLowerCase();
-
-                                    return [
-                                        "pending",
-                                        "approved"
-                                    ].includes(
-                                        status
-                                    );
-
-                                }
-                            );
-
-
-                        if (activeRequest) {
-
-                            showStatus(
-                                "⚠️ A membership request using this email already exists. Please wait for Admin review.",
-                                "error"
-                            );
-
-                            submitButton.disabled =
-                                false;
-
-                            submitButton.innerHTML =
-                                "<span>👿</span> SUBMIT REQUEST";
-
-                            return;
-
-                        }
-
-                    }
-
-
-                    /* =====================================
-                       CREATE REQUEST DATA
+                       REQUEST DATA
                     ===================================== */
 
                     const requestData = {
@@ -1498,23 +1321,30 @@
                         status:
                             "pending",
 
-                        createdAt:
-                            serverTimestamp(),
-
                         source:
-                            "public-join-page"
+                            "public-join-page",
+
+                        createdAt:
+                            serverTimestamp()
 
                     };
 
 
                     console.log(
-                        "NIGHTFALL DEVILS - SUBMITTING REQUEST:",
+                        "Submitting membership request:",
                         requestData
                     );
 
 
                     /* =====================================
                        SAVE TO FIRESTORE
+
+                       IMPORTANT:
+                       NO getDocs()
+                       NO query()
+                       NO where()
+
+                       Public user only needs CREATE.
                     ===================================== */
 
                     const requestRef =
@@ -1528,7 +1358,7 @@
 
 
                     console.log(
-                        "NIGHTFALL DEVILS - REQUEST SAVED:",
+                        "Membership request saved:",
                         requestRef.id
                     );
 
@@ -1549,7 +1379,6 @@
 
                     joinForm.reset();
 
-
                     if (messageCount) {
 
                         messageCount.textContent =
@@ -1557,75 +1386,43 @@
 
                     }
 
-
                     clearInputErrors();
-
-
-                    /* =====================================
-                       RESTORE BUTTON
-                    ===================================== */
-
-                    submitButton.disabled =
-                        false;
-
-                    submitButton.innerHTML =
-                        "<span>👿</span> SUBMIT REQUEST";
 
 
                 } catch (error) {
 
-                    /* =====================================
-                       CONSOLE ERROR
-                    ===================================== */
-
                     console.error(
-                        "===================================="
-                    );
-
-                    console.error(
-                        "NIGHTFALL DEVILS JOIN REQUEST ERROR"
-                    );
-
-                    console.error(
-                        "ERROR CODE:",
-                        error.code
-                    );
-
-                    console.error(
-                        "ERROR MESSAGE:",
-                        error.message
-                    );
-
-                    console.error(
-                        "FULL ERROR:",
+                        "NIGHTFALL DEVILS JOIN REQUEST ERROR:",
                         error
                     );
 
                     console.error(
-                        "===================================="
+                        "ERROR CODE:",
+                        error?.code
                     );
 
+                    console.error(
+                        "ERROR MESSAGE:",
+                        error?.message
+                    );
 
-                    /* =====================================
-                       FRIENDLY ERROR
-                    ===================================== */
 
                     let friendlyMessage =
                         "❌ Unable to submit your request.";
 
 
                     if (
-                        error.code ===
+                        error?.code ===
                         "permission-denied"
                     ) {
 
                         friendlyMessage =
-                            "❌ Firebase denied the request. Please contact the Admin and make sure the Firestore Rules allow public membership requests.";
+                            "❌ Firebase denied the request. Please make sure the memberRequests Firestore rule allows public create.";
 
                     }
 
                     else if (
-                        error.code ===
+                        error?.code ===
                         "unavailable"
                     ) {
 
@@ -1635,17 +1432,17 @@
                     }
 
                     else if (
-                        error.code ===
+                        error?.code ===
                         "failed-precondition"
                     ) {
 
                         friendlyMessage =
-                            "❌ Firebase requires an additional configuration. Please contact the Admin.";
+                            "❌ Firebase requires additional configuration. Please contact the Admin.";
 
                     }
 
                     else if (
-                        error.code ===
+                        error?.code ===
                         "network-request-failed"
                     ) {
 
@@ -1654,31 +1451,23 @@
 
                     }
 
-                    else if (
-                        error.code ===
-                        "invalid-argument"
-                    ) {
-
-                        friendlyMessage =
-                            "❌ Some submitted information is invalid. Please check the form and try again.";
-
-                    }
-
 
                     showStatus(
                         friendlyMessage +
                         " Error: " +
                         (
-                            error.code ||
+                            error?.code ||
                             "unknown-error"
                         ),
                         "error"
                     );
 
 
-                    /* =====================================
+                } finally {
+
+                    /* -----------------------------------------
                        RESTORE BUTTON
-                    ===================================== */
+                    ----------------------------------------- */
 
                     submitButton.disabled =
                         false;
@@ -1696,14 +1485,10 @@
            MARK INPUT ERROR
         ================================================= */
 
-        function markInputError(
-            id
-        ) {
+        function markInputError(id) {
 
             const element =
-                document.getElementById(
-                    id
-                );
+                document.getElementById(id);
 
             if (element) {
 
@@ -1728,24 +1513,20 @@
                 "email",
                 "referredBy",
                 "message"
-            ].forEach(
-                function(id) {
+            ].forEach(function (id) {
 
-                    const element =
-                        document.getElementById(
-                            id
-                        );
+                const element =
+                    document.getElementById(id);
 
-                    if (element) {
+                if (element) {
 
-                        element.classList.remove(
-                            "input-error"
-                        );
-
-                    }
+                    element.classList.remove(
+                        "input-error"
+                    );
 
                 }
-            );
+
+            });
 
         }
 
@@ -1763,8 +1544,7 @@
                 message;
 
             formStatus.className =
-                "form-status " +
-                type;
+                "form-status " + type;
 
             formStatus.style.display =
                 "block";
@@ -1800,37 +1580,3 @@
 </body>
 
 </html>
-
-IMPORTANT — kailangan ding ayusin ang Firestore Rules
-
-Dahil public page ito at hindi naka-login ang applicant, dapat ganito ang "memberRequests" rule:
-
-match /memberRequests/{requestId} {
-  allow create: if
-    request.resource.data.status == "pending"
-    && request.resource.data.tiktokUsername is string
-    && request.resource.data.displayName is string
-    && request.resource.data.email is string
-    && request.resource.data.referredBy is string;
-
-  allow read, update, delete: if isAdmin();
-}
-
-Pagkatapos Publish.
-
-Expected result
-
-Kapag nag-submit:
-
-memberRequests
-   └── AUTO GENERATED ID
-       ├── tiktokUsername
-       ├── displayName
-       ├── email
-       ├── referredBy
-       ├── message
-       ├── status = "pending"
-       ├── source = "public-join-page"
-       └── createdAt
-
-Note: Ang code na ito ay nagse-save ng email sa Firestore. Hindi pa ito nagpapadala ng actual email notification sa applicant/Admin.
