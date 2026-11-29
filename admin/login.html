@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
 
     <meta
@@ -169,19 +171,6 @@
             color: #82ff9b;
         }
 
-        .message.warning {
-            display: block;
-
-            background:
-                rgba(245, 197, 66, .08);
-
-            border:
-                1px solid
-                rgba(245, 197, 66, .45);
-
-            color: #f5c542;
-        }
-
         .field {
             margin-bottom: 17px;
         }
@@ -285,80 +274,6 @@
 
         .login-btn:disabled {
             opacity: .55;
-
-            cursor: not-allowed;
-        }
-
-        /* =================================================
-           BOOTSTRAP BUTTON
-        ================================================= */
-
-        .bootstrap-section {
-            display: none;
-
-            margin-top: 18px;
-
-            padding-top: 18px;
-
-            border-top:
-                1px solid #292929;
-        }
-
-        .bootstrap-section.show {
-            display: block;
-        }
-
-        .bootstrap-title {
-            color: #f5c542;
-
-            font-size: 12px;
-
-            font-weight: 900;
-
-            margin-bottom: 7px;
-        }
-
-        .bootstrap-text {
-            color: #777;
-
-            font-size: 11px;
-
-            line-height: 1.5;
-
-            margin-bottom: 12px;
-        }
-
-        .bootstrap-btn {
-            width: 100%;
-
-            border:
-                1px solid #f5c542;
-
-            border-radius: 8px;
-
-            padding: 11px;
-
-            background:
-                rgba(245, 197, 66, .06);
-
-            color: #f5c542;
-
-            font-size: 12px;
-
-            font-weight: 900;
-
-            cursor: pointer;
-
-            transition: .2s;
-        }
-
-        .bootstrap-btn:hover {
-            background:
-                rgba(245, 197, 66, .15);
-        }
-
-        .bootstrap-btn:disabled {
-            opacity: .5;
 
             cursor: not-allowed;
         }
@@ -483,7 +398,9 @@
         }
 
     </style>
+
 </head>
+
 
 <body>
 
@@ -541,13 +458,11 @@
         </div>
 
 
-
         <div class="subtitle">
 
             Administrator Panel
 
         </div>
-
 
 
         <div class="admin-badge">
@@ -648,45 +563,6 @@
 
 
 
-        <!-- =================================================
-             ONE-TIME ADMIN BOOTSTRAP
-        ================================================== -->
-
-        <div
-            class="bootstrap-section"
-            id="bootstrapSection"
-        >
-
-            <div class="bootstrap-title">
-
-                ⚠️ ADMINISTRATOR SETUP
-
-            </div>
-
-            <div class="bootstrap-text">
-
-                This account is authorized for the
-                initial administrator setup.
-
-                Use this only if the account does not
-                yet have administrator permission.
-
-            </div>
-
-            <button
-                type="button"
-                class="bootstrap-btn"
-                id="bootstrapBtn"
-            >
-
-                🛠️ GRANT ADMINISTRATOR PERMISSION
-
-            </button>
-
-        </div>
-
-
-
         <!-- BACK -->
 
         <a
@@ -706,12 +582,15 @@
 
             🔒 <strong>Security:</strong>
 
-            Only Firebase accounts with the
-            <strong>administrator permission</strong>
+            Only the official administrator email
+
+            <strong>nightfalldevils@gmail.com</strong>
+
             can access this panel.
 
-            Regular members cannot enter the
-            Admin Dashboard.
+            <br><br>
+
+            Regular members cannot enter the Admin Dashboard.
 
         </div>
 
@@ -729,149 +608,227 @@
 <script type="module">
 
 
-    /* =====================================================
-       FIREBASE
-    ====================================================== */
+/* =====================================================
+   FIREBASE
+====================================================== */
 
-    import {
-        auth
-    } from "../js/firebase.js";
-
-
-    import {
-        signInWithEmailAndPassword,
-        onAuthStateChanged,
-        signOut
-    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+import {
+    auth
+} from "../js/firebase.js";
 
 
-    import {
-        getFunctions,
-        httpsCallable
-    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-functions.js";
+import {
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 
 
 
-    /* =====================================================
-       FIREBASE FUNCTIONS
-    ====================================================== */
+/* =====================================================
+   ADMIN EMAIL
+====================================================== */
 
-    const functions =
-        getFunctions();
-
-
-    const bootstrapAdmin =
-        httpsCallable(
-            functions,
-            "bootstrapAdmin"
-        );
+const ADMIN_EMAIL =
+    "nightfalldevils@gmail.com";
 
 
 
-    /* =====================================================
-       ADMIN EMAIL
-    ====================================================== */
+/* =====================================================
+   ELEMENTS
+====================================================== */
 
-    const BOOTSTRAP_EMAIL =
-        "nightfalldevils@gmail.com";
-
-
-
-    /* =====================================================
-       ELEMENTS
-    ====================================================== */
-
-    const loginForm =
-        document.getElementById(
-            "loginForm"
-        );
+const loginForm =
+    document.getElementById(
+        "loginForm"
+    );
 
 
-    const emailInput =
-        document.getElementById(
-            "email"
-        );
+const emailInput =
+    document.getElementById(
+        "email"
+    );
 
 
-    const passwordInput =
-        document.getElementById(
-            "password"
-        );
+const passwordInput =
+    document.getElementById(
+        "password"
+    );
 
 
-    const loginBtn =
-        document.getElementById(
-            "loginBtn"
-        );
+const loginBtn =
+    document.getElementById(
+        "loginBtn"
+    );
 
 
-    const messageBox =
-        document.getElementById(
-            "message"
-        );
+const messageBox =
+    document.getElementById(
+        "message"
+    );
 
 
-    const showPasswordBtn =
-        document.getElementById(
-            "showPasswordBtn"
-        );
+const showPasswordBtn =
+    document.getElementById(
+        "showPasswordBtn"
+    );
 
 
-    const loadingScreen =
-        document.getElementById(
-            "loadingScreen"
-        );
-
-
-    const bootstrapSection =
-        document.getElementById(
-            "bootstrapSection"
-        );
-
-
-    const bootstrapBtn =
-        document.getElementById(
-            "bootstrapBtn"
-        );
+const loadingScreen =
+    document.getElementById(
+        "loadingScreen"
+    );
 
 
 
-    /* =====================================================
-       MESSAGE
-    ====================================================== */
+/* =====================================================
+   MESSAGE
+====================================================== */
 
-    function showMessage(
-        text,
-        type = "error"
-    ) {
+function showMessage(
+    text,
+    type = "error"
+) {
 
-        messageBox.textContent =
-            text;
+    messageBox.textContent =
+        text;
 
-        messageBox.className =
-            "message " + type;
+    messageBox.className =
+        "message " + type;
 
+}
+
+
+function clearMessage() {
+
+    messageBox.textContent =
+        "";
+
+    messageBox.className =
+        "message";
+
+}
+
+
+
+/* =====================================================
+   CHECK ADMIN EMAIL
+====================================================== */
+
+function isAdminEmail(user) {
+
+    if (!user || !user.email) {
+        return false;
     }
 
+    return (
+        user.email
+            .trim()
+            .toLowerCase()
+        ===
+        ADMIN_EMAIL
+    );
+
+}
 
 
-    function clearMessage() {
 
-        messageBox.textContent =
-            "";
+/* =====================================================
+   CHECK EXISTING SESSION
+====================================================== */
 
-        messageBox.className =
-            "message";
+onAuthStateChanged(
+    auth,
+    async (user) => {
+
+        try {
+
+            /*
+             * No logged-in user.
+             */
+
+            if (!user) {
+
+                loadingScreen.style.display =
+                    "none";
+
+                return;
+
+            }
+
+
+
+            /*
+             * ADMIN ACCESS
+             *
+             * Email is the administrator
+             * authorization.
+             */
+
+            if (isAdminEmail(user)) {
+
+                loadingScreen.style.display =
+                    "none";
+
+                window.location.href =
+                    "dashboard.html";
+
+                return;
+
+            }
+
+
+
+            /*
+             * Logged in but not admin.
+             */
+
+            await signOut(auth);
+
+            loadingScreen.style.display =
+                "none";
+
+            showMessage(
+                "This account does not have administrator permission.",
+                "error"
+            );
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Session check error:",
+                error
+            );
+
+            loadingScreen.style.display =
+                "none";
+
+            showMessage(
+                "Unable to verify administrator access.",
+                "error"
+            );
+
+        }
 
     }
+);
 
 
 
-    /* =====================================================
-       CHECK BOOTSTRAP EMAIL
-    ====================================================== */
+/* =====================================================
+   ADMIN LOGIN
+====================================================== */
 
-    function checkBootstrapEmail() {
+loginForm.addEventListener(
+    "submit",
+    async (event) => {
+
+        event.preventDefault();
+
+        clearMessage();
+
 
         const email =
             emailInput.value
@@ -879,633 +836,242 @@
                 .toLowerCase();
 
 
-        if (
-            email ===
-            BOOTSTRAP_EMAIL
-        ) {
+        const password =
+            passwordInput.value;
 
-            bootstrapSection.classList.add(
-                "show"
+
+        if (!email) {
+
+            showMessage(
+                "Please enter your admin email.",
+                "error"
             );
 
-        } else {
-
-            bootstrapSection.classList.remove(
-                "show"
-            );
+            return;
 
         }
 
-    }
+
+        if (!password) {
+
+            showMessage(
+                "Please enter your password.",
+                "error"
+            );
+
+            return;
+
+        }
 
 
 
-    emailInput.addEventListener(
-        "input",
-        checkBootstrapEmail
-    );
+        /*
+         * Only the official admin email
+         * is allowed.
+         */
+
+        if (email !== ADMIN_EMAIL) {
+
+            showMessage(
+                "❌ Access denied. This email is not authorized for the Admin Panel.",
+                "error"
+            );
+
+            return;
+
+        }
 
 
 
-    /* =====================================================
-       CHECK EXISTING SESSION
-    ====================================================== */
+        try {
 
-    onAuthStateChanged(
-        auth,
-        async (user) => {
+            loginBtn.disabled =
+                true;
 
-            try {
-
-                if (!user) {
-
-                    loadingScreen.style.display =
-                        "none";
-
-                    checkBootstrapEmail();
-
-                    return;
-                }
+            loginBtn.textContent =
+                "⏳ VERIFYING...";
 
 
 
-                /*
-                 * Force refresh.
-                 */
+            /*
+             * Firebase Authentication
+             */
 
-                const tokenResult =
-                    await user.getIdTokenResult(
-                        true
-                    );
-
-
-
-                const isAdmin =
-                    tokenResult.claims.admin === true;
+            const credential =
+                await signInWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                );
 
 
+            const user =
+                credential.user;
 
-                if (isAdmin) {
+
+
+            /*
+             * Verify email again
+             * after successful login.
+             */
+
+            if (!isAdminEmail(user)) {
+
+                await signOut(auth);
+
+                throw new Error(
+                    "This account is not authorized for the Admin Panel."
+                );
+
+            }
+
+
+
+            showMessage(
+                "✅ Administrator verified. Opening dashboard...",
+                "success"
+            );
+
+
+            setTimeout(
+                () => {
 
                     window.location.href =
                         "dashboard.html";
 
-                    return;
-
-                }
-
-
-
-                /*
-                 * User is logged in,
-                 * but not admin.
-                 */
-
-                const userEmail =
-                    String(
-                        user.email || ""
-                    )
-                    .trim()
-                    .toLowerCase();
-
-
-
-                /*
-                 * Keep the user signed in
-                 * temporarily if this is the
-                 * authorized bootstrap account.
-                 */
-
-                if (
-                    userEmail ===
-                    BOOTSTRAP_EMAIL
-                ) {
-
-                    emailInput.value =
-                        userEmail;
-
-                    bootstrapSection.classList.add(
-                        "show"
-                    );
-
-                    loadingScreen.style.display =
-                        "none";
-
-                    showMessage(
-                        "⚠️ This account is authenticated but does not yet have administrator permission. You can use the administrator setup button below.",
-                        "warning"
-                    );
-
-                    return;
-
-                }
-
-
-
-                /*
-                 * Other authenticated
-                 * accounts are signed out.
-                 */
-
-                await signOut(auth);
-
-
-                loadingScreen.style.display =
-                    "none";
-
-
-                showMessage(
-                    "This account does not have administrator permission.",
-                    "error"
-                );
-
-
-            } catch (error) {
-
-                console.error(
-                    "Session check error:",
-                    error
-                );
-
-
-                loadingScreen.style.display =
-                    "none";
-
-
-                showMessage(
-                    "Unable to verify administrator access.",
-                    "error"
-                );
-
-            }
+                },
+                500
+            );
 
         }
-    );
 
 
+        catch (error) {
 
-    /* =====================================================
-       NORMAL ADMIN LOGIN
-    ====================================================== */
+            console.error(
+                "Admin login error:",
+                error
+            );
 
-    loginForm.addEventListener(
-        "submit",
-        async (event) => {
 
-            event.preventDefault();
+            let errorMessage =
+                "Unable to login.";
 
-            clearMessage();
 
-
-            const email =
-                emailInput.value
-                    .trim()
-                    .toLowerCase();
-
-
-            const password =
-                passwordInput.value;
-
-
-            if (!email) {
-
-                showMessage(
-                    "Please enter your admin email.",
-                    "error"
-                );
-
-                return;
-
-            }
-
-
-
-            if (!password) {
-
-                showMessage(
-                    "Please enter your password.",
-                    "error"
-                );
-
-                return;
-
-            }
-
-
-
-            try {
-
-                loginBtn.disabled =
-                    true;
-
-                loginBtn.textContent =
-                    "⏳ VERIFYING...";
-
-
-
-                /*
-                 * Firebase Authentication
-                 */
-
-                const credential =
-                    await signInWithEmailAndPassword(
-                        auth,
-                        email,
-                        password
-                    );
-
-
-                const user =
-                    credential.user;
-
-
-
-                /*
-                 * Force refresh token.
-                 */
-
-                const tokenResult =
-                    await user.getIdTokenResult(
-                        true
-                    );
-
-
-                const isAdmin =
-                    tokenResult.claims.admin === true;
-
-
-
-                if (!isAdmin) {
-
-                    /*
-                     * If this is the
-                     * authorized bootstrap
-                     * account, keep it signed in
-                     * and show the setup button.
-                     */
-
-                    if (
-                        email ===
-                        BOOTSTRAP_EMAIL
-                    ) {
-
-                        bootstrapSection.classList.add(
-                            "show"
-                        );
-
-                        showMessage(
-                            "⚠️ Login successful, but administrator permission is not yet enabled. Click the Administrator Setup button below.",
-                            "warning"
-                        );
-
-                        return;
-
-                    }
-
-
-
-                    await signOut(auth);
-
-
-                    showMessage(
-                        "❌ Login successful, but this account is not an administrator.",
-                        "error"
-                    );
-
-
-                    return;
-
-                }
-
-
-
-                /*
-                 * Admin verified.
-                 */
-
-                showMessage(
-                    "✅ Administrator verified. Opening dashboard...",
-                    "success"
-                );
-
-
-                setTimeout(
-                    () => {
-
-                        window.location.href =
-                            "dashboard.html";
-
-                    },
-                    500
-                );
-
-
-            } catch (error) {
-
-                console.error(
-                    "Admin login error:",
-                    error
-                );
-
-
-                let errorMessage =
-                    "Unable to login.";
-
-
-                switch (
-                    error.code
-                ) {
-
-                    case "auth/invalid-credential":
-
-                        errorMessage =
-                            "Invalid email or password.";
-
-                        break;
-
-
-                    case "auth/invalid-email":
-
-                        errorMessage =
-                            "Invalid email address.";
-
-                        break;
-
-
-                    case "auth/user-disabled":
-
-                        errorMessage =
-                            "This account has been disabled.";
-
-                        break;
-
-
-                    case "auth/too-many-requests":
-
-                        errorMessage =
-                            "Too many login attempts. Please try again later.";
-
-                        break;
-
-
-                    case "auth/network-request-failed":
-
-                        errorMessage =
-                            "Network error. Please check your internet connection.";
-
-                        break;
-
-
-                    default:
-
-                        errorMessage =
-                            error.message ||
-                            "Unable to login.";
-
-                }
-
-
-                showMessage(
-                    errorMessage,
-                    "error"
-                );
-
-
-            } finally {
-
-                loginBtn.disabled =
-                    false;
-
-                loginBtn.textContent =
-                    "🔐 ADMIN LOGIN";
-
-            }
-
-        }
-    );
-
-
-
-    /* =====================================================
-       BOOTSTRAP ADMINISTRATOR
-    ====================================================== */
-
-    bootstrapBtn.addEventListener(
-        "click",
-        async () => {
-
-            clearMessage();
-
-
-            try {
-
-                bootstrapBtn.disabled =
-                    true;
-
-                bootstrapBtn.textContent =
-                    "⏳ GRANTING ADMIN...";
-
-
-
-                /*
-                 * Make sure the correct
-                 * Firebase account is logged in.
-                 */
-
-                const user =
-                    auth.currentUser;
-
-
-                if (!user) {
-
-                    throw new Error(
-                        "Please login first."
-                    );
-
-                }
-
-
-
-                const email =
-                    String(
-                        user.email || ""
-                    )
-                    .trim()
-                    .toLowerCase();
-
-
-
-                if (
-                    email !==
-                    BOOTSTRAP_EMAIL
-                ) {
-
-                    throw new Error(
-                        "This account is not authorized for initial administrator setup."
-                    );
-
-                }
-
-
-
-                /*
-                 * Call Cloud Function.
-                 */
-
-                const result =
-                    await bootstrapAdmin();
-
-
-                console.log(
-                    "Bootstrap result:",
-                    result.data
-                );
-
-
-
-                /*
-                 * Force Firebase to download
-                 * the new custom claims.
-                 */
-
-                await user.getIdToken(
-                    true
-                );
-
-
-                const tokenResult =
-                    await user.getIdTokenResult(
-                        true
-                    );
-
-
-                const isAdmin =
-                    tokenResult.claims.admin === true;
-
-
-
-                if (!isAdmin) {
-
-                    throw new Error(
-                        "Administrator permission was not detected after setup. Please refresh the page and try again."
-                    );
-
-                }
-
-
-
-                showMessage(
-                    "✅ Administrator permission successfully granted! Opening dashboard...",
-                    "success"
-                );
-
-
-                bootstrapSection.classList.remove(
-                    "show"
-                );
-
-
-                setTimeout(
-                    () => {
-
-                        window.location.href =
-                            "dashboard.html";
-
-                    },
-                    800
-                );
-
-
-            } catch (error) {
-
-                console.error(
-                    "Bootstrap admin error:",
-                    error
-                );
-
-
-                let message =
-                    error.message ||
-                    "Unable to grant administrator permission.";
-
-
-                if (
-                    error.code ===
-                    "functions/permission-denied"
-                ) {
-
-                    message =
-                        "❌ Permission denied. Only the authorized administrator account can perform this setup.";
-
-                }
-
-
-                if (
-                    error.code ===
-                    "functions/unauthenticated"
-                ) {
-
-                    message =
-                        "❌ Firebase session expired. Please login again.";
-
-                }
-
-
-                showMessage(
-                    message,
-                    "error"
-                );
-
-
-            } finally {
-
-                bootstrapBtn.disabled =
-                    false;
-
-                bootstrapBtn.textContent =
-                    "🛠️ GRANT ADMINISTRATOR PERMISSION";
-
-            }
-
-        }
-    );
-
-
-
-    /* =====================================================
-       SHOW / HIDE PASSWORD
-    ====================================================== */
-
-    showPasswordBtn.addEventListener(
-        "click",
-        () => {
-
-            if (
-                passwordInput.type ===
-                "password"
+            switch (
+                error.code
             ) {
 
-                passwordInput.type =
-                    "text";
+                case "auth/invalid-credential":
 
-                showPasswordBtn.textContent =
-                    "HIDE";
+                    errorMessage =
+                        "Invalid email or password.";
 
-            } else {
+                    break;
 
-                passwordInput.type =
-                    "password";
 
-                showPasswordBtn.textContent =
-                    "SHOW";
+                case "auth/invalid-email":
+
+                    errorMessage =
+                        "Invalid email address.";
+
+                    break;
+
+
+                case "auth/user-disabled":
+
+                    errorMessage =
+                        "This administrator account has been disabled.";
+
+                    break;
+
+
+                case "auth/too-many-requests":
+
+                    errorMessage =
+                        "Too many login attempts. Please try again later.";
+
+                    break;
+
+
+                case "auth/network-request-failed":
+
+                    errorMessage =
+                        "Network error. Please check your internet connection.";
+
+                    break;
+
+
+                default:
+
+                    errorMessage =
+                        error.message ||
+                        "Unable to login.";
 
             }
 
+
+            showMessage(
+                errorMessage,
+                "error"
+            );
+
         }
-    );
+
+
+        finally {
+
+            loginBtn.disabled =
+                false;
+
+            loginBtn.textContent =
+                "🔐 ADMIN LOGIN";
+
+        }
+
+    }
+);
+
+
+
+/* =====================================================
+   SHOW / HIDE PASSWORD
+====================================================== */
+
+showPasswordBtn.addEventListener(
+    "click",
+    () => {
+
+        if (
+            passwordInput.type ===
+            "password"
+        ) {
+
+            passwordInput.type =
+                "text";
+
+            showPasswordBtn.textContent =
+                "HIDE";
+
+        }
+
+        else {
+
+            passwordInput.type =
+                "password";
+
+            showPasswordBtn.textContent =
+                "SHOW";
+
+        }
+
+    }
+);
 
 
 </script>
 
+
 </body>
+
 </html>
