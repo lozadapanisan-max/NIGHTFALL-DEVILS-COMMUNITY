@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>NIGHTFALL DEVILS — Application Status</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f6f8;
+            color: #222;
+            min-height: 100vh;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 560px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e1e4e8;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 35px rgba(0,0,0,.08);
+            text-align: center;
+        }
+
+        .logo {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .brand {
+            color: #8f6d00;
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .status-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+        }
+
+        .status-icon.pending {
+            background: #fff8df;
+            border: 3px solid #f5c542;
+        }
+
+        .status-icon.rejected {
+            background: #fff0f1;
+            border: 3px solid #d71920;
+        }
+
+        .status-icon.approved {
+            background: #eaf8ee;
+            border: 3px solid #28a745;
+        }
+
+        .status-title {
+            font-size: 27px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .status-title.pending {
+            color: #9a7500;
+        }
+
+        .status-title.rejected {
+            color: #b8141a;
+        }
+
+        .status-title.approved {
+            color: #18732e;
+        }
+
+        .status-message {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 9px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .info-row:last-child {
+            border-bottom: 0;
+        }
+
+        .info-label {
+            color: #777;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .info-value {
+            color: #222;
+            font-size: 13px;
+            font-weight: 800;
+            text-align: right;
+            word-break: break-word;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .status-badge.pending {
+            background: #fff5cc;
+            color: #806300;
+            border: 1px solid #e1c967;
+        }
+
+        .status-badge.rejected {
+            background: #fff0f1;
+            color: #b8141a;
+            border: 1px solid #e7a2a6;
+        }
+
+        .status-badge.approved {
+            background: #effaf2;
+            color: #18732e;
+            border: 1px solid #9ed5aa;
+        }
+
+        .remarks {
+            text-align: left;
+            background: #fffaf0;
+            border-left: 4px solid #f5c542;
+            border-radius: 7px;
+            padding: 13px;
+            margin-bottom: 20px;
+        }
+
+        .remarks-title {
+            color: #806300;
+            font-size: 12px;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .remarks-text {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .loading {
+            color: #777;
+            font-size: 14px;
+            padding: 20px;
+        }
+
+        .error {
+            color: #b8141a;
+            background: #fff0f1;
+            border: 1px solid #e7a2a6;
+            border-radius: 10px;
+            padding: 13px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .logout-btn,
+        .dashboard-btn {
+            width: 100%;
+            border: 0;
+            border-radius: 10px;
+            padding: 13px 18px;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .dashboard-btn {
+            background: #d71920;
+            color: #fff;
+        }
+
+        .dashboard-btn:hover {
+            background: #b8141a;
+        }
+
+        .logout-btn {
+            background: #777;
+            color: #fff;
+        }
+
+        .logout-btn:hover {
+            background: #666;
+        }
+
+        .footer-note {
+            margin-top: 18px;
+            color: #999;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 500px) {
+
+            .page {
+                padding: 15px 10px;
+            }
+
+            .card {
+                padding: 22px 17px;
+                border-radius: 16px;
+            }
+
+            .logo {
+                width: 70px;
+                height: 70px;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .status-icon {
+                width: 75px;
+                height: 75px;
+                font-size: 34px;
+            }
+
+            .status-title {
+                font-size: 23px;
+            }
+
+            .status-message {
+                font-size: 14px;
+            }
+
+            .info-row {
+                flex-direction: column;
+                gap: 3px;
+            }
+
+            .info-value {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="container">
+
+        <div class="card">
+
+            <img
+                src="../assets/logo/nightfall-devils-logo.png"
+                class="logo"
+                alt="NIGHTFALL DEVILS"
+                onerror="this.style.display='none'"
+            >
+
+            <div class="brand">
+                NIGHTFALL DEVILS
+            </div>
+
+            <div class="subtitle">
+                Member Application Portal
+            </div>
+
+
+            <div id="loading">
+
+                <div class="loading">
+                    Checking your application status...
+                </div>
+
+            </div>
+
+
+            <div
+                id="statusContent"
+                style="display:none;"
+            >
+
+                <div
+                    id="statusIcon"
+                    class="status-icon pending"
+                >
+                    ⏳
+                </div>
+
+
+                <div
+                    id="statusTitle"
+                    class="status-title pending"
+                >
+                    APPLICATION PENDING
+                </div>
+
+
+                <div
+                    id="statusMessage"
+                    class="status-message"
+                >
+                    Your application is currently being reviewed
+                    by NIGHTFALL DEVILS.
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-row">
+
+                        <div class="info-label">
+                            APPLICANT
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="applicantName"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <div class="info-label">
+                            MEMBER CODE
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="memberCode"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <div class="info-label">
+                            TIKTOK
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="tiktokUsername"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <div class="info-label">
+                            EMAIL
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="email"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <div class="info-label">
+                            STATUS
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="statusValue"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <div class="info-label">
+                            LAST UPDATED
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="updatedAt"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="remarksBox"
+                    class="remarks"
+                    style="display:none;"
+                >
+
+                    <div class="remarks-title">
+                        ADMIN REMARKS
+                    </div>
+
+                    <div
+                        id="remarksText"
+                        class="remarks-text"
+                    ></div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="dashboardBtn"
+                    class="dashboard-btn"
+                    style="display:none;"
+                >
+                    👿 GO TO MEMBER DASHBOARD
+                </button>
+
+
+                <button
+                    type="button"
+                    id="logoutBtn"
+                    class="logout-btn"
+                >
+                    LOGOUT
+                </button>
+
+            </div>
+
+
+            <div
+                id="errorContent"
+                style="display:none;"
+            >
+
+                <div class="error" id="errorMessage">
+                    Unable to load your application status.
+                </div>
+
+                <button
+                    type="button"
+                    id="errorLogoutBtn"
+                    class="logout-btn"
+                >
+                    LOGOUT
+                </button>
+
+            </div>
+
+
+            <div class="footer-note">
+
+                NIGHTFALL DEVILS — Official Member Portal
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script type="module">
+
+    /*
+     * =========================================================
+     * FIREBASE
+     * =========================================================
+     */
+
+    import {
+        onAuthStateChanged,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+
+
+    import {
+        doc,
+        getDoc
+    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+
+    import {
+        auth,
+        db
+    } from "../js/firebase.js";
+
+
+    /*
+     * =========================================================
+     * ELEMENTS
+     * =========================================================
+     */
+
+    const loading =
+        document.getElementById("loading");
+
+    const statusContent =
+        document.getElementById("statusContent");
+
+    const errorContent =
+        document.getElementById("errorContent");
+
+    const errorMessage =
+        document.getElementById("errorMessage");
+
+    const statusIcon =
+        document.getElementById("statusIcon");
+
+    const statusTitle =
+        document.getElementById("statusTitle");
+
+    const statusMessage =
+        document.getElementById("statusMessage");
+
+    const applicantName =
+        document.getElementById("applicantName");
+
+    const memberCode =
+        document.getElementById("memberCode");
+
+    const tiktokUsername =
+        document.getElementById("tiktokUsername");
+
+    const email =
+        document.getElementById("email");
+
+    const statusValue =
+        document.getElementById("statusValue");
+
+    const updatedAt =
+        document.getElementById("updatedAt");
+
+    const remarksBox =
+        document.getElementById("remarksBox");
+
+    const remarksText =
+        document.getElementById("remarksText");
+
+    const dashboardBtn =
+        document.getElementById("dashboardBtn");
+
+    const logoutBtn =
+        document.getElementById("logoutBtn");
+
+    const errorLogoutBtn =
+        document.getElementById("errorLogoutBtn");
+
+
+    /*
+     * =========================================================
+     * HELPERS
+     * =========================================================
+     */
+
+    function escapeHtml(value) {
+
+        return String(value ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+
+    }
+
+
+    function formatDate(timestamp) {
+
+        if (!timestamp) {
+            return "—";
+        }
+
+        try {
+
+            const date =
+                timestamp.toDate
+                    ? timestamp.toDate()
+                    : new Date(timestamp);
+
+            return date.toLocaleString(
+                "en-US",
+                {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                    hour: "numeric",
+                    minute: "2-digit"
+                }
+            );
+
+        } catch {
+
+            return "—";
+
+        }
+
+    }
+
+
+    function normalizeStatus(value) {
+
+        return String(
+            value || "pending"
+        )
+            .trim()
+            .toLowerCase();
+
+    }
+
+
+    /*
+     * =========================================================
+     * SHOW ERROR
+     * =========================================================
+     */
+
+    function showError(message) {
+
+        loading.style.display =
+            "none";
+
+        statusContent.style.display =
+            "none";
+
+        errorContent.style.display =
+            "block";
+
+        errorMessage.textContent =
+            message;
+
+    }
+
+
+    /*
+     * =========================================================
+     * SHOW STATUS
+     * =========================================================
+     */
+
+    function showStatus(member) {
+
+        const status =
+            normalizeStatus(
+                member.status
+            );
+
+
+        applicantName.textContent =
+            member.displayName ||
+            "—";
+
+
+        memberCode.textContent =
+            member.memberCode ||
+            "—";
+
+
+        tiktokUsername.textContent =
+            member.tiktokUsername ||
+            "—";
+
+
+        email.textContent =
+            member.email ||
+            "—";
+
+
+        updatedAt.textContent =
+            formatDate(
+                member.updatedAt ||
+                member.createdAt
+            );
+
+
+        /*
+         * =====================================================
+         * PENDING
+         * =====================================================
+         */
+
+        if (
+            status === "pending"
+        ) {
+
+            statusIcon.className =
+                "status-icon pending";
+
+            statusIcon.textContent =
+                "⏳";
+
+
+            statusTitle.className =
+                "status-title pending";
+
+            statusTitle.textContent =
+                "APPLICATION PENDING";
+
+
+            statusMessage.textContent =
+                "Your application is currently being reviewed by NIGHTFALL DEVILS. Please wait for the administrator's decision.";
+
+
+            statusValue.innerHTML = `
+                <span class="status-badge pending">
+                    PENDING
+                </span>
+            `;
+
+
+            dashboardBtn.style.display =
+                "none";
+
+        }
+
+
+        /*
+         * =====================================================
+         * APPROVED
+         * =====================================================
+         */
+
+        else if (
+            status === "approved" ||
+            status === "active"
+        ) {
+
+            statusIcon.className =
+                "status-icon approved";
+
+            statusIcon.textContent =
+                "✅";
+
+
+            statusTitle.className =
+                "status-title approved";
+
+            statusTitle.textContent =
+                "APPLICATION APPROVED";
+
+
+            statusMessage.textContent =
+                "Congratulations! Your NIGHTFALL DEVILS membership has been approved.";
+
+
+            statusValue.innerHTML = `
+                <span class="status-badge approved">
+                    APPROVED
+                </span>
+            `;
+
+
+            dashboardBtn.style.display =
+                "block";
+
+        }
+
+
+        /*
+         * =====================================================
+         * REJECTED
+         * =====================================================
+         */
+
+        else if (
+            status === "rejected" ||
+            status === "blocked"
+        ) {
+
+            statusIcon.className =
+                "status-icon rejected";
+
+            statusIcon.textContent =
+                "❌";
+
+
+            statusTitle.className =
+                "status-title rejected";
+
+            statusTitle.textContent =
+                "APPLICATION REJECTED";
+
+
+            statusMessage.textContent =
+                "Your NIGHTFALL DEVILS membership application was not approved at this time.";
+
+
+            statusValue.innerHTML = `
+                <span class="status-badge rejected">
+                    REJECTED
+                </span>
+            `;
+
+
+            dashboardBtn.style.display =
+                "none";
+
+        }
+
+
+        /*
+         * =====================================================
+         * OTHER STATUS
+         * =====================================================
+         */
+
+        else {
+
+            statusIcon.className =
+                "status-icon pending";
+
+            statusIcon.textContent =
+                "⏳";
+
+
+            statusTitle.className =
+                "status-title pending";
+
+            statusTitle.textContent =
+                "APPLICATION STATUS";
+
+
+            statusMessage.textContent =
+                "Your application status is currently being reviewed.";
+
+
+            statusValue.innerHTML = `
+                <span class="status-badge pending">
+                    ${escapeHtml(status.toUpperCase())}
+                </span>
+            `;
+
+        }
+
+
+        /*
+         * ADMIN REMARKS
+         */
+
+        const remarks =
+            member.adminRemarks ||
+            member.remarks ||
+            member.rejectionReason ||
+            "";
+
+
+        if (remarks) {
+
+            remarksBox.style.display =
+                "block";
+
+            remarksText.textContent =
+                remarks;
+
+        } else {
+
+            remarksBox.style.display =
+                "none";
+
+        }
+
+
+        loading.style.display =
+            "none";
+
+        statusContent.style.display =
+            "block";
+
+    }
+
+
+    /*
+     * =========================================================
+     * LOAD MEMBER
+     * =========================================================
+     */
+
+    async function loadMember(user) {
+
+        try {
+
+            const memberRef =
+                doc(
+                    db,
+                    "members",
+                    user.uid
+                );
+
+
+            const memberSnap =
+                await getDoc(
+                    memberRef
+                );
+
+
+            if (!memberSnap.exists()) {
+
+                showError(
+                    "Your member account profile was not found."
+                );
+
+                return;
+
+            }
+
+
+            const member =
+                memberSnap.data();
+
+
+            /*
+             * Security check
+             */
+
+            if (
+                member.uid &&
+                member.uid !== user.uid
+            ) {
+
+                showError(
+                    "Your account is not authorized to view this application."
+                );
+
+                return;
+
+            }
+
+
+            showStatus(member);
+
+        } catch (error) {
+
+            console.error(
+                "Application status error:",
+                error
+            );
+
+
+            showError(
+                "Unable to load your application status. Please try again."
+            );
+
+        }
+
+    }
+
+
+    /*
+     * =========================================================
+     * AUTH STATE
+     * =========================================================
+     */
+
+    onAuthStateChanged(
+        auth,
+        async (user) => {
+
+            if (!user) {
+
+                window.location.href =
+                    "member-login.html";
+
+                return;
+
+            }
+
+
+            await loadMember(user);
+
+        }
+    );
+
+
+    /*
+     * =========================================================
+     * GO TO DASHBOARD
+     * =========================================================
+     */
+
+    dashboardBtn.addEventListener(
+        "click",
+        () => {
+
+            window.location.href =
+                "member-dashboard.html";
+
+        }
+    );
+
+
+    /*
+     * =========================================================
+     * LOGOUT
+     * =========================================================
+     */
+
+    async function logout() {
+
+        try {
+
+            await signOut(auth);
+
+        } catch (error) {
+
+            console.error(
+                "Logout error:",
+                error
+            );
+
+        }
+
+        window.location.href =
+            "member-login.html";
+
+    }
+
+
+    logoutBtn.addEventListener(
+        "click",
+        logout
+    );
+
+
+    errorLogoutBtn.addEventListener(
+        "click",
+        logout
+    );
+
+</script>
+
+</body>
+</html>
