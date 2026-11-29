@@ -2,30 +2,18 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="theme-color"
-        content="#080808"
-    >
+    <meta name="theme-color" content="#080808">
 
-    <meta
-        name="description"
-        content="NIGHTFALL DEVILS Admin Panel - Join Requests"
-    >
+    <meta name="description"
+        content="NIGHTFALL DEVILS Admin Panel - Join Requests">
 
     <title>Join Requests | NIGHTFALL DEVILS Admin</title>
 
-    <link
-        rel="icon"
-        href="../assets/logo.png"
-    >
+    <link rel="icon" href="../assets/logo.png">
 
     <style>
 
@@ -99,6 +87,11 @@
 
         button {
             cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
         }
 
         a {
@@ -190,11 +183,9 @@
         }
 
         @keyframes spin {
-
             to {
                 transform: rotate(360deg);
             }
-
         }
 
         /* =========================================
@@ -312,7 +303,6 @@
 
         #app {
             display: none;
-
             min-height: 100vh;
         }
 
@@ -670,13 +660,11 @@
 
         .refresh-btn:hover {
             border-color: var(--gold);
-
             color: var(--gold);
         }
 
         .refresh-btn.loading {
             opacity: 0.6;
-
             pointer-events: none;
         }
 
@@ -754,23 +742,17 @@
 
         .stat-card.pending .stat-icon {
             color: var(--gold);
-
-            background:
-                rgba(245,197,66,0.08);
+            background: rgba(245,197,66,0.08);
         }
 
         .stat-card.approved .stat-icon {
             color: var(--green);
-
-            background:
-                rgba(34,197,94,0.08);
+            background: rgba(34,197,94,0.08);
         }
 
         .stat-card.rejected .stat-icon {
             color: var(--danger);
-
-            background:
-                rgba(239,68,68,0.08);
+            background: rgba(239,68,68,0.08);
         }
 
         .stat-label {
@@ -820,7 +802,6 @@
             position: absolute;
 
             left: 13px;
-
             top: 50%;
 
             transform: translateY(-50%);
@@ -895,15 +876,12 @@
 
         .table-scroll {
             width: 100%;
-
             overflow-x: auto;
         }
 
         table {
             width: 100%;
-
             min-width: 1050px;
-
             border-collapse: collapse;
         }
 
@@ -962,13 +940,11 @@
 
         .number-cell {
             color: #888;
-
             font-weight: 800;
         }
 
         .username {
             color: #fff;
-
             font-weight: 800;
         }
 
@@ -1084,7 +1060,6 @@
 
         .approve-btn:hover {
             color: #fff;
-
             background: var(--green);
         }
 
@@ -1100,7 +1075,6 @@
 
         .reject-btn:hover {
             color: #fff;
-
             background: var(--danger);
         }
 
@@ -1114,7 +1088,6 @@
 
         .delete-btn:hover {
             color: #fff;
-
             background: #444;
         }
 
@@ -1130,7 +1103,6 @@
 
         .view-btn:hover {
             color: #fff;
-
             background: var(--blue);
         }
 
@@ -1232,7 +1204,6 @@
 
         .page-btn:disabled {
             opacity: 0.4;
-
             cursor: not-allowed;
         }
 
@@ -1323,7 +1294,6 @@
 
         .modal-close:hover {
             color: #fff;
-
             border-color: var(--red);
         }
 
@@ -1357,13 +1327,11 @@
 
         .modal-info-row span:first-child {
             color: #777;
-
             font-weight: 700;
         }
 
         .modal-info-row span:last-child {
             color: #ddd;
-
             word-break: break-word;
         }
 
@@ -1410,12 +1378,76 @@
 
         .modal-textarea {
             min-height: 95px;
-
             resize: vertical;
         }
 
         .modal-field {
             margin-bottom: 14px;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap .modal-input {
+            padding-right: 50px;
+        }
+
+        .password-toggle {
+            position: absolute;
+
+            right: 7px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 36px;
+            height: 34px;
+
+            border: 1px solid #333;
+
+            border-radius: 7px;
+
+            color: #aaa;
+
+            background: #111;
+
+            font-size: 13px;
+        }
+
+        .password-toggle:hover {
+            color: #fff;
+            border-color: var(--gold);
+        }
+
+        .field-help {
+            margin-top: 6px;
+
+            color: #777;
+
+            font-size: 9px;
+
+            line-height: 1.5;
+        }
+
+        .account-warning {
+            padding: 11px 12px;
+
+            margin-top: 5px;
+
+            color: #ffe58a;
+
+            background:
+                rgba(245,197,66,0.06);
+
+            border:
+                1px solid rgba(245,197,66,0.20);
+
+            border-radius: 8px;
+
+            font-size: 10px;
+
+            line-height: 1.5;
         }
 
         .modal-footer {
@@ -1460,7 +1492,6 @@
 
         .modal-confirm.reject-confirm {
             background: var(--red);
-
             border-color: var(--red);
         }
 
@@ -1506,8 +1537,7 @@
 
             line-height: 1.5;
 
-            animation:
-                toastIn 0.2s ease;
+            animation: toastIn 0.2s ease;
         }
 
         .toast.success {
@@ -1589,7 +1619,8 @@
             }
 
             .controls {
-                grid-template-columns: 1fr auto auto;
+                grid-template-columns:
+                    1fr auto auto;
             }
 
         }
@@ -1620,7 +1651,6 @@
                 display: inline-flex;
 
                 align-items: center;
-
                 justify-content: center;
             }
 
@@ -1688,18 +1718,24 @@
 
             .controls {
                 grid-template-columns: 1fr;
-
                 gap: 8px;
             }
 
             .table-footer {
                 align-items: flex-start;
-
                 flex-direction: column;
             }
 
             .modal-info-row {
                 grid-template-columns: 95px 1fr;
+            }
+
+            .modal-footer {
+                flex-direction: column-reverse;
+            }
+
+            .modal-btn {
+                width: 100%;
             }
 
         }
@@ -1720,7 +1756,6 @@
 
             .stat-card {
                 min-height: 83px;
-
                 padding: 10px;
             }
 
@@ -1741,10 +1776,7 @@
 
 <body>
 
-
-    <!-- =========================================
-         AUTH LOADING
-    ========================================= -->
+    <!-- AUTH LOADING -->
 
     <div id="authLoading">
 
@@ -1772,9 +1804,7 @@
     </div>
 
 
-    <!-- =========================================
-         LOGIN REQUIRED
-    ========================================= -->
+    <!-- LOGIN REQUIRED -->
 
     <section id="loginRequired">
 
@@ -1808,16 +1838,12 @@
     </section>
 
 
-    <!-- =========================================
-         APP
-    ========================================= -->
+    <!-- MAIN APP -->
 
     <div id="app">
 
 
-        <!-- =====================================
-             SIDEBAR
-        ===================================== -->
+        <!-- SIDEBAR -->
 
         <aside
             class="sidebar"
@@ -1854,13 +1880,8 @@
                     href="dashboard.html"
                     class="nav-link"
                 >
-                    <span class="nav-icon">
-                        🏠
-                    </span>
-
-                    <span>
-                        Dashboard
-                    </span>
+                    <span class="nav-icon">🏠</span>
+                    <span>Dashboard</span>
                 </a>
 
 
@@ -1868,13 +1889,8 @@
                     href="requests.html"
                     class="nav-link active"
                 >
-                    <span class="nav-icon">
-                        📝
-                    </span>
-
-                    <span>
-                        Join Requests
-                    </span>
+                    <span class="nav-icon">📝</span>
+                    <span>Join Requests</span>
                 </a>
 
 
@@ -1882,13 +1898,8 @@
                     href="members.html"
                     class="nav-link"
                 >
-                    <span class="nav-icon">
-                        👥
-                    </span>
-
-                    <span>
-                        Members
-                    </span>
+                    <span class="nav-icon">👥</span>
+                    <span>Members</span>
                 </a>
 
 
@@ -1896,13 +1907,8 @@
                     href="schedule.html"
                     class="nav-link"
                 >
-                    <span class="nav-icon">
-                        📅
-                    </span>
-
-                    <span>
-                        Schedule
-                    </span>
+                    <span class="nav-icon">📅</span>
+                    <span>Schedule</span>
                 </a>
 
 
@@ -1910,13 +1916,8 @@
                     href="announcements.html"
                     class="nav-link"
                 >
-                    <span class="nav-icon">
-                        📢
-                    </span>
-
-                    <span>
-                        Announcements
-                    </span>
+                    <span class="nav-icon">📢</span>
+                    <span>Announcements</span>
                 </a>
 
             </nav>
@@ -1943,16 +1944,12 @@
         ></div>
 
 
-        <!-- =====================================
-             MAIN
-        ===================================== -->
+        <!-- MAIN -->
 
         <main class="main">
 
 
-            <!-- =================================
-                 TOPBAR
-            ================================= -->
+            <!-- TOPBAR -->
 
             <header class="topbar">
 
@@ -1976,6 +1973,7 @@
                     <div class="topbar-title">
 
                         👿 NIGHTFALL DEVILS
+
                         <span>
                             Admin Panel
                         </span>
@@ -2000,14 +1998,10 @@
             </header>
 
 
-            <!-- =================================
-                 CONTENT
-            ================================= -->
+            <!-- CONTENT -->
 
             <section class="content">
 
-
-                <!-- PAGE HEADING -->
 
                 <div class="page-heading">
 
@@ -2043,12 +2037,9 @@
                 </div>
 
 
-                <!-- =================================
-                     STATS
-                ================================= -->
+                <!-- STATS -->
 
                 <div class="stats-grid">
-
 
                     <div class="stat-card">
 
@@ -2145,16 +2136,12 @@
 
                     </div>
 
-
                 </div>
 
 
-                <!-- =================================
-                     CONTROLS
-                ================================= -->
+                <!-- CONTROLS -->
 
                 <div class="controls">
-
 
                     <div class="search-wrap">
 
@@ -2205,13 +2192,10 @@
                         🔄 Refresh
                     </button>
 
-
                 </div>
 
 
-                <!-- =================================
-                     TABLE
-                ================================= -->
+                <!-- TABLE -->
 
                 <div class="table-card">
 
@@ -2223,37 +2207,14 @@
 
                                 <tr>
 
-                                    <th>
-                                        #
-                                    </th>
-
-                                    <th>
-                                        TikTok Username
-                                    </th>
-
-                                    <th>
-                                        Display Name
-                                    </th>
-
-                                    <th>
-                                        Referred By
-                                    </th>
-
-                                    <th>
-                                        Message
-                                    </th>
-
-                                    <th>
-                                        Submitted
-                                    </th>
-
-                                    <th>
-                                        Status
-                                    </th>
-
-                                    <th>
-                                        Actions
-                                    </th>
+                                    <th>#</th>
+                                    <th>TikTok Username</th>
+                                    <th>Display Name</th>
+                                    <th>Referred By</th>
+                                    <th>Message</th>
+                                    <th>Submitted</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
 
                                 </tr>
 
@@ -2327,7 +2288,6 @@
 
                 </div>
 
-
             </section>
 
         </main>
@@ -2335,9 +2295,7 @@
     </div>
 
 
-    <!-- =========================================
-         APPROVE MODAL
-    ========================================= -->
+    <!-- APPROVE MODAL -->
 
     <div
         class="modal-overlay"
@@ -2346,11 +2304,10 @@
 
         <div class="modal">
 
-
             <div class="modal-header">
 
                 <h2>
-                    ✅ Approve Member Request
+                    ✅ Create Member Account
                 </h2>
 
                 <button
@@ -2366,12 +2323,10 @@
 
             <div class="modal-body">
 
-
                 <div
                     class="modal-info"
                     id="approveInfo"
-                >
-                </div>
+                ></div>
 
 
                 <div class="modal-field">
@@ -2399,7 +2354,7 @@
                         class="modal-label"
                         for="memberEmailInput"
                     >
-                        Member Email
+                        Login Email
                     </label>
 
                     <input
@@ -2407,7 +2362,51 @@
                         id="memberEmailInput"
                         class="modal-input"
                         placeholder="member@email.com"
+                        autocomplete="email"
                     >
+
+                    <div class="field-help">
+                        This email will be used by the member to log in.
+                    </div>
+
+                </div>
+
+
+                <div class="modal-field">
+
+                    <label
+                        class="modal-label"
+                        for="memberPasswordInput"
+                    >
+                        Temporary Password
+                    </label>
+
+                    <div class="password-wrap">
+
+                        <input
+                            type="password"
+                            id="memberPasswordInput"
+                            class="modal-input"
+                            placeholder="Minimum 6 characters"
+                            minlength="6"
+                            autocomplete="new-password"
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePasswordBtn"
+                            aria-label="Show password"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                    <div class="field-help">
+                        Give this temporary password to the member.
+                        The member can use Firebase password reset later.
+                    </div>
 
                 </div>
 
@@ -2438,10 +2437,6 @@
                             Moderator
                         </option>
 
-                        <option value="admin">
-                            Admin
-                        </option>
-
                         <option value="founder">
                             Founder
                         </option>
@@ -2450,6 +2445,15 @@
 
                 </div>
 
+
+                <div class="account-warning">
+
+                    ⚠️ <strong>Important:</strong>
+                    The password is used only to create the Firebase
+                    Authentication account. It will NOT be saved in
+                    Firestore.
+
+                </div>
 
             </div>
 
@@ -2469,20 +2473,17 @@
                     class="modal-btn modal-confirm"
                     id="confirmApproveBtn"
                 >
-                    ✓ Approve Member
+                    ✓ Create Account & Approve
                 </button>
 
             </div>
-
 
         </div>
 
     </div>
 
 
-    <!-- =========================================
-         REJECT MODAL
-    ========================================= -->
+    <!-- REJECT MODAL -->
 
     <div
         class="modal-overlay"
@@ -2490,7 +2491,6 @@
     >
 
         <div class="modal">
-
 
             <div class="modal-header">
 
@@ -2511,12 +2511,10 @@
 
             <div class="modal-body">
 
-
                 <div
                     class="modal-info"
                     id="rejectInfo"
-                >
-                </div>
+                ></div>
 
 
                 <div class="modal-field">
@@ -2536,7 +2534,6 @@
                     ></textarea>
 
                 </div>
-
 
             </div>
 
@@ -2561,15 +2558,12 @@
 
             </div>
 
-
         </div>
 
     </div>
 
 
-    <!-- =========================================
-         VIEW MODAL
-    ========================================= -->
+    <!-- VIEW MODAL -->
 
     <div
         class="modal-overlay"
@@ -2577,7 +2571,6 @@
     >
 
         <div class="modal">
-
 
             <div class="modal-header">
 
@@ -2599,8 +2592,7 @@
             <div
                 class="modal-body"
                 id="viewInfo"
-            >
-            </div>
+            ></div>
 
 
             <div class="modal-footer">
@@ -2615,39 +2607,64 @@
 
             </div>
 
-
         </div>
 
     </div>
 
 
-    <!-- =========================================
-         TOAST
-    ========================================= -->
+    <!-- TOAST -->
 
     <div id="toastContainer"></div>
 
 
-    <!-- =========================================
-         FIREBASE / APPLICATION
-    ========================================= -->
+    <!-- FIREBASE -->
 
     <script type="module">
 
         /*
-         * IMPORTANT:
+         * =====================================================
+         * NIGHTFALL DEVILS
+         * ADMIN JOIN REQUESTS
          *
-         * DO NOT initialize Firebase again here.
+         * APPROVAL FLOW:
          *
-         * This page now uses the same Firebase
-         * Auth + Firestore instances as the rest
-         * of the NIGHTFALL DEVILS admin panel.
+         * memberRequests/{requestId}
+         *          ↓
+         * ADMIN APPROVES
+         *          ↓
+         * Firebase Authentication account created
+         *          ↓
+         * members/{firebaseAuthUID}
+         *          ↓
+         * status = approved
+         *          ↓
+         * MEMBER LOGIN
+         *          ↓
+         * member-dashboard.html
+         *
+         * This uses a SECONDARY Firebase App so the admin
+         * session stays logged in.
+         * =====================================================
          */
 
         import {
             auth,
             db
         } from "../js/firebase.js";
+
+
+        import {
+            initializeApp
+        } from
+        "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+
+
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signOut as signOutSecondary
+        } from
+        "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 
 
         import {
@@ -2663,7 +2680,7 @@
             doc,
             getDoc,
             getDocs,
-            addDoc,
+            setDoc,
             updateDoc,
             deleteDoc,
             query,
@@ -2716,169 +2733,109 @@
         ========================================== */
 
         const authLoading =
-            document.getElementById(
-                "authLoading"
-            );
+            document.getElementById("authLoading");
 
         const loginRequired =
-            document.getElementById(
-                "loginRequired"
-            );
+            document.getElementById("loginRequired");
 
         const app =
-            document.getElementById(
-                "app"
-            );
+            document.getElementById("app");
 
         const sidebar =
-            document.getElementById(
-                "sidebar"
-            );
+            document.getElementById("sidebar");
 
         const sidebarOverlay =
-            document.getElementById(
-                "sidebarOverlay"
-            );
+            document.getElementById("sidebarOverlay");
 
         const mobileMenuBtn =
-            document.getElementById(
-                "mobileMenuBtn"
-            );
+            document.getElementById("mobileMenuBtn");
 
         const adminUserEmail =
-            document.getElementById(
-                "adminUserEmail"
-            );
+            document.getElementById("adminUserEmail");
 
         const requestsTableBody =
-            document.getElementById(
-                "requestsTableBody"
-            );
+            document.getElementById("requestsTableBody");
 
         const searchInput =
-            document.getElementById(
-                "searchInput"
-            );
+            document.getElementById("searchInput");
 
         const statusFilter =
-            document.getElementById(
-                "statusFilter"
-            );
+            document.getElementById("statusFilter");
 
         const refreshBtn =
-            document.getElementById(
-                "refreshBtn"
-            );
+            document.getElementById("refreshBtn");
 
         const refreshBtn2 =
-            document.getElementById(
-                "refreshBtn2"
-            );
+            document.getElementById("refreshBtn2");
 
         const totalCount =
-            document.getElementById(
-                "totalCount"
-            );
+            document.getElementById("totalCount");
 
         const pendingCount =
-            document.getElementById(
-                "pendingCount"
-            );
+            document.getElementById("pendingCount");
 
         const approvedCount =
-            document.getElementById(
-                "approvedCount"
-            );
+            document.getElementById("approvedCount");
 
         const rejectedCount =
-            document.getElementById(
-                "rejectedCount"
-            );
+            document.getElementById("rejectedCount");
 
         const showingText =
-            document.getElementById(
-                "showingText"
-            );
+            document.getElementById("showingText");
 
         const prevPageBtn =
-            document.getElementById(
-                "prevPageBtn"
-            );
+            document.getElementById("prevPageBtn");
 
         const nextPageBtn =
-            document.getElementById(
-                "nextPageBtn"
-            );
+            document.getElementById("nextPageBtn");
 
         const currentPageBtn =
-            document.getElementById(
-                "currentPageBtn"
-            );
+            document.getElementById("currentPageBtn");
 
         const approveModal =
-            document.getElementById(
-                "approveModal"
-            );
+            document.getElementById("approveModal");
 
         const rejectModal =
-            document.getElementById(
-                "rejectModal"
-            );
+            document.getElementById("rejectModal");
 
         const viewModal =
-            document.getElementById(
-                "viewModal"
-            );
+            document.getElementById("viewModal");
 
         const approveInfo =
-            document.getElementById(
-                "approveInfo"
-            );
+            document.getElementById("approveInfo");
 
         const rejectInfo =
-            document.getElementById(
-                "rejectInfo"
-            );
+            document.getElementById("rejectInfo");
 
         const viewInfo =
-            document.getElementById(
-                "viewInfo"
-            );
+            document.getElementById("viewInfo");
 
         const memberCodeInput =
-            document.getElementById(
-                "memberCodeInput"
-            );
+            document.getElementById("memberCodeInput");
 
         const memberEmailInput =
-            document.getElementById(
-                "memberEmailInput"
-            );
+            document.getElementById("memberEmailInput");
+
+        const memberPasswordInput =
+            document.getElementById("memberPasswordInput");
 
         const memberRoleInput =
-            document.getElementById(
-                "memberRoleInput"
-            );
+            document.getElementById("memberRoleInput");
 
         const rejectReasonInput =
-            document.getElementById(
-                "rejectReasonInput"
-            );
+            document.getElementById("rejectReasonInput");
 
         const confirmApproveBtn =
-            document.getElementById(
-                "confirmApproveBtn"
-            );
+            document.getElementById("confirmApproveBtn");
 
         const confirmRejectBtn =
-            document.getElementById(
-                "confirmRejectBtn"
-            );
+            document.getElementById("confirmRejectBtn");
+
+        const togglePasswordBtn =
+            document.getElementById("togglePasswordBtn");
 
         const logoutBtn =
-            document.getElementById(
-                "logoutBtn"
-            );
+            document.getElementById("logoutBtn");
 
 
         /* ==========================================
@@ -2888,26 +2845,11 @@
         function escapeHTML(value) {
 
             return String(value ?? "")
-                .replace(
-                    /&/g,
-                    "&amp;"
-                )
-                .replace(
-                    /</g,
-                    "&lt;"
-                )
-                .replace(
-                    />/g,
-                    "&gt;"
-                )
-                .replace(
-                    /"/g,
-                    "&quot;"
-                )
-                .replace(
-                    /'/g,
-                    "&#039;"
-                );
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
 
         }
 
@@ -2927,9 +2869,7 @@
                 );
 
             const toast =
-                document.createElement(
-                    "div"
-                );
+                document.createElement("div");
 
             toast.className =
                 "toast " + type;
@@ -2941,23 +2881,19 @@
                 toast
             );
 
-            setTimeout(
-                () => {
+            setTimeout(() => {
 
-                    toast.style.opacity =
-                        "0";
+                toast.style.opacity = "0";
 
-                    toast.style.transform =
-                        "translateY(10px)";
+                toast.style.transform =
+                    "translateY(10px)";
 
-                    setTimeout(
-                        () => toast.remove(),
-                        200
-                    );
+                setTimeout(
+                    () => toast.remove(),
+                    200
+                );
 
-                },
-                3500
-            );
+            }, 3500);
 
         }
 
@@ -2966,9 +2902,7 @@
            DATE FORMAT
         ========================================== */
 
-        function formatDate(
-            timestamp
-        ) {
+        function formatDate(timestamp) {
 
             if (!timestamp) {
                 return "—";
@@ -2976,15 +2910,12 @@
 
             let date = null;
 
-
             if (
                 timestamp &&
-                typeof timestamp.toDate ===
-                "function"
+                typeof timestamp.toDate === "function"
             ) {
 
-                date =
-                    timestamp.toDate();
+                date = timestamp.toDate();
 
             } else if (
                 timestamp instanceof Date
@@ -2993,35 +2924,27 @@
                 date = timestamp;
 
             } else if (
-                typeof timestamp ===
-                "number"
+                typeof timestamp === "number"
             ) {
 
-                date =
-                    new Date(timestamp);
+                date = new Date(timestamp);
 
             } else if (
-                typeof timestamp ===
-                "string"
+                typeof timestamp === "string"
             ) {
 
-                date =
-                    new Date(timestamp);
+                date = new Date(timestamp);
 
             }
 
-
             if (
                 !date ||
-                Number.isNaN(
-                    date.getTime()
-                )
+                Number.isNaN(date.getTime())
             ) {
 
                 return "—";
 
             }
-
 
             return date.toLocaleString(
                 undefined,
@@ -3041,9 +2964,7 @@
            TIMESTAMP VALUE
         ========================================== */
 
-        function timestampValue(
-            timestamp
-        ) {
+        function timestampValue(timestamp) {
 
             if (!timestamp) {
                 return 0;
@@ -3067,8 +2988,7 @@
             }
 
             if (
-                typeof timestamp ===
-                "number"
+                typeof timestamp === "number"
             ) {
 
                 return timestamp;
@@ -3088,28 +3008,19 @@
 
 
         /* ==========================================
-           ADMIN ROLE CHECK
+           ADMIN CHECK
         ========================================== */
 
-        async function verifyAdmin(
-            user
-        ) {
+        async function verifyAdmin(user) {
 
             if (!user) {
                 return false;
             }
 
-
-            /*
-             * First check authorized email.
-             */
-
             const email =
                 (
-                    user.email ||
-                    ""
+                    user.email || ""
                 ).toLowerCase();
-
 
             if (
                 ADMIN_EMAILS
@@ -3124,11 +3035,6 @@
 
             }
 
-
-            /*
-             * Check Firebase custom claims.
-             */
-
             try {
 
                 const tokenResult =
@@ -3140,7 +3046,6 @@
                 const claims =
                     tokenResult.claims || {};
 
-
                 if (
                     claims.admin === true
                 ) {
@@ -3149,14 +3054,12 @@
 
                 }
 
-
                 const claimRole =
                     String(
                         claims.role || ""
                     )
                     .toLowerCase()
                     .trim();
-
 
                 if (
                     ADMIN_ROLES.includes(
@@ -3178,10 +3081,6 @@
             }
 
 
-            /*
-             * Finally check member document.
-             */
-
             try {
 
                 const memberQuery =
@@ -3202,7 +3101,6 @@
                         memberQuery
                     );
 
-
                 if (
                     !snapshot.empty
                 ) {
@@ -3214,12 +3112,10 @@
 
                     const role =
                         String(
-                            member.role ||
-                            ""
+                            member.role || ""
                         )
                         .toLowerCase()
                         .trim();
-
 
                     if (
                         ADMIN_ROLES.includes(
@@ -3242,7 +3138,6 @@
 
             }
 
-
             return false;
 
         }
@@ -3252,12 +3147,9 @@
            SHOW APP
         ========================================== */
 
-        function showApp(
-            user
-        ) {
+        function showApp(user) {
 
-            currentUser =
-                user;
+            currentUser = user;
 
             authLoading.style.display =
                 "none";
@@ -3276,7 +3168,7 @@
 
 
         /* ==========================================
-           SHOW LOGIN REQUIRED
+           LOGIN REQUIRED
         ========================================== */
 
         function showLoginRequired() {
@@ -3321,7 +3213,6 @@
 
             }
 
-
             requestsTableBody.innerHTML = `
 
                 <tr>
@@ -3345,13 +3236,11 @@
 
             `;
 
-
             const requestsRef =
                 collection(
                     db,
                     "memberRequests"
                 );
-
 
             unsubscribeRequests =
                 onSnapshot(
@@ -3363,16 +3252,12 @@
                             snapshot.docs
                                 .map(
                                     item => ({
-                                        id:
-                                            item.id,
+                                        id: item.id,
                                         ...item.data()
                                     })
                                 )
                                 .sort(
-                                    (
-                                        a,
-                                        b
-                                    ) =>
+                                    (a, b) =>
                                         timestampValue(
                                             b.createdAt
                                         ) -
@@ -3380,7 +3265,6 @@
                                             a.createdAt
                                         )
                                 );
-
 
                         updateStatistics();
 
@@ -3394,7 +3278,6 @@
                             "Requests listener error:",
                             error
                         );
-
 
                         requestsTableBody.innerHTML = `
 
@@ -3446,39 +3329,32 @@
             const total =
                 requests.length;
 
-
             const pending =
                 requests.filter(
                     item =>
                         String(
-                            item.status ||
-                            ""
+                            item.status || ""
                         ).toLowerCase() ===
                         "pending"
                 ).length;
-
 
             const approved =
                 requests.filter(
                     item =>
                         String(
-                            item.status ||
-                            ""
+                            item.status || ""
                         ).toLowerCase() ===
                         "approved"
                 ).length;
-
 
             const rejected =
                 requests.filter(
                     item =>
                         String(
-                            item.status ||
-                            ""
+                            item.status || ""
                         ).toLowerCase() ===
                         "rejected"
                 ).length;
-
 
             totalCount.textContent =
                 total;
@@ -3496,7 +3372,7 @@
 
 
         /* ==========================================
-           APPLY FILTERS
+           FILTER
         ========================================== */
 
         function applyFilters() {
@@ -3506,10 +3382,8 @@
                     .trim()
                     .toLowerCase();
 
-
             const status =
                 statusFilter.value;
-
 
             filteredRequests =
                 requests.filter(
@@ -3527,26 +3401,20 @@
                             .join(" ")
                             .toLowerCase();
 
-
                         const matchesSearch =
                             !search ||
                             searchableText.includes(
                                 search
                             );
 
-
                         const requestStatus =
                             String(
-                                request.status ||
-                                ""
+                                request.status || ""
                             ).toLowerCase();
-
 
                         const matchesStatus =
                             status === "all" ||
-                            requestStatus ===
-                            status;
-
+                            requestStatus === status;
 
                         return (
                             matchesSearch &&
@@ -3555,7 +3423,6 @@
 
                     }
                 );
-
 
             currentPage = 1;
 
@@ -3573,7 +3440,6 @@
             const total =
                 filteredRequests.length;
 
-
             const totalPages =
                 Math.max(
                     1,
@@ -3582,7 +3448,6 @@
                         PAGE_SIZE
                     )
                 );
-
 
             if (
                 currentPage >
@@ -3594,14 +3459,12 @@
 
             }
 
-
             const start =
                 (
                     currentPage -
                     1
                 ) *
                 PAGE_SIZE;
-
 
             const end =
                 Math.min(
@@ -3610,17 +3473,14 @@
                     total
                 );
 
-
             const pageItems =
                 filteredRequests.slice(
                     start,
                     end
                 );
 
-
             if (
-                pageItems.length ===
-                0
+                pageItems.length === 0
             ) {
 
                 requestsTableBody.innerHTML = `
@@ -3664,7 +3524,6 @@
 
             }
 
-
             showingText.textContent =
                 total === 0
                     ? "Showing 0 to 0 of 0 requests"
@@ -3677,24 +3536,20 @@
                         total
                     } requests`;
 
-
             currentPageBtn.textContent =
                 currentPage;
-
 
             prevPageBtn.disabled =
                 currentPage <= 1;
 
-
             nextPageBtn.disabled =
-                currentPage >=
-                totalPages;
+                currentPage >= totalPages;
 
         }
 
 
         /* ==========================================
-           RENDER REQUEST ROW
+           RENDER ROW
         ========================================== */
 
         function renderRequestRow(
@@ -3708,13 +3563,11 @@
                     "pending"
                 ).toLowerCase();
 
-
             let statusClass =
                 "status-default";
 
             let statusIcon =
                 "•";
-
 
             if (
                 status === "pending"
@@ -3748,26 +3601,8 @@
 
             }
 
-
             const isPending =
                 status === "pending";
-
-
-            const message =
-                request.message ||
-                "—";
-
-
-            const referredBy =
-                request.referredBy ||
-                "—";
-
-
-            const submitted =
-                formatDate(
-                    request.createdAt
-                );
-
 
             return `
 
@@ -3776,7 +3611,6 @@
                     <td class="number-cell">
                         ${number}
                     </td>
-
 
                     <td>
 
@@ -3789,7 +3623,6 @@
 
                     </td>
 
-
                     <td>
                         ${escapeHTML(
                             request.displayName ||
@@ -3797,39 +3630,38 @@
                         )}
                     </td>
 
-
                     <td>
                         ${escapeHTML(
-                            referredBy
+                            request.referredBy ||
+                            "—"
                         )}
                     </td>
-
 
                     <td>
 
                         <div class="message-cell">
                             ${escapeHTML(
-                                message
+                                request.message ||
+                                "—"
                             )}
                         </div>
 
                     </td>
-
 
                     <td>
 
                         <div class="date-cell">
 
                             📅
-
                             ${escapeHTML(
-                                submitted
+                                formatDate(
+                                    request.createdAt
+                                )
                             )}
 
                         </div>
 
                     </td>
-
 
                     <td>
 
@@ -3847,11 +3679,9 @@
 
                     </td>
 
-
                     <td>
 
                         <div class="actions">
-
 
                             <button
                                 type="button"
@@ -3863,7 +3693,6 @@
                             >
                                 👁 View
                             </button>
-
 
                             ${
                                 isPending
@@ -3895,7 +3724,6 @@
                                 ""
                             }
 
-
                             <button
                                 type="button"
                                 class="action-btn delete-btn"
@@ -3906,7 +3734,6 @@
                             >
                                 🗑 Delete
                             </button>
-
 
                         </div>
 
@@ -3923,9 +3750,7 @@
            FIND REQUEST
         ========================================== */
 
-        function findRequest(
-            id
-        ) {
+        function findRequest(id) {
 
             return requests.find(
                 item =>
@@ -3952,21 +3777,16 @@
                 .trim()
                 .toUpperCase();
 
-
             const parts =
                 name
                     .replace(
                         /[^A-Z0-9 ]/g,
                         " "
                     )
-                    .split(
-                        /\s+/
-                    )
+                    .split(/\s+/)
                     .filter(Boolean);
 
-
             let initials = "";
-
 
             if (
                 parts.length >= 2
@@ -3980,14 +3800,10 @@
 
                 initials =
                     parts[0]
-                        ?.substring(
-                            0,
-                            2
-                        ) ||
+                        ?.substring(0, 2) ||
                     "MB";
 
             }
-
 
             const randomNumber =
                 Math.floor(
@@ -3996,30 +3812,25 @@
                     9000
                 );
 
-
             return `NFD-26-MEM-${initials}${randomNumber}`;
 
         }
 
 
         /* ==========================================
-           CHECK MEMBER CODE
+           MEMBER CODE EXISTS
         ========================================== */
 
         async function memberCodeExists(
             memberCode
         ) {
 
-            const membersRef =
-                collection(
-                    db,
-                    "members"
-                );
-
-
             const q =
                 query(
-                    membersRef,
+                    collection(
+                        db,
+                        "members"
+                    ),
                     where(
                         "memberCode",
                         "==",
@@ -4027,10 +3838,8 @@
                     )
                 );
 
-
             const snapshot =
                 await getDocs(q);
-
 
             return !snapshot.empty;
 
@@ -4048,14 +3857,11 @@
             selectedRequest =
                 request;
 
-
             approveInfo.innerHTML = `
 
                 <div class="modal-info-row">
 
-                    <span>
-                        TikTok
-                    </span>
+                    <span>TikTok</span>
 
                     <span>
                         @${escapeHTML(
@@ -4066,12 +3872,9 @@
 
                 </div>
 
-
                 <div class="modal-info-row">
 
-                    <span>
-                        Display Name
-                    </span>
+                    <span>Display Name</span>
 
                     <span>
                         ${escapeHTML(
@@ -4082,12 +3885,9 @@
 
                 </div>
 
-
                 <div class="modal-info-row">
 
-                    <span>
-                        Referred By
-                    </span>
+                    <span>Referred By</span>
 
                     <span>
                         ${escapeHTML(
@@ -4100,23 +3900,22 @@
 
             `;
 
-
             memberCodeInput.value =
                 request.memberCode ||
                 generateMemberCode(
                     request
                 );
 
-
             memberEmailInput.value =
                 request.email ||
                 "";
 
+            memberPasswordInput.value =
+                "";
 
             memberRoleInput.value =
                 request.role ||
                 "member";
-
 
             approveModal.classList.add(
                 "show"
@@ -4136,14 +3935,11 @@
             selectedRequest =
                 request;
 
-
             rejectInfo.innerHTML = `
 
                 <div class="modal-info-row">
 
-                    <span>
-                        TikTok
-                    </span>
+                    <span>TikTok</span>
 
                     <span>
                         @${escapeHTML(
@@ -4154,12 +3950,9 @@
 
                 </div>
 
-
                 <div class="modal-info-row">
 
-                    <span>
-                        Display Name
-                    </span>
+                    <span>Display Name</span>
 
                     <span>
                         ${escapeHTML(
@@ -4172,10 +3965,8 @@
 
             `;
 
-
             rejectReasonInput.value =
                 "";
-
 
             rejectModal.classList.add(
                 "show"
@@ -4195,17 +3986,16 @@
             selectedRequest =
                 request;
 
-
             const status =
                 request.status ||
                 "pending";
-
 
             viewInfo.innerHTML = `
 
                 <div class="modal-info">
 
                     <div class="modal-info-row">
+
                         <span>
                             TikTok Username
                         </span>
@@ -4216,10 +4006,11 @@
                                 "—"
                             )}
                         </span>
+
                     </div>
 
-
                     <div class="modal-info-row">
+
                         <span>
                             Display Name
                         </span>
@@ -4230,10 +4021,11 @@
                                 "—"
                             )}
                         </span>
+
                     </div>
 
-
                     <div class="modal-info-row">
+
                         <span>
                             Referred By
                         </span>
@@ -4244,51 +4036,11 @@
                                 "—"
                             )}
                         </span>
+
                     </div>
 
-
                     <div class="modal-info-row">
-                        <span>
-                            Message
-                        </span>
 
-                        <span>
-                            ${escapeHTML(
-                                request.message ||
-                                "—"
-                            )}
-                        </span>
-                    </div>
-
-
-                    <div class="modal-info-row">
-                        <span>
-                            Status
-                        </span>
-
-                        <span>
-                            ${escapeHTML(
-                                status
-                            )}
-                        </span>
-                    </div>
-
-
-                    <div class="modal-info-row">
-                        <span>
-                            Member Code
-                        </span>
-
-                        <span>
-                            ${escapeHTML(
-                                request.memberCode ||
-                                "—"
-                            )}
-                        </span>
-                    </div>
-
-
-                    <div class="modal-info-row">
                         <span>
                             Email
                         </span>
@@ -4299,10 +4051,70 @@
                                 "—"
                             )}
                         </span>
+
                     </div>
 
+                    <div class="modal-info-row">
+
+                        <span>
+                            Message
+                        </span>
+
+                        <span>
+                            ${escapeHTML(
+                                request.message ||
+                                "—"
+                            )}
+                        </span>
+
+                    </div>
 
                     <div class="modal-info-row">
+
+                        <span>
+                            Status
+                        </span>
+
+                        <span>
+                            ${escapeHTML(
+                                status
+                            )}
+                        </span>
+
+                    </div>
+
+                    <div class="modal-info-row">
+
+                        <span>
+                            Member Code
+                        </span>
+
+                        <span>
+                            ${escapeHTML(
+                                request.memberCode ||
+                                "—"
+                            )}
+                        </span>
+
+                    </div>
+
+                    <div class="modal-info-row">
+
+                        <span>
+                            Member UID
+                        </span>
+
+                        <span>
+                            ${escapeHTML(
+                                request.uid ||
+                                "Not created"
+                            )}
+                        </span>
+
+                    </div>
+
+                    <div class="modal-info-row">
+
                         <span>
                             Submitted
                         </span>
@@ -4314,14 +4126,39 @@
                                 )
                             )}
                         </span>
+
                     </div>
 
+                    ${
+                        request.approvedAt
+                        ?
+                        `
+                        <div class="modal-info-row">
+
+                            <span>
+                                Approved
+                            </span>
+
+                            <span>
+                                ${escapeHTML(
+                                    formatDate(
+                                        request.approvedAt
+                                    )
+                                )}
+                            </span>
+
+                        </div>
+                        `
+                        :
+                        ""
+                    }
 
                     ${
                         request.rejectionReason
                         ?
                         `
                         <div class="modal-info-row">
+
                             <span>
                                 Rejection Reason
                             </span>
@@ -4331,6 +4168,7 @@
                                     request.rejectionReason
                                 )}
                             </span>
+
                         </div>
                         `
                         :
@@ -4340,7 +4178,6 @@
                 </div>
 
             `;
-
 
             viewModal.classList.add(
                 "show"
@@ -4385,9 +4222,11 @@
                                 );
 
                             if (modal) {
+
                                 closeModal(
                                     modal
                                 );
+
                             }
 
                         }
@@ -4428,40 +4267,106 @@
 
 
         /* ==========================================
+           CREATE MEMBER AUTH ACCOUNT
+        ========================================== */
+
+        async function createMemberAuthAccount(
+            email,
+            password
+        ) {
+
+            /*
+             * Use the same Firebase configuration
+             * as the primary admin app.
+             *
+             * auth.app.options contains the existing
+             * Firebase configuration.
+             */
+
+            const secondaryApp =
+                initializeApp(
+                    auth.app.options,
+                    "MemberCreation-" +
+                    Date.now()
+                );
+
+            const secondaryAuth =
+                getAuth(
+                    secondaryApp
+                );
+
+
+            try {
+
+                const result =
+                    await createUserWithEmailAndPassword(
+                        secondaryAuth,
+                        email,
+                        password
+                    );
+
+                return result.user;
+
+            } finally {
+
+                /*
+                 * Sign out the secondary account.
+                 *
+                 * This does NOT sign out the admin.
+                 */
+
+                try {
+
+                    await signOutSecondary(
+                        secondaryAuth
+                    );
+
+                } catch (error) {
+
+                    console.warn(
+                        "Secondary signout:",
+                        error
+                    );
+
+                }
+
+            }
+
+        }
+
+
+        /* ==========================================
            APPROVE REQUEST
         ========================================== */
 
         async function approveRequest() {
 
-            if (
-                !selectedRequest
-            ) {
-
+            if (!selectedRequest) {
                 return;
-
             }
-
 
             const request =
                 selectedRequest;
-
 
             const memberCode =
                 memberCodeInput.value
                     .trim()
                     .toUpperCase();
 
-
             const email =
                 memberEmailInput.value
                     .trim()
                     .toLowerCase();
 
+            const password =
+                memberPasswordInput.value;
 
             const role =
                 memberRoleInput.value ||
                 "member";
 
+
+            /* VALIDATION */
 
             if (!memberCode) {
 
@@ -4480,7 +4385,7 @@
             if (!email) {
 
                 showToast(
-                    "Member email is required.",
+                    "Login email is required.",
                     "error"
                 );
 
@@ -4508,14 +4413,82 @@
             }
 
 
+            if (
+                !password ||
+                password.length < 6
+            ) {
+
+                showToast(
+                    "Password must be at least 6 characters.",
+                    "error"
+                );
+
+                memberPasswordInput.focus();
+
+                return;
+
+            }
+
+
             confirmApproveBtn.disabled =
                 true;
 
             confirmApproveBtn.textContent =
-                "Approving...";
+                "Creating Account...";
+
+
+            let newAuthUser = null;
 
 
             try {
+
+                /*
+                 * Check if request is still pending.
+                 */
+
+                const freshRequestSnapshot =
+                    await getDoc(
+                        doc(
+                            db,
+                            "memberRequests",
+                            request.id
+                        )
+                    );
+
+
+                if (
+                    !freshRequestSnapshot.exists()
+                ) {
+
+                    throw new Error(
+                        "This membership request no longer exists."
+                    );
+
+                }
+
+
+                const freshRequest =
+                    freshRequestSnapshot.data();
+
+
+                if (
+                    String(
+                        freshRequest.status ||
+                        "pending"
+                    ).toLowerCase() !==
+                    "pending"
+                ) {
+
+                    throw new Error(
+                        "This request has already been processed."
+                    );
+
+                }
+
+
+                /*
+                 * Check member code.
+                 */
 
                 const exists =
                     await memberCodeExists(
@@ -4525,114 +4498,65 @@
 
                 if (exists) {
 
-                    showToast(
-                        "That member code already exists. Please use another code.",
-                        "error"
+                    throw new Error(
+                        "That member code already exists. Please use another code."
                     );
-
-                    confirmApproveBtn.disabled =
-                        false;
-
-                    confirmApproveBtn.textContent =
-                        "✓ Approve Member";
-
-                    return;
 
                 }
 
 
                 /*
-                 * IMPORTANT:
+                 * STEP 1
                  *
-                 * Member document ID is the
-                 * member request ID.
-                 *
-                 * The Cloud Function will later
-                 * create Firebase Auth account
-                 * from the email.
+                 * Create Firebase Authentication
+                 * account using SECONDARY app.
                  */
+
+                confirmApproveBtn.textContent =
+                    "Creating Login...";
+
+
+                newAuthUser =
+                    await createMemberAuthAccount(
+                        email,
+                        password
+                    );
+
+
+                if (
+                    !newAuthUser ||
+                    !newAuthUser.uid
+                ) {
+
+                    throw new Error(
+                        "Firebase could not create the member account."
+                    );
+
+                }
+
+
+                const memberUID =
+                    newAuthUser.uid;
+
+
+                /*
+                 * STEP 2
+                 *
+                 * Create member document.
+                 *
+                 * IMPORTANT:
+                 * Document ID = Firebase Auth UID.
+                 */
+
+                confirmApproveBtn.textContent =
+                    "Saving Member...";
+
 
                 const memberRef =
                     doc(
                         db,
                         "members",
-                        request.id
-                    );
-
-
-                const existingMember =
-                    await getDoc(
-                        memberRef
-                    );
-
-
-                if (
-                    existingMember.exists()
-                ) {
-
-                    showToast(
-                        "This request already has a member record.",
-                        "error"
-                    );
-
-                    confirmApproveBtn.disabled =
-                        false;
-
-                    confirmApproveBtn.textContent =
-                        "✓ Approve Member";
-
-                    return;
-
-                }
-
-
-                await addDoc(
-                    collection(
-                        db,
-                        "members"
-                    ),
-                    {
-                        /*
-                         * Temporary placeholder.
-                         *
-                         * We intentionally create the
-                         * member using request.id below
-                         * through setDoc.
-                         */
-                    }
-                )
-                .then(
-                    async tempDoc => {
-
-                        /*
-                         * Delete temporary document.
-                         *
-                         * This section is immediately
-                         * replaced below by the actual
-                         * member document.
-                         */
-
-                        await deleteDoc(
-                            tempDoc
-                        );
-
-                    }
-                )
-                .catch(
-                    () => {}
-                );
-
-
-                /*
-                 * Import setDoc dynamically to avoid
-                 * changing the shared Firebase setup.
-                 */
-
-                const {
-                    setDoc
-                } =
-                    await import(
-                        "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js"
+                        memberUID
                     );
 
 
@@ -4640,48 +4564,81 @@
                     memberRef,
                     {
 
-                        memberCode,
+                        uid:
+                            memberUID,
+
+                        memberCode:
+
+                            memberCode,
 
                         displayName:
-                            request.displayName ||
+
+                            freshRequest.displayName ||
                             "",
 
                         tiktokUsername:
-                            request.tiktokUsername ||
+
+                            freshRequest.tiktokUsername ||
                             "",
 
-                        email,
+                        email:
 
-                        role,
+                            email,
+
+                        photoURL:
+
+                            freshRequest.photoURL ||
+                            "",
+
+                        role:
+
+                            role,
 
                         status:
+
                             "approved",
 
+                        active:
+
+                            true,
+
                         referredBy:
-                            request.referredBy ||
+
+                            freshRequest.referredBy ||
                             "",
 
                         requestId:
+
                             request.id,
 
+                        accountCreated:
+
+                            true,
+
                         joinedAt:
+
                             serverTimestamp(),
 
                         approvedAt:
+
                             serverTimestamp(),
 
                         approvedBy:
+
                             currentUser?.uid ||
                             "",
 
                         approvedByEmail:
+
                             currentUser?.email ||
                             "",
 
                         createdAt:
+
                             serverTimestamp(),
 
                         updatedAt:
+
                             serverTimestamp()
 
                     }
@@ -4689,8 +4646,14 @@
 
 
                 /*
+                 * STEP 3
+                 *
                  * Update original request.
                  */
+
+                confirmApproveBtn.textContent =
+                    "Updating Request...";
+
 
                 await updateDoc(
                     doc(
@@ -4701,31 +4664,54 @@
                     {
 
                         status:
+
                             "approved",
 
-                        memberCode,
+                        uid:
 
-                        email,
+                            memberUID,
 
-                        role,
+                        memberCode:
+
+                            memberCode,
+
+                        email:
+
+                            email,
+
+                        role:
+
+                            role,
+
+                        accountCreated:
+
+                            true,
 
                         approvedAt:
+
                             serverTimestamp(),
 
                         approvedBy:
+
                             currentUser?.uid ||
                             "",
 
                         approvedByEmail:
+
                             currentUser?.email ||
                             "",
 
                         updatedAt:
+
                             serverTimestamp()
 
                     }
                 );
 
+
+                /*
+                 * SUCCESS
+                 */
 
                 closeModal(
                     approveModal
@@ -4737,9 +4723,17 @@
 
 
                 showToast(
-                    "Member request approved successfully.",
+                    "Member account created and request approved successfully.",
                     "success"
                 );
+
+
+                /*
+                 * Clear sensitive password field.
+                 */
+
+                memberPasswordInput.value =
+                    "";
 
 
             } catch (error) {
@@ -4750,9 +4744,52 @@
                 );
 
 
-                showToast(
+                /*
+                 * Firebase Auth errors.
+                 */
+
+                let message =
                     error?.message ||
-                    "Unable to approve this request.",
+                    "Unable to approve this request.";
+
+
+                if (
+                    error?.code ===
+                    "auth/email-already-in-use"
+                ) {
+
+                    message =
+                        "This email is already registered in Firebase Authentication. Use another email.";
+
+                } else if (
+                    error?.code ===
+                    "auth/invalid-email"
+                ) {
+
+                    message =
+                        "The email address is invalid.";
+
+                } else if (
+                    error?.code ===
+                    "auth/weak-password"
+                ) {
+
+                    message =
+                        "The password is too weak. Use at least 6 characters.";
+
+                } else if (
+                    error?.code ===
+                    "permission-denied"
+                ) {
+
+                    message =
+                        "Firestore permission denied. Make sure the admin rules allow this operation.";
+
+                }
+
+
+                showToast(
+                    message,
                     "error"
                 );
 
@@ -4762,7 +4799,7 @@
                     false;
 
                 confirmApproveBtn.textContent =
-                    "✓ Approve Member";
+                    "✓ Create Account & Approve";
 
             }
 
@@ -4775,23 +4812,16 @@
 
         async function rejectRequest() {
 
-            if (
-                !selectedRequest
-            ) {
-
+            if (!selectedRequest) {
                 return;
-
             }
-
 
             const request =
                 selectedRequest;
 
-
             const reason =
                 rejectReasonInput.value
                     .trim();
-
 
             confirmRejectBtn.disabled =
                 true;
@@ -4888,7 +4918,6 @@
                 return;
             }
 
-
             const confirmed =
                 confirm(
                     `Delete the membership request from "${
@@ -4953,19 +4982,15 @@
                         "[data-action]"
                     );
 
-
                 if (!button) {
                     return;
                 }
 
-
                 const action =
                     button.dataset.action;
 
-
                 const id =
                     button.dataset.id;
-
 
                 const request =
                     findRequest(id);
@@ -4984,8 +5009,7 @@
 
 
                 if (
-                    action ===
-                    "view"
+                    action === "view"
                 ) {
 
                     openViewModal(
@@ -4996,8 +5020,7 @@
 
 
                 if (
-                    action ===
-                    "approve"
+                    action === "approve"
                 ) {
 
                     openApproveModal(
@@ -5008,8 +5031,7 @@
 
 
                 if (
-                    action ===
-                    "reject"
+                    action === "reject"
                 ) {
 
                     openRejectModal(
@@ -5020,8 +5042,7 @@
 
 
                 if (
-                    action ===
-                    "delete"
+                    action === "delete"
                 ) {
 
                     deleteRequest(
@@ -5040,11 +5061,7 @@
 
         searchInput.addEventListener(
             "input",
-            () => {
-
-                applyFilters();
-
-            }
+            applyFilters
         );
 
 
@@ -5054,11 +5071,7 @@
 
         statusFilter.addEventListener(
             "change",
-            () => {
-
-                applyFilters();
-
-            }
+            applyFilters
         );
 
 
@@ -5098,7 +5111,6 @@
                         )
                     );
 
-
                 if (
                     currentPage <
                     totalPages
@@ -5128,13 +5140,6 @@
                 "loading"
             );
 
-
-            /*
-             * Firestore listener is already
-             * real-time.
-             *
-             * Re-render immediately.
-             */
 
             updateStatistics();
 
@@ -5177,7 +5182,7 @@
 
 
         /* ==========================================
-           APPROVE BUTTON
+           APPROVE
         ========================================== */
 
         confirmApproveBtn.addEventListener(
@@ -5187,12 +5192,45 @@
 
 
         /* ==========================================
-           REJECT BUTTON
+           REJECT
         ========================================== */
 
         confirmRejectBtn.addEventListener(
             "click",
             rejectRequest
+        );
+
+
+        /* ==========================================
+           PASSWORD SHOW / HIDE
+        ========================================== */
+
+        togglePasswordBtn.addEventListener(
+            "click",
+            () => {
+
+                if (
+                    memberPasswordInput.type ===
+                    "password"
+                ) {
+
+                    memberPasswordInput.type =
+                        "text";
+
+                    togglePasswordBtn.textContent =
+                        "🙈";
+
+                } else {
+
+                    memberPasswordInput.type =
+                        "password";
+
+                    togglePasswordBtn.textContent =
+                        "👁";
+
+                }
+
+            }
         );
 
 
@@ -5284,12 +5322,14 @@
                     window.location.href =
                         "login.html";
 
+
                 } catch (error) {
 
                     console.error(
                         "Logout error:",
                         error
                     );
+
 
                     showToast(
                         "Unable to logout. Please try again.",
@@ -5304,17 +5344,6 @@
 
         /* ==========================================
            AUTH STATE
-           
-           IMPORTANT FIX:
-           
-           We DO NOT check auth.currentUser
-           immediately.
-           
-           We WAIT for onAuthStateChanged.
-           
-           This prevents the page from showing
-           "Login Required" while Firebase is
-           still restoring the existing session.
         ========================================== */
 
         let authCheckCompleted =
@@ -5421,8 +5450,7 @@
             event => {
 
                 if (
-                    event.key ===
-                    "Escape"
+                    event.key === "Escape"
                 ) {
 
                     [
@@ -5440,6 +5468,7 @@
                         }
                     );
 
+
                     closeSidebar();
 
                 }
@@ -5448,16 +5477,11 @@
         );
 
 
-        /* ==========================================
-           PAGE READY
-        ========================================== */
-
         console.log(
             "NIGHTFALL DEVILS Admin Requests ready."
         );
 
     </script>
-
 
 </body>
 
