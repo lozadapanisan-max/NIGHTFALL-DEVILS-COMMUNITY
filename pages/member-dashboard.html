@@ -4,616 +4,77 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#050505">
-    <meta
-        name="description"
-        content="NIGHTFALL DEVILS Member Dashboard"
-    >
+    <meta name="theme-color" content="#d71920">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
 
     <title>Member Dashboard | NIGHTFALL DEVILS</title>
 
-    <link
-        rel="icon"
-        href="../assets/icon-192.png"
-    >
+    <link rel="icon" href="../assets/logo.png">
 
     <style>
-
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+        }
+
+        :root {
+            --red: #d71920;
+            --red-dark: #b51218;
+            --gold: #f5c542;
+            --bg: #f5f6f8;
+            --white: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --sidebar: #111827;
         }
 
         body {
-            font-family: "Segoe UI", Arial, sans-serif;
-            background:
-                radial-gradient(
-                    circle at top,
-                    rgba(215,25,32,.12),
-                    transparent 35%
-                ),
-                #050505;
-            color: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
         }
 
         button,
         input {
-            font-family: inherit;
+            font: inherit;
         }
 
-        /* =========================
-           HEADER
-        ========================= */
-
-        .topbar {
-            height: 72px;
-            background: rgba(8,8,8,.96);
-            border-bottom: 1px solid #242424;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            padding: 0 28px;
-
-            position: sticky;
-            top: 0;
-            z-index: 100;
-
-            backdrop-filter: blur(12px);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-        }
-
-        .brand img {
-            width: 42px;
-            height: 42px;
-            object-fit: contain;
-            border-radius: 50%;
-        }
-
-        .brand-text {
-            font-weight: 900;
-            font-size: 18px;
-            letter-spacing: .5px;
-        }
-
-        .brand-text span {
-            color: #d71920;
-        }
-
-        .user-area {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .user-name {
-            text-align: right;
-        }
-
-        .user-name strong {
-            display: block;
-            font-size: 13px;
-        }
-
-        .user-name small {
-            color: #888;
-            font-size: 11px;
-        }
-
-        .logout-btn {
-            border: 1px solid #333;
-            background: #111;
-            color: #fff;
-
-            height: 38px;
-            padding: 0 14px;
-
-            border-radius: 9px;
-
+        button {
             cursor: pointer;
-            font-size: 12px;
-            font-weight: 800;
-
-            transition: .2s;
         }
 
-        .logout-btn:hover {
-            border-color: #d71920;
-            color: #ff777b;
-        }
-
-        /* =========================
-           LAYOUT
-        ========================= */
-
-        .layout {
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
             display: flex;
-            min-height: calc(100vh - 72px);
-        }
-
-        /* =========================
-           SIDEBAR
-        ========================= */
-
-        .sidebar {
-            width: 235px;
-            background: #090909;
-            border-right: 1px solid #222;
-
-            padding: 22px 14px;
-
-            flex-shrink: 0;
-        }
-
-        .sidebar-title {
-            color: #666;
-            font-size: 10px;
-            font-weight: 900;
-            letter-spacing: 1.5px;
-
-            padding: 0 12px;
-            margin-bottom: 10px;
-        }
-
-        .nav-btn {
-            width: 100%;
-
-            display: flex;
-            align-items: center;
-            gap: 11px;
-
-            border: 0;
-            background: transparent;
-
-            color: #aaa;
-
-            padding: 12px;
-            border-radius: 10px;
-
-            cursor: pointer;
-            text-align: left;
-
-            font-size: 13px;
-            font-weight: 700;
-
-            margin-bottom: 4px;
-
-            transition: .2s;
-        }
-
-        .nav-btn:hover {
-            background: #151515;
-            color: #fff;
-        }
-
-        .nav-btn.active {
-            background: rgba(215,25,32,.13);
-            color: #fff;
-            border: 1px solid rgba(215,25,32,.25);
-        }
-
-        .nav-icon {
-            width: 23px;
-            text-align: center;
-            font-size: 17px;
-        }
-
-        /* =========================
-           MAIN
-        ========================= */
-
-        .main {
-            flex: 1;
-            padding: 28px;
-
-            min-width: 0;
-        }
-
-        .page {
-            display: none;
-            animation: fadeIn .2s ease;
-        }
-
-        .page.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(4px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .page-header {
-            margin-bottom: 24px;
-        }
-
-        .page-header h1 {
-            font-size: 25px;
-            font-weight: 900;
-        }
-
-        .page-header p {
-            color: #888;
-            font-size: 13px;
-            margin-top: 5px;
-        }
-
-        /* =========================
-           WELCOME
-        ========================= */
-
-        .welcome-card {
-            background:
-                linear-gradient(
-                    135deg,
-                    rgba(215,25,32,.17),
-                    rgba(245,197,66,.04)
-                );
-
-            border: 1px solid rgba(215,25,32,.28);
-
-            border-radius: 18px;
-
-            padding: 25px;
-
-            margin-bottom: 22px;
-
-            position: relative;
-            overflow: hidden;
-        }
-
-        .welcome-card::after {
-            content: "👿";
-
-            position: absolute;
-            right: 28px;
-            top: 15px;
-
-            font-size: 70px;
-            opacity: .08;
-        }
-
-        .welcome-card h2 {
-            font-size: 23px;
-            font-weight: 900;
-        }
-
-        .welcome-card h2 span {
-            color: #d71920;
-        }
-
-        .welcome-card p {
-            margin-top: 7px;
-            color: #aaa;
-            font-size: 13px;
-        }
-
-        /* =========================
-           CARDS
-        ========================= */
-
-        .stats-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(4, minmax(0,1fr));
-
-            gap: 14px;
-
-            margin-bottom: 22px;
-        }
-
-        .stat-card {
-            background: #0d0d0d;
-            border: 1px solid #242424;
-
-            border-radius: 15px;
-
-            padding: 18px;
-
-            min-width: 0;
-        }
-
-        .stat-icon {
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .stat-label {
-            color: #777;
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-        }
-
-        .stat-value {
-            margin-top: 5px;
-            font-size: 16px;
-            font-weight: 900;
-
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .status-active {
-            color: #69d47d;
-        }
-
-        .status-inactive {
-            color: #ff777b;
-        }
-
-        /* =========================
-           GRID
-        ========================= */
-
-        .content-grid {
-            display: grid;
-
-            grid-template-columns:
-                minmax(0, 1.4fr)
-                minmax(300px, 1fr);
-
-            gap: 18px;
-        }
-
-        .card {
-            background: #0d0d0d;
-            border: 1px solid #242424;
-
-            border-radius: 16px;
-
-            overflow: hidden;
-        }
-
-        .card-header {
-            padding: 16px 18px;
-
-            border-bottom: 1px solid #222;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .card-header h3 {
-            font-size: 14px;
-            font-weight: 900;
-        }
-
-        .card-header span {
-            font-size: 11px;
-            color: #777;
-        }
-
-        .card-body {
-            padding: 18px;
-        }
-
-        /* =========================
-           PROFILE
-        ========================= */
-
-        .profile-top {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-
-            margin-bottom: 20px;
-        }
-
-        .profile-photo {
-            width: 76px;
-            height: 76px;
-
-            border-radius: 50%;
-
-            background: #151515;
-
-            border: 2px solid #d71920;
-
-            object-fit: cover;
-        }
-
-        .profile-name h2 {
-            font-size: 19px;
-            font-weight: 900;
-        }
-
-        .profile-name p {
-            color: #888;
-            font-size: 12px;
-            margin-top: 4px;
-        }
-
-        .profile-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(2, minmax(0,1fr));
-
-            gap: 12px;
-        }
-
-        .profile-item {
-            background: #111;
-            border: 1px solid #222;
-
-            border-radius: 10px;
-
-            padding: 12px;
-        }
-
-        .profile-item label {
-            display: block;
-
-            color: #666;
-
-            font-size: 9px;
-            font-weight: 900;
-
-            text-transform: uppercase;
-
-            margin-bottom: 5px;
-        }
-
-        .profile-item div {
-            font-size: 13px;
-            font-weight: 700;
-
-            word-break: break-word;
-        }
-
-        /* =========================
-           SCHEDULE
-        ========================= */
-
-        .schedule-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .schedule-item {
-            background: #111;
-            border: 1px solid #222;
-
-            border-radius: 11px;
-
-            padding: 13px;
-        }
-
-        .schedule-date {
-            color: #f5c542;
-
-            font-size: 11px;
-            font-weight: 900;
-
-            margin-bottom: 5px;
-        }
-
-        .schedule-title {
-            font-size: 13px;
-            font-weight: 800;
-        }
-
-        .schedule-details {
-            color: #888;
-            font-size: 11px;
-
-            margin-top: 4px;
-
-            line-height: 1.5;
-        }
-
-        /* =========================
-           ANNOUNCEMENTS
-        ========================= */
-
-        .announcement-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .announcement {
-            background: #111;
-            border: 1px solid #222;
-
-            border-left: 3px solid #d71920;
-
-            border-radius: 10px;
-
-            padding: 13px;
-        }
-
-        .announcement h4 {
-            font-size: 13px;
-            font-weight: 900;
-        }
-
-        .announcement p {
-            color: #999;
-            font-size: 11px;
-
-            margin-top: 6px;
-
-            line-height: 1.6;
-        }
-
-        .announcement-date {
-            color: #666;
-            font-size: 10px;
-
-            margin-top: 8px;
-        }
-
-        /* =========================
-           EMPTY STATE
-        ========================= */
-
-        .empty {
-            text-align: center;
-            padding: 30px 15px;
-
-            color: #666;
-            font-size: 12px;
-        }
-
-        .empty-icon {
-            display: block;
-
-            font-size: 30px;
-
-            margin-bottom: 8px;
-
-            opacity: .5;
-        }
-
-        /* =========================
-           LOADING
-        ========================= */
-
-        .loading {
-            display: flex;
-
             align-items: center;
             justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 9999;
+        }
 
-            padding: 35px;
-
-            color: #777;
-            font-size: 12px;
+        .loading-logo {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
         }
 
         .spinner {
-            width: 17px;
-            height: 17px;
-
-            border: 2px solid #333;
-            border-top-color: #d71920;
-
+            width: 38px;
+            height: 38px;
+            border: 4px solid #e5e7eb;
+            border-top-color: var(--red);
             border-radius: 50%;
-
-            animation: spin .7s linear infinite;
-
-            margin-right: 9px;
+            animation: spin 0.8s linear infinite;
         }
 
         @keyframes spin {
@@ -622,2200 +83,1843 @@
             }
         }
 
-        /* =========================
-           ACCOUNT
-        ========================= */
-
-        .security-note {
-            background: rgba(245,197,66,.06);
-
-            border: 1px solid rgba(245,197,66,.15);
-
-            border-radius: 12px;
-
-            padding: 15px;
-
-            color: #aaa;
-
-            font-size: 12px;
-
-            line-height: 1.6;
+        .loading-text {
+            color: var(--muted);
+            font-size: 14px;
         }
 
-        .security-note strong {
-            color: #f5c542;
-        }
-
-        /* =========================
-           MOBILE NAV
-        ========================= */
-
-        .mobile-nav {
+        .app {
             display: none;
+            min-height: 100vh;
+        }
 
+        .sidebar {
             position: fixed;
-
-            bottom: 0;
             left: 0;
-            right: 0;
-
-            height: 66px;
-
-            background: rgba(8,8,8,.97);
-
-            border-top: 1px solid #222;
-
-            z-index: 200;
-
-            padding: 5px;
+            top: 0;
+            bottom: 0;
+            width: 255px;
+            background: var(--sidebar);
+            color: white;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease;
         }
 
-        .mobile-nav-inner {
-            height: 100%;
-
-            display: grid;
-
-            grid-template-columns:
-                repeat(4,1fr);
-
-            gap: 4px;
+        .brand {
+            padding: 22px 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
-        .mobile-nav button {
+        .brand img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .brand-text h2 {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 10px;
+            color: #9ca3af;
+            margin-top: 3px;
+        }
+
+        .member-mini {
+            padding: 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .member-mini-name {
+            font-size: 14px;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .member-mini-role {
+            margin-top: 5px;
+            font-size: 11px;
+            color: var(--gold);
+        }
+
+        .nav {
+            padding: 15px 10px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .nav-title {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6b7280;
+            padding: 8px 12px;
+            margin-bottom: 5px;
+        }
+
+        .nav-btn {
+            width: 100%;
             border: 0;
-
             background: transparent;
-
-            color: #777;
-
+            color: #d1d5db;
+            padding: 12px;
             border-radius: 9px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 4px;
+            text-align: left;
+            transition: 0.2s;
+        }
 
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.08);
+            color: white;
+        }
+
+        .nav-btn.active {
+            background: var(--red);
+            color: white;
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar-bottom {
+            padding: 12px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .logout-btn:hover {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        .main {
+            margin-left: 255px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mobile-menu {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            font-size: 20px;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .top-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e5e7eb;
+            border: 2px solid var(--gold);
+        }
+
+        .top-user-info {
+            text-align: right;
+        }
+
+        .top-user-name {
+            font-size: 13px;
+            font-weight: 700;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .top-user-role {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .content {
+            padding: 25px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, var(--red), #a90e15);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-card::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            right: -50px;
+            top: -60px;
+        }
+
+        .welcome-card h1 {
+            font-size: 25px;
+            margin-bottom: 7px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-card p {
+            color: rgba(255,255,255,0.85);
+            font-size: 13px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 18px;
+            min-width: 0;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            margin-top: 8px;
+            font-size: 20px;
+            font-weight: 800;
+            word-break: break-word;
+        }
+
+        .stat-value.small {
+            font-size: 14px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .view-btn {
+            border: 0;
+            background: #fef2f2;
+            color: var(--red);
+            padding: 7px 10px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .empty {
+            padding: 30px 15px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .schedule-list,
+        .announcement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .schedule-item,
+        .announcement-item {
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 13px;
+        }
+
+        .schedule-date {
+            color: var(--red);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .schedule-title {
+            margin-top: 4px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .schedule-meta {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .announcement-title {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .announcement-date {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .announcement-content {
+            font-size: 12px;
+            color: #4b5563;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+        }
+
+        .profile-photo-card {
+            text-align: center;
+        }
+
+        .profile-photo {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--gold);
+            background: #f3f4f6;
+            margin: 5px auto 15px;
+            display: block;
+        }
+
+        .profile-name {
+            font-size: 19px;
+            font-weight: 800;
+            word-break: break-word;
+        }
+
+        .profile-role {
+            color: var(--red);
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .info-item {
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 13px;
+        }
+
+        .info-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 5px;
+            word-break: break-word;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 9px;
+            border-radius: 20px;
             font-size: 10px;
             font-weight: 800;
-
-            cursor: pointer;
+            text-transform: uppercase;
         }
 
-        .mobile-nav button.active {
-            background: rgba(215,25,32,.13);
-            color: #fff;
+        .status.active {
+            color: #166534;
+            background: #dcfce7;
         }
 
-        .mobile-nav-icon {
-            display: block;
-
-            font-size: 18px;
-
-            margin-bottom: 2px;
+        .status.inactive {
+            color: #991b1b;
+            background: #fee2e2;
         }
 
-        /* =========================
-           TOAST
-        ========================= */
+        .status.pending {
+            color: #92400e;
+            background: #fef3c7;
+        }
+
+        .account-box {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .account-box h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .account-box p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .uid-box {
+            font-family: monospace;
+            font-size: 11px;
+            word-break: break-all;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .mobile-bottom-nav {
+            display: none;
+        }
 
         .toast {
             position: fixed;
-
-            right: 22px;
-            bottom: 22px;
-
-            max-width: 330px;
-
-            background: #111;
-
-            border: 1px solid #333;
-
-            border-radius: 11px;
-
-            padding: 13px 15px;
-
-            color: #fff;
-
-            font-size: 12px;
-
-            box-shadow: 0 15px 35px rgba(0,0,0,.5);
-
-            transform: translateY(20px);
-            opacity: 0;
-            pointer-events: none;
-
-            transition: .25s;
-
-            z-index: 500;
+            right: 20px;
+            bottom: 20px;
+            max-width: 360px;
+            background: #111827;
+            color: white;
+            padding: 13px 16px;
+            border-radius: 9px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            font-size: 13px;
+            z-index: 10000;
+            display: none;
         }
 
         .toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        .toast.success {
-            border-color: #347c42;
+            display: block;
+            animation: toastIn 0.2s ease;
         }
 
         .toast.error {
-            border-color: #8b2025;
+            border-left: 4px solid var(--red);
         }
 
-        /* =========================
-           RESPONSIVE
-        ========================= */
+        .toast.success {
+            border-left: 4px solid #22c55e;
+        }
 
-        @media (max-width: 1000px) {
+        @keyframes toastIn {
+            from {
+                transform: translateY(10px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
 
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 900;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        @media (max-width: 1100px) {
             .stats-grid {
-                grid-template-columns:
-                    repeat(2, minmax(0,1fr));
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
-            .content-grid {
+            .dashboard-grid {
                 grid-template-columns: 1fr;
-            }
-
-        }
-
-        @media (max-width: 750px) {
-
-            .topbar {
-                padding: 0 15px;
-                height: 64px;
-            }
-
-            .brand-text {
-                font-size: 15px;
-            }
-
-            .brand img {
-                width: 37px;
-                height: 37px;
-            }
-
-            .user-name {
-                display: none;
-            }
-
-            .sidebar {
-                display: none;
-            }
-
-            .layout {
-                min-height: calc(100vh - 64px);
-            }
-
-            .main {
-                padding: 18px 14px 85px;
-            }
-
-            .mobile-nav {
-                display: block;
-            }
-
-            .page-header h1 {
-                font-size: 22px;
-            }
-
-            .welcome-card {
-                padding: 19px;
-            }
-
-            .welcome-card h2 {
-                font-size: 19px;
-                padding-right: 40px;
-            }
-
-            .stats-grid {
-                gap: 9px;
-            }
-
-            .stat-card {
-                padding: 14px;
             }
 
             .profile-grid {
                 grid-template-columns: 1fr;
             }
 
-            .toast {
-                left: 14px;
-                right: 14px;
-                bottom: 78px;
-                max-width: none;
+            .profile-photo-card {
+                max-width: 400px;
+                margin: auto;
+                width: 100%;
             }
-
         }
 
-        @media (max-width: 420px) {
+        @media (max-width: 800px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .content {
+                padding: 15px;
+                padding-bottom: 80px;
+            }
+
+            .mobile-bottom-nav {
+                display: flex;
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                height: 60px;
+                background: white;
+                border-top: 1px solid var(--border);
+                z-index: 800;
+                justify-content: space-around;
+            }
+
+            .mobile-nav-btn {
+                border: 0;
+                background: transparent;
+                color: var(--muted);
+                font-size: 9px;
+                font-weight: 700;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                min-width: 60px;
+            }
+
+            .mobile-nav-btn span:first-child {
+                font-size: 17px;
+            }
+
+            .mobile-nav-btn.active {
+                color: var(--red);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .page-title {
+                font-size: 16px;
+            }
+
+            .top-user-info {
+                display: none;
+            }
+
+            .top-avatar {
+                width: 35px;
+                height: 35px;
+            }
+
+            .welcome-card {
+                padding: 20px;
+                border-radius: 12px;
+            }
+
+            .welcome-card h1 {
+                font-size: 20px;
+            }
 
             .stats-grid {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 13px;
             }
 
             .stat-value {
-                font-size: 14px;
+                font-size: 16px;
             }
 
-            .brand-text {
-                font-size: 13px;
+            .stat-value.small {
+                font-size: 12px;
             }
 
-            .logout-btn {
-                padding: 0 10px;
-                font-size: 11px;
+            .card {
+                padding: 14px;
+                border-radius: 10px;
             }
 
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-photo {
+                width: 120px;
+                height: 120px;
+            }
+
+            .toast {
+                left: 12px;
+                right: 12px;
+                bottom: 72px;
+                max-width: none;
+            }
         }
 
+        @media (max-width: 360px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 10px;
+            }
+
+            .topbar {
+                padding: 0 10px;
+            }
+
+            .welcome-card {
+                padding: 16px;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-<!-- =========================
-     TOPBAR
-========================= -->
-
-<header class="topbar">
-
-    <div class="brand">
-
-        <img
-            src="../assets/logo/nightfall-devils-logo.png"
-            alt="NIGHTFALL DEVILS"
-            onerror="this.src='../assets/icon-192.png'"
-        >
-
-        <div class="brand-text">
-            NIGHTFALL <span>DEVILS</span>
-        </div>
-
+    <!-- LOADING -->
+    <div class="loading-screen" id="loadingScreen">
+        <img src="../assets/logo.png" class="loading-logo" alt="NIGHTFALL DEVILS">
+        <div class="spinner"></div>
+        <div class="loading-text">Checking member account...</div>
     </div>
 
+    <!-- APP -->
+    <div class="app" id="app">
 
-    <div class="user-area">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
 
-        <div class="user-name">
-
-            <strong id="topUserName">
-                Member
-            </strong>
-
-            <small id="topUserRole">
-                Member
-            </small>
-
-        </div>
-
-        <button
-            class="logout-btn"
-            id="logoutBtn"
-        >
-            LOGOUT
-        </button>
-
-    </div>
-
-</header>
-
-
-<div class="layout">
-
-    <!-- =========================
-         SIDEBAR
-    ========================= -->
-
-    <aside class="sidebar">
-
-        <div class="sidebar-title">
-            MEMBER PANEL
-        </div>
-
-        <button
-            class="nav-btn active"
-            data-page="dashboard"
-        >
-            <span class="nav-icon">🏠</span>
-            Dashboard
-        </button>
-
-        <button
-            class="nav-btn"
-            data-page="profile"
-        >
-            <span class="nav-icon">👤</span>
-            My Profile
-        </button>
-
-        <button
-            class="nav-btn"
-            data-page="schedule"
-        >
-            <span class="nav-icon">📅</span>
-            My Schedule
-        </button>
-
-        <button
-            class="nav-btn"
-            data-page="announcements"
-        >
-            <span class="nav-icon">📢</span>
-            Announcements
-        </button>
-
-        <button
-            class="nav-btn"
-            data-page="account"
-        >
-            <span class="nav-icon">🔐</span>
-            Account
-        </button>
-
-    </aside>
-
-
-    <!-- =========================
-         MAIN
-    ========================= -->
-
-    <main class="main">
-
-
-        <!-- =========================
-             DASHBOARD
-        ========================= -->
-
-        <section
-            class="page active"
-            id="page-dashboard"
-        >
-
-            <div class="welcome-card">
-
-                <h2>
-                    Welcome,
-                    <span id="welcomeName">
-                        Member
-                    </span>
-                    👿
-                </h2>
-
-                <p>
-                    Welcome to the official
-                    NIGHTFALL DEVILS Member Portal.
-                </p>
-
+            <div class="brand">
+                <img src="../assets/logo.png" alt="NIGHTFALL DEVILS">
+                <div class="brand-text">
+                    <h2>NIGHTFALL DEVILS</h2>
+                    <span>MEMBER PORTAL</span>
+                </div>
             </div>
 
-
-            <div class="stats-grid">
-
-                <div class="stat-card">
-
-                    <div class="stat-icon">
-                        🆔
-                    </div>
-
-                    <div class="stat-label">
-                        Member Code
-                    </div>
-
-                    <div
-                        class="stat-value"
-                        id="statMemberCode"
-                    >
-                        —
-                    </div>
-
+            <div class="member-mini">
+                <div class="member-mini-name" id="sideMemberName">
+                    Member
                 </div>
 
-
-                <div class="stat-card">
-
-                    <div class="stat-icon">
-                        🎭
-                    </div>
-
-                    <div class="stat-label">
-                        Role
-                    </div>
-
-                    <div
-                        class="stat-value"
-                        id="statRole"
-                    >
-                        —
-                    </div>
-
+                <div class="member-mini-role" id="sideMemberRole">
+                    MEMBER
                 </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-icon">
-                        🟢
-                    </div>
-
-                    <div class="stat-label">
-                        Status
-                    </div>
-
-                    <div
-                        class="stat-value status-active"
-                        id="statStatus"
-                    >
-                        —
-                    </div>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-icon">
-                        📅
-                    </div>
-
-                    <div class="stat-label">
-                        Joined
-                    </div>
-
-                    <div
-                        class="stat-value"
-                        id="statJoined"
-                    >
-                        —
-                    </div>
-
-                </div>
-
             </div>
 
+            <nav class="nav">
 
-            <div class="content-grid">
+                <div class="nav-title">Member Menu</div>
 
+                <button class="nav-btn active" data-page="dashboard">
+                    <span class="nav-icon">🏠</span>
+                    <span>Dashboard</span>
+                </button>
 
-                <!-- PROFILE SUMMARY -->
+                <button class="nav-btn" data-page="profile">
+                    <span class="nav-icon">👤</span>
+                    <span>My Profile</span>
+                </button>
 
-                <div class="card">
+                <button class="nav-btn" data-page="schedule">
+                    <span class="nav-icon">📅</span>
+                    <span>My Schedule</span>
+                </button>
 
-                    <div class="card-header">
+                <button class="nav-btn" data-page="announcements">
+                    <span class="nav-icon">📢</span>
+                    <span>Announcements</span>
+                </button>
 
-                        <h3>
-                            👤 My Profile
-                        </h3>
+                <button class="nav-btn" data-page="account">
+                    <span class="nav-icon">⚙️</span>
+                    <span>My Account</span>
+                </button>
 
-                        <span>
-                            Personal Information
-                        </span>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button class="logout-btn" id="sidebarLogout">
+                    🚪 Logout
+                </button>
+            </div>
+
+        </aside>
+
+        <div class="overlay" id="sidebarOverlay"></div>
+
+        <!-- MAIN -->
+        <main class="main">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="mobile-menu" id="mobileMenuButton">
+                        ☰
+                    </button>
+
+                    <div class="page-title" id="pageTitle">
+                        Member Dashboard
+                    </div>
+
+                </div>
+
+                <div class="top-user">
+
+                    <div class="top-user-info">
+                        <div class="top-user-name" id="topMemberName">
+                            Member
+                        </div>
+
+                        <div class="top-user-role" id="topMemberRole">
+                            MEMBER
+                        </div>
+                    </div>
+
+                    <img
+                        id="topAvatar"
+                        class="top-avatar"
+                        src="../assets/logo.png"
+                        alt="Member"
+                    >
+
+                </div>
+
+            </header>
+
+            <!-- CONTENT -->
+            <div class="content">
+
+                <!-- ================= DASHBOARD ================= -->
+                <section class="page active" id="page-dashboard">
+
+                    <div class="welcome-card">
+
+                        <h1>
+                            Welcome, <span id="welcomeName">Member</span> 👋
+                        </h1>
+
+                        <p>
+                            Welcome to the official NIGHTFALL DEVILS Member Portal.
+                        </p>
 
                     </div>
 
-                    <div
-                        class="card-body"
-                        id="profileSummary"
-                    >
+                    <div class="stats-grid">
 
-                        <div class="loading">
+                        <div class="stat-card">
+                            <div class="stat-label">
+                                Member Code
+                            </div>
 
-                            <span class="spinner"></span>
+                            <div class="stat-value small" id="statMemberCode">
+                                —
+                            </div>
+                        </div>
 
-                            Loading profile...
+                        <div class="stat-card">
+                            <div class="stat-label">
+                                Role
+                            </div>
+
+                            <div class="stat-value small" id="statRole">
+                                —
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-label">
+                                Status
+                            </div>
+
+                            <div class="stat-value" id="statStatus">
+                                —
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-label">
+                                Joined
+                            </div>
+
+                            <div class="stat-value small" id="statJoined">
+                                —
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-grid">
+
+                        <div class="card">
+
+                            <div class="card-header">
+
+                                <div class="card-title">
+                                    📅 Upcoming Schedule
+                                </div>
+
+                                <button
+                                    class="view-btn"
+                                    data-page-link="schedule"
+                                >
+                                    View All
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="schedule-list"
+                                id="dashboardSchedule"
+                            >
+                                <div class="empty">
+                                    Loading schedule...
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="card">
+
+                            <div class="card-header">
+
+                                <div class="card-title">
+                                    📢 Latest Announcements
+                                </div>
+
+                                <button
+                                    class="view-btn"
+                                    data-page-link="announcements"
+                                >
+                                    View All
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="announcement-list"
+                                id="dashboardAnnouncements"
+                            >
+                                <div class="empty">
+                                    Loading announcements...
+                                </div>
+                            </div>
 
                         </div>
 
                     </div>
 
-                </div>
+                </section>
 
-
-                <!-- ANNOUNCEMENTS -->
-
-                <div class="card">
-
-                    <div class="card-header">
-
-                        <h3>
-                            📢 Latest Announcements
-                        </h3>
-
-                    </div>
-
-                    <div
-                        class="card-body"
-                        id="dashboardAnnouncements"
-                    >
-
-                        <div class="loading">
-
-                            <span class="spinner"></span>
-
-                            Loading...
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             PROFILE
-        ========================= -->
-
-        <section
-            class="page"
-            id="page-profile"
-        >
-
-            <div class="page-header">
-
-                <h1>
-                    👤 My Profile
-                </h1>
-
-                <p>
-                    View your NIGHTFALL DEVILS member information.
-                </p>
-
-            </div>
-
-
-            <div class="card">
-
-                <div
-                    class="card-body"
-                    id="fullProfile"
-                >
-
-                    <div class="loading">
-
-                        <span class="spinner"></span>
-
-                        Loading profile...
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             SCHEDULE
-        ========================= -->
-
-        <section
-            class="page"
-            id="page-schedule"
-        >
-
-            <div class="page-header">
-
-                <h1>
-                    📅 My Schedule
-                </h1>
-
-                <p>
-                    Your assigned NIGHTFALL DEVILS schedule.
-                </p>
-
-            </div>
-
-
-            <div class="card">
-
-                <div class="card-header">
-
-                    <h3>
-                        📅 Schedule
-                    </h3>
-
-                    <span id="scheduleCount">
-                        0 schedules
-                    </span>
-
-                </div>
-
-                <div
-                    class="card-body"
-                    id="scheduleList"
-                >
-
-                    <div class="loading">
-
-                        <span class="spinner"></span>
-
-                        Loading schedule...
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             ANNOUNCEMENTS
-        ========================= -->
-
-        <section
-            class="page"
-            id="page-announcements"
-        >
-
-            <div class="page-header">
-
-                <h1>
-                    📢 Announcements
-                </h1>
-
-                <p>
-                    Official NIGHTFALL DEVILS announcements.
-                </p>
-
-            </div>
-
-
-            <div class="card">
-
-                <div
-                    class="card-body"
-                    id="announcementList"
-                >
-
-                    <div class="loading">
-
-                        <span class="spinner"></span>
-
-                        Loading announcements...
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             ACCOUNT
-        ========================= -->
-
-        <section
-            class="page"
-            id="page-account"
-        >
-
-            <div class="page-header">
-
-                <h1>
-                    🔐 Account
-                </h1>
-
-                <p>
-                    Your account and security information.
-                </p>
-
-            </div>
-
-
-            <div class="card">
-
-                <div class="card-header">
-
-                    <h3>
-                        🔐 Account Information
-                    </h3>
-
-                </div>
-
-                <div class="card-body">
+                <!-- ================= PROFILE ================= -->
+                <section class="page" id="page-profile">
 
                     <div class="profile-grid">
 
-                        <div class="profile-item">
+                        <div class="card profile-photo-card">
 
-                            <label>
+                            <img
+                                id="profilePhoto"
+                                class="profile-photo"
+                                src="../assets/logo.png"
+                                alt="Member Photo"
+                            >
+
+                            <div
+                                class="profile-name"
+                                id="profileName"
+                            >
+                                Member
+                            </div>
+
+                            <div
+                                class="profile-role"
+                                id="profileRole"
+                            >
+                                MEMBER
+                            </div>
+
+                        </div>
+
+                        <div class="card">
+
+                            <div class="card-header">
+                                <div class="card-title">
+                                    👤 Member Information
+                                </div>
+                            </div>
+
+                            <div class="info-grid">
+
+                                <div class="info-item">
+                                    <div class="info-label">
+                                        Full Name
+                                    </div>
+
+                                    <div
+                                        class="info-value"
+                                        id="profileFullName"
+                                    >
+                                        —
+                                    </div>
+                                </div>
+
+                                <div class="info-item">
+                                    <div class="info-label">
+                                        Member Code
+                                    </div>
+
+                                    <div
+                                        class="info-value"
+                                        id="profileMemberCode"
+                                    >
+                                        —
+                                    </div>
+                                </div>
+
+                                <div class="info-item">
+                                    <div class="info-label">
+                                        TikTok Username
+                                    </div>
+
+                                    <div
+                                        class="info-value"
+                                        id="profileTikTok"
+                                    >
+                                        —
+                                    </div>
+                                </div>
+
+                                <div class="info-item">
+                                    <div class="info-label">
+                                        Role
+                                    </div>
+
+                                    <div
+                                        class="info-value"
+                                        id="profileMemberRole"
+                                    >
+                                        —
+                                    </div>
+                                </div>
+
+                                <div class="info-item">
+                                    <div class="info-label">
+                                        Status
+                                    </div>
+
+                                    <div
+                                        class="info-value"
+                                        id="profileStatus"
+                                    >
+                                        —
+                                    </div>
+                                </div>
+
+                                <div class="info-item">
+                                    <div class="info-label">
+                                        Joined Date
+                                    </div>
+
+                                    <div
+                                        class="info-value"
+                                        id="profileJoined"
+                                    >
+                                        —
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ================= SCHEDULE ================= -->
+                <section class="page" id="page-schedule">
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div class="card-title">
+                                📅 My Schedule
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="schedule-list"
+                            id="fullSchedule"
+                        >
+                            <div class="empty">
+                                Loading schedule...
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ================= ANNOUNCEMENTS ================= -->
+                <section class="page" id="page-announcements">
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div class="card-title">
+                                📢 Community Announcements
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="announcement-list"
+                            id="fullAnnouncements"
+                        >
+                            <div class="empty">
+                                Loading announcements...
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ================= ACCOUNT ================= -->
+                <section class="page" id="page-account">
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div class="card-title">
+                                ⚙️ My Account
+                            </div>
+
+                        </div>
+
+                        <div class="account-box">
+
+                            <h3>
                                 Login Email
-                            </label>
+                            </h3>
 
-                            <div id="accountEmail">
+                            <p id="accountEmail">
                                 —
-                            </div>
+                            </p>
 
                         </div>
 
+                        <div class="account-box">
 
-                        <div class="profile-item">
-
-                            <label>
-                                Firebase UID
-                            </label>
-
-                            <div id="accountUid">
-                                —
-                            </div>
-
-                        </div>
-
-
-                        <div class="profile-item">
-
-                            <label>
+                            <h3>
                                 Account Status
-                            </label>
+                            </h3>
 
-                            <div id="accountStatus">
+                            <p id="accountStatus">
+                                —
+                            </p>
+
+                        </div>
+
+                        <div class="account-box">
+
+                            <h3>
+                                Firebase User ID
+                            </h3>
+
+                            <div
+                                class="uid-box"
+                                id="accountUID"
+                            >
                                 —
                             </div>
 
                         </div>
 
+                        <div class="account-box">
 
-                        <div class="profile-item">
+                            <h3>
+                                Security
+                            </h3>
 
-                            <label>
-                                Role
-                            </label>
-
-                            <div id="accountRole">
-                                —
-                            </div>
+                            <p>
+                                Never share your password or login credentials
+                                with other people.
+                            </p>
 
                         </div>
 
-                    </div>
-
-
-                    <div
-                        class="security-note"
-                        style="margin-top:18px;"
-                    >
-
-                        <strong>
-                            🔒 SECURITY
-                        </strong>
-
-                        <br>
-
-                        Your password is securely handled by
-                        Firebase Authentication and is not stored
-                        inside your NIGHTFALL DEVILS member profile.
-
-                        <br><br>
-
-                        If you need to change or reset your password,
-                        please contact an authorized NIGHTFALL DEVILS
-                        Admin.
+                        <button
+                            class="logout-btn"
+                            id="accountLogout"
+                            style="background:#d71920;border-color:#d71920;"
+                        >
+                            🚪 Logout Account
+                        </button>
 
                     </div>
 
-                </div>
+                </section>
 
             </div>
 
-        </section>
+        </main>
 
+        <!-- MOBILE BOTTOM NAV -->
+        <div class="mobile-bottom-nav">
 
-    </main>
+            <button
+                class="mobile-nav-btn active"
+                data-page="dashboard"
+            >
+                <span>🏠</span>
+                <span>Home</span>
+            </button>
 
-</div>
+            <button
+                class="mobile-nav-btn"
+                data-page="profile"
+            >
+                <span>👤</span>
+                <span>Profile</span>
+            </button>
 
+            <button
+                class="mobile-nav-btn"
+                data-page="schedule"
+            >
+                <span>📅</span>
+                <span>Schedule</span>
+            </button>
 
-<!-- =========================
-     MOBILE NAV
-========================= -->
+            <button
+                class="mobile-nav-btn"
+                data-page="announcements"
+            >
+                <span>📢</span>
+                <span>News</span>
+            </button>
 
-<nav class="mobile-nav">
+            <button
+                class="mobile-nav-btn"
+                data-page="account"
+            >
+                <span>⚙️</span>
+                <span>Account</span>
+            </button>
 
-    <div class="mobile-nav-inner">
-
-        <button
-            class="mobile-nav-btn active"
-            data-page="dashboard"
-        >
-            <span class="mobile-nav-icon">
-                🏠
-            </span>
-            Home
-        </button>
-
-        <button
-            class="mobile-nav-btn"
-            data-page="profile"
-        >
-            <span class="mobile-nav-icon">
-                👤
-            </span>
-            Profile
-        </button>
-
-        <button
-            class="mobile-nav-btn"
-            data-page="schedule"
-        >
-            <span class="mobile-nav-icon">
-                📅
-            </span>
-            Schedule
-        </button>
-
-        <button
-            class="mobile-nav-btn"
-            data-page="announcements"
-        >
-            <span class="mobile-nav-icon">
-                📢
-            </span>
-            News
-        </button>
+        </div>
 
     </div>
 
-</nav>
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script type="module">
+
+        import {
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+
+        import {
+            doc,
+            getDoc,
+            collection,
+            getDocs,
+            query,
+            where
+        } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+        import {
+            auth,
+            db
+        } from "../js/firebase.js";
 
 
-<div
-    class="toast"
-    id="toast"
-></div>
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
 
+        const loadingScreen =
+            document.getElementById("loadingScreen");
 
-<script type="module">
+        const app =
+            document.getElementById("app");
 
-    import {
-        onAuthStateChanged,
-        signOut
-    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+        const sidebar =
+            document.getElementById("sidebar");
 
-    import {
-        collection,
-        query,
-        where,
-        getDocs,
-        getDoc,
-        doc,
-        orderBy,
-        limit
-    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+        const sidebarOverlay =
+            document.getElementById("sidebarOverlay");
 
-    import {
-        auth,
-        db
-    } from "../js/firebase.js";
-
-
-    /*
-     * ==========================================
-     * GLOBAL VARIABLES
-     * ==========================================
-     */
-
-    let currentUser = null;
-    let currentMember = null;
-    let currentMemberId = null;
-
-
-    /*
-     * ==========================================
-     * ELEMENTS
-     * ==========================================
-     */
-
-    const welcomeName =
-        document.getElementById("welcomeName");
-
-    const topUserName =
-        document.getElementById("topUserName");
-
-    const topUserRole =
-        document.getElementById("topUserRole");
-
-    const statMemberCode =
-        document.getElementById("statMemberCode");
-
-    const statRole =
-        document.getElementById("statRole");
-
-    const statStatus =
-        document.getElementById("statStatus");
-
-    const statJoined =
-        document.getElementById("statJoined");
-
-    const profileSummary =
-        document.getElementById("profileSummary");
-
-    const fullProfile =
-        document.getElementById("fullProfile");
-
-    const scheduleList =
-        document.getElementById("scheduleList");
-
-    const scheduleCount =
-        document.getElementById("scheduleCount");
-
-    const dashboardAnnouncements =
-        document.getElementById(
-            "dashboardAnnouncements"
-        );
-
-    const announcementList =
-        document.getElementById(
-            "announcementList"
-        );
-
-    const accountEmail =
-        document.getElementById("accountEmail");
-
-    const accountUid =
-        document.getElementById("accountUid");
-
-    const accountStatus =
-        document.getElementById("accountStatus");
-
-    const accountRole =
-        document.getElementById("accountRole");
-
-    const logoutBtn =
-        document.getElementById("logoutBtn");
-
-
-    /*
-     * ==========================================
-     * TOAST
-     * ==========================================
-     */
-
-    function showToast(message, type = "success") {
+        const mobileMenuButton =
+            document.getElementById("mobileMenuButton");
 
         const toast =
             document.getElementById("toast");
 
-        toast.textContent = message;
 
-        toast.className =
-            "toast show " + type;
-
-        setTimeout(() => {
-
-            toast.classList.remove("show");
-
-        }, 3000);
-
-    }
+        let currentUser = null;
+        let currentMember = null;
+        let currentMemberId = null;
 
 
-    /*
-     * ==========================================
-     * SAFE TEXT
-     * ==========================================
-     */
+        /* =========================================================
+           HELPER FUNCTIONS
+        ========================================================= */
 
-    function safe(value, fallback = "—") {
+        function showToast(message, type = "success") {
 
-        if (
-            value === undefined ||
-            value === null ||
-            String(value).trim() === ""
-        ) {
-            return fallback;
+            toast.textContent = message;
+
+            toast.className =
+                "toast show " + type;
+
+            setTimeout(() => {
+                toast.className = "toast";
+            }, 3500);
         }
 
-        return String(value);
-    }
 
+        function escapeHTML(value) {
 
-    /*
-     * ==========================================
-     * DATE FORMAT
-     * ==========================================
-     */
-
-    function formatDate(value) {
-
-        if (!value) {
-            return "—";
-        }
-
-        try {
-
-            let date;
-
-            if (
-                value &&
-                typeof value.toDate === "function"
-            ) {
-
-                date = value.toDate();
-
-            } else if (
-                value instanceof Date
-            ) {
-
-                date = value;
-
-            } else {
-
-                date = new Date(value);
-
+            if (value === null || value === undefined) {
+                return "";
             }
 
-            if (isNaN(date.getTime())) {
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+
+        function formatDate(value) {
+
+            if (!value) {
                 return "—";
             }
 
-            return date.toLocaleDateString(
-                "en-US",
-                {
-                    year: "numeric",
-                    month: "short",
-                    day: "numeric"
-                }
-            );
-
-        } catch (error) {
-
-            return "—";
-
-        }
-
-    }
-
-
-    /*
-     * ==========================================
-     * GET MEMBER BY UID
-     * ==========================================
-     */
-
-    async function findMemberByUid(uid) {
-
-        /*
-         * First try document ID = UID.
-         */
-
-        try {
-
-            const directDoc =
-                await getDoc(
-                    doc(db, "members", uid)
-                );
-
-            if (directDoc.exists()) {
-
-                return {
-                    id: directDoc.id,
-                    data: directDoc.data()
-                };
-
-            }
-
-        } catch (error) {
-
-            console.warn(
-                "Direct member lookup failed:",
-                error
-            );
-
-        }
-
-
-        /*
-         * Then search uid field.
-         */
-
-        try {
-
-            const memberQuery =
-                query(
-                    collection(db, "members"),
-                    where("uid", "==", uid),
-                    limit(1)
-                );
-
-            const snapshot =
-                await getDocs(memberQuery);
-
-            if (!snapshot.empty) {
-
-                const item =
-                    snapshot.docs[0];
-
-                return {
-                    id: item.id,
-                    data: item.data()
-                };
-
-            }
-
-        } catch (error) {
-
-            console.error(
-                "UID member search failed:",
-                error
-            );
-
-        }
-
-
-        return null;
-
-    }
-
-
-    /*
-     * ==========================================
-     * LOAD MEMBER
-     * ==========================================
-     */
-
-    async function loadMember(user) {
-
-        const result =
-            await findMemberByUid(user.uid);
-
-        if (!result) {
-
-            showToast(
-                "Your member profile was not found.",
-                "error"
-            );
-
-            return false;
-
-        }
-
-        currentMemberId =
-            result.id;
-
-        currentMember =
-            result.data;
-
-        return true;
-
-    }
-
-
-    /*
-     * ==========================================
-     * RENDER BASIC INFORMATION
-     * ==========================================
-     */
-
-    function renderMember() {
-
-        const member =
-            currentMember;
-
-        const displayName =
-            safe(
-                member.displayName,
-                currentUser.displayName ||
-                "Member"
-            );
-
-        const role =
-            safe(member.role, "Member");
-
-        const memberCode =
-            safe(member.memberCode);
-
-        const status =
-            safe(
-                member.status ||
-                (
-                    member.active === false
-                        ? "inactive"
-                        : "active"
-                ),
-                "active"
-            );
-
-        const normalizedStatus =
-            status.toLowerCase();
-
-
-        /*
-         * HEADER
-         */
-
-        topUserName.textContent =
-            displayName;
-
-        topUserRole.textContent =
-            role;
-
-
-        /*
-         * WELCOME
-         */
-
-        welcomeName.textContent =
-            displayName;
-
-
-        /*
-         * STATS
-         */
-
-        statMemberCode.textContent =
-            memberCode;
-
-        statRole.textContent =
-            role;
-
-        statStatus.textContent =
-            status.toUpperCase();
-
-        statStatus.className =
-            "stat-value " +
-            (
-                normalizedStatus === "active" ||
-                normalizedStatus === "approved"
-                    ? "status-active"
-                    : "status-inactive"
-            );
-
-        statJoined.textContent =
-            formatDate(
-                member.joinedAt ||
-                member.approvedAt ||
-                member.createdAt
-            );
-
-
-        /*
-         * ACCOUNT
-         */
-
-        accountEmail.textContent =
-            safe(
-                member.email,
-                currentUser.email
-            );
-
-        accountUid.textContent =
-            currentUser.uid;
-
-        accountStatus.textContent =
-            status.toUpperCase();
-
-        accountRole.textContent =
-            role;
-
-
-        renderProfileSummary();
-
-        renderFullProfile();
-
-    }
-
-
-    /*
-     * ==========================================
-     * PROFILE SUMMARY
-     * ==========================================
-     */
-
-    function renderProfileSummary() {
-
-        const member =
-            currentMember;
-
-        const photo =
-            safe(
-                member.photoURL,
-                "../assets/logo/nightfall-devils-logo.png"
-            );
-
-        profileSummary.innerHTML = `
-
-            <div class="profile-top">
-
-                <img
-                    class="profile-photo"
-                    src="${photo}"
-                    alt="Profile"
-                    onerror="this.src='../assets/logo/nightfall-devils-logo.png'"
-                >
-
-                <div class="profile-name">
-
-                    <h2>
-                        ${safe(member.displayName)}
-                    </h2>
-
-                    <p>
-                        ${safe(
-                            member.tiktokUsername,
-                            "TikTok username not set"
-                        )}
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="profile-grid">
-
-                <div class="profile-item">
-
-                    <label>
-                        Member Code
-                    </label>
-
-                    <div>
-                        ${safe(member.memberCode)}
-                    </div>
-
-                </div>
-
-                <div class="profile-item">
-
-                    <label>
-                        Role
-                    </label>
-
-                    <div>
-                        ${safe(member.role, "Member")}
-                    </div>
-
-                </div>
-
-                <div class="profile-item">
-
-                    <label>
-                        TikTok Username
-                    </label>
-
-                    <div>
-                        ${safe(member.tiktokUsername)}
-                    </div>
-
-                </div>
-
-                <div class="profile-item">
-
-                    <label>
-                        Email
-                    </label>
-
-                    <div>
-                        ${safe(
-                            member.email,
-                            currentUser.email
-                        )}
-                    </div>
-
-                </div>
-
-            </div>
-
-        `;
-
-    }
-
-
-    /*
-     * ==========================================
-     * FULL PROFILE
-     * ==========================================
-     */
-
-    function renderFullProfile() {
-
-        const member =
-            currentMember;
-
-        const photo =
-            safe(
-                member.photoURL,
-                "../assets/logo/nightfall-devils-logo.png"
-            );
-
-        fullProfile.innerHTML = `
-
-            <div class="profile-top">
-
-                <img
-                    class="profile-photo"
-                    src="${photo}"
-                    alt="Profile"
-                    onerror="this.src='../assets/logo/nightfall-devils-logo.png'"
-                >
-
-                <div class="profile-name">
-
-                    <h2>
-                        ${safe(member.displayName)}
-                    </h2>
-
-                    <p>
-                        NIGHTFALL DEVILS MEMBER
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="profile-grid">
-
-                <div class="profile-item">
-
-                    <label>
-                        Full Name
-                    </label>
-
-                    <div>
-                        ${safe(member.displayName)}
-                    </div>
-
-                </div>
-
-
-                <div class="profile-item">
-
-                    <label>
-                        Member Code
-                    </label>
-
-                    <div>
-                        ${safe(member.memberCode)}
-                    </div>
-
-                </div>
-
-
-                <div class="profile-item">
-
-                    <label>
-                        TikTok Username
-                    </label>
-
-                    <div>
-                        ${safe(member.tiktokUsername)}
-                    </div>
-
-                </div>
-
-
-                <div class="profile-item">
-
-                    <label>
-                        Email
-                    </label>
-
-                    <div>
-                        ${safe(
-                            member.email,
-                            currentUser.email
-                        )}
-                    </div>
-
-                </div>
-
-
-                <div class="profile-item">
-
-                    <label>
-                        Role
-                    </label>
-
-                    <div>
-                        ${safe(member.role, "Member")}
-                    </div>
-
-                </div>
-
-
-                <div class="profile-item">
-
-                    <label>
-                        Status
-                    </label>
-
-                    <div>
-                        ${safe(
-                            member.status,
-                            member.active === false
-                                ? "inactive"
-                                : "active"
-                        ).toUpperCase()}
-                    </div>
-
-                </div>
-
-
-                <div class="profile-item">
-
-                    <label>
-                        Joined Date
-                    </label>
-
-                    <div>
-                        ${formatDate(
-                            member.joinedAt ||
-                            member.approvedAt ||
-                            member.createdAt
-                        )}
-                    </div>
-
-                </div>
-
-
-                <div class="profile-item">
-
-                    <label>
-                        Account Created
-                    </label>
-
-                    <div>
-                        ${formatDate(
-                            member.createdAt
-                        )}
-                    </div>
-
-                </div>
-
-            </div>
-
-        `;
-
-    }
-
-
-    /*
-     * ==========================================
-     * LOAD SCHEDULE
-     * ==========================================
-     */
-
-    async function loadSchedule() {
-
-        if (!currentMemberId) {
-
-            scheduleList.innerHTML = `
-                <div class="empty">
-                    <span class="empty-icon">📅</span>
-                    Member information unavailable.
-                </div>
-            `;
-
-            return;
-
-        }
-
-
-        scheduleList.innerHTML = `
-            <div class="loading">
-                <span class="spinner"></span>
-                Loading schedule...
-            </div>
-        `;
-
-
-        try {
-
-            let snapshot;
-
-
-            /*
-             * Preferred:
-             * memberId = members document ID
-             */
-
             try {
 
-                const scheduleQuery =
-                    query(
-                        collection(db, "schedules"),
-                        where(
-                            "memberId",
-                            "==",
-                            currentMemberId
-                        ),
-                        limit(100)
-                    );
+                if (value.toDate) {
+                    value = value.toDate();
+                }
 
-                snapshot =
-                    await getDocs(scheduleQuery);
+                const date =
+                    value instanceof Date
+                        ? value
+                        : new Date(value);
+
+                if (isNaN(date.getTime())) {
+                    return "—";
+                }
+
+                return date.toLocaleDateString(
+                    "en-US",
+                    {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric"
+                    }
+                );
 
             } catch (error) {
 
-                console.warn(
-                    "Schedule memberId query failed:",
-                    error
-                );
-
-                snapshot = null;
-
+                return "—";
             }
-
-
-            if (!snapshot || snapshot.empty) {
-
-                /*
-                 * Fallback:
-                 * uid = Firebase Auth UID
-                 */
-
-                try {
-
-                    const uidQuery =
-                        query(
-                            collection(db, "schedules"),
-                            where(
-                                "uid",
-                                "==",
-                                currentUser.uid
-                            ),
-                            limit(100)
-                        );
-
-                    snapshot =
-                        await getDocs(uidQuery);
-
-                } catch (error) {
-
-                    console.warn(
-                        "Schedule UID query failed:",
-                        error
-                    );
-
-                }
-
-            }
-
-
-            if (!snapshot || snapshot.empty) {
-
-                scheduleCount.textContent =
-                    "0 schedules";
-
-                scheduleList.innerHTML = `
-                    <div class="empty">
-
-                        <span class="empty-icon">
-                            📅
-                        </span>
-
-                        No schedule assigned yet.
-
-                    </div>
-                `;
-
-                return;
-
-            }
-
-
-            const schedules =
-                snapshot.docs.map(
-                    item => ({
-                        id: item.id,
-                        ...item.data()
-                    })
-                );
-
-
-            /*
-             * Sort client-side to avoid
-             * Firestore composite indexes.
-             */
-
-            schedules.sort((a,b) => {
-
-                const aDate =
-                    a.date ||
-                    a.scheduleDate ||
-                    "";
-
-                const bDate =
-                    b.date ||
-                    b.scheduleDate ||
-                    "";
-
-                return String(aDate)
-                    .localeCompare(
-                        String(bDate)
-                    );
-
-            });
-
-
-            scheduleCount.textContent =
-                schedules.length +
-                (
-                    schedules.length === 1
-                        ? " schedule"
-                        : " schedules"
-                );
-
-
-            scheduleList.innerHTML =
-                `<div class="schedule-list">
-                    ${
-                        schedules.map(
-                            renderSchedule
-                        ).join("")
-                    }
-                </div>`;
-
-
-        } catch (error) {
-
-            console.error(
-                "Schedule loading error:",
-                error
-            );
-
-            scheduleCount.textContent =
-                "Error";
-
-            scheduleList.innerHTML = `
-                <div class="empty">
-
-                    <span class="empty-icon">
-                        ⚠️
-                    </span>
-
-                    Unable to load schedule.
-
-                </div>
-            `;
-
         }
 
-    }
+
+        function getMemberStatus(member) {
+
+            if (!member) {
+                return "inactive";
+            }
+
+            if (member.active === false) {
+                return "inactive";
+            }
+
+            const status =
+                String(member.status || "active")
+                    .trim()
+                    .toLowerCase();
+
+            if (
+                [
+                    "inactive",
+                    "suspended",
+                    "disabled",
+                    "rejected",
+                    "blocked"
+                ].includes(status)
+            ) {
+                return status;
+            }
+
+            return "active";
+        }
 
 
-    /*
-     * ==========================================
-     * RENDER SCHEDULE
-     * ==========================================
-     */
+        function isMemberActive(member) {
 
-    function renderSchedule(item) {
+            if (!member) {
+                return false;
+            }
 
-        const date =
-            item.date ||
-            item.scheduleDate ||
-            item.day ||
-            "";
+            if (member.active === false) {
+                return false;
+            }
 
-        const title =
-            item.title ||
-            item.activity ||
-            item.event ||
-            item.type ||
-            "Schedule";
+            const status =
+                String(member.status || "active")
+                    .trim()
+                    .toLowerCase();
 
-        const time =
-            item.time ||
-            item.scheduleTime ||
-            "";
+            const blockedStatuses = [
+                "inactive",
+                "suspended",
+                "disabled",
+                "rejected",
+                "blocked"
+            ];
 
-        const location =
-            item.location ||
-            item.place ||
-            "";
-
-        const notes =
-            item.notes ||
-            item.description ||
-            "";
+            return !blockedStatuses.includes(status);
+        }
 
 
-        return `
+        function getDisplayStatus(member) {
 
-            <div class="schedule-item">
+            const status =
+                getMemberStatus(member);
 
-                <div class="schedule-date">
-                    📅 ${safe(
-                        formatDate(date),
-                        safe(date)
-                    )}
-                </div>
-
-                <div class="schedule-title">
-                    ${safe(title)}
-                </div>
-
-                <div class="schedule-details">
-
-                    ${
-                        time
-                            ? "🕐 " + safe(time)
-                            : ""
-                    }
-
-                    ${
-                        location
-                            ? "<br>📍 " + safe(location)
-                            : ""
-                    }
-
-                    ${
-                        notes
-                            ? "<br>📝 " + safe(notes)
-                            : ""
-                    }
-
-                </div>
-
-            </div>
-
-        `;
-
-    }
+            return status
+                .charAt(0)
+                .toUpperCase() +
+                status.slice(1);
+        }
 
 
-    /*
-     * ==========================================
-     * LOAD ANNOUNCEMENTS
-     * ==========================================
-     */
+        function getPhotoURL(member) {
 
-    async function loadAnnouncements() {
+            if (
+                member &&
+                member.photoURL &&
+                String(member.photoURL).trim()
+            ) {
+                return String(member.photoURL).trim();
+            }
 
-        dashboardAnnouncements.innerHTML = `
-            <div class="loading">
-
-                <span class="spinner"></span>
-
-                Loading...
-
-            </div>
-        `;
-
-        announcementList.innerHTML = `
-            <div class="loading">
-
-                <span class="spinner"></span>
-
-                Loading announcements...
-
-            </div>
-        `;
+            return "../assets/logo.png";
+        }
 
 
-        try {
+        /* =========================================================
+           REDIRECT TO LOGIN
+        ========================================================= */
 
-            let snapshot;
+        async function redirectToLogin(message = "") {
 
+            if (message) {
+
+                sessionStorage.setItem(
+                    "memberLoginMessage",
+                    message
+                );
+            }
 
             try {
+                await signOut(auth);
+            } catch (error) {
+                console.warn(
+                    "Logout error:",
+                    error
+                );
+            }
 
-                const announcementsQuery =
-                    query(
-                        collection(
-                            db,
-                            "announcements"
-                        ),
-                        orderBy(
-                            "createdAt",
-                            "desc"
-                        ),
-                        limit(30)
-                    );
+            window.location.href =
+                "member-login.html";
+        }
 
-                snapshot =
-                    await getDocs(
-                        announcementsQuery
-                    );
+
+        /* =========================================================
+           FIND MEMBER
+        ========================================================= */
+
+        async function findMemberByUid(uid) {
+
+            if (!uid) {
+                return null;
+            }
+
+            /*
+             * PRIMARY METHOD
+             *
+             * Admin-created member accounts use
+             * the Firebase Auth UID as the document ID.
+             */
+            try {
+
+                const memberRef =
+                    doc(db, "members", uid);
+
+                const memberSnap =
+                    await getDoc(memberRef);
+
+                if (memberSnap.exists()) {
+
+                    return {
+                        id: memberSnap.id,
+                        ...memberSnap.data()
+                    };
+                }
 
             } catch (error) {
 
-                /*
-                 * Fallback without orderBy
-                 * in case index/timestamp issue.
-                 */
-
-                console.warn(
-                    "Ordered announcement query failed:",
+                console.error(
+                    "Direct member lookup failed:",
                     error
                 );
+            }
 
-                const fallbackQuery =
+
+            /*
+             * FALLBACK
+             *
+             * Supports older member records where
+             * the document ID is not the UID.
+             */
+            try {
+
+                const membersRef =
+                    collection(db, "members");
+
+                const memberQuery =
                     query(
-                        collection(
-                            db,
-                            "announcements"
-                        ),
-                        limit(30)
+                        membersRef,
+                        where("uid", "==", uid)
                     );
 
-                snapshot =
-                    await getDocs(
-                        fallbackQuery
-                    );
+                const snapshot =
+                    await getDocs(memberQuery);
 
+                if (!snapshot.empty) {
+
+                    const memberDoc =
+                        snapshot.docs[0];
+
+                    return {
+                        id: memberDoc.id,
+                        ...memberDoc.data()
+                    };
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Fallback member lookup failed:",
+                    error
+                );
             }
 
-
-            if (snapshot.empty) {
-
-                const emptyHTML = `
-                    <div class="empty">
-
-                        <span class="empty-icon">
-                            📢
-                        </span>
-
-                        No announcements yet.
-
-                    </div>
-                `;
-
-                dashboardAnnouncements.innerHTML =
-                    emptyHTML;
-
-                announcementList.innerHTML =
-                    emptyHTML;
-
-                return;
-
-            }
+            return null;
+        }
 
 
-            const announcements =
-                snapshot.docs.map(
-                    item => ({
-                        id: item.id,
-                        ...item.data()
-                    })
+        /* =========================================================
+           LOAD MEMBER
+        ========================================================= */
+
+        async function loadMember(user) {
+
+            currentUser = user;
+
+            const member =
+                await findMemberByUid(user.uid);
+
+            if (!member) {
+
+                await redirectToLogin(
+                    "Your member profile was not found. Please contact the NIGHTFALL DEVILS administrator."
                 );
 
-
-            announcements.sort(
-                (a,b) => {
-
-                    const aDate =
-                        getTimeValue(
-                            a.createdAt
-                        );
-
-                    const bDate =
-                        getTimeValue(
-                            b.createdAt
-                        );
-
-                    return bDate - aDate;
-
-                }
-            );
+                return false;
+            }
 
 
             /*
-             * Dashboard:
-             * show latest 3
+             * IMPORTANT:
+             *
+             * Check active/status BEFORE showing dashboard.
              */
+            if (!isMemberActive(member)) {
 
-            dashboardAnnouncements.innerHTML = `
-                <div class="announcement-list">
+                const status =
+                    getDisplayStatus(member);
 
-                    ${
-                        announcements
-                            .slice(0,3)
-                            .map(
-                                renderAnnouncement
-                            )
-                            .join("")
-                    }
+                await redirectToLogin(
+                    `Your member account is ${status}. Please contact the NIGHTFALL DEVILS administrator.`
+                );
 
-                </div>
-            `;
+                return false;
+            }
 
+
+            currentMember = member;
+            currentMemberId = member.id;
+
+            return true;
+        }
+
+
+        /* =========================================================
+           RENDER MEMBER
+        ========================================================= */
+
+        function renderMember() {
+
+            if (!currentMember) {
+                return;
+            }
+
+            const member =
+                currentMember;
+
+            const name =
+                member.displayName ||
+                member.name ||
+                "Member";
+
+            const role =
+                member.role ||
+                "MEMBER";
+
+            const code =
+                member.memberCode ||
+                "—";
+
+            const status =
+                getMemberStatus(member);
+
+            const joined =
+                formatDate(
+                    member.createdAt ||
+                    member.joinedAt
+                );
+
+            const photo =
+                getPhotoURL(member);
 
             /*
-             * Full announcements page
+             * SIDEBAR
              */
 
-            announcementList.innerHTML = `
-                <div class="announcement-list">
-
-                    ${
-                        announcements
-                            .map(
-                                renderAnnouncement
-                            )
-                            .join("")
-                    }
-
-                </div>
-            `;
-
-
-        } catch (error) {
-
-            console.error(
-                "Announcement loading error:",
-                error
-            );
-
-            const errorHTML = `
-                <div class="empty">
-
-                    <span class="empty-icon">
-                        ⚠️
-                    </span>
-
-                    Unable to load announcements.
-
-                </div>
-            `;
-
-            dashboardAnnouncements.innerHTML =
-                errorHTML;
-
-            announcementList.innerHTML =
-                errorHTML;
-
-        }
-
-    }
-
-
-    /*
-     * ==========================================
-     * DATE TIME VALUE
-     * ==========================================
-     */
-
-    function getTimeValue(value) {
-
-        if (!value) return 0;
-
-        try {
-
-            if (
-                value &&
-                typeof value.toMillis === "function"
-            ) {
-                return value.toMillis();
-            }
-
-            if (
-                value &&
-                typeof value.toDate === "function"
-            ) {
-                return value.toDate().getTime();
-            }
-
-            const date =
-                new Date(value);
-
-            return isNaN(date.getTime())
-                ? 0
-                : date.getTime();
-
-        } catch (error) {
-
-            return 0;
-
-        }
-
-    }
-
-
-    /*
-     * ==========================================
-     * RENDER ANNOUNCEMENT
-     * ==========================================
-     */
-
-    function renderAnnouncement(item) {
-
-        const title =
-            item.title ||
-            item.subject ||
-            item.heading ||
-            "Announcement";
-
-        const message =
-            item.message ||
-            item.content ||
-            item.description ||
-            item.text ||
-            "";
-
-        const date =
-            item.createdAt ||
-            item.date ||
-            item.postedAt;
-
-
-        return `
-
-            <div class="announcement">
-
-                <h4>
-                    📢 ${safe(title)}
-                </h4>
-
-                <p>
-                    ${safe(
-                        message,
-                        "No announcement details."
-                    )}
-                </p>
-
-                <div class="announcement-date">
-
-                    ${formatDate(date)}
-
-                </div>
-
-            </div>
-
-        `;
-
-    }
-
-
-    /*
-     * ==========================================
-     * NAVIGATION
-     * ==========================================
-     */
-
-    function openPage(pageName) {
-
-        document
-            .querySelectorAll(".page")
-            .forEach(page => {
-
-                page.classList.remove("active");
-
-            });
-
-
-        const target =
             document.getElementById(
-                "page-" + pageName
-            );
+                "sideMemberName"
+            ).textContent = name;
 
-        if (target) {
+            document.getElementById(
+                "sideMemberRole"
+            ).textContent =
+                String(role).toUpperCase();
 
-            target.classList.add("active");
 
+            /*
+             * TOPBAR
+             */
+
+            document.getElementById(
+                "topMemberName"
+            ).textContent = name;
+
+            document.getElementById(
+                "topMemberRole"
+            ).textContent =
+                String(role).toUpperCase();
+
+            document.getElementById(
+                "topAvatar"
+            ).src = photo;
+
+
+            /*
+             * WELCOME
+             */
+
+            document.getElementById(
+                "welcomeName"
+            ).textContent = name;
+
+
+            /*
+             * STATS
+             */
+
+            document.getElementById(
+                "statMemberCode"
+            ).textContent = code;
+
+            document.getElementById(
+                "statRole"
+            ).textContent = role;
+
+            document.getElementById(
+                "statJoined"
+            ).textContent = joined;
+
+            document.getElementById(
+                "statStatus"
+            ).innerHTML =
+                `<span class="status active">
+                    ● ${escapeHTML(status)}
+                </span>`;
+
+
+            /*
+             * PROFILE
+             */
+
+            document.getElementById(
+                "profilePhoto"
+            ).src = photo;
+
+            document.getElementById(
+                "profileName"
+            ).textContent = name;
+
+            document.getElementById(
+                "profileRole"
+            ).textContent =
+                String(role).toUpperCase();
+
+            document.getElementById(
+                "profileFullName"
+            ).textContent =
+                name;
+
+            document.getElementById(
+                "profileMemberCode"
+            ).textContent =
+                code;
+
+            document.getElementById(
+                "profileTikTok"
+            ).textContent =
+                member.tiktokUsername ||
+                member.tiktok ||
+                "—";
+
+            document.getElementById(
+                "profileMemberRole"
+            ).textContent =
+                role;
+
+            document.getElementById(
+                "profileStatus"
+            ).innerHTML =
+                `<span class="status active">
+                    ● ${escapeHTML(status)}
+                </span>`;
+
+            document.getElementById(
+                "profileJoined"
+            ).textContent =
+                joined;
+
+
+            /*
+             * ACCOUNT
+             */
+
+            document.getElementById(
+                "accountEmail"
+            ).textContent =
+                currentUser?.email ||
+                member.email ||
+                "—";
+
+            document.getElementById(
+                "accountStatus"
+            ).textContent =
+                "Active";
+
+            document.getElementById(
+                "accountUID"
+            ).textContent =
+                currentUser?.uid ||
+                member.uid ||
+                "—";
         }
 
 
-        document
-            .querySelectorAll(
-                ".nav-btn, .mobile-nav-btn"
-            )
-            .forEach(button => {
+        /* =========================================================
+           PAGE NAVIGATION
+        ========================================================= */
+
+        function openPage(pageName) {
+
+            const pages =
+                document.querySelectorAll(".page");
+
+            pages.forEach(page => {
+                page.classList.remove("active");
+            });
+
+            const target =
+                document.getElementById(
+                    "page-" + pageName
+                );
+
+            if (target) {
+                target.classList.add("active");
+            }
+
+
+            /*
+             * Sidebar
+             */
+
+            document.querySelectorAll(
+                ".nav-btn"
+            ).forEach(button => {
 
                 button.classList.toggle(
                     "active",
@@ -2825,79 +1929,574 @@
             });
 
 
-        if (pageName === "schedule") {
+            /*
+             * Mobile bottom nav
+             */
 
-            loadSchedule();
+            document.querySelectorAll(
+                ".mobile-nav-btn"
+            ).forEach(button => {
 
+                button.classList.toggle(
+                    "active",
+                    button.dataset.page === pageName
+                );
+
+            });
+
+
+            /*
+             * Page title
+             */
+
+            const titles = {
+
+                dashboard:
+                    "Member Dashboard",
+
+                profile:
+                    "My Profile",
+
+                schedule:
+                    "My Schedule",
+
+                announcements:
+                    "Announcements",
+
+                account:
+                    "My Account"
+
+            };
+
+            document.getElementById(
+                "pageTitle"
+            ).textContent =
+                titles[pageName] ||
+                "Member Dashboard";
+
+
+            /*
+             * Close mobile sidebar
+             */
+
+            sidebar.classList.remove("open");
+            sidebarOverlay.classList.remove("show");
+
+
+            /*
+             * Load page data
+             */
+
+            if (pageName === "schedule") {
+                loadSchedule();
+            }
+
+            if (pageName === "announcements") {
+                loadAnnouncements();
+            }
         }
 
-        if (pageName === "announcements") {
 
-            loadAnnouncements();
-
-        }
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    }
-
-
-    /*
-     * SIDEBAR NAVIGATION
-     */
-
-    document
-        .querySelectorAll(".nav-btn")
-        .forEach(button => {
+        document.querySelectorAll(
+            ".nav-btn"
+        ).forEach(button => {
 
             button.addEventListener(
                 "click",
                 () => {
-
-                    openPage(
-                        button.dataset.page
-                    );
-
+                    openPage(button.dataset.page);
                 }
             );
 
         });
 
 
-    /*
-     * MOBILE NAVIGATION
-     */
-
-    document
-        .querySelectorAll(".mobile-nav-btn")
-        .forEach(button => {
+        document.querySelectorAll(
+            ".mobile-nav-btn"
+        ).forEach(button => {
 
             button.addEventListener(
                 "click",
                 () => {
-
-                    openPage(
-                        button.dataset.page
-                    );
-
+                    openPage(button.dataset.page);
                 }
             );
 
         });
 
 
-    /*
-     * ==========================================
-     * LOGOUT
-     * ==========================================
-     */
+        document.querySelectorAll(
+            "[data-page-link]"
+        ).forEach(button => {
 
-    logoutBtn.addEventListener(
-        "click",
-        async () => {
+            button.addEventListener(
+                "click",
+                () => {
+                    openPage(button.dataset.pageLink);
+                }
+            );
+
+        });
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        mobileMenuButton.addEventListener(
+            "click",
+            () => {
+
+                sidebar.classList.add("open");
+                sidebarOverlay.classList.add("show");
+
+            }
+        );
+
+
+        sidebarOverlay.addEventListener(
+            "click",
+            () => {
+
+                sidebar.classList.remove("open");
+                sidebarOverlay.classList.remove("show");
+
+            }
+        );
+
+
+        /* =========================================================
+           LOAD SCHEDULE
+        ========================================================= */
+
+        async function loadSchedule() {
+
+            const dashboardContainer =
+                document.getElementById(
+                    "dashboardSchedule"
+                );
+
+            const fullContainer =
+                document.getElementById(
+                    "fullSchedule"
+                );
+
+            try {
+
+                if (!currentMemberId && !currentUser) {
+                    return;
+                }
+
+                const schedulesRef =
+                    collection(db, "schedules");
+
+                let docs = [];
+
+
+                /*
+                 * FIRST:
+                 * Try memberId
+                 */
+
+                if (currentMemberId) {
+
+                    try {
+
+                        const q =
+                            query(
+                                schedulesRef,
+                                where(
+                                    "memberId",
+                                    "==",
+                                    currentMemberId
+                                )
+                            );
+
+                        const snapshot =
+                            await getDocs(q);
+
+                        docs =
+                            snapshot.docs.map(
+                                d => ({
+                                    id: d.id,
+                                    ...d.data()
+                                })
+                            );
+
+                    } catch (error) {
+
+                        console.warn(
+                            "memberId schedule query failed:",
+                            error
+                        );
+                    }
+                }
+
+
+                /*
+                 * SECOND:
+                 * Try UID if no results.
+                 */
+
+                if (
+                    docs.length === 0 &&
+                    currentUser?.uid
+                ) {
+
+                    try {
+
+                        const q =
+                            query(
+                                schedulesRef,
+                                where(
+                                    "uid",
+                                    "==",
+                                    currentUser.uid
+                                )
+                            );
+
+                        const snapshot =
+                            await getDocs(q);
+
+                        docs =
+                            snapshot.docs.map(
+                                d => ({
+                                    id: d.id,
+                                    ...d.data()
+                                })
+                            );
+
+                    } catch (error) {
+
+                        console.warn(
+                            "UID schedule query failed:",
+                            error
+                        );
+                    }
+                }
+
+
+                /*
+                 * Sort
+                 */
+
+                docs.sort(
+                    (a, b) => {
+
+                        const dateA =
+                            new Date(
+                                a.date ||
+                                a.scheduleDate ||
+                                0
+                            ).getTime();
+
+                        const dateB =
+                            new Date(
+                                b.date ||
+                                b.scheduleDate ||
+                                0
+                            ).getTime();
+
+                        return dateA - dateB;
+                    }
+                );
+
+
+                renderSchedule(
+                    dashboardContainer,
+                    docs.slice(0, 5)
+                );
+
+                renderSchedule(
+                    fullContainer,
+                    docs
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Schedule error:",
+                    error
+                );
+
+                dashboardContainer.innerHTML =
+                    `<div class="empty">
+                        Unable to load schedule.
+                    </div>`;
+
+                fullContainer.innerHTML =
+                    `<div class="empty">
+                        Unable to load schedule.
+                    </div>`;
+            }
+        }
+
+
+        function renderSchedule(
+            container,
+            schedules
+        ) {
+
+            if (!container) {
+                return;
+            }
+
+            if (!schedules.length) {
+
+                container.innerHTML =
+                    `<div class="empty">
+                        No schedule assigned to you yet.
+                    </div>`;
+
+                return;
+            }
+
+
+            container.innerHTML =
+                schedules.map(item => {
+
+                    const date =
+                        formatDate(
+                            item.date ||
+                            item.scheduleDate
+                        );
+
+                    const title =
+                        item.title ||
+                        item.event ||
+                        item.activity ||
+                        "Community Schedule";
+
+                    const time =
+                        item.time ||
+                        item.scheduleTime ||
+                        "";
+
+                    const location =
+                        item.location ||
+                        "";
+
+                    const description =
+                        item.description ||
+                        item.details ||
+                        "";
+
+
+                    return `
+                        <div class="schedule-item">
+
+                            <div class="schedule-date">
+                                ${escapeHTML(date)}
+                            </div>
+
+                            <div class="schedule-title">
+                                ${escapeHTML(title)}
+                            </div>
+
+                            ${
+                                time || location
+                                ? `
+                                <div class="schedule-meta">
+                                    ${
+                                        time
+                                            ? "🕐 " +
+                                              escapeHTML(time)
+                                            : ""
+                                    }
+
+                                    ${
+                                        location
+                                            ? " &nbsp; 📍 " +
+                                              escapeHTML(location)
+                                            : ""
+                                    }
+                                </div>
+                                `
+                                : ""
+                            }
+
+                            ${
+                                description
+                                ? `
+                                <div class="schedule-meta">
+                                    ${escapeHTML(description)}
+                                </div>
+                                `
+                                : ""
+                            }
+
+                        </div>
+                    `;
+
+                }).join("");
+        }
+
+
+        /* =========================================================
+           LOAD ANNOUNCEMENTS
+        ========================================================= */
+
+        async function loadAnnouncements() {
+
+            const dashboardContainer =
+                document.getElementById(
+                    "dashboardAnnouncements"
+                );
+
+            const fullContainer =
+                document.getElementById(
+                    "fullAnnouncements"
+                );
+
+            try {
+
+                const snapshot =
+                    await getDocs(
+                        collection(
+                            db,
+                            "announcements"
+                        )
+                    );
+
+                let announcements =
+                    snapshot.docs.map(
+                        d => ({
+                            id: d.id,
+                            ...d.data()
+                        })
+                    );
+
+
+                announcements.sort(
+                    (a, b) => {
+
+                        const dateA =
+                            a.createdAt?.toMillis
+                                ? a.createdAt.toMillis()
+                                : new Date(
+                                    a.date ||
+                                    a.createdAt ||
+                                    0
+                                ).getTime();
+
+                        const dateB =
+                            b.createdAt?.toMillis
+                                ? b.createdAt.toMillis()
+                                : new Date(
+                                    b.date ||
+                                    b.createdAt ||
+                                    0
+                                ).getTime();
+
+                        return dateB - dateA;
+                    }
+                );
+
+
+                renderAnnouncements(
+                    dashboardContainer,
+                    announcements.slice(0, 5)
+                );
+
+                renderAnnouncements(
+                    fullContainer,
+                    announcements
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Announcements error:",
+                    error
+                );
+
+                dashboardContainer.innerHTML =
+                    `<div class="empty">
+                        Unable to load announcements.
+                    </div>`;
+
+                fullContainer.innerHTML =
+                    `<div class="empty">
+                        Unable to load announcements.
+                    </div>`;
+            }
+        }
+
+
+        function renderAnnouncements(
+            container,
+            announcements
+        ) {
+
+            if (!container) {
+                return;
+            }
+
+            if (!announcements.length) {
+
+                container.innerHTML =
+                    `<div class="empty">
+                        No announcements available.
+                    </div>`;
+
+                return;
+            }
+
+
+            container.innerHTML =
+                announcements.map(item => {
+
+                    const title =
+                        item.title ||
+                        item.heading ||
+                        "Announcement";
+
+                    const content =
+                        item.content ||
+                        item.message ||
+                        item.description ||
+                        "";
+
+                    const date =
+                        formatDate(
+                            item.createdAt ||
+                            item.date
+                        );
+
+
+                    return `
+                        <div class="announcement-item">
+
+                            <div class="announcement-title">
+                                ${escapeHTML(title)}
+                            </div>
+
+                            <div class="announcement-date">
+                                ${escapeHTML(date)}
+                            </div>
+
+                            ${
+                                content
+                                ? `
+                                <div class="announcement-content">
+                                    ${escapeHTML(content)}
+                                </div>
+                                `
+                                : ""
+                            }
+
+                        </div>
+                    `;
+
+                }).join("");
+        }
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        async function logoutMember() {
 
             try {
 
@@ -2914,62 +2513,72 @@
                 );
 
                 showToast(
-                    "Unable to logout.",
+                    "Unable to logout. Please try again.",
                     "error"
                 );
-
             }
-
         }
-    );
 
 
-    /*
-     * ==========================================
-     * AUTH STATE
-     * ==========================================
-     */
-
-    onAuthStateChanged(
-        auth,
-        async (user) => {
-
-            if (!user) {
-
-                window.location.href =
-                    "member-login.html";
-
-                return;
-
-            }
+        document.getElementById(
+            "sidebarLogout"
+        ).addEventListener(
+            "click",
+            logoutMember
+        );
 
 
-            currentUser =
-                user;
+        document.getElementById(
+            "accountLogout"
+        ).addEventListener(
+            "click",
+            logoutMember
+        );
 
 
-            try {
+        /* =========================================================
+           AUTH STATE
+        ========================================================= */
 
-                const found =
-                    await loadMember(user);
+        onAuthStateChanged(
+            auth,
+            async user => {
 
-                if (!found) {
+                /*
+                 * NO LOGIN
+                 */
 
-                    /*
-                     * No member profile.
-                     */
-
-                    await signOut(auth);
+                if (!user) {
 
                     window.location.href =
                         "member-login.html";
 
                     return;
-
                 }
 
 
+                /*
+                 * CHECK MEMBER ACCOUNT
+                 */
+
+                const valid =
+                    await loadMember(user);
+
+                if (!valid) {
+                    return;
+                }
+
+
+                /*
+                 * RENDER
+                 */
+
                 renderMember();
+
+
+                /*
+                 * LOAD DATA
+                 */
 
                 await Promise.all([
                     loadSchedule(),
@@ -2977,24 +2586,19 @@
                 ]);
 
 
-            } catch (error) {
+                /*
+                 * SHOW APP
+                 */
 
-                console.error(
-                    "Dashboard initialization error:",
-                    error
-                );
+                loadingScreen.style.display =
+                    "none";
 
-                showToast(
-                    "Unable to load your member dashboard.",
-                    "error"
-                );
-
+                app.style.display =
+                    "block";
             }
+        );
 
-        }
-    );
-
-</script>
+    </script>
 
 </body>
 </html>
