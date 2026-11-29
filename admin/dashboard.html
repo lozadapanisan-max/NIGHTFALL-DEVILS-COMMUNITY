@@ -62,7 +62,7 @@
         /* =====================================================
            NIGHTFALL DEVILS
            ADMIN DASHBOARD
-           RED + WHITE + GOLD
+           LIGHT RED + WHITE + GOLD DESIGN
         ===================================================== */
 
         :root {
@@ -72,21 +72,26 @@
             --red-light: #ff3b42;
 
             --gold: #f5c542;
-            --gold-light: #ffe89a;
+            --gold-dark: #c99a12;
+            --gold-light: #fff3bd;
 
             --white: #ffffff;
 
-            --black: #070707;
-            --dark: #0d0d0d;
-            --dark-2: #151515;
-            --dark-3: #1d1d1d;
+            --black: #111111;
+            --dark: #222222;
+            --dark-2: #333333;
+            --dark-3: #444444;
 
-            --gray: #aaaaaa;
-            --gray-light: #dddddd;
+            --gray: #6b7280;
+            --gray-light: #e5e7eb;
+            --gray-bg: #f5f6f8;
 
-            --green: #22c55e;
-            --blue: #3b82f6;
+            --green: #16a34a;
+            --blue: #2563eb;
             --orange: #f59e0b;
+
+            --border: #e5e7eb;
+            --shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
 
         }
 
@@ -108,10 +113,10 @@
             padding: 0;
 
             background:
-                #090909;
+                #f5f6f8;
 
             color:
-                var(--white);
+                #222222;
 
             font-family:
                 "Segoe UI",
@@ -167,11 +172,15 @@
             z-index: 1000;
 
             background:
-                rgba(7, 7, 7, 0.97);
+                #ffffff;
 
             border-bottom:
                 1px solid
-                rgba(245, 197, 66, 0.35);
+                #e5e7eb;
+
+            box-shadow:
+                0 2px 12px
+                rgba(0, 0, 0, 0.06);
 
             backdrop-filter:
                 blur(12px);
@@ -261,7 +270,7 @@
         .brand-title {
 
             color:
-                #ffffff;
+                #111111;
 
             font-size:
                 16px;
@@ -289,7 +298,7 @@
                 3px;
 
             color:
-                var(--gold);
+                var(--gold-dark);
 
             font-size:
                 10px;
@@ -342,7 +351,7 @@
         .admin-label {
 
             color:
-                var(--gray);
+                #888888;
 
             font-size:
                 10px;
@@ -371,7 +380,7 @@
                 nowrap;
 
             color:
-                #ffffff;
+                #222222;
 
             font-size:
                 13px;
@@ -389,16 +398,16 @@
 
             border:
                 1px solid
-                rgba(245, 197, 66, 0.55);
+                rgba(215, 25, 32, 0.35);
 
             border-radius:
                 7px;
 
             background:
-                rgba(245, 197, 66, 0.06);
+                #ffffff;
 
             color:
-                var(--gold);
+                var(--red);
 
             font-size:
                 12px;
@@ -418,10 +427,10 @@
         .logout-button:hover {
 
             background:
-                var(--gold);
+                var(--red);
 
             color:
-                #111111;
+                #ffffff;
 
         }
 
@@ -441,16 +450,16 @@
 
             border:
                 1px solid
-                var(--gold);
+                var(--gold-dark);
 
             border-radius:
                 7px;
 
             background:
-                rgba(245, 197, 66, 0.08);
+                #fffaf0;
 
             color:
-                var(--gold);
+                #8a6800;
 
             font-size:
                 11px;
@@ -549,16 +558,16 @@
 
             border:
                 1px solid
-                rgba(245, 197, 66, 0.45);
+                #dddddd;
 
             border-radius:
                 8px;
 
             background:
-                transparent;
+                #ffffff;
 
             color:
-                #ffffff;
+                #222222;
 
             cursor:
                 pointer;
@@ -598,11 +607,15 @@
                 22px 15px;
 
             background:
-                #0c0c0c;
+                #ffffff;
 
             border-right:
                 1px solid
-                rgba(245, 197, 66, 0.22);
+                #e5e7eb;
+
+            box-shadow:
+                3px 0 15px
+                rgba(0, 0, 0, 0.04);
 
             overflow-y:
                 auto;
@@ -616,7 +629,7 @@
                 0 10px 12px;
 
             color:
-                #777777;
+                #9ca3af;
 
             font-size:
                 10px;
@@ -661,7 +674,7 @@
                 8px;
 
             color:
-                #cccccc;
+                #4b5563;
 
             font-size:
                 13px;
@@ -678,13 +691,13 @@
         .sidebar-link:hover {
 
             background:
-                rgba(215, 25, 32, 0.12);
+                rgba(215, 25, 32, 0.06);
 
             border-color:
-                rgba(215, 25, 32, 0.3);
+                rgba(215, 25, 32, 0.15);
 
             color:
-                #ffffff;
+                var(--red);
 
         }
 
@@ -694,8 +707,8 @@
             background:
                 linear-gradient(
                     90deg,
-                    rgba(215, 25, 32, 0.24),
-                    rgba(215, 25, 32, 0.06)
+                    rgba(215, 25, 32, 0.10),
+                    rgba(215, 25, 32, 0.03)
                 );
 
             border-left:
@@ -704,18 +717,18 @@
 
             border-top:
                 1px solid
-                rgba(215, 25, 32, 0.25);
+                rgba(215, 25, 32, 0.12);
 
             border-right:
                 1px solid
-                rgba(215, 25, 32, 0.25);
+                rgba(215, 25, 32, 0.12);
 
             border-bottom:
                 1px solid
-                rgba(215, 25, 32, 0.25);
+                rgba(215, 25, 32, 0.12);
 
             color:
-                #ffffff;
+                var(--red);
 
         }
 
@@ -764,6 +777,7 @@
                 center;
 
         }
+
 
 
         /* =====================================================
@@ -875,7 +889,7 @@
                 0 0 7px;
 
             color:
-                #ffffff;
+                #171717;
 
             font-size:
                 clamp(25px, 4vw, 36px);
@@ -900,7 +914,7 @@
                 0;
 
             color:
-                var(--gray);
+                #6b7280;
 
             font-size:
                 14px;
@@ -944,7 +958,7 @@
                 rgba(34, 197, 94, 0.06);
 
             color:
-                #dddddd;
+                #555555;
 
             font-size:
                 12px;
@@ -1000,13 +1014,140 @@
             gap:
                 15px;
 
-            margin-bottom:
-                25px;
-
         }
 
 
         .stat-card {
+
+            padding:
+                20px;
+
+            border:
+                1px solid
+                #e5e7eb;
+
+            border-radius:
+                12px;
+
+            background:
+                #ffffff;
+
+            box-shadow:
+                var(--shadow);
+
+            transition:
+                0.25s ease;
+
+        }
+
+
+        .stat-card:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 8px 25px
+                rgba(0, 0, 0, 0.10);
+
+        }
+
+
+        .stat-card-header {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .stat-card-title {
+
+            color:
+                #6b7280;
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                0.7px;
+
+        }
+
+
+        .stat-icon {
+
+            width:
+                38px;
+
+            height:
+                38px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                10px;
+
+            font-size:
+                18px;
+
+        }
+
+
+        .stat-value {
+
+            color:
+                #171717;
+
+            font-size:
+                30px;
+
+            font-weight:
+                900;
+
+            line-height:
+                1;
+
+        }
+
+
+        .stat-description {
+
+            margin-top:
+                8px;
+
+            color:
+                #9ca3af;
+
+            font-size:
+                11px;
+
+        }
+
+    </style>
+            .stat-card {
 
             position:
                 relative;
@@ -1022,7 +1163,7 @@
 
             border:
                 1px solid
-                rgba(255, 255, 255, 0.08);
+                rgba(15,23,42,0.08);
 
             border-radius:
                 12px;
@@ -1030,13 +1171,13 @@
             background:
                 linear-gradient(
                     145deg,
-                    #171717,
-                    #0e0e0e
+                    #ffffff,
+                    #f8fafc
                 );
 
             box-shadow:
-                0 10px 30px
-                rgba(0, 0, 0, 0.25);
+                0 8px 24px
+                rgba(15, 23, 42, 0.07);
 
         }
 
@@ -1150,7 +1291,7 @@
         .stat-number {
 
             color:
-                #ffffff;
+                #172033;
 
             font-size:
                 28px;
@@ -1170,7 +1311,7 @@
                 6px;
 
             color:
-                #999999;
+                #64748b;
 
             font-size:
                 12px;
@@ -1207,13 +1348,13 @@
 
             border:
                 1px solid
-                rgba(255, 255, 255, 0.08);
+                rgba(15,23,42,0.08);
 
             border-radius:
                 12px;
 
             background:
-                #111111;
+                #ffffff;
 
             min-width:
                 0;
@@ -1247,7 +1388,7 @@
                 0;
 
             color:
-                #ffffff;
+                #172033;
 
             font-size:
                 16px;
@@ -1269,7 +1410,7 @@
         .panel-link {
 
             color:
-                var(--gold);
+                var(--gold-dark);
 
             font-size:
                 11px;
@@ -1335,10 +1476,10 @@
                 9px;
 
             background:
-                #151515;
+                #f8fafc;
 
             color:
-                #ffffff;
+                #172033;
 
             transition:
                 0.2s ease;
@@ -1355,7 +1496,7 @@
                 var(--gold);
 
             background:
-                #191919;
+                #ffffff;
 
         }
 
@@ -1388,7 +1529,7 @@
                 3px;
 
             color:
-                #888888;
+                #64748b;
 
             font-size:
                 10px;
@@ -1419,13 +1560,13 @@
 
             border:
                 1px solid
-                rgba(255,255,255,0.06);
+                rgba(15,23,42,0.06);
 
             border-radius:
                 8px;
 
             background:
-                #151515;
+                #f8fafc;
 
         }
 
@@ -1450,7 +1591,7 @@
         .activity-name {
 
             color:
-                #ffffff;
+                #172033;
 
             font-size:
                 12px;
@@ -1493,10 +1634,10 @@
         .activity-status.pending {
 
             color:
-                var(--gold);
+                #8a6800;
 
             background:
-                rgba(245,197,66,0.12);
+                rgba(245,197,66,0.16);
 
         }
 
@@ -1504,7 +1645,7 @@
         .activity-status.approved {
 
             color:
-                #5ee58d;
+                #15803d;
 
             background:
                 rgba(34,197,94,0.12);
@@ -1515,10 +1656,10 @@
         .activity-status.rejected {
 
             color:
-                #ff7777;
+                #b91c1c;
 
             background:
-                rgba(215,25,32,0.12);
+                rgba(215,25,32,0.10);
 
         }
 
@@ -1529,7 +1670,7 @@
                 4px;
 
             color:
-                var(--gold);
+                #9a7400;
 
             font-size:
                 10px;
@@ -1543,7 +1684,7 @@
                 4px;
 
             color:
-                #666666;
+                #94a3b8;
 
             font-size:
                 9px;
@@ -1560,7 +1701,7 @@
                 center;
 
             color:
-                #777777;
+                #94a3b8;
 
             font-size:
                 13px;
@@ -1603,7 +1744,7 @@
                 12px;
 
             background:
-                #111111;
+                #ffffff;
 
             overflow:
                 hidden;
@@ -1633,7 +1774,7 @@
 
             border-bottom:
                 1px solid
-                rgba(255,255,255,0.07);
+                rgba(15,23,42,0.07);
 
             background:
                 linear-gradient(
@@ -1659,7 +1800,7 @@
                 0;
 
             color:
-                #ffffff;
+                #172033;
 
             font-size:
                 17px;
@@ -1684,7 +1825,7 @@
                 4px;
 
             color:
-                #777777;
+                #94a3b8;
 
             font-size:
                 10px;
@@ -1720,7 +1861,7 @@
                 rgba(34,197,94,0.07);
 
             color:
-                #5ee58d;
+                #15803d;
 
             font-size:
                 9px;
@@ -1782,7 +1923,7 @@
                 rgba(215,25,32,0.08);
 
             color:
-                #ff7777;
+                #b91c1c;
 
             font-size:
                 9px;
@@ -1837,12 +1978,7 @@
                 10px;
 
             background:
-                radial-gradient(
-                    circle at top right,
-                    rgba(215,25,32,0.05),
-                    transparent 35%
-                ),
-                #0b0b0b;
+                #f8fafc;
 
             scrollbar-width:
                 thin;
@@ -1905,7 +2041,7 @@
                 center;
 
             color:
-                #666666;
+                #94a3b8;
 
             font-size:
                 12px;
@@ -1980,10 +2116,10 @@
                 50%;
 
             background:
-                #1a1a1a;
+                #ffffff;
 
             color:
-                var(--gold);
+                #9a7400;
 
             font-size:
                 13px;
@@ -1998,20 +2134,7 @@
 
             order:
                 2;
-
-            border-color:
-                rgba(215,25,32,0.35);
-
-            background:
-                rgba(215,25,32,0.12);
-
-            color:
-                #ff7777;
-
-        }
-
-
-        .chat-message-content {
+            .chat-message-content {
 
             max-width:
                 min(78%, 700px);
@@ -2053,7 +2176,7 @@
         .chat-sender {
 
             color:
-                var(--gold);
+                var(--gold-dark);
 
             font-size:
                 10px;
@@ -2067,7 +2190,7 @@
         .chat-message.mine .chat-sender {
 
             color:
-                #ff7777;
+                var(--red);
 
         }
 
@@ -2075,7 +2198,7 @@
         .chat-time {
 
             color:
-                #555555;
+                #94a3b8;
 
             font-size:
                 8px;
@@ -2093,16 +2216,16 @@
 
             border:
                 1px solid
-                rgba(255,255,255,0.07);
+                #e5e7eb;
 
             border-radius:
                 10px;
 
             background:
-                #171717;
+                #ffffff;
 
             color:
-                #eeeeee;
+                #334155;
 
             font-size:
                 12px;
@@ -2125,7 +2248,10 @@
                 rgba(215,25,32,0.28);
 
             background:
-                rgba(215,25,32,0.13);
+                rgba(215,25,32,0.08);
+
+            color:
+                #334155;
 
         }
 
@@ -2145,7 +2271,7 @@
                 transparent;
 
             color:
-                #666666;
+                #94a3b8;
 
             font-size:
                 8px;
@@ -2159,7 +2285,7 @@
         .chat-delete-button:hover {
 
             color:
-                #ff7777;
+                var(--red);
 
             text-decoration:
                 underline;
@@ -2183,10 +2309,10 @@
 
             border-top:
                 1px solid
-                rgba(255,255,255,0.07);
+                #e5e7eb;
 
             background:
-                #111111;
+                #ffffff;
 
         }
 
@@ -2207,7 +2333,7 @@
 
             border:
                 1px solid
-                rgba(255,255,255,0.10);
+                #dbe1e8;
 
             border-radius:
                 8px;
@@ -2216,10 +2342,10 @@
                 none;
 
             background:
-                #191919;
+                #f8fafc;
 
             color:
-                #ffffff;
+                #172033;
 
             font-size:
                 12px;
@@ -2230,7 +2356,7 @@
         .chat-input::placeholder {
 
             color:
-                #666666;
+                #94a3b8;
 
         }
 
@@ -2238,11 +2364,14 @@
         .chat-input:focus {
 
             border-color:
-                rgba(245,197,66,0.55);
+                rgba(215,25,32,0.45);
 
             box-shadow:
                 0 0 0 2px
-                rgba(245,197,66,0.06);
+                rgba(215,25,32,0.06);
+
+            background:
+                #ffffff;
 
         }
 
@@ -2317,13 +2446,13 @@
                 0 13px 10px;
 
             color:
-                #555555;
+                #94a3b8;
 
             font-size:
                 8px;
 
             background:
-                #111111;
+                #ffffff;
 
         }
 
@@ -2343,7 +2472,7 @@
 
             border:
                 1px solid
-                rgba(245, 197, 66, 0.25);
+                rgba(245, 197, 66, 0.35);
 
             border-radius:
                 12px;
@@ -2351,8 +2480,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    rgba(215, 25, 32, 0.16),
-                    rgba(245, 197, 66, 0.05)
+                    rgba(215, 25, 32, 0.08),
+                    rgba(245, 197, 66, 0.08)
                 );
 
         }
@@ -2364,7 +2493,7 @@
                 0 0 8px;
 
             color:
-                #ffffff;
+                #172033;
 
             font-size:
                 18px;
@@ -2378,7 +2507,7 @@
         .welcome-panel h2 span {
 
             color:
-                var(--gold);
+                var(--red);
 
         }
 
@@ -2389,7 +2518,7 @@
                 0;
 
             color:
-                #bbbbbb;
+                #64748b;
 
             font-size:
                 13px;
@@ -2415,19 +2544,23 @@
 
             border:
                 1px solid
-                rgba(245, 197, 66, 0.18);
+                rgba(245, 197, 66, 0.25);
 
             border-radius:
                 12px;
 
             background:
-                #111111;
+                #ffffff;
 
             overflow:
                 hidden;
 
             min-width:
                 0;
+
+            box-shadow:
+                0 8px 24px
+                rgba(15,23,42,0.06);
 
         }
 
@@ -2458,7 +2591,7 @@
                 0;
 
             color:
-                #ffffff;
+                #172033;
 
             font-size:
                 18px;
@@ -2483,7 +2616,7 @@
                 4px;
 
             color:
-                #777777;
+                #94a3b8;
 
             font-size:
                 11px;
@@ -2507,16 +2640,16 @@
 
             border:
                 1px solid
-                rgba(245,197,66,0.35);
+                rgba(245,197,66,0.45);
 
             border-radius:
                 7px;
 
             background:
-                rgba(245,197,66,0.06);
+                #fffaf0;
 
             color:
-                var(--gold);
+                #8a6800;
 
             font-size:
                 10px;
@@ -2539,6 +2672,7 @@
                 #111111;
 
         }
+
 
 
         /* =====================================================
@@ -2662,24 +2796,20 @@
 
             border:
                 1px solid
-                rgba(245,197,66,0.30);
+                #e5e7eb;
 
             border-radius:
                 11px;
 
             background:
-                linear-gradient(
-                    145deg,
-                    #1b1b1b,
-                    #101010
-                );
+                #ffffff;
 
             text-align:
                 center;
 
             box-shadow:
                 0 8px 25px
-                rgba(0,0,0,0.25);
+                rgba(15,23,42,0.08);
 
             overflow:
                 hidden;
@@ -2696,8 +2826,8 @@
             background:
                 linear-gradient(
                     145deg,
-                    rgba(215,25,32,0.28),
-                    rgba(245,197,66,0.08)
+                    rgba(215,25,32,0.07),
+                    rgba(245,197,66,0.10)
                 );
 
         }
@@ -2706,7 +2836,7 @@
         .organization-node.admin {
 
             border-color:
-                rgba(215,25,32,0.55);
+                rgba(215,25,32,0.45);
 
         }
 
@@ -2714,7 +2844,7 @@
         .organization-node.moderator {
 
             border-color:
-                rgba(59,130,246,0.45);
+                rgba(59,130,246,0.40);
 
         }
 
@@ -2755,10 +2885,10 @@
                 50%;
 
             background:
-                #222222;
+                #f1f5f9;
 
             color:
-                var(--gold);
+                #9a7400;
 
             font-size:
                 19px;
@@ -2789,7 +2919,7 @@
         .organization-name {
 
             color:
-                #ffffff;
+                #172033;
 
             font-size:
                 13px;
@@ -2815,7 +2945,7 @@
                 3px;
 
             color:
-                var(--gold);
+                #9a7400;
 
             font-size:
                 10px;
@@ -2850,10 +2980,10 @@
                 20px;
 
             background:
-                rgba(215,25,32,0.12);
+                rgba(215,25,32,0.08);
 
             color:
-                #ff7479;
+                var(--red);
 
             font-size:
                 8px;
@@ -2879,7 +3009,7 @@
                 6px;
 
             color:
-                #666666;
+                #94a3b8;
 
             font-size:
                 8px;
@@ -2998,1017 +3128,16 @@
 
             position:
                 absolute;
+                .organization-node {
 
-            top:
-                -30px;
-
-            width:
-                2px;
-
-            height:
-                30px;
-
-            background:
-                rgba(245,197,66,0.35);
-
-        }
-
-
-        .organization-children {
-
-            display:
-                flex;
-
-            justify-content:
-                center;
-
-            flex-wrap:
-                wrap;
-
-            gap:
-                14px;
-
-            margin-top:
-                20px;
-
-            padding-top:
-                20px;
-
-            border-top:
-                1px solid
-                rgba(255,255,255,0.06);
-
-        }
-
-
-        .organization-empty {
-
-            width:
-                100%;
-
-            padding:
-                35px 20px;
-
-            text-align:
-                center;
-
-            color:
-                #777777;
-
-            font-size:
-                12px;
-
-        }
-
-
-        .organization-empty-icon {
-
-            margin-bottom:
-                8px;
-
-            font-size:
-                35px;
-
-        }
-
-
-        .organization-count {
-
-            color:
-                #777777;
-
-            font-size:
-                10px;
-
-        }
-
-
-
-        /* =====================================================
-           LOADING
-        ===================================================== */
-
-        .loading-screen {
-
-            position:
-                fixed;
-
-            inset:
-                0;
-
-            z-index:
-                99999;
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            flex-direction:
-                column;
-
-            gap:
-                12px;
-
-            background:
-                #070707;
-
-        }
-
-
-        .loading-logo {
-
-            width:
-                80px;
-
-            height:
-                80px;
-
-            object-fit:
-                contain;
-
-            border-radius:
-                15px;
-
-            animation:
-                pulse 1.2s infinite;
-
-        }
-
-
-        .loading-text {
-
-            color:
-                var(--gold);
-
-            font-size:
-                12px;
-
-            font-weight:
-                800;
-
-            letter-spacing:
-                1px;
-
-        }
-
-
-        @keyframes pulse {
-
-            0% {
-                transform: scale(0.95);
-                opacity: 0.65;
-            }
-
-            50% {
-                transform: scale(1);
-                opacity: 1;
-            }
-
-            100% {
-                transform: scale(0.95);
-                opacity: 0.65;
-            }
-
-        }
-
-
-
-        /* =====================================================
-           MOBILE SIDEBAR OVERLAY
-        ===================================================== */
-
-        .sidebar-overlay {
-
-            display:
-                none;
-
-            position:
-                fixed;
-
-            inset:
-                0;
-
-            z-index:
-                850;
-
-            background:
-                rgba(0, 0, 0, 0.65);
-
-        }
-
-
-
-        /* =====================================================
-           TABLET
-        ===================================================== */
-
-        @media (max-width: 1000px) {
-
-            .stats-grid {
-
-                grid-template-columns:
-                    repeat(2, 1fr);
-
-            }
-
-
-            .dashboard-grid {
-
-                grid-template-columns:
-                    1fr;
-
-            }
-
-
-            .organization-chart-wrapper {
-
-                overflow-x:
-                    auto;
-
-            }
-
-        }
-
-
-
-        /* =====================================================
-           MOBILE
-        ===================================================== */
-
-        @media (max-width: 700px) {
-
-            .top-header {
-
-                height:
-                    64px;
-
-            }
-
-
-            .top-header-inner {
-
-                padding:
-                    0 14px;
-
-            }
-
-
-            .brand {
+                width:
+                    130px;
 
                 min-width:
-                    0;
-
-            }
-
-
-            .brand img {
-
-                width:
-                    38px;
-
-                height:
-                    38px;
-
-            }
-
-
-            .brand-title {
-
-                font-size:
-                    14px;
-
-            }
-
-
-            .brand-subtitle {
-
-                font-size:
-                    8px;
-
-            }
-
-
-            .header-right {
-
-                display:
-                    none;
-
-            }
-
-
-            .mobile-menu-button {
-
-                display:
-                    block;
-
-            }
-
-
-            .sidebar {
-
-                top:
-                    64px;
-
-                width:
-                    270px;
-
-                transform:
-                    translateX(-100%);
-
-                transition:
-                    transform 0.25s ease;
-
-                z-index:
-                    950;
-
-            }
-
-
-            .sidebar.open {
-
-                transform:
-                    translateX(0);
-
-            }
-
-
-            .sidebar-overlay.show {
-
-                display:
-                    block;
-
-            }
-
-
-            .main-content {
-
-                margin-left:
-                    0;
-
-                padding:
-                    88px 14px 30px;
-
-            }
-
-
-            .stats-grid {
-
-                grid-template-columns:
-                    repeat(2, 1fr);
-
-                gap:
-                    10px;
-
-            }
-
-
-            .stat-card {
-
-                min-height:
-                    125px;
-
-                padding:
-                    15px;
-
-            }
-
-
-            .stat-number {
-
-                font-size:
-                    23px;
-
-            }
-
-
-            .stat-label {
-
-                font-size:
-                    10px;
-
-            }
-
-
-            .quick-actions {
-
-                grid-template-columns:
-                    1fr 1fr;
-
-            }
-
-
-            .panel {
-
-                padding:
-                    16px;
-
-            }
-
-
-            /* =================================================
-               ADMIN CHAT MOBILE
-            ================================================= */
-
-            .admin-chat-header {
-
-                align-items:
-                    flex-start;
-
-                flex-direction:
-                    column;
-
-            }
-
-
-            .chat-actions {
-
-                width:
-                    100%;
-
-                justify-content:
-                    space-between;
-
-            }
-
-
-            .chat-messages {
-
-                height:
-                    360px;
-
-                padding:
-                    13px;
-
-            }
-
-
-            .chat-message-content {
+                    130px;
 
                 max-width:
-                    82%;
-
-            }
-
-
-            .chat-input-area {
-
-                align-items:
-                    stretch;
-
-            }
-
-
-            .chat-input {
-
-                min-height:
-                    44px;
-
-            }
-
-
-            .chat-send-button {
-
-                min-width:
-                    70px;
-
-                padding:
-                    0 12px;
-
-            }
-
-
-            .organization-panel {
-
-                padding:
-                    15px;
-
-            }
-
-
-            .organization-header {
-
-                align-items:
-                    flex-start;
-
-                flex-direction:
-                    column;
-
-            }
-
-
-            .organization-view-button {
-
-                width:
-                    100%;
-
-            }
-
-
-
-            /* =================================================
-               ORGANIZATION MOBILE RESPONSIVE
-            ================================================= */
-
-            .organization-chart-wrapper {
-
-                width:
-                    100%;
-
-                max-width:
-                    100%;
-
-                overflow-x:
-                    auto;
-
-                padding:
-                    10px 2px 22px;
-
-            }
-
-
-            .organization-chart {
-
-                min-width:
-                    100%;
-
-                width:
-                    max-content;
-
-                align-items:
-                    center;
-
-            }
-
-
-            .organization-node {
-
-                width:
-                    150px;
-
-                min-width:
-                    150px;
-
-                max-width:
-                    150px;
-
-                padding:
-                    12px 9px;
-
-                border-radius:
-                    10px;
-
-            }
-
-
-            .organization-avatar {
-
-                width:
-                    40px;
-
-                height:
-                    40px;
-
-                font-size:
-                    16px;
-
-            }
-
-
-            .organization-name {
-
-                font-size:
-                    11px;
-
-                line-height:
-                    1.25;
-
-            }
-
-
-            .organization-username {
-
-                font-size:
-                    9px;
-
-            }
-
-
-            .organization-position {
-
-                font-size:
-                    7px;
-
-                padding:
-                    4px 6px;
-
-            }
-
-
-            .organization-code {
-
-                font-size:
-                    7px;
-
-            }
-
-
-            .organization-level {
-
-                gap:
-                    10px;
-
-                padding-top:
-                    25px;
-
-                min-width:
-                    max-content;
-
-                width:
-                    max-content;
-
-            }
-
-
-            .organization-level::before {
-
-                left:
-                    75px;
-
-                right:
-                    75px;
-
-            }
-
-
-            .organization-branch {
-
-                min-width:
-                    150px;
-
-            }
-
-
-            .organization-branch::before {
-
-                top:
-                    -25px;
-
-                height:
-                    25px;
-
-            }
-
-
-            .organization-connector {
-
-                height:
-                    25px;
-
-            }
-
-        }
-
-
-
-        /* =====================================================
-           SMALL MOBILE
-        ===================================================== */
-
-        @media (max-width: 500px) {
-
-            .organization-title {
-
-                font-size:
-                    16px;
-
-            }
-
-
-            .organization-subtitle {
-
-                font-size:
-                    10px;
-
-                line-height:
-                    1.5;
-
-            }
-
-
-            .organization-chart-wrapper {
-
-                margin-left:
-                    -2px;
-
-                margin-right:
-                    -2px;
-
-                width:
-                    calc(100% + 4px);
-
-            }
-
-
-            .organization-chart {
-
-                min-width:
-                    100%;
-
-            }
-
-
-            .organization-node {
-
-                width:
-                    140px;
-
-                min-width:
-                    140px;
-
-                max-width:
-                    140px;
-
-                padding:
-                    10px 7px;
-
-            }
-
-
-            .organization-avatar {
-
-                width:
-                    36px;
-
-                height:
-                    36px;
-
-                margin-bottom:
-                    6px;
-
-            }
-
-
-            .organization-name {
-
-                font-size:
-                    10px;
-
-            }
-
-
-            .organization-username {
-
-                font-size:
-                    8px;
-
-            }
-
-
-            .organization-position {
-
-                margin-top:
-                    5px;
-
-                font-size:
-                    6.5px;
-
-                letter-spacing:
-                    0.4px;
-
-            }
-
-
-            .organization-code {
-
-                font-size:
-                    6.5px;
-
-            }
-
-
-            .organization-level {
-
-                gap:
-                    8px;
-
-            }
-
-
-            .organization-branch {
-
-                min-width:
-                    140px;
-
-            }
-
-
-            /* =================================================
-               ADMIN CHAT SMALL MOBILE
-            ================================================= */
-
-            .admin-chat-panel {
-
-                border-radius:
-                    10px;
-
-            }
-
-
-            .admin-chat-header {
-
-                padding:
-                    14px;
-
-            }
-
-
-            .admin-chat-title {
-
-                font-size:
-                    15px;
-
-            }
-
-
-            .chat-messages {
-
-                height:
-                    330px;
-
-                padding:
-                    11px;
-
-            }
-
-
-            .chat-message-content {
-
-                max-width:
-                    84%;
-
-            }
-
-
-            .chat-bubble {
-
-                font-size:
-                    11px;
-
-                padding:
-                    9px 10px;
-
-            }
-
-
-            .chat-input-area {
-
-                padding:
-                    9px;
-
-            }
-
-
-            .chat-send-button {
-
-                min-width:
-                    62px;
-
-                font-size:
-                    9px;
-
-            }
-
-        }
-
-
-
-        /* =====================================================
-           VERY SMALL PHONES
-        ===================================================== */
-
-        @media (max-width: 380px) {
-
-            .brand-text {
-
-                display:
-                    none;
-
-            }
-
-
-            .stats-grid {
-
-                grid-template-columns:
-                    1fr;
-
-            }
-
-
-            .quick-actions {
-
-                grid-template-columns:
-                    1fr;
-
-            }
-
-
-            .chat-messages {
-
-                height:
-                    300px;
-
-            }
-
-
-            .chat-message-content {
-
-                max-width:
-                    80%;
-
-            }
-
-
-            .chat-avatar {
-
-                width:
-                    30px;
-
-                height:
-                    30px;
-
-                font-size:
-                    11px;
-
-            }
-
-
-            .chat-input-area {
-
-                flex-wrap:
-                    wrap;
-
-            }
-
-
-            .chat-input {
-
-                flex-basis:
-                    100%;
-
-            }
-
-
-            .chat-send-button {
-
-                width:
-                    100%;
-
-            }
-
-
-            /* =================================================
-               EXTRA SMALL ORGANIZATION CHART
-            ================================================= */
-
-            .organization-panel {
-
-                padding:
-                    12px;
-
-            }
-
-
-            .organization-chart-wrapper {
-
-                padding:
-                    8px 0 20px;
-
-            }
-
-
-            .organization-chart {
-
-                min-width:
-                    100%;
-
-            }
-
-
-            .organization-node {
-
-                width:
-                    125px;
-
-                min-width:
-                    125px;
-
-                max-width:
-                    125px;
+                    130px;
 
                 padding:
                     9px 6px;
@@ -4019,10 +3148,10 @@
             .organization-avatar {
 
                 width:
-                    32px;
+                    34px;
 
                 height:
-                    32px;
+                    34px;
 
                 font-size:
                     14px;
@@ -4065,6 +3194,14 @@
             }
 
 
+            .organization-branch {
+
+                min-width:
+                    130px;
+
+            }
+
+
             .organization-level {
 
                 gap:
@@ -4072,22 +3209,66 @@
 
             }
 
+        }
 
-            .organization-branch {
 
-                min-width:
-                    125px;
+
+        /* =====================================================
+           PRINT
+        ===================================================== */
+
+        @media print {
+
+            .top-header,
+            .sidebar,
+            .sidebar-overlay,
+            .mobile-menu-button,
+            .logout-button,
+            .install-app-button,
+            .chat-input-area,
+            .chat-helper,
+            .chat-actions,
+            .organization-view-button {
+
+                display:
+                    none !important;
 
             }
 
 
-            .organization-level::before {
+            .main-content {
 
-                left:
-                    62px;
+                margin-left:
+                    0;
 
-                right:
-                    62px;
+                padding:
+                    20px;
+
+            }
+
+
+            body {
+
+                background:
+                    #ffffff;
+
+                color:
+                    #111111;
+
+            }
+
+
+            .panel,
+            .stat-card,
+            .welcome-panel,
+            .organization-panel,
+            .admin-chat-panel {
+
+                box-shadow:
+                    none;
+
+                break-inside:
+                    avoid;
 
             }
 
@@ -4095,8 +3276,8 @@
 
     </style>
 
-</head>
 
+</head>
 
 
 <body>
@@ -4107,8 +3288,8 @@
     ===================================================== -->
 
     <div
-        class="loading-screen"
         id="loadingScreen"
+        class="loading-screen"
     >
 
         <img
@@ -4118,7 +3299,7 @@
         >
 
         <div class="loading-text">
-            VERIFYING ADMIN ACCESS...
+            LOADING ADMIN DASHBOARD...
         </div>
 
     </div>
@@ -4126,7 +3307,18 @@
 
 
     <!-- =====================================================
-         HEADER
+         MOBILE SIDEBAR OVERLAY
+    ===================================================== -->
+
+    <div
+        id="sidebarOverlay"
+        class="sidebar-overlay"
+    ></div>
+
+
+
+    <!-- =====================================================
+         TOP HEADER
     ===================================================== -->
 
     <header class="top-header">
@@ -4134,29 +3326,26 @@
         <div class="top-header-inner">
 
 
+            <!-- BRAND -->
+
             <a
-                href="../index.html"
+                href="dashboard.html"
                 class="brand"
             >
 
                 <img
                     src="../assets/logo/nightfall-devils-logo.png"
-                    alt="NIGHTFALL DEVILS"
+                    alt="NIGHTFALL DEVILS Logo"
                 >
 
                 <div class="brand-text">
 
                     <div class="brand-title">
-
-                        NIGHTFALL
-                        <span>DEVILS</span>
-
+                        NIGHTFALL <span>DEVILS</span>
                     </div>
 
                     <div class="brand-subtitle">
-
                         ADMIN PANEL
-
                     </div>
 
                 </div>
@@ -4165,17 +3354,20 @@
 
 
 
+            <!-- HEADER RIGHT -->
+
             <div class="header-right">
+
 
                 <div class="admin-user">
 
                     <div class="admin-label">
-                        Logged in as
+                        LOGGED IN AS
                     </div>
 
                     <div
-                        class="admin-email"
                         id="adminEmail"
+                        class="admin-email"
                     >
                         Loading...
                     </div>
@@ -4183,46 +3375,38 @@
                 </div>
 
 
-                <!-- =================================================
-                     PWA INSTALL
-                ================================================== -->
-
                 <button
                     type="button"
-                    class="install-app-button"
                     id="installAppBtn"
-                    onclick="handleInstallApp(event)"
+                    class="install-app-button"
                 >
-
                     📲 INSTALL
-
                 </button>
 
 
                 <button
                     type="button"
-                    class="logout-button"
                     id="logoutButton"
+                    class="logout-button"
                 >
-
-                    🚪 LOGOUT
-
+                    LOGOUT
                 </button>
 
             </div>
 
 
 
+            <!-- MOBILE MENU -->
+
             <button
                 type="button"
-                class="mobile-menu-button"
                 id="mobileMenuButton"
-                aria-label="Open admin menu"
+                class="mobile-menu-button"
+                aria-label="Open menu"
             >
-
                 ☰
-
             </button>
+
 
         </div>
 
@@ -4231,23 +3415,12 @@
 
 
     <!-- =====================================================
-         SIDEBAR OVERLAY
-    ===================================================== -->
-
-    <div
-        class="sidebar-overlay"
-        id="sidebarOverlay"
-    ></div>
-
-
-
-    <!-- =====================================================
          SIDEBAR
     ===================================================== -->
 
     <aside
-        class="sidebar"
         id="sidebar"
+        class="sidebar"
     >
 
 
@@ -4265,7 +3438,9 @@
                 🏠
             </span>
 
-            Dashboard
+            <span>
+                Dashboard
+            </span>
 
         </a>
 
@@ -4276,14 +3451,17 @@
         >
 
             <span class="sidebar-icon">
-                📝
+                📥
             </span>
 
-            Join Requests
+            <span>
+                Join Requests
+            </span>
 
             <span
-                class="sidebar-badge"
                 id="requestBadge"
+                class="sidebar-badge"
+                style="display:none;"
             >
                 0
             </span>
@@ -4300,21 +3478,9 @@
                 👥
             </span>
 
-            Members
-
-        </a>
-
-
-        <a
-            href="organization.html"
-            class="sidebar-link"
-        >
-
-            <span class="sidebar-icon">
-                🏛️
+            <span>
+                Members
             </span>
-
-            Organization
 
         </a>
 
@@ -4328,7 +3494,9 @@
                 📅
             </span>
 
-            Schedule
+            <span>
+                Schedule
+            </span>
 
         </a>
 
@@ -4342,30 +3510,46 @@
                 📢
             </span>
 
-            Announcements
+            <span>
+                Announcements
+            </span>
 
         </a>
 
 
-        <!-- =================================================
-             ADMIN CHAT
-        ================================================== -->
+        <a
+            href="organization.html"
+            class="sidebar-link"
+        >
+
+            <span class="sidebar-icon">
+                🏛️
+            </span>
+
+            <span>
+                Organization
+            </span>
+
+        </a>
+
 
         <a
-            href="#adminChat"
-            class="sidebar-link"
+            href="chat.html"
             id="sidebarChatLink"
+            class="sidebar-link"
         >
 
             <span class="sidebar-icon">
                 💬
             </span>
 
-            Admin Chat
+            <span>
+                Admin Chat
+            </span>
 
             <span
-                class="chat-unread-badge"
                 id="chatUnreadBadge"
+                class="chat-unread-badge"
                 hidden
             >
                 0
@@ -4374,65 +3558,43 @@
         </a>
 
 
-
-        <div
-            class="sidebar-title"
-            style="margin-top:25px;"
-        >
-            WEBSITE
+        <div class="sidebar-title" style="margin-top:25px;">
+            SYSTEM
         </div>
 
 
         <a
-            href="../index.html"
+            href="settings.html"
             class="sidebar-link"
         >
 
             <span class="sidebar-icon">
-                🌐
+                ⚙️
             </span>
 
-            View Website
+            <span>
+                Settings
+            </span>
 
         </a>
 
 
         <a
-            href="../pages/join.html"
-            class="sidebar-link"
-        >
-
-            <span class="sidebar-icon">
-                👿
-            </span>
-
-            Join Page
-
-        </a>
-
-
-
-        <div
-            class="sidebar-title"
-            style="margin-top:25px;"
-        >
-            ACCOUNT
-        </div>
-
-
-        <a
-            href="#"
-            class="sidebar-link"
+            href="javascript:void(0)"
             id="sidebarLogout"
+            class="sidebar-link"
         >
 
             <span class="sidebar-icon">
                 🚪
             </span>
 
-            Logout
+            <span>
+                Logout
+            </span>
 
         </a>
+
 
     </aside>
 
@@ -4449,60 +3611,47 @@
 
             <!-- PAGE HEADER -->
 
-            <section class="page-header">
+            <div class="page-header">
 
                 <h1>
-
-                    ADMIN
-                    <span>DASHBOARD</span>
-
+                    ADMIN <span>DASHBOARD</span>
                 </h1>
 
                 <p>
-
-                    Manage NIGHTFALL DEVILS
-                    community members, requests,
-                    schedules, and announcements.
-
+                    Welcome to the NIGHTFALL DEVILS community
+                    administration panel.
                 </p>
 
-            </section>
+            </div>
 
 
 
             <!-- SYSTEM STATUS -->
 
             <div
-                class="system-status"
                 id="systemStatus"
+                class="system-status"
             >
 
                 <span
-                    class="status-dot"
                     id="statusDot"
+                    class="status-dot"
                 ></span>
 
-                <span id="systemStatusText">
-
-                    Firebase Authentication:
-
-                    <strong>
-                        Connected
+                <span>
+                    System Status:
+                    <strong id="systemStatusText">
+                        Checking...
                     </strong>
-
-                    • Admin session is active.
-
                 </span>
 
             </div>
 
 
 
-            <!-- =================================================
-                 STATISTICS
-            ================================================== -->
+            <!-- STATISTICS -->
 
-            <section class="stats-grid">
+            <div class="stats-grid">
 
 
                 <div class="stat-card">
@@ -4512,8 +3661,8 @@
                     </div>
 
                     <div
-                        class="stat-number"
                         id="totalMembers"
+                        class="stat-number"
                     >
                         0
                     </div>
@@ -4525,16 +3674,15 @@
                 </div>
 
 
-
                 <div class="stat-card gold">
 
                     <div class="stat-icon">
-                        ⏳
+                        📥
                     </div>
 
                     <div
-                        class="stat-number"
                         id="pendingRequests"
+                        class="stat-number"
                     >
                         0
                     </div>
@@ -4546,7 +3694,6 @@
                 </div>
 
 
-
                 <div class="stat-card green">
 
                     <div class="stat-icon">
@@ -4554,8 +3701,8 @@
                     </div>
 
                     <div
-                        class="stat-number"
                         id="upcomingSchedules"
+                        class="stat-number"
                     >
                         0
                     </div>
@@ -4567,7 +3714,6 @@
                 </div>
 
 
-
                 <div class="stat-card blue">
 
                     <div class="stat-icon">
@@ -4575,8 +3721,8 @@
                     </div>
 
                     <div
-                        class="stat-number"
                         id="totalAnnouncements"
+                        class="stat-number"
                     >
                         0
                     </div>
@@ -4588,28 +3734,23 @@
                 </div>
 
 
-            </section>
+            </div>
 
 
 
-            <!-- =================================================
-                 DASHBOARD PANELS
-            ================================================== -->
+            <!-- DASHBOARD GRID -->
 
-            <section class="dashboard-grid">
+            <div class="dashboard-grid">
 
 
                 <!-- QUICK ACTIONS -->
 
-                <div class="panel">
+                <section class="panel">
 
                     <div class="panel-header">
 
                         <h2 class="panel-title">
-
-                            QUICK
-                            <span>ACTIONS</span>
-
+                            QUICK <span>ACTIONS</span>
                         </h2>
 
                     </div>
@@ -4624,19 +3765,18 @@
                         >
 
                             <div class="quick-action-icon">
-                                📝
+                                📥
                             </div>
 
                             <div class="quick-action-title">
-                                Review Requests
+                                Join Requests
                             </div>
 
                             <div class="quick-action-text">
-                                Approve new members
+                                Review member applications
                             </div>
 
                         </a>
-
 
 
                         <a
@@ -4649,36 +3789,14 @@
                             </div>
 
                             <div class="quick-action-title">
-                                Manage Members
+                                Members
                             </div>
 
                             <div class="quick-action-text">
-                                View community members
+                                Manage community members
                             </div>
 
                         </a>
-
-
-
-                        <a
-                            href="organization.html"
-                            class="quick-action"
-                        >
-
-                            <div class="quick-action-icon">
-                                🏛️
-                            </div>
-
-                            <div class="quick-action-title">
-                                Organization Chart
-                            </div>
-
-                            <div class="quick-action-text">
-                                Manage community hierarchy
-                            </div>
-
-                        </a>
-
 
 
                         <a
@@ -4691,15 +3809,14 @@
                             </div>
 
                             <div class="quick-action-title">
-                                Manage Schedule
+                                Schedule
                             </div>
 
                             <div class="quick-action-text">
-                                Add raids and LIVE support
+                                Manage streamer schedule
                             </div>
 
                         </a>
-
 
 
                         <a
@@ -4722,27 +3839,41 @@
                         </a>
 
 
-
-                        <!-- =================================================
-                             ADMIN CHAT QUICK ACTION
-                        ================================================== -->
-
                         <a
-                            href="#adminChat"
+                            href="organization.html"
                             class="quick-action"
-                            id="chatQuickAction"
                         >
 
                             <div class="quick-action-icon">
-                                💬
+                                🏛️
                             </div>
 
                             <div class="quick-action-title">
-                                Admin Chat
+                                Organization
                             </div>
 
                             <div class="quick-action-text">
-                                Real-time admin communication
+                                Manage organization chart
+                            </div>
+
+                        </a>
+
+
+                        <a
+                            href="settings.html"
+                            class="quick-action"
+                        >
+
+                            <div class="quick-action-icon">
+                                ⚙️
+                            </div>
+
+                            <div class="quick-action-title">
+                                Settings
+                            </div>
+
+                            <div class="quick-action-text">
+                                Manage system settings
                             </div>
 
                         </a>
@@ -4750,21 +3881,18 @@
 
                     </div>
 
-                </div>
+                </section>
 
 
 
                 <!-- RECENT ACTIVITY -->
 
-                <div class="panel">
+                <section class="panel">
 
                     <div class="panel-header">
 
                         <h2 class="panel-title">
-
-                            RECENT
-                            <span>ACTIVITY</span>
-
+                            RECENT <span>ACTIVITY</span>
                         </h2>
 
                         <a
@@ -4794,238 +3922,37 @@
 
                     </div>
 
-                </div>
+                </section>
 
 
-            </section>
-
-
-
-            <!-- =====================================================
-                 ADMIN CHAT
-            ===================================================== -->
-
-            <section
-                class="admin-chat-panel"
-                id="adminChat"
-            >
-
-                <div class="admin-chat-header">
-
-                    <div class="admin-chat-title-wrap">
-
-                        <h2 class="admin-chat-title">
-
-                            💬 ADMIN
-                            <span>CHAT</span>
-
-                        </h2>
-
-                        <div class="admin-chat-subtitle">
-
-                            Private real-time communication
-                            for NIGHTFALL DEVILS administrators.
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="chat-actions">
-
-                        <div
-                            class="chat-live-status"
-                            id="chatLiveStatus"
-                        >
-
-                            <span
-                                class="chat-live-dot"
-                            ></span>
-
-                            REAL-TIME
-
-                        </div>
-
-
-                        <button
-                            type="button"
-                            class="chat-clear-button"
-                            id="clearChatBtn"
-                        >
-
-                            🗑️ CLEAR
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <div
-                    class="chat-messages"
-                    id="chatMessages"
-                >
-
-                    <div class="chat-empty">
-
-                        <div class="chat-empty-icon">
-                            💬
-                        </div>
-
-                        Loading admin chat...
-
-                    </div>
-
-                </div>
-
-
-                <form
-                    class="chat-input-area"
-                    id="chatForm"
-                >
-
-                    <input
-                        type="text"
-                        class="chat-input"
-                        id="chatMessageInput"
-                        placeholder="Type a message for the admins..."
-                        maxlength="1000"
-                        autocomplete="off"
-                    >
-
-
-                    <button
-                        type="submit"
-                        class="chat-send-button"
-                        id="chatSendButton"
-                    >
-
-                        SEND
-
-                    </button>
-
-                </form>
-
-
-                <div class="chat-helper">
-
-                    Press ENTER to send • Maximum 1000 characters
-
-                </div>
-
-            </section>
-
-
-
+            </div>
             <!-- =================================================
-                 ORGANIZATIONAL CHART
-            ================================================== -->
-
-            <section
-                class="organization-panel"
-                id="organizationChart"
-            >
-
-                <div class="organization-header">
-
-                    <div>
-
-                        <h2 class="organization-title">
-
-                            🏛️ ORGANIZATION
-                            <span>CHART</span>
-
-                        </h2>
-
-                        <div class="organization-subtitle">
-
-                            NIGHTFALL DEVILS community structure
-
-                            • Real-time Firebase data
-
-                            • Total:
-                            <span
-                                class="organization-count"
-                                id="organizationCount"
-                            >
-                                0 members
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <a
-                        href="organization.html"
-                        class="organization-view-button"
-                    >
-
-                        ⚙️ MANAGE ORGANIZATION
-
-                    </a>
-
-                </div>
-
-
-                <div class="organization-chart-wrapper">
-
-                    <div
-                        class="organization-chart"
-                        id="organizationChartContainer"
-                    >
-
-                        <div class="organization-empty">
-
-                            <div class="organization-empty-icon">
-                                ⏳
-                            </div>
-
-                            Loading organizational chart...
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-
-            <!-- =================================================
-                 WELCOME
+                 WELCOME PANEL
             ================================================== -->
 
             <section class="welcome-panel">
 
-                <h2>
+                <div class="welcome-icon">
+                    😈
+                </div>
 
-                    Welcome to
-                    <span>NIGHTFALL DEVILS</span>
-                    Admin Panel 👿
+                <div class="welcome-content">
 
-                </h2>
+                    <div class="welcome-title">
+                        WELCOME TO
+                        <span>NIGHTFALL DEVILS</span>
+                    </div>
 
+                    <div class="welcome-text">
 
-                <p>
+                        Manage the community safely and responsibly.
+                        Keep member information private and never
+                        disclose personal information outside the
+                        authorized administration team.
 
-                    Use this dashboard to manage
-                    membership requests, approved
-                    members, streamer support
-                    schedules, and community
-                    announcements.
+                    </div>
 
-                    <br><br>
-
-                    Remember:
-
-                    <strong style="color:#f5c542;">
-                        No Approval = No Adding.
-                    </strong>
-
-                </p>
+                </div>
 
             </section>
 
@@ -5037,14 +3964,10 @@
 
 
     <!-- =====================================================
-         FIREBASE
+         FIREBASE / DASHBOARD SCRIPT
     ===================================================== -->
 
     <script type="module">
-
-        /* =====================================================
-           FIREBASE IMPORTS
-        ===================================================== */
 
         import {
             onAuthStateChanged,
@@ -5067,11 +3990,6 @@
         "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
 
-        /*
-         * IMPORTANT:
-         * Use the same Firebase bridge as requests.html
-         */
-
         import {
             auth,
             db
@@ -5084,133 +4002,1449 @@
         ===================================================== */
 
         const loadingScreen =
-            document.getElementById(
-                "loadingScreen"
-            );
-
+            document.getElementById("loadingScreen");
 
         const adminEmail =
-            document.getElementById(
-                "adminEmail"
-            );
-
+            document.getElementById("adminEmail");
 
         const logoutButton =
-            document.getElementById(
-                "logoutButton"
-            );
-
+            document.getElementById("logoutButton");
 
         const sidebarLogout =
-            document.getElementById(
-                "sidebarLogout"
-            );
-
+            document.getElementById("sidebarLogout");
 
         const mobileMenuButton =
-            document.getElementById(
-                "mobileMenuButton"
-            );
-
+            document.getElementById("mobileMenuButton");
 
         const sidebar =
-            document.getElementById(
-                "sidebar"
-            );
-
+            document.getElementById("sidebar");
 
         const sidebarOverlay =
-            document.getElementById(
-                "sidebarOverlay"
-            );
+            document.getElementById("sidebarOverlay");
+
 
 
         const totalMembers =
-            document.getElementById(
-                "totalMembers"
-            );
-
+            document.getElementById("totalMembers");
 
         const pendingRequests =
-            document.getElementById(
-                "pendingRequests"
-            );
-
+            document.getElementById("pendingRequests");
 
         const upcomingSchedules =
-            document.getElementById(
-                "upcomingSchedules"
-            );
-
+            document.getElementById("upcomingSchedules");
 
         const totalAnnouncements =
-            document.getElementById(
-                "totalAnnouncements"
-            );
-
+            document.getElementById("totalAnnouncements");
 
         const requestBadge =
-            document.getElementById(
-                "requestBadge"
-            );
-
+            document.getElementById("requestBadge");
 
         const activityContainer =
-            document.getElementById(
-                "activityContainer"
-            );
-
+            document.getElementById("activityContainer");
 
         const systemStatusText =
-            document.getElementById(
-                "systemStatusText"
-            );
-
+            document.getElementById("systemStatusText");
 
         const statusDot =
-            document.getElementById(
-                "statusDot"
-            );
+            document.getElementById("statusDot");
 
 
 
         /* =====================================================
-           PWA INSTALL ELEMENT
+           AUTHENTICATION
         ===================================================== */
 
-        const installAppBtn =
-            document.getElementById(
-                "installAppBtn"
-            );
+        onAuthStateChanged(
+            auth,
+            async (user) => {
+
+                if (!user) {
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+
+                }
+
+
+                /*
+                 * ADMIN EMAIL CHECK
+                 */
+
+                const email =
+                    (user.email || "")
+                    .toLowerCase()
+                    .trim();
+
+
+                if (
+                    email !==
+                    "nightfalldevils@gmail.com"
+                ) {
+
+                    await signOut(auth);
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+
+                }
+
+
+                adminEmail.textContent =
+                    user.email;
+
+
+                loadingScreen.style.display =
+                    "none";
+
+
+                systemStatusText.innerHTML =
+                    `
+                    Firebase Authentication:
+                    <strong>Connected</strong>
+                    • Admin session is active.
+                    `;
+
+
+                statusDot.classList.add(
+                    "online"
+                );
+
+
+                loadDashboardData();
+
+                loadAdminChat();
+
+            }
+        );
 
 
 
         /* =====================================================
-           ORGANIZATION ELEMENTS
+           LOGOUT
         ===================================================== */
 
-        const organizationChartContainer =
-            document.getElementById(
-                "organizationChartContainer"
-            );
+        async function logoutAdmin() {
+
+            try {
+
+                await signOut(auth);
+
+                window.location.href =
+                    "login.html";
+
+            } catch (error) {
+
+                console.error(
+                    "Logout error:",
+                    error
+                );
+
+                alert(
+                    "Unable to logout. Please try again."
+                );
+
+            }
+
+        }
 
 
-        const organizationCount =
-            document.getElementById(
-                "organizationCount"
+        if (logoutButton) {
+
+            logoutButton.addEventListener(
+                "click",
+                logoutAdmin
             );
+
+        }
+
+
+        if (sidebarLogout) {
+
+            sidebarLogout.addEventListener(
+                "click",
+                (event) => {
+
+                    event.preventDefault();
+
+                    logoutAdmin();
+
+                }
+            );
+
+        }
 
 
 
         /* =====================================================
-           ADMIN CHAT ELEMENTS
+           MOBILE SIDEBAR
         ===================================================== */
 
-        const chatMessages =
-            document.getElementById(
-                "chatMessages"
+        function openSidebar() {
+
+            sidebar.classList.add("open");
+
+            sidebarOverlay.classList.add("show");
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove("open");
+
+            sidebarOverlay.classList.remove("show");
+
+        }
+
+
+        if (mobileMenuButton) {
+
+            mobileMenuButton.addEventListener(
+                "click",
+                () => {
+
+                    if (
+                        sidebar.classList.contains(
+                            "open"
+                        )
+                    ) {
+
+                        closeSidebar();
+
+                    } else {
+
+                        openSidebar();
+
+                    }
+
+                }
             );
 
+        }
+
+
+        if (sidebarOverlay) {
+
+            sidebarOverlay.addEventListener(
+                "click",
+                closeSidebar
+            );
+
+        }
+
+
+        document
+            .querySelectorAll(".sidebar-link")
+            .forEach((link) => {
+
+                link.addEventListener(
+                    "click",
+                    () => {
+
+                        if (
+                            window.innerWidth <= 700
+                        ) {
+
+                            closeSidebar();
+
+                        }
+
+                    }
+                );
+
+            });
+
+
+
+        /* =====================================================
+           DASHBOARD DATA
+        ===================================================== */
+
+        function loadDashboardData() {
+
+            loadMembers();
+
+            loadRequests();
+
+            loadSchedules();
+
+            loadAnnouncements();
+
+            loadRecentActivity();
+
+            loadOrganization();
+
+        }
+
+
+
+        /* =====================================================
+           MEMBERS
+        ===================================================== */
+
+        function loadMembers() {
+
+            const membersRef =
+                collection(
+                    db,
+                    "members"
+                );
+
+
+            onSnapshot(
+                membersRef,
+                (snapshot) => {
+
+                    let count = 0;
+
+
+                    snapshot.forEach(
+                        (item) => {
+
+                            const data =
+                                item.data();
+
+
+                            if (
+                                data.active !== false
+                            ) {
+
+                                count++;
+
+                            }
+
+                        }
+                    );
+
+
+                    totalMembers.textContent =
+                        count;
+
+                },
+                (error) => {
+
+                    console.error(
+                        "Members error:",
+                        error
+                    );
+
+                    totalMembers.textContent =
+                        "0";
+
+                }
+            );
+
+        }
+
+
+
+        /* =====================================================
+           JOIN REQUESTS
+        ===================================================== */
+
+        function loadRequests() {
+
+            const requestsRef =
+                collection(
+                    db,
+                    "memberRequests"
+                );
+
+
+            onSnapshot(
+                requestsRef,
+                (snapshot) => {
+
+                    let pending = 0;
+
+
+                    snapshot.forEach(
+                        (item) => {
+
+                            const data =
+                                item.data();
+
+
+                            if (
+                                data.status ===
+                                "pending"
+                            ) {
+
+                                pending++;
+
+                            }
+
+                        }
+                    );
+
+
+                    pendingRequests.textContent =
+                        pending;
+
+
+                    requestBadge.textContent =
+                        pending;
+
+
+                    requestBadge.style.display =
+                        pending > 0
+                            ? "inline-flex"
+                            : "none";
+
+                },
+                (error) => {
+
+                    console.error(
+                        "Requests error:",
+                        error
+                    );
+
+                    pendingRequests.textContent =
+                        "0";
+
+                }
+            );
+
+        }
+
+
+
+        /* =====================================================
+           SCHEDULES
+        ===================================================== */
+
+        function loadSchedules() {
+
+            const schedulesRef =
+                collection(
+                    db,
+                    "schedules"
+                );
+
+
+            onSnapshot(
+                schedulesRef,
+                (snapshot) => {
+
+                    let count = 0;
+
+                    const now =
+                        new Date();
+
+
+                    snapshot.forEach(
+                        (item) => {
+
+                            const data =
+                                item.data();
+
+
+                            let scheduleDate = null;
+
+
+                            if (
+                                data.date &&
+                                typeof data.date.toDate ===
+                                "function"
+                            ) {
+
+                                scheduleDate =
+                                    data.date.toDate();
+
+                            } else if (
+                                data.date
+                            ) {
+
+                                scheduleDate =
+                                    new Date(
+                                        data.date
+                                    );
+
+                            }
+
+
+                            if (
+                                !scheduleDate ||
+                                scheduleDate >= now
+                            ) {
+
+                                count++;
+
+                            }
+
+                        }
+                    );
+
+
+                    upcomingSchedules.textContent =
+                        count;
+
+                },
+                (error) => {
+
+                    console.error(
+                        "Schedules error:",
+                        error
+                    );
+
+                    upcomingSchedules.textContent =
+                        "0";
+
+                }
+            );
+
+        }
+
+
+
+        /* =====================================================
+           ANNOUNCEMENTS
+        ===================================================== */
+
+        function loadAnnouncements() {
+
+            const announcementsRef =
+                collection(
+                    db,
+                    "announcements"
+                );
+
+
+            onSnapshot(
+                announcementsRef,
+                (snapshot) => {
+
+                    totalAnnouncements.textContent =
+                        snapshot.size;
+
+                },
+                (error) => {
+
+                    console.error(
+                        "Announcements error:",
+                        error
+                    );
+
+                    totalAnnouncements.textContent =
+                        "0";
+
+                }
+            );
+
+        }
+
+
+
+        /* =====================================================
+           RECENT ACTIVITY
+        ===================================================== */
+
+        function loadRecentActivity() {
+
+            const requestsRef =
+                collection(
+                    db,
+                    "memberRequests"
+                );
+
+
+            onSnapshot(
+                requestsRef,
+                (snapshot) => {
+
+                    const activities = [];
+
+
+                    snapshot.forEach(
+                        (item) => {
+
+                            const data =
+                                item.data();
+
+
+                            activities.push({
+
+                                id:
+                                    item.id,
+
+                                name:
+                                    data.fullName ||
+                                    data.displayName ||
+                                    data.name ||
+                                    "Unknown Member",
+
+                                username:
+                                    data.tiktokUsername ||
+                                    data.username ||
+                                    "",
+
+                                status:
+                                    data.status ||
+                                    "pending",
+
+                                createdAt:
+                                    data.createdAt ||
+                                    null
+
+                            });
+
+                        }
+                    );
+
+
+                    activities.sort(
+                        (a, b) => {
+
+                            const aTime =
+                                a.createdAt &&
+                                typeof a.createdAt.toMillis ===
+                                "function"
+                                    ? a.createdAt.toMillis()
+                                    : 0;
+
+                            const bTime =
+                                b.createdAt &&
+                                typeof b.createdAt.toMillis ===
+                                "function"
+                                    ? b.createdAt.toMillis()
+                                    : 0;
+
+                            return bTime - aTime;
+
+                        }
+                    );
+
+
+                    renderRecentActivity(
+                        activities.slice(0, 8)
+                    );
+
+                },
+                (error) => {
+
+                    console.error(
+                        "Activity error:",
+                        error
+                    );
+
+                    activityContainer.innerHTML =
+                        `
+                        <div class="activity-empty">
+
+                            <div class="activity-empty-icon">
+                                ⚠️
+                            </div>
+
+                            Unable to load activity.
+
+                        </div>
+                        `;
+
+                }
+            );
+
+        }
+
+
+
+        /* =====================================================
+           RENDER RECENT ACTIVITY
+        ===================================================== */
+
+        function renderRecentActivity(
+            activities
+        ) {
+
+            if (
+                !activities.length
+            ) {
+
+                activityContainer.innerHTML =
+                    `
+                    <div class="activity-empty">
+
+                        <div class="activity-empty-icon">
+                            📭
+                        </div>
+
+                        No recent activity.
+
+                    </div>
+                    `;
+
+                return;
+
+            }
+
+
+            activityContainer.innerHTML =
+                activities
+                    .map(
+                        (item) => {
+
+                            let statusClass =
+                                "pending";
+
+                            let statusText =
+                                "PENDING";
+
+
+                            if (
+                                item.status ===
+                                "approved"
+                            ) {
+
+                                statusClass =
+                                    "approved";
+
+                                statusText =
+                                    "APPROVED";
+
+                            }
+
+
+                            if (
+                                item.status ===
+                                "rejected"
+                            ) {
+
+                                statusClass =
+                                    "rejected";
+
+                                statusText =
+                                    "REJECTED";
+
+                            }
+
+
+                            const username =
+                                item.username
+                                    ? `@${escapeHtml(
+                                        item.username
+                                    )}`
+                                    : "";
+
+
+                            return `
+
+                            <div class="activity-item">
+
+                                <div class="activity-icon">
+                                    👤
+                                </div>
+
+                                <div class="activity-content">
+
+                                    <div class="activity-title">
+
+                                        ${escapeHtml(
+                                            item.name
+                                        )}
+
+                                    </div>
+
+                                    <div class="activity-text">
+
+                                        ${username}
+
+                                        <span
+                                            class="activity-status ${statusClass}"
+                                        >
+                                            ${statusText}
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            `;
+
+                        }
+                    )
+                    .join("");
+
+        }
+
+
+
+        /* =====================================================
+           ORGANIZATION
+        ===================================================== */
+
+        function loadOrganization() {
+
+            const membersRef =
+                collection(
+                    db,
+                    "members"
+                );
+
+
+            onSnapshot(
+                membersRef,
+                (snapshot) => {
+
+                    const members = [];
+
+
+                    snapshot.forEach(
+                        (item) => {
+
+                            const data =
+                                item.data();
+
+
+                            if (
+                                data.active !== false
+                            ) {
+
+                                members.push({
+
+                                    id:
+                                        item.id,
+
+                                    ...data
+
+                                });
+
+                            }
+
+                        }
+                    );
+
+
+                    const organizationCount =
+                        document.getElementById(
+                            "organizationCount"
+                        );
+
+
+                    if (organizationCount) {
+
+                        organizationCount.textContent =
+                            `${members.length} members`;
+
+                    }
+
+
+                    renderOrganization(
+                        members
+                    );
+
+                },
+                (error) => {
+
+                    console.error(
+                        "Organization error:",
+                        error
+                    );
+
+                }
+            );
+
+        }
+
+
+
+        /* =====================================================
+           ORGANIZATION RENDERER
+        ===================================================== */
+
+        function renderOrganization(
+            members
+        ) {
+
+            const container =
+                document.getElementById(
+                    "organizationChartContainer"
+                );
+
+
+            if (!container) {
+
+                return;
+
+            }
+
+
+            if (!members.length) {
+
+                container.innerHTML =
+                    `
+                    <div class="organization-empty">
+
+                        <div class="organization-empty-icon">
+                            🏛️
+                        </div>
+
+                        No active members yet.
+
+                    </div>
+                    `;
+
+                return;
+
+            }
+
+
+            /*
+             * Group members according to their
+             * organization level / position.
+             */
+
+            const founders =
+                members.filter(
+                    (member) => {
+
+                        const position =
+                            String(
+                                member.position ||
+                                member.role ||
+                                ""
+                            ).toUpperCase();
+
+                        return (
+                            position.includes(
+                                "FOUNDER"
+                            )
+                        );
+
+                    }
+                );
+
+
+            const leaders =
+                members.filter(
+                    (member) => {
+
+                        const position =
+                            String(
+                                member.position ||
+                                member.role ||
+                                ""
+                            ).toUpperCase();
+
+                        return (
+                            position.includes(
+                                "ADMIN"
+                            ) ||
+                            position.includes(
+                                "LEADER"
+                            ) ||
+                            position.includes(
+                                "MODERATOR"
+                            )
+                        );
+
+                    }
+                );
+
+
+            const streamers =
+                members.filter(
+                    (member) => {
+
+                        const position =
+                            String(
+                                member.position ||
+                                member.role ||
+                                ""
+                            ).toUpperCase();
+
+                        return (
+                            position.includes(
+                                "STREAMER"
+                            )
+                        );
+
+                    }
+                );
+
+
+            const regularMembers =
+                members.filter(
+                    (member) => {
+
+                        const position =
+                            String(
+                                member.position ||
+                                member.role ||
+                                ""
+                            ).toUpperCase();
+
+                        return (
+                            !position.includes(
+                                "FOUNDER"
+                            ) &&
+                            !position.includes(
+                                "ADMIN"
+                            ) &&
+                            !position.includes(
+                                "LEADER"
+                            ) &&
+                            !position.includes(
+                                "MODERATOR"
+                            ) &&
+                            !position.includes(
+                                "STREAMER"
+                            )
+                        );
+
+                    }
+                );
+
+
+            let html = "";
+
+
+            if (founders.length) {
+
+                html += `
+                    <div class="organization-level">
+
+                        ${founders
+                            .map(
+                                createOrganizationNode
+                            )
+                            .join("")}
+
+                    </div>
+                `;
+
+            }
+
+
+            if (leaders.length) {
+
+                html += `
+                    <div class="organization-connector"></div>
+
+                    <div class="organization-level">
+
+                        ${leaders
+                            .map(
+                                createOrganizationNode
+                            )
+                            .join("")}
+
+                    </div>
+                `;
+
+            }
+
+
+            if (streamers.length) {
+
+                html += `
+                    <div class="organization-connector"></div>
+
+                    <div class="organization-level">
+
+                        ${streamers
+                            .map(
+                                createOrganizationNode
+                            )
+                            .join("")}
+
+                    </div>
+                `;
+
+            }
+
+
+            if (regularMembers.length) {
+
+                html += `
+                    <div class="organization-connector"></div>
+
+                    <div class="organization-level">
+
+                        ${regularMembers
+                            .map(
+                                createOrganizationNode
+                            )
+                            .join("")}
+
+                    </div>
+                `;
+
+            }
+
+
+            container.innerHTML =
+                html;
+
+        }
+
+
+
+        /* =====================================================
+           ORGANIZATION NODE
+        ===================================================== */
+
+        function createOrganizationNode(
+            member
+        ) {
+
+            const name =
+                member.displayName ||
+                member.fullName ||
+                member.name ||
+                "Member";
+
+
+            const username =
+                member.tiktokUsername ||
+                member.username ||
+                "";
+
+
+            const position =
+                member.position ||
+                member.role ||
+                "MEMBER";
+
+
+            const code =
+                member.memberCode ||
+                member.code ||
+                "";
+
+
+            const photo =
+                member.photoURL ||
+                member.photoUrl ||
+                member.photo ||
+                "";
+
+
+            const avatar =
+                photo
+                    ? `
+                        <img
+                            src="${escapeAttribute(photo)}"
+                            alt="${escapeAttribute(name)}"
+                            class="organization-avatar"
+                        >
+                      `
+                    : `
+                        <div class="organization-avatar">
+                            ${escapeHtml(
+                                getInitials(name)
+                            )}
+                        </div>
+                      `;
+
+
+            return `
+
+                <div class="organization-branch">
+
+                    <div class="organization-node">
+
+                        ${avatar}
+
+                        <div class="organization-name">
+                            ${escapeHtml(name)}
+                        </div>
+
+                        ${
+                            username
+                                ? `
+                                <div class="organization-username">
+                                    @${escapeHtml(username)}
+                                </div>
+                                `
+                                : ""
+                        }
+
+                        <div class="organization-position">
+                            ${escapeHtml(
+                                String(position)
+                                    .toUpperCase()
+                            )}
+                        </div>
+
+                        ${
+                            code
+                                ? `
+                                <div class="organization-code">
+                                    ${escapeHtml(code)}
+                                </div>
+                                `
+                                : ""
+                        }
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        /* =====================================================
+           ADMIN CHAT
+        ===================================================== */
+
+        let chatUnsubscribe =
+            null;
+
+
+        function loadAdminChat() {
+
+            const chatRef =
+                collection(
+                    db,
+                    "adminChats"
+                );
+
+
+            const chatQuery =
+                query(
+                    chatRef,
+                    orderBy(
+                        "createdAt",
+                        "asc"
+                    )
+                );
+
+
+            chatUnsubscribe =
+                onSnapshot(
+                    chatQuery,
+                    (snapshot) => {
+
+                        renderChatMessages(
+                            snapshot
+                        );
+
+                    },
+                    (error) => {
+
+                        console.error(
+                            "Admin chat error:",
+                            error
+                        );
+
+
+                        const chatMessages =
+                            document.getElementById(
+                                "chatMessages"
+                            );
+
+
+                        if (chatMessages) {
+
+                            chatMessages.innerHTML =
+                                `
+                                <div class="chat-empty">
+
+                                    <div class="chat-empty-icon">
+                                        ⚠️
+                                    </div>
+
+                                    Unable to load admin chat.
+
+                                </div>
+                                `;
+
+                        }
+
+                    }
+                );
+
+        }
+
+
+
+        /* =====================================================
+           RENDER CHAT
+        ===================================================== */
+
+        function renderChatMessages(
+            snapshot
+        ) {
+
+            const chatMessages =
+                document.getElementById(
+                    "chatMessages"
+                );
+
+
+            if (!chatMessages) {
+
+                return;
+
+            }
+
+
+            if (snapshot.empty) {
+
+                chatMessages.innerHTML =
+                    `
+                    <div class="chat-empty">
+
+                        <div class="chat-empty-icon">
+                            💬
+                        </div>
+
+                        No messages yet.
+                        Start the conversation.
+
+                    </div>
+                    `;
+
+                return;
+
+            }
+
+
+            chatMessages.innerHTML = "";
+
+
+            const currentUser =
+                auth.currentUser;
+
+
+            snapshot.forEach(
+                (item) => {
+
+                    const data =
+                        item.data();
+
+
+                    const isMine =
+                        currentUser &&
+                        data.uid ===
+                        currentUser.uid;
+
+
+                    const message =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    message.className =
+                        `chat-message ${
+                            isMine
+                                ? "mine"
+                                : ""
+                        }`;
+
+
+                    const avatar =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    avatar.className =
+                        "chat-avatar";
+
+
+                    avatar.textContent =
+                        getInitials(
+                            data.email ||
+                            data.displayName ||
+                            "A"
+                        );
+
+
+                    const content =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    content.className =
+                        "chat-message-content";
+
+
+                    const bubble =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    bubble.className =
+                        "chat-bubble";
+
+
+                    bubble.textContent =
+                        data.message ||
+                        "";
+
+
+                    const meta =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    meta.className =
+                        "chat-meta";
+
+
+                    const sender =
+                        data.email ||
+                        data.displayName ||
+                        "Admin";
+
+
+                    meta.textContent =
+                        `${sender} • ${
+                            formatChatTime(
+                                data.createdAt
+                            )
+                        }`;
+
+
+                    content.appendChild(
+                        bubble
+                    );
+
+                    content.appendChild(
+                        meta
+                    );
+
+
+                    message.appendChild(
+                        avatar
+                    );
+
+                    message.appendChild(
+                        content
+                    );
+
+
+                    chatMessages.appendChild(
+                        message
+                    );
+
+                }
+            );
+
+
+            chatMessages.scrollTop =
+                chatMessages.scrollHeight;
+
+        }
+
+
+
+        /* =====================================================
+           SEND CHAT MESSAGE
+        ===================================================== */
 
         const chatForm =
             document.getElementById(
@@ -5230,21 +5464,211 @@
             );
 
 
+        if (chatForm) {
+
+            chatForm.addEventListener(
+                "submit",
+                async (event) => {
+
+                    event.preventDefault();
+
+
+                    const message =
+                        chatMessageInput
+                            .value
+                            .trim();
+
+
+                    if (!message) {
+
+                        return;
+
+                    }
+
+
+                    const user =
+                        auth.currentUser;
+
+
+                    if (!user) {
+
+                        return;
+
+                    }
+
+
+                    chatSendButton.disabled =
+                        true;
+
+
+                    try {
+
+                        await addDoc(
+                            collection(
+                                db,
+                                "adminChats"
+                            ),
+                            {
+
+                                uid:
+                                    user.uid,
+
+                                email:
+                                    user.email ||
+                                    "",
+
+                                displayName:
+                                    user.email ||
+                                    "Admin",
+
+                                message:
+                                    message,
+
+                                createdAt:
+                                    serverTimestamp()
+
+                            }
+                        );
+
+
+                        chatMessageInput.value =
+                            "";
+
+
+                    } catch (error) {
+
+                        console.error(
+                            "Send chat error:",
+                            error
+                        );
+
+                        alert(
+                            "Unable to send message."
+                        );
+
+
+                    } finally {
+
+                        chatSendButton.disabled =
+                            false;
+
+                        chatMessageInput.focus();
+
+                    }
+
+                }
+            );
+
+        }
+
+
+
+        /* =====================================================
+           CLEAR CHAT
+        ===================================================== */
+
         const clearChatBtn =
             document.getElementById(
                 "clearChatBtn"
             );
 
 
-        const chatLiveStatus =
-            document.getElementById(
-                "chatLiveStatus"
+        if (clearChatBtn) {
+
+            clearChatBtn.addEventListener(
+                "click",
+                async () => {
+
+                    const confirmed =
+                        confirm(
+                            "Clear all admin chat messages?"
+                        );
+
+
+                    if (!confirmed) {
+
+                        return;
+
+                    }
+
+
+                    try {
+
+                        const snapshot =
+                            await new Promise(
+                                (resolve, reject) => {
+
+                                    const unsubscribe =
+                                        onSnapshot(
+                                            collection(
+                                                db,
+                                                "adminChats"
+                                            ),
+                                            (snap) => {
+
+                                                unsubscribe();
+
+                                                resolve(
+                                                    snap
+                                                );
+
+                                            },
+                                            reject
+                                        );
+
+                                }
+                            );
+
+
+                        const batch =
+                            writeBatch(db);
+
+
+                        snapshot.forEach(
+                            (item) => {
+
+                                batch.delete(
+                                    doc(
+                                        db,
+                                        "adminChats",
+                                        item.id
+                                    )
+                                );
+
+                            }
+                        );
+
+
+                        await batch.commit();
+
+
+                    } catch (error) {
+
+                        console.error(
+                            "Clear chat error:",
+                            error
+                        );
+
+                        alert(
+                            "Unable to clear chat."
+                        );
+
+                    }
+
+                }
             );
 
+        }
 
-        const chatUnreadBadge =
+
+
+        /* =====================================================
+           CHAT QUICK ACTION
+        ===================================================== */
+
+        const chatQuickAction =
             document.getElementById(
-                "chatUnreadBadge"
+                "chatQuickAction"
             );
 
 
@@ -5254,2473 +5678,49 @@
             );
 
 
-        const chatQuickAction =
-            document.getElementById(
-                "chatQuickAction"
-            );
-
-
-
-        /* =====================================================
-           DATA
-        ===================================================== */
-
-        let allRequests = [];
-
-        let schedulesData = [];
-
-        let announcementsData = [];
-
-        let allMembers = [];
-
-        let organizationData = [];
-
-
-        /*
-         * ADMIN CHAT DATA
-         */
-
-        let currentAdminUser = null;
-
-        let chatMessagesData = [];
-
-        let chatInitialized = false;
-
-        let lastChatMessageCount = 0;
-
-
-
-        /* =====================================================
-           CHECK ADMIN LOGIN
-        ===================================================== */
-
-        onAuthStateChanged(
-            auth,
-            function (user) {
-
-                if (!user) {
-
-                    window.location.href =
-                        "login.html";
-
-                    return;
-
-                }
-
-
-                /*
-                 * STORE CURRENT ADMIN
-                 */
-
-                currentAdminUser =
-                    user;
-
-
-                /*
-                 * DISPLAY ADMIN EMAIL
-                 */
-
-                adminEmail.textContent =
-                    user.email || "Admin";
-
-
-                /*
-                 * HIDE LOADING
-                 */
-
-                loadingScreen.style.display =
-                    "none";
-
-
-                /*
-                 * START FIRESTORE
-                 */
-
-                loadDashboardData();
-
-                /*
-                 * START ADMIN CHAT
-                 */
-
-                loadAdminChat();
-
-            }
-        );
-
-
-
-        /* =====================================================
-           LOAD DASHBOARD DATA
-        ===================================================== */
-
-        function loadDashboardData() {
-
-            /*
-             * MEMBER REQUESTS
-             *
-             * Existing collection:
-             * memberRequests
-             */
-
-            loadMemberRequests();
-
-
-            /*
-             * SCHEDULES
-             */
-
-            loadSchedules();
-
-
-            /*
-             * ANNOUNCEMENTS
-             */
-
-            loadAnnouncements();
-
-
-            /*
-             * ORGANIZATION
-             */
-
-            loadMembersForOrganization();
-
-            loadOrganization();
-
-        }
-
-
-
-        /* =====================================================
-           LOAD MEMBER REQUESTS
-        ===================================================== */
-
-        function loadMemberRequests() {
-
-            const requestsRef =
-                collection(
-                    db,
-                    "memberRequests"
-                );
-
-
-            onSnapshot(
-
-                requestsRef,
-
-                function (snapshot) {
-
-                    allRequests = [];
-
-
-                    snapshot.forEach(
-                        function (docSnapshot) {
-
-                            allRequests.push({
-
-                                id:
-                                    docSnapshot.id,
-
-                                ...docSnapshot.data()
-
-                            });
-
-                        }
-                    );
-
-
-                    /*
-                     * SORT NEWEST FIRST
-                     */
-
-                    allRequests.sort(
-                        function (a, b) {
-
-                            return (
-                                getTimestampValue(
-                                    b.createdAt
-                                ) -
-                                getTimestampValue(
-                                    a.createdAt
-                                )
-                            );
-
-                        }
-                    );
-
-
-                    updateMemberStatistics();
-
-                    renderRecentActivity();
-
-
-                    setConnectedStatus();
-
-                },
-
-                function (error) {
-
-                    console.error(
-                        "MEMBER REQUESTS ERROR:",
-                        error
-                    );
-
-
-                    setDatabaseErrorStatus(
-                        "Member Requests"
-                    );
-
-                }
-
-            );
-
-        }
-
-
-
-        /* =====================================================
-           MEMBER STATISTICS
-        ===================================================== */
-
-        function updateMemberStatistics() {
-
-            /*
-             * APPROVED REQUESTS
-             * = TOTAL MEMBERS
-             */
-
-            const approved =
-                allRequests.filter(
-                    function (request) {
-
-                        return (
-                            request.status ===
-                            "approved"
-                        );
-
-                    }
-                ).length;
-
-
-            /*
-             * PENDING REQUESTS
-             */
-
-            const pending =
-                allRequests.filter(
-                    function (request) {
-
-                        return (
-                            request.status ===
-                            "pending"
-                        );
-
-                    }
-                ).length;
-
-
-            totalMembers.textContent =
-                approved;
-
-
-            pendingRequests.textContent =
-                pending;
-
-
-            requestBadge.textContent =
-                pending;
-
-        }
-
-
-
-        /* =====================================================
-           LOAD SCHEDULES
-        ===================================================== */
-
-        function loadSchedules() {
-
-            const schedulesRef =
-                collection(
-                    db,
-                    "schedules"
-                );
-
-
-            onSnapshot(
-
-                schedulesRef,
-
-                function (snapshot) {
-
-                    schedulesData = [];
-
-
-                    snapshot.forEach(
-                        function (docSnapshot) {
-
-                            schedulesData.push({
-
-                                id:
-                                    docSnapshot.id,
-
-                                ...docSnapshot.data()
-
-                            });
-
-                        }
-                    );
-
-
-                    /*
-                     * Count upcoming schedules.
-                     */
-
-                    const now =
-                        new Date();
-
-
-                    const upcoming =
-                        schedulesData.filter(
-                            function (schedule) {
-
-                                const date =
-                                    getScheduleDate(
-                                        schedule
-                                    );
-
-
-                                if (!date) {
-
-                                    return true;
-
-                                }
-
-
-                                return date >= now;
-
-                            }
-                        ).length;
-
-
-                    upcomingSchedules.textContent =
-                        upcoming;
-
-
-                    setConnectedStatus();
-
-                },
-
-                function (error) {
-
-                    console.error(
-                        "SCHEDULES ERROR:",
-                        error
-                    );
-
-
-                    upcomingSchedules.textContent =
-                        "0";
-
-                }
-
-            );
-
-        }
-
-
-
-        /* =====================================================
-           LOAD ANNOUNCEMENTS
-        ===================================================== */
-
-        function loadAnnouncements() {
-
-            const announcementsRef =
-                collection(
-                    db,
-                    "announcements"
-                );
-
-
-            onSnapshot(
-
-                announcementsRef,
-
-                function (snapshot) {
-
-                    announcementsData = [];
-
-
-                    snapshot.forEach(
-                        function (docSnapshot) {
-
-                            announcementsData.push({
-
-                                id:
-                                    docSnapshot.id,
-
-                                ...docSnapshot.data()
-
-                            });
-
-                        }
-                    );
-
-
-                    totalAnnouncements.textContent =
-                        announcementsData.length;
-
-
-                    setConnectedStatus();
-
-                },
-
-                function (error) {
-
-                    console.error(
-                        "ANNOUNCEMENTS ERROR:",
-                        error
-                    );
-
-
-                    totalAnnouncements.textContent =
-                        "0";
-
-                }
-
-            );
-
-        }
-
-
-
-        /* =====================================================
-           LOAD MEMBERS FOR ORGANIZATION
-        ===================================================== */
-
-        function loadMembersForOrganization() {
-
-            const membersRef =
-                collection(
-                    db,
-                    "members"
-                );
-
-
-            onSnapshot(
-
-                membersRef,
-
-                function (snapshot) {
-
-                    allMembers = [];
-
-
-                    snapshot.forEach(
-                        function (docSnapshot) {
-
-                            allMembers.push({
-
-                                id:
-                                    docSnapshot.id,
-
-                                ...docSnapshot.data()
-
-                            });
-
-                        }
-                    );
-
-
-                    renderOrganizationChart();
-
-                },
-
-                function (error) {
-
-                    console.error(
-                        "MEMBERS ORGANIZATION ERROR:",
-                        error
-                    );
-
-
-                    organizationChartContainer.innerHTML = `
-
-                        <div class="organization-empty">
-
-                            <div class="organization-empty-icon">
-                                ⚠️
-                            </div>
-
-                            Unable to load members.
-
-                            <br>
-
-                            Please check Firestore permissions.
-
-                        </div>
-
-                    `;
-
-                }
-
-            );
-
-        }
-
-
-
-        /* =====================================================
-           LOAD ORGANIZATION
-        ===================================================== */
-
-        function loadOrganization() {
-
-            const organizationRef =
-                collection(
-                    db,
-                    "organization"
-                );
-
-
-            onSnapshot(
-
-                organizationRef,
-
-                function (snapshot) {
-
-                    organizationData = [];
-
-
-                    snapshot.forEach(
-                        function (docSnapshot) {
-
-                            organizationData.push({
-
-                                id:
-                                    docSnapshot.id,
-
-                                ...docSnapshot.data()
-
-                            });
-
-                        }
-                    );
-
-
-                    renderOrganizationChart();
-
-                    setConnectedStatus();
-
-                },
-
-                function (error) {
-
-                    console.error(
-                        "ORGANIZATION ERROR:",
-                        error
-                    );
-
-
-                    organizationChartContainer.innerHTML = `
-
-                        <div class="organization-empty">
-
-                            <div class="organization-empty-icon">
-                                ⚠️
-                            </div>
-
-                            Organizational data cannot be loaded.
-
-                            <br>
-
-                            Please check the
-                            <strong style="color:#f5c542;">
-                                organization
-                            </strong>
-                            Firestore collection.
-
-                        </div>
-
-                    `;
-
-                }
-
-            );
-
-        }
-
-
-
-        /* =====================================================
-           RENDER ORGANIZATION CHART
-        ===================================================== */
-
-        function renderOrganizationChart() {
-
-            if (
-                !organizationChartContainer
-            ) {
-
-                return;
-
-            }
-
-
-            if (
-                allMembers.length === 0
-            ) {
-
-                organizationCount.textContent =
-                    "0 members";
-
-
-                organizationChartContainer.innerHTML = `
-
-                    <div class="organization-empty">
-
-                        <div class="organization-empty-icon">
-                            👥
-                        </div>
-
-                        No members found.
-
-                        <br>
-
-                        Add members first from
-                        <strong style="color:#f5c542;">
-                            Members
-                        </strong>
-                        page.
-
-                    </div>
-
-                `;
-
-                return;
-
-            }
-
-
-            const orgMap =
-                new Map();
-
-
-            organizationData.forEach(
-                function (item) {
-
-                    if (
-                        item.memberId
-                    ) {
-
-                        orgMap.set(
-                            item.memberId,
-                            item
-                        );
-
-                    }
-
-                }
-            );
-
-
-            const activeMembers =
-                allMembers.filter(
-                    function (member) {
-
-                        return (
-                            member.active !== false
-                        );
-
-                    }
-                );
-
-
-            organizationCount.textContent =
-                activeMembers.length +
-                (
-                    activeMembers.length === 1
-                        ? " member"
-                        : " members"
-                );
-
-
-            const nodes =
-                activeMembers.map(
-                    function (member) {
-
-                        const assignment =
-                            orgMap.get(
-                                member.id
-                            ) || {};
-
-
-                        return {
-
-                            member:
-                                member,
-
-                            memberId:
-                                member.id,
-
-                            position:
-                                String(
-                                    assignment.position ||
-                                    member.role ||
-                                    "MEMBER"
-                                ).toUpperCase(),
-
-                            parentId:
-                                assignment.parentId ||
-                                "",
-
-                            order:
-                                Number(
-                                    assignment.order ||
-                                    999
-                                )
-
-                        };
-
-                    }
-                );
-
-
-            nodes.sort(
-                function (a, b) {
-
-                    if (
-                        a.order !==
-                        b.order
-                    ) {
-
-                        return (
-                            a.order -
-                            b.order
-                        );
-
-                    }
-
-
-                    return String(
-                        a.member.displayName ||
-                        ""
-                    ).localeCompare(
-                        String(
-                            b.member.displayName ||
-                            ""
-                        )
-                    );
-
-                }
-            );
-
-
-            let roots =
-                nodes.filter(
-                    function (node) {
-
-                        return (
-                            node.position ===
-                            "FOUNDER"
-                        );
-
-                    }
-                );
-
-
-            if (
-                roots.length === 0
-            ) {
-
-                roots =
-                    nodes.filter(
-                        function (node) {
-
-                            return !node.parentId;
-
-                        }
-                    );
-
-            }
-
-
-            if (
-                roots.length === 0 &&
-                nodes.length > 0
-            ) {
-
-                roots = [
-                    nodes[0]
-                ];
-
-            }
-
-
-            let html = "";
-
-
-            roots.forEach(
-                function (root, index) {
-
-                    html +=
-                        renderOrganizationNode(
-                            root,
-                            nodes,
-                            0
-                        );
-
-
-                    if (
-                        index <
-                        roots.length - 1
-                    ) {
-
-                        html += `
-
-                            <div
-                                class="organization-connector"
-                            ></div>
-
-                        `;
-
-                    }
-
-                }
-            );
-
-
-            const assignedIds =
-                new Set();
-
-
-            function collectChildren(
-                parentId
-            ) {
-
-                nodes
-                    .filter(
-                        function (node) {
-
-                            return (
-                                node.parentId ===
-                                parentId
-                            );
-
-                        }
-                    )
-                    .forEach(
-                        function (node) {
-
-                            assignedIds.add(
-                                node.memberId
-                            );
-
-                            collectChildren(
-                                node.memberId
-                            );
-
-                        }
-                    );
-
-            }
-
-
-            roots.forEach(
-                function (root) {
-
-                    assignedIds.add(
-                        root.memberId
-                    );
-
-                    collectChildren(
-                        root.memberId
-                    );
-
-                }
-            );
-
-
-            const unassigned =
-                nodes.filter(
-                    function (node) {
-
-                        return !assignedIds.has(
-                            node.memberId
-                        );
-
-                    }
-                );
-
-
-            if (
-                unassigned.length > 0
-            ) {
-
-                html += `
-
-                    <div
-                        style="
-                            margin-top:30px;
-                            width:100%;
-                            border-top:1px solid rgba(255,255,255,0.06);
-                            padding-top:20px;
-                        "
-                    >
-
-                        <div
-                            style="
-                                text-align:center;
-                                color:#777;
-                                font-size:10px;
-                                font-weight:800;
-                                letter-spacing:1px;
-                                margin-bottom:15px;
-                            "
-                        >
-                            UNASSIGNED / OTHER MEMBERS
-                        </div>
-
-                        <div
-                            style="
-                                display:flex;
-                                justify-content:center;
-                                flex-wrap:wrap;
-                                gap:14px;
-                            "
-                        >
-
-                            ${unassigned
-                                .map(
-                                    function (node) {
-
-                                        return renderOrganizationCard(
-                                            node
-                                        );
-
-                                    }
-                                )
-                                .join("")
-                            }
-
-                        </div>
-
-                    </div>
-
-                `;
-
-            }
-
-
-            organizationChartContainer.innerHTML =
-                html;
-
-        }
-
-
-
-        /* =====================================================
-           RENDER ORGANIZATION NODE
-        ===================================================== */
-
-        function renderOrganizationNode(
-            node,
-            nodes,
-            depth
+        function scrollToChat(
+            event
         ) {
 
-            if (
-                depth > 10
-            ) {
+            event.preventDefault();
 
-                return "";
 
-            }
-
-
-            const children =
-                nodes
-                    .filter(
-                        function (child) {
-
-                            return (
-                                child.parentId ===
-                                node.memberId
-                            );
-
-                        }
-                    )
-                    .sort(
-                        function (a, b) {
-
-                            return (
-                                a.order -
-                                b.order
-                            );
-
-                        }
-                    );
-
-
-            let html = `
-
-                <div class="organization-root">
-
-                    ${renderOrganizationCard(
-                        node
-                    )}
-
-            `;
-
-
-            if (
-                children.length > 0
-            ) {
-
-                html += `
-
-                    <div
-                        class="organization-connector"
-                    ></div>
-
-                    <div
-                        class="organization-level"
-                    >
-
-                `;
-
-
-                children.forEach(
-                    function (child) {
-
-                        html += `
-
-                            <div
-                                class="organization-branch"
-                            >
-
-                                ${renderOrganizationNode(
-                                    child,
-                                    nodes,
-                                    depth + 1
-                                )}
-
-                            </div>
-
-                        `;
-
-                    }
-                );
-
-
-                html += `
-
-                    </div>
-
-                `;
-
-            }
-
-
-            html += `
-
-                </div>
-
-            `;
-
-
-            return html;
-
-        }
-
-
-
-        /* =====================================================
-           RENDER ORGANIZATION CARD
-        ===================================================== */
-
-        function renderOrganizationCard(
-            node
-        ) {
-
-            const member =
-                node.member || {};
-
-
-            const name =
-                escapeHTML(
-                    member.displayName ||
-                    "Unknown Member"
-                );
-
-
-            const username =
-                cleanUsername(
-                    member.tiktokUsername ||
-                    member.username ||
-                    ""
-                );
-
-
-            const position =
-                escapeHTML(
-                    String(
-                        node.position ||
-                        member.role ||
-                        "MEMBER"
-                    ).toUpperCase()
-                );
-
-
-            const code =
-                escapeHTML(
-                    member.memberCode ||
-                    member.code ||
-                    ""
-                );
-
-
-            const photo =
-                String(
-                    member.photoURL ||
-                    ""
-                ).trim();
-
-
-            const roleClass =
-                String(
-                    position
-                )
-                .toLowerCase()
-                .replace(
-                    /[^a-z0-9_-]/g,
-                    ""
-                );
-
-
-            let avatarHTML = "";
-
-
-            if (photo) {
-
-                avatarHTML = `
-
-                    <img
-                        src="${escapeHTML(photo)}"
-                        alt="${name}"
-                        onerror="
-                            this.style.display='none';
-                            this.parentElement.innerHTML='👿';
-                        "
-                    >
-
-                `;
-
-            }
-
-            else {
-
-                avatarHTML = "👿";
-
-            }
-
-
-            return `
-
-                <div
-                    class="
-                        organization-node
-                        ${roleClass}
-                    "
-                >
-
-                    <div
-                        class="organization-avatar"
-                    >
-
-                        ${avatarHTML}
-
-                    </div>
-
-
-                    <div
-                        class="organization-name"
-                    >
-
-                        ${name}
-
-                    </div>
-
-
-                    ${
-                        username
-                            ? `
-                                <div
-                                    class="organization-username"
-                                >
-                                    @${escapeHTML(username)}
-                                </div>
-                            `
-                            : ""
-                    }
-
-
-                    <div
-                        class="organization-position"
-                    >
-
-                        ${position}
-
-                    </div>
-
-
-                    ${
-                        code
-                            ? `
-                                <div
-                                    class="organization-code"
-                                >
-                                    ${code}
-                                </div>
-                            `
-                            : ""
-                    }
-
-                </div>
-
-            `;
-
-        }
-
-
-
-        /* =====================================================
-           RECENT ACTIVITY
-        ===================================================== */
-
-        function renderRecentActivity() {
-
-            if (
-                allRequests.length === 0
-            ) {
-
-                activityContainer.innerHTML = `
-
-                    <div class="activity-empty">
-
-                        <div class="activity-empty-icon">
-                            📋
-                        </div>
-
-                        No recent activity yet.
-
-                        <br>
-
-                        Join requests will appear here.
-
-                    </div>
-
-                `;
-
-                return;
-
-            }
-
-
-            const recent =
-                allRequests.slice(
-                    0,
-                    5
-                );
-
-
-            activityContainer.innerHTML =
-                recent
-                    .map(
-                        function (request) {
-
-                            const name =
-                                escapeHTML(
-                                    request.displayName ||
-                                    "Unknown Member"
-                                );
-
-
-                            const username =
-                                cleanUsername(
-                                    request.tiktokUsername
-                                );
-
-
-                            const status =
-                                request.status ||
-                                "pending";
-
-
-                            const date =
-                                formatDate(
-                                    request.createdAt
-                                );
-
-
-                            return `
-
-                                <div class="activity-item">
-
-                                    <div class="activity-top">
-
-                                        <div class="activity-name">
-
-                                            ${name}
-
-                                        </div>
-
-                                        <span
-                                            class="
-                                                activity-status
-                                                ${escapeHTML(status)}
-                                            "
-                                        >
-
-                                            ${escapeHTML(
-                                                status.toUpperCase()
-                                            )}
-
-                                        </span>
-
-                                    </div>
-
-
-                                    <div class="activity-username">
-
-                                        @${escapeHTML(username)}
-
-                                    </div>
-
-
-                                    <div class="activity-date">
-
-                                        ${escapeHTML(date)}
-
-                                    </div>
-
-                                </div>
-
-                            `;
-
-                        }
-                    )
-                    .join("");
-
-        }
-
-
-
-        /* =====================================================
-           ADMIN CHAT
-        ===================================================== */
-
-        function loadAdminChat() {
-
-            if (
-                !currentAdminUser
-            ) {
-
-                return;
-
-            }
-
-
-            const chatRef =
-                collection(
-                    db,
-                    "adminChats"
-                );
-
-
-            const chatQuery =
-                query(
-                    chatRef,
-                    orderBy(
-                        "createdAt",
-                        "asc"
-                    )
-                );
-
-
-            onSnapshot(
-
-                chatQuery,
-
-                function (snapshot) {
-
-                    chatMessagesData = [];
-
-
-                    snapshot.forEach(
-                        function (docSnapshot) {
-
-                            chatMessagesData.push({
-
-                                id:
-                                    docSnapshot.id,
-
-                                ...docSnapshot.data()
-
-                            });
-
-                        }
-                    );
-
-
-                    const previousCount =
-                        lastChatMessageCount;
-
-
-                    lastChatMessageCount =
-                        chatMessagesData.length;
-
-
-                    renderAdminChat();
-
-
-                    /*
-                     * Initial load
-                     */
-
-                    if (
-                        !chatInitialized
-                    ) {
-
-                        chatInitialized =
-                            true;
-
-                        hideChatUnread();
-
-                    }
-
-                    /*
-                     * New incoming message
-                     */
-
-                    else if (
-                        chatMessagesData.length >
-                        previousCount
-                    ) {
-
-                        const latest =
-                            chatMessagesData[
-                                chatMessagesData.length - 1
-                            ];
-
-
-                        if (
-                            latest &&
-                            latest.senderId !==
-                            currentAdminUser.uid
-                        ) {
-
-                            showChatUnread();
-
-                        }
-
-                    }
-
-
-                    setChatConnected();
-
-                },
-
-                function (error) {
-
-                    console.error(
-                        "ADMIN CHAT ERROR:",
-                        error
-                    );
-
-
-                    chatLiveStatus.innerHTML = `
-
-                        <span
-                            class="chat-live-dot"
-                            style="
-                                background:var(--orange);
-                                box-shadow:0 0 8px rgba(245,158,11,0.65);
-                            "
-                        ></span>
-
-                        ERROR
-
-                    `;
-
-
-                    chatMessages.innerHTML = `
-
-                        <div class="chat-empty">
-
-                            <div class="chat-empty-icon">
-                                ⚠️
-                            </div>
-
-                            Unable to load admin chat.
-
-                            <br><br>
-
-                            Check Firestore rules for
-                            <strong style="color:#f5c542;">
-                                adminChats
-                            </strong>.
-
-                        </div>
-
-                    `;
-
-                }
-
-            );
-
-        }
-
-
-
-        /* =====================================================
-           RENDER ADMIN CHAT
-        ===================================================== */
-
-        function renderAdminChat() {
-
-            if (
-                !chatMessages
-            ) {
-
-                return;
-
-            }
-
-
-            if (
-                chatMessagesData.length === 0
-            ) {
-
-                chatMessages.innerHTML = `
-
-                    <div class="chat-empty">
-
-                        <div class="chat-empty-icon">
-                            💬
-                        </div>
-
-                        No messages yet.
-
-                        <br>
-
-                        Start the admin conversation.
-
-                    </div>
-
-                `;
-
-                return;
-
-            }
-
-
-            chatMessages.innerHTML =
-                chatMessagesData
-                    .map(
-                        function (message) {
-
-                            const senderId =
-                                String(
-                                    message.senderId ||
-                                    ""
-                                );
-
-
-                            const mine =
-                                senderId ===
-                                String(
-                                    currentAdminUser?.uid ||
-                                    ""
-                                );
-
-
-                            const senderName =
-                                escapeHTML(
-                                    message.senderName ||
-                                    "Admin"
-                                );
-
-
-                            const messageText =
-                                escapeHTML(
-                                    message.message ||
-                                    ""
-                                );
-
-
-                            const date =
-                                formatDate(
-                                    message.createdAt
-                                );
-
-
-                            const initial =
-                                escapeHTML(
-                                    String(
-                                        message.senderName ||
-                                        "A"
-                                    )
-                                    .trim()
-                                    .charAt(0)
-                                    .toUpperCase()
-                                );
-
-
-                            return `
-
-                                <div
-                                    class="
-                                        chat-message
-                                        ${mine ? "mine" : ""}
-                                    "
-                                >
-
-                                    <div class="chat-avatar">
-
-                                        ${initial || "A"}
-
-                                    </div>
-
-
-                                    <div
-                                        class="chat-message-content"
-                                    >
-
-                                        <div
-                                            class="chat-message-meta"
-                                        >
-
-                                            <span
-                                                class="chat-sender"
-                                            >
-                                                ${senderName}
-                                            </span>
-
-                                            <span
-                                                class="chat-time"
-                                            >
-                                                ${escapeHTML(date)}
-                                            </span>
-
-                                        </div>
-
-
-                                        <div
-                                            class="chat-bubble"
-                                        >
-
-                                            ${messageText}
-
-                                        </div>
-
-
-                                        ${
-                                            mine
-                                                ? `
-                                                    <button
-                                                        type="button"
-                                                        class="chat-delete-button"
-                                                        data-chat-delete="${escapeHTML(message.id)}"
-                                                    >
-                                                        Delete message
-                                                    </button>
-                                                `
-                                                : ""
-                                        }
-
-                                    </div>
-
-                                </div>
-
-                            `;
-
-                        }
-                    )
-                    .join("");
-
-
-            /*
-             * Auto-scroll to latest message
-             */
-
-            requestAnimationFrame(
-                function () {
-
-                    chatMessages.scrollTop =
-                        chatMessages.scrollHeight;
-
-                }
-            );
-
-
-            /*
-             * Delete message buttons
-             */
-
-            chatMessages
-                .querySelectorAll(
-                    "[data-chat-delete]"
-                )
-                .forEach(
-                    function (button) {
-
-                        button.addEventListener(
-                            "click",
-                            function () {
-
-                                const messageId =
-                                    button.getAttribute(
-                                        "data-chat-delete"
-                                    );
-
-
-                                deleteChatMessage(
-                                    messageId
-                                );
-
-                            }
-                        );
-
-                    }
-                );
-
-        }
-
-
-
-        /* =====================================================
-           SEND CHAT MESSAGE
-        ===================================================== */
-
-        async function sendChatMessage() {
-
-            if (
-                !currentAdminUser
-            ) {
-
-                alert(
-                    "Admin session is not ready."
-                );
-
-                return;
-
-            }
-
-
-            const message =
-                String(
-                    chatMessageInput.value ||
-                    ""
-                ).trim();
-
-
-            if (!message) {
-
-                chatMessageInput.focus();
-
-                return;
-
-            }
-
-
-            if (
-                message.length >
-                1000
-            ) {
-
-                alert(
-                    "Message is too long. Maximum is 1000 characters."
-                );
-
-                return;
-
-            }
-
-
-            chatSendButton.disabled =
-                true;
-
-
-            chatSendButton.textContent =
-                "SENDING...";
-
-
-            try {
-
-                await addDoc(
-
-                    collection(
-                        db,
-                        "adminChats"
-                    ),
-
-                    {
-
-                        message:
-                            message,
-
-                        senderId:
-                            currentAdminUser.uid,
-
-                        senderName:
-                            currentAdminUser.displayName ||
-                            currentAdminUser.email ||
-                            "Admin",
-
-                        senderRole:
-                            "Admin",
-
-                        createdAt:
-                            serverTimestamp(),
-
-                        deleted:
-                            false
-
-                    }
-
-                );
-
-
-                chatMessageInput.value =
-                    "";
-
-
-                hideChatUnread();
-
-
-                chatMessageInput.focus();
-
-            }
-
-            catch (error) {
-
-                console.error(
-                    "SEND CHAT MESSAGE ERROR:",
-                    error
-                );
-
-
-                alert(
-                    "Unable to send message.\n\n" +
-                    "Please check Firestore rules for adminChats."
-                );
-
-            }
-
-            finally {
-
-                chatSendButton.disabled =
-                    false;
-
-                chatSendButton.textContent =
-                    "SEND";
-
-            }
-
-        }
-
-
-
-        /* =====================================================
-           DELETE CHAT MESSAGE
-        ===================================================== */
-
-        async function deleteChatMessage(
-            messageId
-        ) {
-
-            if (
-                !messageId
-            ) {
-
-                return;
-
-            }
-
-
-            const message =
-                chatMessagesData.find(
-                    function (item) {
-
-                        return (
-                            item.id ===
-                            messageId
-                        );
-
-                    }
-                );
-
-
-            if (
-                !message
-            ) {
-
-                return;
-
-            }
-
-
-            if (
-                String(
-                    message.senderId ||
-                    ""
-                ) !==
-                String(
-                    currentAdminUser?.uid ||
-                    ""
-                )
-            ) {
-
-                alert(
-                    "You can only delete your own messages."
-                );
-
-                return;
-
-            }
-
-
-            const confirmed =
-                confirm(
-                    "Delete this message?"
-                );
-
-
-            if (
-                !confirmed
-            ) {
-
-                return;
-
-            }
-
-
-            try {
-
-                await deleteDoc(
-
-                    doc(
-                        db,
-                        "adminChats",
-                        messageId
-                    )
-
-                );
-
-            }
-
-            catch (error) {
-
-                console.error(
-                    "DELETE CHAT MESSAGE ERROR:",
-                    error
-                );
-
-
-                alert(
-                    "Unable to delete the message."
-                );
-
-            }
-
-        }
-
-
-
-        /* =====================================================
-           CLEAR ALL CHAT
-        ===================================================== */
-
-        async function clearAdminChat() {
-
-            if (
-                !currentAdminUser
-            ) {
-
-                return;
-
-            }
-
-
-            if (
-                chatMessagesData.length === 0
-            ) {
-
-                alert(
-                    "There are no messages to clear."
-                );
-
-                return;
-
-            }
-
-
-            const confirmed =
-                confirm(
-                    "CLEAR ALL ADMIN CHAT?\n\n" +
-                    "This will permanently delete all messages from the admin chat."
-                );
-
-
-            if (
-                !confirmed
-            ) {
-
-                return;
-
-            }
-
-
-            clearChatBtn.disabled =
-                true;
-
-
-            clearChatBtn.textContent =
-                "CLEARING...";
-
-
-            try {
-
-                const batch =
-                    writeBatch(
-                        db
-                    );
-
-
-                chatMessagesData.forEach(
-                    function (message) {
-
-                        batch.delete(
-
-                            doc(
-                                db,
-                                "adminChats",
-                                message.id
-                            )
-
-                        );
-
-                    }
-                );
-
-
-                await batch.commit();
-
-
-                hideChatUnread();
-
-            }
-
-            catch (error) {
-
-                console.error(
-                    "CLEAR ADMIN CHAT ERROR:",
-                    error
-                );
-
-
-                alert(
-                    "Unable to clear admin chat.\n\n" +
-                    "Please check Firestore permissions."
-                );
-
-            }
-
-            finally {
-
-                clearChatBtn.disabled =
-                    false;
-
-                clearChatBtn.textContent =
-                    "🗑️ CLEAR";
-
-            }
-
-        }
-
-
-
-        /* =====================================================
-           CHAT CONNECTED STATUS
-        ===================================================== */
-
-        function setChatConnected() {
-
-            chatLiveStatus.innerHTML = `
-
-                <span
-                    class="chat-live-dot"
-                ></span>
-
-                REAL-TIME
-
-            `;
-
-        }
-
-
-
-        /* =====================================================
-           CHAT UNREAD
-        ===================================================== */
-
-        function showChatUnread() {
-
-            if (
-                !chatUnreadBadge
-            ) {
-
-                return;
-
-            }
-
-
-            chatUnreadBadge.hidden =
-                false;
-
-
-            const current =
-                Number(
-                    chatUnreadBadge.textContent ||
-                    0
-                );
-
-
-            chatUnreadBadge.textContent =
-                current + 1;
-
-        }
-
-
-
-        function hideChatUnread() {
-
-            if (
-                !chatUnreadBadge
-            ) {
-
-                return;
-
-            }
-
-
-            chatUnreadBadge.hidden =
-                true;
-
-
-            chatUnreadBadge.textContent =
-                "0";
-
-        }
-
-
-
-        /* =====================================================
-           CHAT FORM
-        ===================================================== */
-
-        chatForm.addEventListener(
-            "submit",
-            function (event) {
-
-                event.preventDefault();
-
-                sendChatMessage();
-
-            }
-        );
-
-
-        chatMessageInput.addEventListener(
-            "keydown",
-            function (event) {
-
-                if (
-                    event.key === "Enter" &&
-                    !event.shiftKey
-                ) {
-
-                    event.preventDefault();
-
-                    sendChatMessage();
-
-                }
-
-            }
-        );
-
-
-        clearChatBtn.addEventListener(
-            "click",
-            clearAdminChat
-        );
-
-
-
-        /* =====================================================
-           OPEN CHAT FROM SIDEBAR
-        ===================================================== */
-
-        function openAdminChat() {
-
-            const chatPanel =
+            const chat =
                 document.getElementById(
                     "adminChat"
                 );
 
 
-            if (
-                !chatPanel
-            ) {
+            if (chat) {
 
-                return;
+                chat.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
 
             }
 
 
-            chatPanel.scrollIntoView({
+            closeSidebar();
 
-                behavior:
-                    "smooth",
-
-                block:
-                    "start"
-
-            });
+        }
 
 
-            hideChatUnread();
+        if (chatQuickAction) {
 
-
-            setTimeout(
-                function () {
-
-                    chatMessageInput.focus();
-
-                },
-                450
+            chatQuickAction.addEventListener(
+                "click",
+                scrollToChat
             );
 
         }
 
 
-        sidebarChatLink.addEventListener(
-            "click",
-            function (event) {
-
-                event.preventDefault();
-
-                closeSidebar();
-
-                openAdminChat();
-
-            }
-        );
-
-
-        chatQuickAction.addEventListener(
-            "click",
-            function (event) {
-
-                event.preventDefault();
-
-                openAdminChat();
-
-            }
-        );
-
-
-
-        /* =====================================================
-           SCHEDULE DATE
-        ===================================================== */
-
-        function getScheduleDate(
-            schedule
-        ) {
-
-            const possibleValues = [
-
-                schedule.date,
-
-                schedule.scheduleDate,
-
-                schedule.eventDate,
-
-                schedule.startDate,
-
-                schedule.datetime,
-
-                schedule.startTime
-
-            ];
-
-
-            for (
-                const value of possibleValues
-            ) {
-
-                if (!value) {
-                    continue;
-                }
-
-
-                if (
-                    typeof value.toDate ===
-                    "function"
-                ) {
-
-                    return value.toDate();
-
-                }
-
-
-                if (
-                    value instanceof Date
-                ) {
-
-                    return value;
-
-                }
-
-
-                const parsed =
-                    new Date(value);
-
-
-                if (
-                    !isNaN(
-                        parsed.getTime()
-                    )
-                ) {
-
-                    return parsed;
-
-                }
-
-            }
-
-
-            return null;
-
-        }
-
-
-
-        /* =====================================================
-           TIMESTAMP VALUE
-        ===================================================== */
-
-        function getTimestampValue(
-            timestamp
-        ) {
-
-            if (!timestamp) {
-
-                return 0;
-
-            }
-
-
-            if (
-                typeof timestamp.toMillis ===
-                "function"
-            ) {
-
-                return timestamp.toMillis();
-
-            }
-
-
-            if (
-                timestamp.seconds !==
-                undefined
-            ) {
-
-                return (
-                    Number(
-                        timestamp.seconds
-                    ) *
-                    1000
-                );
-
-            }
-
-
-            if (
-                timestamp instanceof Date
-            ) {
-
-                return timestamp.getTime();
-
-            }
-
-
-            const parsed =
-                new Date(timestamp);
-
-
-            if (
-                !isNaN(
-                    parsed.getTime()
-                )
-            ) {
-
-                return parsed.getTime();
-
-            }
-
-
-            return 0;
-
-        }
-
-
-
-        /* =====================================================
-           FORMAT DATE
-        ===================================================== */
-
-        function formatDate(
-            timestamp
-        ) {
-
-            const value =
-                getTimestampValue(
-                    timestamp
-                );
-
-
-            if (!value) {
-
-                return "Just now";
-
-            }
-
-
-            return new Date(
-                value
-            ).toLocaleString(
-                undefined,
-                {
-                    year: "numeric",
-                    month: "short",
-                    day: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit"
-                }
+        if (sidebarChatLink) {
+
+            sidebarChatLink.addEventListener(
+                "click",
+                scrollToChat
             );
 
         }
@@ -7728,30 +5728,50 @@
 
 
         /* =====================================================
-           CLEAN USERNAME
+           HELPERS
         ===================================================== */
 
-        function cleanUsername(
-            username
+        function getInitials(
+            value
         ) {
 
-            return String(
-                username || ""
-            )
-            .replace(
-                /^@/,
-                ""
-            );
+            const text =
+                String(value || "")
+                    .trim();
+
+
+            if (!text) {
+
+                return "A";
+
+            }
+
+
+            const parts =
+                text
+                    .split(/\s+/)
+                    .filter(Boolean);
+
+
+            if (parts.length === 1) {
+
+                return parts[0]
+                    .substring(0, 2)
+                    .toUpperCase();
+
+            }
+
+
+            return (
+                parts[0][0] +
+                parts[parts.length - 1][0]
+            ).toUpperCase();
 
         }
 
 
 
-        /* =====================================================
-           HTML ESCAPE
-        ===================================================== */
-
-        function escapeHTML(
+        function escapeHtml(
             value
         ) {
 
@@ -7783,415 +5803,108 @@
 
 
 
-        /* =====================================================
-           CONNECTED STATUS
-        ===================================================== */
-
-        function setConnectedStatus() {
-
-            statusDot.style.background =
-                "var(--green)";
-
-
-            statusDot.style.boxShadow =
-                "0 0 10px rgba(34, 197, 94, 0.55)";
-
-
-            systemStatusText.innerHTML = `
-
-                Firebase:
-
-                <strong>
-                    Connected
-                </strong>
-
-                • Dashboard data is updating in real-time.
-
-            `;
-
-        }
-
-
-
-        /* =====================================================
-           DATABASE ERROR STATUS
-        ===================================================== */
-
-        function setDatabaseErrorStatus(
-            collectionName
+        function escapeAttribute(
+            value
         ) {
 
-            statusDot.style.background =
-                "var(--orange)";
-
-
-            statusDot.style.boxShadow =
-                "0 0 10px rgba(245, 158, 11, 0.55)";
-
-
-            systemStatusText.innerHTML = `
-
-                Firebase:
-
-                <strong
-                    style="color:var(--orange);"
-                >
-                    Connected
-                </strong>
-
-                • ${escapeHTML(
-                    collectionName
-                )} permission needs to be checked.
-
-            `;
+            return escapeHtml(
+                value
+            );
 
         }
 
 
 
-        /* =====================================================
-           LOGOUT FUNCTION
-        ===================================================== */
+        function formatChatTime(
+            timestamp
+        ) {
 
-        async function logoutAdmin() {
+            if (
+                !timestamp ||
+                typeof timestamp.toDate !==
+                "function"
+            ) {
+
+                return "Just now";
+
+            }
+
 
             try {
 
-                await signOut(
-                    auth
-                );
-
-
-                window.location.href =
-                    "login.html";
-
-            }
-
-            catch (error) {
-
-                console.error(
-                    "Logout error:",
-                    error
-                );
-
-
-                alert(
-                    "Unable to logout. Please try again."
-                );
-
-            }
-
-        }
-
-
-
-        /* =====================================================
-           LOGOUT BUTTONS
-        ===================================================== */
-
-        logoutButton.addEventListener(
-            "click",
-            logoutAdmin
-        );
-
-
-        sidebarLogout.addEventListener(
-            "click",
-            function (event) {
-
-                event.preventDefault();
-
-                logoutAdmin();
-
-            }
-        );
-
-
-
-        /* =====================================================
-           MOBILE SIDEBAR
-        ===================================================== */
-
-        function openSidebar() {
-
-            sidebar.classList.add(
-                "open"
-            );
-
-            sidebarOverlay.classList.add(
-                "show"
-            );
-
-        }
-
-
-        function closeSidebar() {
-
-            sidebar.classList.remove(
-                "open"
-            );
-
-            sidebarOverlay.classList.remove(
-                "show"
-            );
-
-        }
-
-
-        mobileMenuButton.addEventListener(
-            "click",
-            function () {
-
-                if (
-                    sidebar.classList.contains(
-                        "open"
-                    )
-                ) {
-
-                    closeSidebar();
-
-                }
-
-                else {
-
-                    openSidebar();
-
-                }
-
-            }
-        );
-
-
-        sidebarOverlay.addEventListener(
-            "click",
-            closeSidebar
-        );
-
-
-        sidebar
-            .querySelectorAll("a")
-            .forEach(
-                function (link) {
-
-                    link.addEventListener(
-                        "click",
-                        function () {
-
-                            /*
-                             * Do not close immediately
-                             * for chat because chat has
-                             * its own handler.
-                             */
-
-                            if (
-                                link.id !==
-                                "sidebarChatLink"
-                            ) {
-
-                                closeSidebar();
-
-                            }
-
+                return timestamp
+                    .toDate()
+                    .toLocaleString(
+                        [],
+                        {
+                            month: "short",
+                            day: "numeric",
+                            hour: "2-digit",
+                            minute: "2-digit"
                         }
                     );
 
-                }
-            );
+            } catch {
 
-
-
-        /* =====================================================
-           PWA INSTALL SYSTEM
-        ===================================================== */
-
-        let deferredInstallPrompt = null;
-
-
-
-        function isAppInstalled() {
-
-            return (
-
-                window.matchMedia(
-                    "(display-mode: standalone)"
-                ).matches ||
-
-                window.matchMedia(
-                    "(display-mode: fullscreen)"
-                ).matches ||
-
-                window.navigator.standalone === true
-
-            );
-
-        }
-
-
-
-        function isIOS() {
-
-            return /iphone|ipad|ipod/i.test(
-                window.navigator.userAgent
-            );
-
-        }
-
-
-
-        function isAndroid() {
-
-            return /android/i.test(
-                window.navigator.userAgent
-            );
-
-        }
-
-
-
-        function markAppInstalled() {
-
-            if (!installAppBtn) {
-
-                return;
+                return "Just now";
 
             }
 
-
-            installAppBtn.textContent =
-                "✅ INSTALLED";
-
-
-            installAppBtn.disabled =
-                true;
-
-
-            installAppBtn.setAttribute(
-                "aria-label",
-                "NIGHTFALL DEVILS app is already installed"
-            );
-
         }
 
 
 
         /* =====================================================
-           BEFORE INSTALL PROMPT
+           PWA INSTALL
         ===================================================== */
+
+        let deferredInstallPrompt =
+            null;
+
 
         window.addEventListener(
             "beforeinstallprompt",
-            function (event) {
+            (event) => {
 
                 event.preventDefault();
 
                 deferredInstallPrompt =
                     event;
 
-                console.log(
-                    "PWA install prompt is available."
-                );
+
+                const installButton =
+                    document.getElementById(
+                        "installAppBtn"
+                    );
+
+
+                if (installButton) {
+
+                    installButton.style.display =
+                        "inline-flex";
+
+                }
 
             }
         );
 
 
-
-        /* =====================================================
-           GLOBAL INSTALL FUNCTION
-           INLINE ONCLICK SAFE
-        ===================================================== */
-
         window.handleInstallApp =
-            async function (event) {
+            async function(event) {
 
                 if (event) {
 
                     event.preventDefault();
 
-                    event.stopPropagation();
-
                 }
 
 
                 if (
-                    isAppInstalled()
+                    !deferredInstallPrompt
                 ) {
 
                     alert(
-                        "NIGHTFALL DEVILS is already installed as an app."
-                    );
-
-                    markAppInstalled();
-
-                    return;
-
-                }
-
-
-
-                if (
-                    deferredInstallPrompt
-                ) {
-
-                    try {
-
-                        deferredInstallPrompt.prompt();
-
-
-                        const result =
-                            await deferredInstallPrompt.userChoice;
-
-
-                        console.log(
-                            "PWA install result:",
-                            result.outcome
-                        );
-
-
-                    }
-
-                    catch (error) {
-
-                        console.error(
-                            "PWA install prompt error:",
-                            error
-                        );
-
-
-                        alert(
-                            "The install prompt could not be opened.\n\nPlease use your browser menu to install NIGHTFALL DEVILS."
-                        );
-
-                    }
-
-
-                    deferredInstallPrompt =
-                        null;
-
-                    return;
-
-                }
-
-
-
-                if (
-                    isIOS()
-                ) {
-
-                    alert(
-
-                        "📲 HOW TO INSTALL NIGHTFALL DEVILS\n\n" +
-
-                        "iPhone / iPad:\n" +
-
-                        "1. Open this website in Safari.\n" +
-
-                        "2. Tap the Share button.\n" +
-
-                        "3. Choose 'Add to Home Screen'.\n" +
-
-                        "4. Tap 'Add'."
-
+                        "Install option is not available on this browser yet."
                     );
 
                     return;
@@ -8199,88 +5912,26 @@
                 }
 
 
+                deferredInstallPrompt.prompt();
 
-                if (
-                    isAndroid()
-                ) {
 
-                    alert(
+                try {
 
-                        "📲 HOW TO INSTALL NIGHTFALL DEVILS\n\n" +
+                    await deferredInstallPrompt.userChoice;
 
-                        "ANDROID / CHROME:\n" +
+                } catch (error) {
 
-                        "1. Tap the Chrome menu (⋮).\n" +
-
-                        "2. Choose 'Install app' or 'Add to Home screen'.\n" +
-
-                        "3. Confirm the installation.\n\n" +
-
-                        "If 'Install app' is not shown, refresh the page and make sure you are using HTTPS."
-
+                    console.error(
+                        error
                     );
-
-                    return;
 
                 }
 
-
-
-                alert(
-
-                    "📲 HOW TO INSTALL NIGHTFALL DEVILS\n\n" +
-
-                    "COMPUTER / CHROME:\n" +
-
-                    "1. Look for the Install icon in the address bar, OR\n" +
-
-                    "2. Open the Chrome menu (⋮).\n" +
-
-                    "3. Choose 'Install NIGHTFALL DEVILS'.\n\n" +
-
-                    "If the option is unavailable, make sure manifest.json and sw.js are available and the site is opened using HTTPS."
-
-                );
-
-            };
-
-
-
-        /* =====================================================
-           CHECK IF ALREADY INSTALLED
-        ===================================================== */
-
-        if (
-            isAppInstalled()
-        ) {
-
-            markAppInstalled();
-
-        }
-
-
-
-        /* =====================================================
-           APP INSTALLED EVENT
-        ===================================================== */
-
-        window.addEventListener(
-            "appinstalled",
-            function () {
 
                 deferredInstallPrompt =
                     null;
 
-
-                console.log(
-                    "NIGHTFALL DEVILS app installed."
-                );
-
-
-                markAppInstalled();
-
-            }
-        );
+            };
 
 
 
@@ -8294,31 +5945,17 @@
 
             window.addEventListener(
                 "load",
-                function () {
+                () => {
 
                     navigator.serviceWorker
                         .register(
                             "../sw.js"
                         )
-                        .then(
-                            function (
-                                registration
-                            ) {
-
-                                console.log(
-                                    "PWA Service Worker registered:",
-                                    registration.scope
-                                );
-
-                            }
-                        )
                         .catch(
-                            function (
-                                error
-                            ) {
+                            (error) => {
 
-                                console.error(
-                                    "PWA Service Worker registration failed:",
+                                console.warn(
+                                    "Service Worker registration failed:",
                                     error
                                 );
 
@@ -8331,7 +5968,6 @@
         }
 
     </script>
-
 
 </body>
 
