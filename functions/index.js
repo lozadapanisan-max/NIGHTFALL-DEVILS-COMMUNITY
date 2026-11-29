@@ -4,11 +4,6 @@ const {
 } = require("firebase-functions/v2/https");
 
 const {
-    onDocumentCreated,
-    onDocumentUpdated
-} = require("firebase-functions/v2/firestore");
-
-const {
     initializeApp
 } = require("firebase-admin/app");
 
@@ -21,350 +16,621 @@ const {
     FieldValue
 } = require("firebase-admin/firestore");
 
-
-// ======================================================
-// FIREBASE ADMIN INITIALIZATION
-// ======================================================
-
 initializeApp();
 
 const db = getFirestore();
 const auth = getAuth();
 
 
-// ======================================================
-// CONSTANTS
-// ======================================================
-
-const BOOTSTRAP_ADMIN_EMAIL =
-    "nightfalldevils@gmail.com";
-
-
-// ======================================================
-// HELPER FUNCTIONS
-// ======================================================
+// ============================================================
+// HELPERS
+// ============================================================
 
 function normalizeEmail(email) {
-
     return String(email || "")
         .trim()
         .toLowerCase();
-
 }
 
 
 function normalizeRole(role) {
-
-    return String(role || "Member")
-        .trim();
-
+    return String(role || "MEMBER")
+        .trim()
+        .toUpperCase();
 }
 
 
 function isAdminRole(role) {
 
-    const normalized =
-        normalizeRole(role).toLowerCase();
+    const normalizedRole =
+        normalizeRole(role);
 
     return (
-        normalized === "admin" ||
-        normalized === "super admin" ||
-        normalized === "founder"
+        normalizedRole === "ADMIN" ||
+        normalizedRole === "SUPER ADMIN" ||
+        normalizedRole === "FOUNDER"
     );
-
 }
 
 
-function shouldDisableAuth(status) {
+function isDisabledStatus(status) {
 
-    const normalized =
+    const normalizedStatus =
         String(status || "")
             .trim()
             .toLowerCase();
 
     return (
-        normalized === "rejected" ||
-        normalized === "inactive" ||
-        normalized === "suspended" ||
-        normalized === "disabled"
+        normalizedStatus === "inactive" ||
+        normalizedStatus === "suspended" ||
+        normalizedStatus === "disabled" ||
+        normalizedStatus === "rejected"
     );
-
 }
 
 
-function callerIsAdmin(request) {
+function requireAuthenticated(request) {
 
-    return (
-        request &&
-        request.auth &&
-        request.auth.token &&
-        request.auth.token.admin === true
-    );
+    if (!request.auth) {
 
+        throw new HttpsError(
+            "unauthenticated",
+            "You must be logged in."
+        );
+
+    }
+
+    return request.auth;
 }
 
 
-// ======================================================
-// 1. CREATE MEMBER ACCOUNT
+function requireAdmin(request) {
+
+    const authContext =
+        requireAuthenticated(request);
+
+    const isAdmin =
+        authContext.token &&
+        authContext.token.admin === true;
+
+    if (!isAdmin) {
+
+        throw new HttpsError(
+            "permission-denied",
+            "Administrator permission is required."
+        );
+
+    }
+
+    return authContext;
+}
+
+
+function validatePassword(password) {
+
+    const value =
+        String(password || "");
+
+    if (value.length < 8) {
+
+        throw new HttpsError(
+            "invalid-argument",
+            "Password must contain at least 8 characters."
+        );
+
+    }
+
+    return value;
+}
+
+
+function validateEmail(email) {
+
+    const value =
+        normalizeEmail(email);
+
+    if (!value) {
+
+        throw new HttpsError(
+            "invalid-argument",
+            "Email address is required."
+        );
+
+    }
+
+    const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(value)) {
+
+        throw new HttpsError(
+            "invalid-argument",
+            "Please enter a valid email address."
+        );
+
+    }
+
+    return value;
+}
+
+
+// ============================================================
+// 1. FIRST ADMIN SETUP
 //
-// Called by admin/members.html
+// Used only for:
+// nightfalldevils@gmail.com
+//
+// This allows the initial administrator to receive
+// admin:true custom claim.
+//
+// Once an administrator already exists,
+// normal users cannot use this function.
+// ============================================================
+
+exports.bootstrapAdmin = onCall(
+    async (request) => {
+
+        const authContext =
+            requireAuthenticated(request);
+
+        const email =
+            normalizeEmail(
+                authContext.token.email
+            );
+
+        const allowedEmail =
+            "nightfalldevils@gmail.com";
+
+        if (email !== allowedEmail) {
+
+            throw new HttpsError(
+                "permission-denied",
+                "This account is not authorized for initial administrator setup."
+            );
+
+        }
+
+
+        try {
+
+            const currentUser =
+                await auth.getUser(
+                    authContext.uid
+                );
+
+
+            /*
+             * If already admin, simply return success.
+             */
+
+            if (
+                currentUser.customClaims &&
+                currentUser.customClaims.admin === true
+            ) {
+
+                return {
+                    success: true,
+                    alreadyAdmin: true,
+                    message:
+                        "Administrator permission is already enabled."
+                };
+
+            }
+
+
+            /*
+             * Check whether an administrator
+             * already exists in Firestore.
+             */
+
+            const adminSnapshot =
+                await db
+                    .collection("users")
+                    .where(
+                        "admin",
+                        "==",
+                        true
+                    )
+                    .limit(1)
+                    .get();
+
+
+            if (!adminSnapshot.empty) {
+
+                throw new HttpsError(
+                    "already-exists",
+                    "An administrator account is already configured."
+                );
+
+            }
+
+
+            /*
+             * Set administrator claims.
+             */
+
+            await auth.setCustomUserClaims(
+                authContext.uid,
+                {
+                    admin: true,
+                    role: "ADMIN",
+                    memberId: null
+                }
+            );
+
+
+            /*
+             * Create/update users document.
+             */
+
+            await db
+                .collection("users")
+                .doc(authContext.uid)
+                .set(
+                    {
+                        uid:
+                            authContext.uid,
+
+                        email:
+                            email,
+
+                        role:
+                            "ADMIN",
+
+                        admin:
+                            true,
+
+                        active:
+                            true,
+
+                        setupCompleted:
+                            true,
+
+                        updatedAt:
+                            FieldValue.serverTimestamp()
+                    },
+                    {
+                        merge: true
+                    }
+                );
+
+
+            return {
+                success: true,
+                alreadyAdmin: false,
+                message:
+                    "Administrator permission successfully granted."
+            };
+
+
+        } catch (error) {
+
+            console.error(
+                "bootstrapAdmin error:",
+                error
+            );
+
+
+            if (
+                error instanceof HttpsError
+            ) {
+
+                throw error;
+
+            }
+
+
+            throw new HttpsError(
+                "internal",
+                error.message ||
+                "Unable to configure administrator account."
+            );
+
+        }
+
+    }
+);
+
+
+// ============================================================
+// 2. CREATE NEW MEMBER ACCOUNT
+//
+// ADMIN ONLY
 //
 // Creates:
-// Firebase Authentication account
+// Firebase Authentication
 // members/{memberId}
 // users/{uid}
 //
 // Password is NEVER stored in Firestore.
-// ======================================================
+// ============================================================
 
-exports.createMemberAccount =
-    onCall(
-        async (request) => {
+exports.createMemberAccount = onCall(
+    async (request) => {
 
-            try {
+        requireAdmin(request);
 
-                // ------------------------------------------
-                // CHECK ADMIN
-                // ------------------------------------------
+        const data =
+            request.data || {};
 
-                if (!callerIsAdmin(request)) {
 
-                    throw new HttpsError(
-                        "permission-denied",
-                        "Administrator permission is required."
-                    );
+        const displayName =
+            String(
+                data.displayName || ""
+            ).trim();
 
-                }
 
+        const tiktokUsername =
+            String(
+                data.tiktokUsername || ""
+            ).trim();
 
-                const data =
-                    request.data || {};
 
+        const memberCode =
+            String(
+                data.memberCode || ""
+            ).trim();
 
-                // ------------------------------------------
-                // GET DATA
-                // ------------------------------------------
 
-                const displayName =
-                    String(
-                        data.displayName || ""
-                    ).trim();
+        const role =
+            normalizeRole(
+                data.role || "MEMBER"
+            );
 
-                const tiktokUsername =
-                    String(
-                        data.tiktokUsername || ""
-                    ).trim();
 
-                const memberCode =
-                    String(
-                        data.memberCode || ""
-                    ).trim();
+        const email =
+            validateEmail(
+                data.email
+            );
 
-                const role =
-                    normalizeRole(
-                        data.role || "Member"
-                    );
 
-                const email =
-                    normalizeEmail(
-                        data.email
-                    );
+        const password =
+            validatePassword(
+                data.password
+            );
 
-                const password =
-                    String(
-                        data.password || ""
-                    );
 
-                const photoURL =
-                    String(
-                        data.photoURL || ""
-                    ).trim();
+        const photoURL =
+            String(
+                data.photoURL || ""
+            ).trim();
 
-                const active =
-                    data.active !== false;
 
+        const active =
+            data.active !== false;
 
-                // ------------------------------------------
-                // VALIDATION
-                // ------------------------------------------
 
-                if (!displayName) {
+        if (!displayName) {
 
-                    throw new HttpsError(
-                        "invalid-argument",
-                        "Member display name is required."
-                    );
+            throw new HttpsError(
+                "invalid-argument",
+                "Member name is required."
+            );
 
-                }
+        }
 
 
-                if (!email) {
+        if (!memberCode) {
 
-                    throw new HttpsError(
-                        "invalid-argument",
-                        "Member email is required."
-                    );
+            throw new HttpsError(
+                "invalid-argument",
+                "Member code is required."
+            );
 
-                }
+        }
 
 
-                if (!email.includes("@")) {
+        /*
+         * Check duplicate member code.
+         */
 
-                    throw new HttpsError(
-                        "invalid-argument",
-                        "Please provide a valid email address."
-                    );
+        const codeSnapshot =
+            await db
+                .collection("members")
+                .where(
+                    "memberCode",
+                    "==",
+                    memberCode
+                )
+                .limit(1)
+                .get();
 
-                }
 
+        if (!codeSnapshot.empty) {
 
-                if (password.length < 6) {
+            throw new HttpsError(
+                "already-exists",
+                "This member code already exists."
+            );
 
-                    throw new HttpsError(
-                        "invalid-argument",
-                        "Password must contain at least 6 characters."
-                    );
+        }
 
-                }
 
+        /*
+         * Check duplicate email in Authentication.
+         */
 
-                // ------------------------------------------
-                // CHECK EXISTING AUTH USER
-                // ------------------------------------------
+        try {
 
-                let userRecord = null;
+            await auth.getUserByEmail(
+                email
+            );
 
-                try {
+            throw new HttpsError(
+                "already-exists",
+                "This email address is already registered."
+            );
 
-                    userRecord =
-                        await auth.getUserByEmail(
-                            email
-                        );
+        } catch (error) {
 
-                } catch (error) {
+            if (
+                error instanceof HttpsError
+            ) {
 
-                    if (
-                        error.code !==
-                        "auth/user-not-found"
-                    ) {
+                throw error;
 
-                        throw error;
+            }
 
-                    }
 
-                }
+            if (
+                error.code !==
+                "auth/user-not-found"
+            ) {
 
+                console.error(
+                    "Email lookup error:",
+                    error
+                );
 
-                // ------------------------------------------
-                // CREATE AUTH USER
-                // ------------------------------------------
+                throw new HttpsError(
+                    "internal",
+                    "Unable to check the email address."
+                );
 
-                if (!userRecord) {
+            }
 
-                    userRecord =
-                        await auth.createUser(
-                            {
-                                email:
-                                    email,
+        }
 
-                                password:
-                                    password,
 
-                                emailVerified:
-                                    false,
+        let userRecord = null;
+        let memberRef = null;
 
-                                disabled:
-                                    !active,
+        try {
 
-                                displayName:
-                                    displayName ||
-                                    tiktokUsername ||
-                                    "NIGHTFALL DEVILS Member"
-                            }
-                        );
+            /*
+             * Create Firebase Authentication user.
+             */
 
-                } else {
-
-                    // Existing Auth account
-
-                    await auth.updateUser(
-                        userRecord.uid,
-                        {
-                            email:
-                                email,
-
-                            password:
-                                password,
-
-                            displayName:
-                                displayName ||
-                                tiktokUsername ||
-                                "NIGHTFALL DEVILS Member",
-
-                            disabled:
-                                !active
-                        }
-                    );
-
-                }
-
-
-                // ------------------------------------------
-                // CUSTOM CLAIMS
-                // ------------------------------------------
-
-                const admin =
-                    isAdminRole(role);
-
-
-                await auth.setCustomUserClaims(
-                    userRecord.uid,
+            userRecord =
+                await auth.createUser(
                     {
-                        role:
-                            role,
+                        email:
+                            email,
 
-                        admin:
-                            admin,
+                        password:
+                            password,
 
-                        memberId:
-                            null
+                        emailVerified:
+                            false,
+
+                        disabled:
+                            !active,
+
+                        displayName:
+                            displayName,
+
+                        photoURL:
+                            photoURL || undefined
                     }
                 );
 
 
-                // ------------------------------------------
-                // CREATE MEMBER DOCUMENT
-                // ------------------------------------------
-
-                const memberRef =
-                    db
-                        .collection("members")
-                        .doc();
+            const uid =
+                userRecord.uid;
 
 
-                const memberId =
-                    memberRef.id;
+            /*
+             * Create member document.
+             */
+
+            memberRef =
+                db
+                    .collection("members")
+                    .doc();
 
 
-                await auth.setCustomUserClaims(
-                    userRecord.uid,
-                    {
-                        role:
-                            role,
+            const memberData = {
 
-                        admin:
-                            admin,
+                uid:
+                    uid,
 
-                        memberId:
-                            memberId
-                    }
-                );
+                displayName:
+                    displayName,
+
+                tiktokUsername:
+                    tiktokUsername,
+
+                memberCode:
+                    memberCode,
+
+                role:
+                    role,
+
+                email:
+                    email,
+
+                authEmail:
+                    email,
+
+                photoURL:
+                    photoURL,
+
+                active:
+                    active,
+
+                status:
+                    active
+                        ? "active"
+                        : "disabled",
+
+                authStatus:
+                    active
+                        ? "active"
+                        : "disabled",
+
+                createdAt:
+                    FieldValue.serverTimestamp(),
+
+                updatedAt:
+                    FieldValue.serverTimestamp(),
+
+                authCreatedAt:
+                    FieldValue.serverTimestamp()
+
+            };
 
 
-                await memberRef.set(
+            await memberRef.set(
+                memberData
+            );
+
+
+            /*
+             * Set custom claims.
+             */
+
+            await auth.setCustomUserClaims(
+                uid,
+                {
+                    admin:
+                        isAdminRole(role),
+
+                    role:
+                        role,
+
+                    memberId:
+                        memberRef.id
+                }
+            );
+
+
+            /*
+             * Create users/{uid}.
+             */
+
+            await db
+                .collection("users")
+                .doc(uid)
+                .set(
                     {
                         uid:
-                            userRecord.uid,
+                            uid,
+
+                        memberId:
+                            memberRef.id,
+
+                        email:
+                            email,
 
                         displayName:
                             displayName,
@@ -378,28 +644,14 @@ exports.createMemberAccount =
                         role:
                             role,
 
-                        email:
-                            email,
-
-                        authEmail:
-                            email,
-
-                        photoURL:
-                            photoURL,
+                        admin:
+                            isAdminRole(role),
 
                         active:
                             active,
 
-                        status:
-                            active
-                                ? "active"
-                                : "inactive",
-
-                        authStatus:
-                            "active",
-
-                        authCreatedAt:
-                            FieldValue.serverTimestamp(),
+                        photoURL:
+                            photoURL,
 
                         createdAt:
                             FieldValue.serverTimestamp(),
@@ -410,693 +662,214 @@ exports.createMemberAccount =
                 );
 
 
-                // ------------------------------------------
-                // CREATE USERS DOCUMENT
-                // ------------------------------------------
+            return {
 
-                await db
-                    .collection("users")
-                    .doc(userRecord.uid)
-                    .set(
-                        {
-                            uid:
-                                userRecord.uid,
+                success:
+                    true,
 
-                            email:
-                                email,
+                uid:
+                    uid,
 
-                            displayName:
-                                displayName,
+                memberId:
+                    memberRef.id,
 
-                            role:
-                                role,
+                email:
+                    email,
 
-                            admin:
-                                admin,
+                role:
+                    role,
 
-                            memberId:
-                                memberId,
+                message:
+                    "Member account created successfully."
 
-                            active:
-                                active,
-
-                            photoURL:
-                                photoURL,
-
-                            updatedAt:
-                                FieldValue.serverTimestamp()
-                        },
-                        {
-                            merge:
-                                true
-                        }
-                    );
+            };
 
 
-                // ------------------------------------------
-                // SUCCESS
-                // ------------------------------------------
+        } catch (error) {
 
-                console.log(
-                    `Member account created: ${email}`
-                );
-
-
-                return {
-
-                    success:
-                        true,
-
-                    uid:
-                        userRecord.uid,
-
-                    memberId:
-                        memberId,
-
-                    email:
-                        email,
-
-                    role:
-                        role,
-
-                    admin:
-                        admin,
-
-                    message:
-                        "Member account successfully created."
-                };
+            console.error(
+                "createMemberAccount error:",
+                error
+            );
 
 
-            } catch (error) {
+            /*
+             * Rollback Firestore member record
+             * if something fails after creation.
+             */
 
-                console.error(
-                    "createMemberAccount ERROR:",
-                    error
-                );
+            if (memberRef) {
 
+                try {
 
-                if (
-                    error instanceof HttpsError
-                ) {
+                    await memberRef.delete();
 
-                    throw error;
+                } catch (rollbackError) {
 
-                }
-
-
-                if (
-                    error.code ===
-                    "auth/email-already-exists"
-                ) {
-
-                    throw new HttpsError(
-                        "already-exists",
-                        "This email address is already registered."
+                    console.error(
+                        "Member rollback failed:",
+                        rollbackError
                     );
 
                 }
-
-
-                if (
-                    error.code ===
-                    "auth/invalid-password"
-                ) {
-
-                    throw new HttpsError(
-                        "invalid-argument",
-                        "Password must contain at least 6 characters."
-                    );
-
-                }
-
-
-                throw new HttpsError(
-                    "internal",
-                    error.message ||
-                    "Unable to create member account."
-                );
 
             }
 
-        }
-    );
 
+            /*
+             * Rollback Authentication user.
+             */
 
-// ======================================================
-// 2. BOOTSTRAP ADMIN
-//
-// ONE-TIME INITIAL ADMIN SETUP
-//
-// Authorized email:
-// nightfalldevils@gmail.com
-//
-// This function does NOT require admin:true because
-// this function exists specifically to create the
-// FIRST administrator permission.
-// ======================================================
+            if (userRecord) {
 
-exports.bootstrapAdmin =
-    onCall(
-        async (request) => {
+                try {
 
-            try {
-
-                console.log(
-                    "===================================="
-                );
-
-                console.log(
-                    "BOOTSTRAP ADMIN STARTED"
-                );
-
-                console.log(
-                    "===================================="
-                );
-
-
-                // ------------------------------------------
-                // AUTHENTICATION CHECK
-                // ------------------------------------------
-
-                if (
-                    !request ||
-                    !request.auth
-                ) {
-
-                    console.error(
-                        "No authenticated Firebase user."
+                    await auth.deleteUser(
+                        userRecord.uid
                     );
 
-                    throw new HttpsError(
-                        "unauthenticated",
-                        "You must be logged in first."
+                } catch (rollbackError) {
+
+                    console.error(
+                        "Auth rollback failed:",
+                        rollbackError
                     );
 
                 }
 
-
-                const uid =
-                    request.auth.uid;
+            }
 
 
-                const email =
-                    normalizeEmail(
-                        request.auth.token.email
-                    );
+            if (
+                error instanceof HttpsError
+            ) {
+
+                throw error;
+
+            }
 
 
-                console.log(
-                    "UID:",
-                    uid
-                );
+            throw new HttpsError(
+                "internal",
+                error.message ||
+                "Unable to create member account."
+            );
 
-                console.log(
-                    "Email:",
-                    email
-                );
+        }
+
+    }
+);
 
 
-                // ------------------------------------------
-                // AUTHORIZED EMAIL CHECK
-                // ------------------------------------------
+// ============================================================
+// 3. RESTORE / LINK OLD MEMBER ACCOUNT
+//
+// ADMIN ONLY
+//
+// IMPORTANT:
+// Does NOT create a new member document.
+//
+// It updates the EXISTING old member record.
+// ============================================================
 
-                if (
-                    email !==
-                    BOOTSTRAP_ADMIN_EMAIL
-                ) {
+exports.restoreMemberAccount = onCall(
+    async (request) => {
 
-                    console.error(
-                        "Unauthorized bootstrap attempt:",
+        requireAdmin(request);
+
+        const data =
+            request.data || {};
+
+
+        const memberId =
+            String(
+                data.memberId || ""
+            ).trim();
+
+
+        const email =
+            validateEmail(
+                data.email
+            );
+
+
+        const password =
+            validatePassword(
+                data.password
+            );
+
+
+        if (!memberId) {
+
+            throw new HttpsError(
+                "invalid-argument",
+                "Member ID is required."
+            );
+
+        }
+
+
+        const memberRef =
+            db
+                .collection("members")
+                .doc(memberId);
+
+
+        const memberSnapshot =
+            await memberRef.get();
+
+
+        if (!memberSnapshot.exists) {
+
+            throw new HttpsError(
+                "not-found",
+                "The old member record was not found."
+            );
+
+        }
+
+
+        const member =
+            memberSnapshot.data();
+
+
+        /*
+         * Already linked.
+         */
+
+        if (member.uid) {
+
+            throw new HttpsError(
+                "already-exists",
+                "This member record is already connected to a Firebase account."
+            );
+
+        }
+
+
+        let userRecord = null;
+        let createdNewAuthUser = false;
+
+
+        try {
+
+            /*
+             * Check whether email already exists.
+             */
+
+            try {
+
+                userRecord =
+                    await auth.getUserByEmail(
                         email
                     );
 
-                    throw new HttpsError(
-                        "permission-denied",
-                        "This account is not authorized for initial administrator setup."
-                    );
-
-                }
-
-
-                // ------------------------------------------
-                // VERIFY AUTH USER
-                // ------------------------------------------
-
-                let userRecord;
-
-                try {
-
-                    userRecord =
-                        await auth.getUser(
-                            uid
-                        );
-
-                } catch (error) {
-
-                    console.error(
-                        "Auth user lookup failed:",
-                        error
-                    );
-
-                    throw new HttpsError(
-                        "internal",
-                        "Unable to retrieve your Firebase Authentication account."
-                    );
-
-                }
-
-
-                // ------------------------------------------
-                // SET ADMIN CLAIM
-                // ------------------------------------------
-
-                console.log(
-                    "Setting admin custom claims..."
-                );
-
-
-                await auth.setCustomUserClaims(
-                    uid,
-                    {
-                        admin:
-                            true,
-
-                        role:
-                            "ADMIN",
-
-                        memberId:
-                            null
-                    }
-                );
-
-
-                console.log(
-                    "Admin custom claims successfully set."
-                );
-
-
-                // ------------------------------------------
-                // USERS DOCUMENT
-                // ------------------------------------------
-
-                console.log(
-                    "Creating/updating users document..."
-                );
-
-
-                await db
-                    .collection("users")
-                    .doc(uid)
-                    .set(
-                        {
-                            uid:
-                                uid,
-
-                            email:
-                                email,
-
-                            displayName:
-                                userRecord.displayName ||
-                                "NIGHTFALL DEVILS Administrator",
-
-                            role:
-                                "ADMIN",
-
-                            admin:
-                                true,
-
-                            memberId:
-                                null,
-
-                            active:
-                                true,
-
-                            updatedAt:
-                                FieldValue.serverTimestamp()
-                        },
-                        {
-                            merge:
-                                true
-                        }
-                    );
-
-
-                console.log(
-                    "Users document completed."
-                );
-
-
-                // ------------------------------------------
-                // CHECK OLD MEMBER RECORD
-                // ------------------------------------------
-
-                console.log(
-                    "Checking old member records..."
-                );
-
-
-                const memberSnapshot =
-                    await db
-                        .collection("members")
-                        .where(
-                            "email",
-                            "==",
-                            email
-                        )
-                        .limit(1)
-                        .get();
-
-
-                if (
-                    !memberSnapshot.empty
-                ) {
-
-                    const memberDoc =
-                        memberSnapshot.docs[0];
-
-
-                    console.log(
-                        "Existing member found:",
-                        memberDoc.id
-                    );
-
-
-                    await auth.setCustomUserClaims(
-                        uid,
-                        {
-                            admin:
-                                true,
-
-                            role:
-                                "ADMIN",
-
-                            memberId:
-                                memberDoc.id
-                        }
-                    );
-
-
-                    await memberDoc.ref.update(
-                        {
-                            uid:
-                                uid,
-
-                            authEmail:
-                                email,
-
-                            authStatus:
-                                "active",
-
-                            role:
-                                "ADMIN",
-
-                            active:
-                                true,
-
-                            status:
-                                "active",
-
-                            authLinkedAt:
-                                FieldValue.serverTimestamp(),
-
-                            updatedAt:
-                                FieldValue.serverTimestamp()
-                        }
-                    );
-
-
-                    await db
-                        .collection("users")
-                        .doc(uid)
-                        .set(
-                            {
-                                memberId:
-                                    memberDoc.id,
-
-                                updatedAt:
-                                    FieldValue.serverTimestamp()
-                            },
-                            {
-                                merge:
-                                    true
-                            }
-                        );
-
-
-                    console.log(
-                        "Old member record linked."
-                    );
-
-                } else {
-
-                    console.log(
-                        "No old member record found."
-                    );
-
-                }
-
-
-                // ------------------------------------------
-                // SUCCESS
-                // ------------------------------------------
-
-                console.log(
-                    "===================================="
-                );
-
-                console.log(
-                    "BOOTSTRAP ADMIN SUCCESS"
-                );
-
-                console.log(
-                    "===================================="
-                );
-
-
-                return {
-
-                    success:
-                        true,
-
-                    uid:
-                        uid,
-
-                    email:
-                        email,
-
-                    role:
-                        "ADMIN",
-
-                    admin:
-                        true,
-
-                    message:
-                        "Administrator permission successfully granted."
-                };
-
-
             } catch (error) {
 
-                console.error(
-                    "===================================="
-                );
-
-                console.error(
-                    "BOOTSTRAP ADMIN ERROR"
-                );
-
-                console.error(
-                    error
-                );
-
-                console.error(
-                    "===================================="
-                );
-
-
                 if (
-                    error instanceof HttpsError
+                    error.code ===
+                    "auth/user-not-found"
                 ) {
-
-                    throw error;
-
-                }
-
-
-                throw new HttpsError(
-                    "internal",
-                    error.message ||
-                    "An unexpected error occurred during administrator setup."
-                );
-
-            }
-
-        }
-    );
-
-
-// ======================================================
-// 3. LINK OLD MEMBER ACCOUNT
-//
-// Used by admin/recovery.html
-//
-// Does NOT delete old member record.
-// Adds UID/Auth information to the existing record.
-// ======================================================
-
-exports.linkOldMemberAccount =
-    onCall(
-        async (request) => {
-
-            try {
-
-                // ------------------------------------------
-                // ADMIN CHECK
-                // ------------------------------------------
-
-                if (!callerIsAdmin(request)) {
-
-                    throw new HttpsError(
-                        "permission-denied",
-                        "Administrator permission is required."
-                    );
-
-                }
-
-
-                const data =
-                    request.data || {};
-
-
-                const memberId =
-                    String(
-                        data.memberId || ""
-                    ).trim();
-
-                const email =
-                    normalizeEmail(
-                        data.email
-                    );
-
-                const password =
-                    String(
-                        data.password || ""
-                    );
-
-
-                // ------------------------------------------
-                // VALIDATION
-                // ------------------------------------------
-
-                if (!memberId) {
-
-                    throw new HttpsError(
-                        "invalid-argument",
-                        "Member ID is required."
-                    );
-
-                }
-
-
-                if (!email) {
-
-                    throw new HttpsError(
-                        "invalid-argument",
-                        "Email is required."
-                    );
-
-                }
-
-
-                if (password.length < 6) {
-
-                    throw new HttpsError(
-                        "invalid-argument",
-                        "Password must contain at least 6 characters."
-                    );
-
-                }
-
-
-                // ------------------------------------------
-                // GET EXISTING MEMBER
-                // ------------------------------------------
-
-                const memberRef =
-                    db
-                        .collection("members")
-                        .doc(memberId);
-
-
-                const memberSnapshot =
-                    await memberRef.get();
-
-
-                if (
-                    !memberSnapshot.exists
-                ) {
-
-                    throw new HttpsError(
-                        "not-found",
-                        "The selected member record does not exist."
-                    );
-
-                }
-
-
-                const member =
-                    memberSnapshot.data();
-
-
-                // ------------------------------------------
-                // DO NOT REPLACE LINKED ACCOUNT
-                // ------------------------------------------
-
-                if (
-                    member.uid
-                ) {
-
-                    throw new HttpsError(
-                        "already-exists",
-                        "This member record is already linked to a Firebase account."
-                    );
-
-                }
-
-
-                // ------------------------------------------
-                // FIND EXISTING AUTH ACCOUNT
-                // ------------------------------------------
-
-                let userRecord = null;
-
-
-                try {
-
-                    userRecord =
-                        await auth.getUserByEmail(
-                            email
-                        );
-
-                } catch (error) {
-
-                    if (
-                        error.code !==
-                        "auth/user-not-found"
-                    ) {
-
-                        throw error;
-
-                    }
-
-                }
-
-
-                // ------------------------------------------
-                // CREATE AUTH USER
-                // ------------------------------------------
-
-                if (!userRecord) {
 
                     userRecord =
                         await auth.createUser(
@@ -1111,193 +884,486 @@ exports.linkOldMemberAccount =
                                     false,
 
                                 disabled:
-                                    shouldDisableAuth(
+                                    isDisabledStatus(
                                         member.status
                                     ),
 
                                 displayName:
                                     member.displayName ||
                                     member.tiktokUsername ||
-                                    "NIGHTFALL DEVILS Member"
+                                    "NIGHTFALL DEVILS Member",
+
+                                photoURL:
+                                    member.photoURL ||
+                                    undefined
                             }
                         );
 
+                    createdNewAuthUser =
+                        true;
+
                 } else {
 
-                    await auth.updateUser(
-                        userRecord.uid,
-                        {
-                            email:
-                                email,
+                    throw error;
 
-                            password:
-                                password,
+                }
 
-                            displayName:
-                                member.displayName ||
-                                member.tiktokUsername ||
-                                "NIGHTFALL DEVILS Member",
+            }
 
-                            disabled:
-                                shouldDisableAuth(
-                                    member.status
-                                )
-                        }
+
+            const uid =
+                userRecord.uid;
+
+
+            /*
+             * Existing Auth user may belong to
+             * another member.
+             */
+
+            const linkedMemberSnapshot =
+                await db
+                    .collection("members")
+                    .where(
+                        "uid",
+                        "==",
+                        uid
+                    )
+                    .limit(1)
+                    .get();
+
+
+            if (
+                !linkedMemberSnapshot.empty
+            ) {
+
+                const existingDoc =
+                    linkedMemberSnapshot
+                        .docs[0];
+
+
+                if (
+                    existingDoc.id !==
+                    memberId
+                ) {
+
+                    throw new HttpsError(
+                        "already-exists",
+                        "This Firebase account is already linked to another member."
                     );
 
                 }
 
-
-                // ------------------------------------------
-                // ROLE
-                // ------------------------------------------
-
-                const role =
-                    normalizeRole(
-                        member.role || "Member"
-                    );
+            }
 
 
-                const admin =
-                    isAdminRole(
-                        role
-                    );
-
-
-                // ------------------------------------------
-                // CLAIMS
-                // ------------------------------------------
-
-                await auth.setCustomUserClaims(
-                    userRecord.uid,
-                    {
-                        role:
-                            role,
-
-                        admin:
-                            admin,
-
-                        memberId:
-                            memberId
-                    }
+            const role =
+                normalizeRole(
+                    member.role ||
+                    "MEMBER"
                 );
 
 
-                // ------------------------------------------
-                // UPDATE ORIGINAL MEMBER RECORD
-                // ------------------------------------------
-
-                await memberRef.update(
-                    {
-                        uid:
-                            userRecord.uid,
-
-                        email:
-                            email,
-
-                        authEmail:
-                            email,
-
-                        authStatus:
-                            shouldDisableAuth(
-                                member.status
-                            )
-                                ? "disabled"
-                                : "active",
-
-                        authLinkedAt:
-                            FieldValue.serverTimestamp(),
-
-                        updatedAt:
-                            FieldValue.serverTimestamp()
-                    }
-                );
+            const disabled =
+                isDisabledStatus(
+                    member.status
+                ) ||
+                member.active === false;
 
 
-                // ------------------------------------------
-                // USERS DOCUMENT
-                // ------------------------------------------
+            /*
+             * Update Authentication user.
+             */
 
-                await db
-                    .collection("users")
-                    .doc(userRecord.uid)
-                    .set(
-                        {
-                            uid:
-                                userRecord.uid,
-
-                            email:
-                                email,
-
-                            displayName:
-                                member.displayName ||
-                                member.tiktokUsername ||
-                                "NIGHTFALL DEVILS Member",
-
-                            role:
-                                role,
-
-                            admin:
-                                admin,
-
-                            memberId:
-                                memberId,
-
-                            active:
-                                !shouldDisableAuth(
-                                    member.status
-                                ),
-
-                            photoURL:
-                                member.photoURL ||
-                                "",
-
-                            updatedAt:
-                                FieldValue.serverTimestamp()
-                        },
-                        {
-                            merge:
-                                true
-                        }
-                    );
-
-
-                // ------------------------------------------
-                // SUCCESS
-                // ------------------------------------------
-
-                return {
-
-                    success:
-                        true,
-
-                    uid:
-                        userRecord.uid,
-
-                    memberId:
-                        memberId,
-
+            await auth.updateUser(
+                uid,
+                {
                     email:
                         email,
+
+                    password:
+                        password,
+
+                    disabled:
+                        disabled,
+
+                    displayName:
+                        member.displayName ||
+                        member.tiktokUsername ||
+                        "NIGHTFALL DEVILS Member",
+
+                    photoURL:
+                        member.photoURL ||
+                        undefined
+                }
+            );
+
+
+            /*
+             * Set claims.
+             */
+
+            await auth.setCustomUserClaims(
+                uid,
+                {
+                    admin:
+                        isAdminRole(role),
 
                     role:
                         role,
 
-                    admin:
-                        admin,
-
-                    message:
-                        "Old member account successfully linked."
-                };
+                    memberId:
+                        memberId
+                }
+            );
 
 
-            } catch (error) {
+            /*
+             * IMPORTANT:
+             * Update the SAME old member record.
+             */
 
-                console.error(
-                    "linkOldMemberAccount ERROR:",
-                    error
+            await memberRef.update(
+                {
+                    uid:
+                        uid,
+
+                    email:
+                        email,
+
+                    authEmail:
+                        email,
+
+                    authStatus:
+                        disabled
+                            ? "disabled"
+                            : "active",
+
+                    active:
+                        !disabled,
+
+                    status:
+                        disabled
+                            ? "disabled"
+                            : "active",
+
+                    authLinkedAt:
+                        FieldValue.serverTimestamp(),
+
+                    updatedAt:
+                        FieldValue.serverTimestamp()
+                }
+            );
+
+
+            /*
+             * Create/update users/{uid}.
+             */
+
+            await db
+                .collection("users")
+                .doc(uid)
+                .set(
+                    {
+                        uid:
+                            uid,
+
+                        memberId:
+                            memberId,
+
+                        email:
+                            email,
+
+                        displayName:
+                            member.displayName ||
+                            "",
+
+                        tiktokUsername:
+                            member.tiktokUsername ||
+                            "",
+
+                        memberCode:
+                            member.memberCode ||
+                            "",
+
+                        role:
+                            role,
+
+                        admin:
+                            isAdminRole(role),
+
+                        active:
+                            !disabled,
+
+                        photoURL:
+                            member.photoURL ||
+                            "",
+
+                        restored:
+                            true,
+
+                        restoredAt:
+                            FieldValue.serverTimestamp(),
+
+                        updatedAt:
+                            FieldValue.serverTimestamp()
+                    },
+                    {
+                        merge: true
+                    }
                 );
 
+
+            return {
+
+                success:
+                    true,
+
+                memberId:
+                    memberId,
+
+                uid:
+                    uid,
+
+                email:
+                    email,
+
+                message:
+                    "Previous member record successfully restored and connected."
+
+            };
+
+
+        } catch (error) {
+
+            console.error(
+                "restoreMemberAccount error:",
+                error
+            );
+
+
+            /*
+             * Only delete Auth account if THIS function
+             * created it and the operation failed.
+             */
+
+            if (
+                createdNewAuthUser &&
+                userRecord
+            ) {
+
+                try {
+
+                    await auth.deleteUser(
+                        userRecord.uid
+                    );
+
+                } catch (rollbackError) {
+
+                    console.error(
+                        "Restore Auth rollback failed:",
+                        rollbackError
+                    );
+
+                }
+
+            }
+
+
+            if (
+                error instanceof HttpsError
+            ) {
+
+                throw error;
+
+            }
+
+
+            throw new HttpsError(
+                "internal",
+                error.message ||
+                "Unable to restore member account."
+            );
+
+        }
+
+    }
+);
+
+
+// Keep compatibility with the previous recovery system.
+//
+// Old recovery page may call:
+// linkOldMemberAccount
+//
+// It now uses the permanent restore system.
+
+exports.linkOldMemberAccount =
+    exports.restoreMemberAccount;
+
+
+// ============================================================
+// 4. UPDATE MEMBER ACCOUNT
+//
+// ADMIN ONLY
+//
+// Updates both:
+// Firebase Auth
+// members/{memberId}
+// users/{uid}
+// ============================================================
+
+exports.updateMemberAccount = onCall(
+    async (request) => {
+
+        requireAdmin(request);
+
+        const data =
+            request.data || {};
+
+
+        const memberId =
+            String(
+                data.memberId || ""
+            ).trim();
+
+
+        if (!memberId) {
+
+            throw new HttpsError(
+                "invalid-argument",
+                "Member ID is required."
+            );
+
+        }
+
+
+        const memberRef =
+            db
+                .collection("members")
+                .doc(memberId);
+
+
+        const memberSnapshot =
+            await memberRef.get();
+
+
+        if (!memberSnapshot.exists) {
+
+            throw new HttpsError(
+                "not-found",
+                "Member record not found."
+            );
+
+        }
+
+
+        const currentMember =
+            memberSnapshot.data();
+
+
+        if (!currentMember.uid) {
+
+            throw new HttpsError(
+                "failed-precondition",
+                "This member has no Firebase account. Restore the member account first."
+            );
+
+        }
+
+
+        const uid =
+            currentMember.uid;
+
+
+        const displayName =
+            data.displayName !== undefined
+                ? String(
+                    data.displayName || ""
+                ).trim()
+                : currentMember.displayName || "";
+
+
+        const tiktokUsername =
+            data.tiktokUsername !== undefined
+                ? String(
+                    data.tiktokUsername || ""
+                ).trim()
+                : currentMember.tiktokUsername || "";
+
+
+        const memberCode =
+            data.memberCode !== undefined
+                ? String(
+                    data.memberCode || ""
+                ).trim()
+                : currentMember.memberCode || "";
+
+
+        const role =
+            data.role !== undefined
+                ? normalizeRole(
+                    data.role
+                )
+                : normalizeRole(
+                    currentMember.role
+                );
+
+
+        const email =
+            data.email !== undefined
+                ? validateEmail(
+                    data.email
+                )
+                : normalizeEmail(
+                    currentMember.email
+                );
+
+
+        const photoURL =
+            data.photoURL !== undefined
+                ? String(
+                    data.photoURL || ""
+                ).trim()
+                : currentMember.photoURL || "";
+
+
+        const active =
+            data.active !== undefined
+                ? Boolean(data.active)
+                : currentMember.active !== false;
+
+
+        /*
+         * Check email change.
+         */
+
+        if (
+            email !==
+            normalizeEmail(
+                currentMember.email
+            )
+        ) {
+
+            try {
+
+                const existingUser =
+                    await auth.getUserByEmail(
+                        email
+                    );
+
+
+                if (
+                    existingUser.uid !== uid
+                ) {
+
+                    throw new HttpsError(
+                        "already-exists",
+                        "This email address is already used by another account."
+                    );
+
+                }
+
+            } catch (error) {
 
                 if (
                     error instanceof HttpsError
@@ -1309,225 +1375,294 @@ exports.linkOldMemberAccount =
 
 
                 if (
-                    error.code ===
-                    "auth/email-already-exists"
+                    error.code !==
+                    "auth/user-not-found"
                 ) {
 
                     throw new HttpsError(
-                        "already-exists",
-                        "This email is already registered."
+                        "internal",
+                        "Unable to verify the new email address."
                     );
 
                 }
-
-
-                throw new HttpsError(
-                    "internal",
-                    error.message ||
-                    "Unable to link old member account."
-                );
 
             }
 
         }
-    );
 
 
-// ======================================================
-// 4. OLD MEMBER AUTH TRIGGER
-//
-// Keeps compatibility with old records that are manually
-// added to members collection.
-// ======================================================
-
-exports.createMemberAuthAccount =
-    onDocumentCreated(
-        "members/{memberId}",
-        async (event) => {
-
-            const snapshot =
-                event.data;
+        const disabled =
+            !active;
 
 
-            if (!snapshot) {
+        try {
 
-                return;
+            /*
+             * Update Firebase Authentication.
+             */
 
-            }
+            await auth.updateUser(
+                uid,
+                {
+                    email:
+                        email,
 
+                    displayName:
+                        displayName,
 
-            const member =
-                snapshot.data();
+                    photoURL:
+                        photoURL || undefined,
 
-
-            const memberId =
-                event.params.memberId;
-
-
-            // ------------------------------------------
-            // ALREADY LINKED
-            // ------------------------------------------
-
-            if (member.uid) {
-
-                console.log(
-                    `Member ${memberId} already has UID.`
-                );
-
-                return;
-
-            }
-
-
-            const email =
-                normalizeEmail(
-                    member.email
-                );
-
-
-            // ------------------------------------------
-            // NO EMAIL
-            // ------------------------------------------
-
-            if (!email) {
-
-                console.log(
-                    `Member ${memberId} has no email.`
-                );
-
-
-                await snapshot.ref.update(
-                    {
-                        authStatus:
-                            "email_required",
-
-                        authError:
-                            "Member email is required before creating Firebase Authentication account.",
-
-                        updatedAt:
-                            FieldValue.serverTimestamp()
-                    }
-                );
-
-
-                return;
-
-            }
-
-
-            try {
-
-                let userRecord;
-
-
-                // ------------------------------------------
-                // FIND OR CREATE USER
-                // ------------------------------------------
-
-                try {
-
-                    userRecord =
-                        await auth.getUserByEmail(
-                            email
-                        );
-
-                } catch (error) {
-
-                    if (
-                        error.code ===
-                        "auth/user-not-found"
-                    ) {
-
-                        /*
-                         * IMPORTANT:
-                         *
-                         * Old records created through this
-                         * trigger do not have a password.
-                         *
-                         * The user must be linked/recovered
-                         * through linkOldMemberAccount.
-                         */
-
-                        console.log(
-                            `No Auth account exists for ${email}. Password-based account creation should be done through admin recovery.`
-                        );
-
-
-                        await snapshot.ref.update(
-                            {
-                                authStatus:
-                                    "password_required",
-
-                                authError:
-                                    "Use Admin Recovery to create the member login password.",
-
-                                updatedAt:
-                                    FieldValue.serverTimestamp()
-                            }
-                        );
-
-
-                        return;
-
-                    }
-
-
-                    throw error;
-
+                    disabled:
+                        disabled
                 }
+            );
 
 
-                // ------------------------------------------
-                // ROLE
-                // ------------------------------------------
+            /*
+             * Update custom claims.
+             */
 
-                const role =
-                    normalizeRole(
-                        member.role || "Member"
-                    );
+            await auth.setCustomUserClaims(
+                uid,
+                {
+                    admin:
+                        isAdminRole(role),
+
+                    role:
+                        role,
+
+                    memberId:
+                        memberId
+                }
+            );
 
 
-                const admin =
-                    isAdminRole(
-                        role
-                    );
+            /*
+             * Update member record.
+             */
+
+            await memberRef.update(
+                {
+                    displayName:
+                        displayName,
+
+                    tiktokUsername:
+                        tiktokUsername,
+
+                    memberCode:
+                        memberCode,
+
+                    role:
+                        role,
+
+                    email:
+                        email,
+
+                    authEmail:
+                        email,
+
+                    photoURL:
+                        photoURL,
+
+                    active:
+                        active,
+
+                    status:
+                        active
+                            ? "active"
+                            : "disabled",
+
+                    authStatus:
+                        active
+                            ? "active"
+                            : "disabled",
+
+                    updatedAt:
+                        FieldValue.serverTimestamp()
+                }
+            );
 
 
-                // ------------------------------------------
-                // CLAIMS
-                // ------------------------------------------
+            /*
+             * Update users record.
+             */
 
-                await auth.setCustomUserClaims(
-                    userRecord.uid,
+            await db
+                .collection("users")
+                .doc(uid)
+                .set(
                     {
+                        uid:
+                            uid,
+
+                        memberId:
+                            memberId,
+
+                        displayName:
+                            displayName,
+
+                        tiktokUsername:
+                            tiktokUsername,
+
+                        memberCode:
+                            memberCode,
+
                         role:
                             role,
 
                         admin:
-                            admin,
+                            isAdminRole(role),
 
-                        memberId:
-                            memberId
+                        email:
+                            email,
+
+                        photoURL:
+                            photoURL,
+
+                        active:
+                            active,
+
+                        updatedAt:
+                            FieldValue.serverTimestamp()
+                    },
+                    {
+                        merge: true
                     }
                 );
 
 
-                // ------------------------------------------
-                // UPDATE MEMBER
-                // ------------------------------------------
+            return {
 
-                await snapshot.ref.update(
+                success:
+                    true,
+
+                memberId:
+                    memberId,
+
+                uid:
+                    uid,
+
+                message:
+                    "Member account updated successfully."
+
+            };
+
+
+        } catch (error) {
+
+            console.error(
+                "updateMemberAccount error:",
+                error
+            );
+
+
+            if (
+                error instanceof HttpsError
+            ) {
+
+                throw error;
+
+            }
+
+
+            throw new HttpsError(
+                "internal",
+                error.message ||
+                "Unable to update member account."
+            );
+
+        }
+
+    }
+);
+
+
+// ============================================================
+// 5. CHANGE MEMBER PASSWORD
+//
+// ADMIN ONLY
+// ============================================================
+
+exports.changeMemberPassword = onCall(
+    async (request) => {
+
+        requireAdmin(request);
+
+        const data =
+            request.data || {};
+
+
+        const memberId =
+            String(
+                data.memberId || ""
+            ).trim();
+
+
+        const password =
+            validatePassword(
+                data.password
+            );
+
+
+        if (!memberId) {
+
+            throw new HttpsError(
+                "invalid-argument",
+                "Member ID is required."
+            );
+
+        }
+
+
+        const memberSnapshot =
+            await db
+                .collection("members")
+                .doc(memberId)
+                .get();
+
+
+        if (!memberSnapshot.exists) {
+
+            throw new HttpsError(
+                "not-found",
+                "Member record not found."
+            );
+
+        }
+
+
+        const member =
+            memberSnapshot.data();
+
+
+        if (!member.uid) {
+
+            throw new HttpsError(
+                "failed-precondition",
+                "This member has no Firebase Authentication account."
+            );
+
+        }
+
+
+        try {
+
+            await auth.updateUser(
+                member.uid,
+                {
+                    password:
+                        password
+                }
+            );
+
+
+            await db
+                .collection("members")
+                .doc(memberId)
+                .update(
                     {
-                        uid:
-                            userRecord.uid,
-
-                        authStatus:
-                            "created",
-
-                        authEmail:
-                            email,
-
-                        authCreatedAt:
+                        passwordChangedAt:
                             FieldValue.serverTimestamp(),
 
                         updatedAt:
@@ -1536,438 +1671,426 @@ exports.createMemberAuthAccount =
                 );
 
 
-                // ------------------------------------------
-                // USERS DOCUMENT
-                // ------------------------------------------
-
-                await db
-                    .collection("users")
-                    .doc(userRecord.uid)
-                    .set(
-                        {
-                            uid:
-                                userRecord.uid,
-
-                            email:
-                                email,
-
-                            displayName:
-                                member.displayName ||
-                                member.tiktokUsername ||
-                                "NIGHTFALL DEVILS Member",
-
-                            role:
-                                role,
-
-                            admin:
-                                admin,
-
-                            memberId:
-                                memberId,
-
-                            active:
-                                member.active !== false,
-
-                            photoURL:
-                                member.photoURL ||
-                                "",
-
-                            updatedAt:
-                                FieldValue.serverTimestamp()
-                        },
-                        {
-                            merge:
-                                true
-                        }
-                    );
-
-
-                console.log(
-                    `Existing Auth account linked for ${email}`
-                );
-
-
-            } catch (error) {
-
-                console.error(
-                    `Failed creating/linking Auth account for ${memberId}:`,
-                    error
-                );
-
-
-                await snapshot.ref.update(
+            await db
+                .collection("users")
+                .doc(member.uid)
+                .set(
                     {
-                        authStatus:
-                            "error",
-
-                        authError:
-                            error.message ||
-                            "Unknown Firebase Authentication error.",
+                        passwordChangedAt:
+                            FieldValue.serverTimestamp(),
 
                         updatedAt:
                             FieldValue.serverTimestamp()
+                    },
+                    {
+                        merge: true
                     }
                 );
 
-            }
+
+            return {
+
+                success:
+                    true,
+
+                memberId:
+                    memberId,
+
+                message:
+                    "Member password changed successfully."
+
+            };
+
+
+        } catch (error) {
+
+            console.error(
+                "changeMemberPassword error:",
+                error
+            );
+
+
+            throw new HttpsError(
+                "internal",
+                error.message ||
+                "Unable to change member password."
+            );
 
         }
-    );
+
+    }
+);
 
 
-// ======================================================
-// 5. UPDATE MEMBER AUTH ACCOUNT
+// ============================================================
+// 6. ENABLE / DISABLE MEMBER ACCOUNT
 //
-// Synchronizes:
-// role
-// status
-// email
-// displayName
-// photoURL
-// users/{uid}
-// Firebase Auth
-// ======================================================
+// ADMIN ONLY
+// ============================================================
 
-exports.updateMemberAuthAccount =
-    onDocumentUpdated(
-        "members/{memberId}",
-        async (event) => {
+exports.setMemberStatus = onCall(
+    async (request) => {
 
-            const before =
-                event.data.before.data();
+        requireAdmin(request);
+
+        const data =
+            request.data || {};
 
 
-            const after =
-                event.data.after.data();
+        const memberId =
+            String(
+                data.memberId || ""
+            ).trim();
 
 
-            const memberId =
-                event.params.memberId;
+        const active =
+            Boolean(
+                data.active
+            );
 
 
-            // ------------------------------------------
-            // NO UID
-            // ------------------------------------------
+        if (!memberId) {
 
-            if (!after.uid) {
+            throw new HttpsError(
+                "invalid-argument",
+                "Member ID is required."
+            );
 
-                return;
-
-            }
-
-
-            // ------------------------------------------
-            // CHECK CHANGES
-            // ------------------------------------------
-
-            const roleChanged =
-                before.role !==
-                after.role;
+        }
 
 
-            const statusChanged =
-                before.status !==
-                after.status;
+        const memberRef =
+            db
+                .collection("members")
+                .doc(memberId);
 
 
-            const activeChanged =
-                before.active !==
-                after.active;
+        const memberSnapshot =
+            await memberRef.get();
 
 
-            const emailChanged =
-                before.email !==
-                after.email;
+        if (!memberSnapshot.exists) {
+
+            throw new HttpsError(
+                "not-found",
+                "Member record not found."
+            );
+
+        }
 
 
-            const nameChanged =
-                before.displayName !==
-                after.displayName;
+        const member =
+            memberSnapshot.data();
 
 
-            const usernameChanged =
-                before.tiktokUsername !==
-                after.tiktokUsername;
+        if (!member.uid) {
+
+            throw new HttpsError(
+                "failed-precondition",
+                "This member has no Firebase Authentication account."
+            );
+
+        }
 
 
-            const photoChanged =
-                before.photoURL !==
-                after.photoURL;
+        try {
 
-
-            if (
-                !roleChanged &&
-                !statusChanged &&
-                !activeChanged &&
-                !emailChanged &&
-                !nameChanged &&
-                !usernameChanged &&
-                !photoChanged
-            ) {
-
-                return;
-
-            }
-
-
-            try {
-
-                // ------------------------------------------
-                // GET AUTH USER
-                // ------------------------------------------
-
-                const userRecord =
-                    await auth.getUser(
-                        after.uid
-                    );
-
-
-                // ------------------------------------------
-                // ROLE
-                // ------------------------------------------
-
-                const role =
-                    normalizeRole(
-                        after.role || "Member"
-                    );
-
-
-                const admin =
-                    isAdminRole(
-                        role
-                    );
-
-
-                // ------------------------------------------
-                // STATUS
-                // ------------------------------------------
-
-                const status =
-                    String(
-                        after.status ||
-                        (
-                            after.active === false
-                                ? "inactive"
-                                : "active"
-                        )
-                    )
-                    .trim()
-                    .toLowerCase();
-
-
-                const shouldDisable =
-                    (
-                        status ===
-                        "rejected"
-                    ) ||
-                    (
-                        status ===
-                        "inactive"
-                    ) ||
-                    (
-                        status ===
-                        "suspended"
-                    ) ||
-                    (
-                        status ===
-                        "disabled"
-                    ) ||
-                    after.active === false;
-
-
-                // ------------------------------------------
-                // AUTH UPDATE
-                // ------------------------------------------
-
-                const updateData = {
-
-                    displayName:
-                        after.displayName ||
-                        after.tiktokUsername ||
-                        userRecord.displayName ||
-                        "NIGHTFALL DEVILS Member",
-
+            await auth.updateUser(
+                member.uid,
+                {
                     disabled:
-                        shouldDisable
-
-                };
-
-
-                const newEmail =
-                    normalizeEmail(
-                        after.email
-                    );
-
-
-                if (
-                    newEmail &&
-                    newEmail !==
-                    normalizeEmail(
-                        userRecord.email
-                    )
-                ) {
-
-                    updateData.email =
-                        newEmail;
-
+                        !active
                 }
+            );
 
 
-                if (
-                    after.photoURL !==
-                    undefined
-                ) {
+            await memberRef.update(
+                {
+                    active:
+                        active,
 
-                    updateData.photoURL =
-                        String(
-                            after.photoURL || ""
-                        );
+                    status:
+                        active
+                            ? "active"
+                            : "disabled",
 
+                    authStatus:
+                        active
+                            ? "active"
+                            : "disabled",
+
+                    updatedAt:
+                        FieldValue.serverTimestamp()
                 }
+            );
 
 
-                await auth.updateUser(
-                    after.uid,
-                    updateData
-                );
-
-
-                // ------------------------------------------
-                // UPDATE CUSTOM CLAIMS
-                // ------------------------------------------
-
-                await auth.setCustomUserClaims(
-                    after.uid,
+            await db
+                .collection("users")
+                .doc(member.uid)
+                .set(
                     {
-                        role:
-                            role,
-
-                        admin:
-                            admin,
-
-                        memberId:
-                            memberId
-                    }
-                );
-
-
-                // ------------------------------------------
-                // UPDATE USERS DOCUMENT
-                // ------------------------------------------
-
-                await db
-                    .collection("users")
-                    .doc(after.uid)
-                    .set(
-                        {
-                            uid:
-                                after.uid,
-
-                            email:
-                                newEmail ||
-                                userRecord.email ||
-                                "",
-
-                            displayName:
-                                after.displayName ||
-                                after.tiktokUsername ||
-                                "NIGHTFALL DEVILS Member",
-
-                            role:
-                                role,
-
-                            admin:
-                                admin,
-
-                            memberId:
-                                memberId,
-
-                            active:
-                                !shouldDisable,
-
-                            photoURL:
-                                after.photoURL ||
-                                "",
-
-                            updatedAt:
-                                FieldValue.serverTimestamp()
-                        },
-                        {
-                            merge:
-                                true
-                        }
-                    );
-
-
-                // ------------------------------------------
-                // UPDATE MEMBER AUTH STATUS
-                // ------------------------------------------
-
-                await event.data.after.ref.update(
-                    {
-                        authStatus:
-                            shouldDisable
-                                ? "disabled"
-                                : "active",
-
-                        authEmail:
-                            newEmail ||
-                            userRecord.email ||
-                            "",
+                        active:
+                            active,
 
                         updatedAt:
                             FieldValue.serverTimestamp()
+                    },
+                    {
+                        merge: true
                     }
                 );
 
 
-                console.log(
-                    `Auth account updated for member ${memberId}`
-                );
+            return {
+
+                success:
+                    true,
+
+                memberId:
+                    memberId,
+
+                active:
+                    active,
+
+                message:
+                    active
+                        ? "Member account enabled."
+                        : "Member account disabled."
+
+            };
 
 
-            } catch (error) {
+        } catch (error) {
 
-                console.error(
-                    `Failed updating Auth account for ${memberId}:`,
-                    error
-                );
+            console.error(
+                "setMemberStatus error:",
+                error
+            );
 
 
-                /*
-                 * Avoid endless recursive trigger:
-                 *
-                 * Only update authStatus/authError if needed.
-                 */
+            throw new HttpsError(
+                "internal",
+                error.message ||
+                "Unable to update member account status."
+            );
 
-                try {
+        }
 
-                    await event.data.after.ref.update(
+    }
+);
+
+
+// ============================================================
+// 7. SCAN OLD MEMBER RECORDS
+//
+// ADMIN ONLY
+//
+// Does NOT modify anything.
+//
+// Used by Admin Panel to determine:
+// - total members
+// - connected members
+// - old records needing restoration
+// ============================================================
+
+exports.scanMemberRecords = onCall(
+    async (request) => {
+
+        requireAdmin(request);
+
+
+        try {
+
+            const snapshot =
+                await db
+                    .collection("members")
+                    .get();
+
+
+            let total =
+                0;
+
+            let connected =
+                0;
+
+            let needsRestore =
+                0;
+
+
+            const members = [];
+
+
+            snapshot.forEach(
+                (doc) => {
+
+                    const data =
+                        doc.data();
+
+
+                    total++;
+
+
+                    if (data.uid) {
+
+                        connected++;
+
+                    } else {
+
+                        needsRestore++;
+
+                    }
+
+
+                    members.push(
                         {
+                            id:
+                                doc.id,
+
+                            displayName:
+                                data.displayName ||
+                                "",
+
+                            tiktokUsername:
+                                data.tiktokUsername ||
+                                "",
+
+                            memberCode:
+                                data.memberCode ||
+                                "",
+
+                            role:
+                                data.role ||
+                                "MEMBER",
+
+                            email:
+                                data.email ||
+                                "",
+
+                            uid:
+                                data.uid ||
+                                null,
+
+                            active:
+                                data.active !== false,
+
+                            status:
+                                data.status ||
+                                "",
+
                             authStatus:
-                                "error",
+                                data.authStatus ||
+                                "",
 
-                            authError:
-                                error.message ||
-                                "Unknown Firebase Authentication error.",
-
-                            updatedAt:
-                                FieldValue.serverTimestamp()
+                            needsRestore:
+                                !data.uid
                         }
                     );
 
-                } catch (
-                    updateError
-                ) {
-
-                    console.error(
-                        "Unable to update member error status:",
-                        updateError
-                    );
-
                 }
+            );
 
-            }
+
+            return {
+
+                success:
+                    true,
+
+                total:
+                    total,
+
+                connected:
+                    connected,
+
+                needsRestore:
+                    needsRestore,
+
+                members:
+                    members
+
+            };
+
+
+        } catch (error) {
+
+            console.error(
+                "scanMemberRecords error:",
+                error
+            );
+
+
+            throw new HttpsError(
+                "internal",
+                error.message ||
+                "Unable to scan member records."
+            );
 
         }
-    );
+
+    }
+);
+
+
+// ============================================================
+// 8. HEALTH CHECK
+//
+// ADMIN ONLY
+//
+// Used by Settings → System Status
+// ============================================================
+
+exports.adminSystemHealth = onCall(
+    async (request) => {
+
+        requireAdmin(request);
+
+
+        try {
+
+            const memberSnapshot =
+                await db
+                    .collection("members")
+                    .limit(1)
+                    .get();
+
+
+            return {
+
+                success:
+                    true,
+
+                firebase:
+                    "connected",
+
+                firestore:
+                    memberSnapshot
+                        ? "connected"
+                        : "unknown",
+
+                authentication:
+                    "connected",
+
+                timestamp:
+                    new Date().toISOString()
+
+            };
+
+
+        } catch (error) {
+
+            console.error(
+                "adminSystemHealth error:",
+                error
+            );
+
+
+            throw new HttpsError(
+                "internal",
+                error.message ||
+                "Firebase system health check failed."
+            );
+
+        }
+
+    }
+);
