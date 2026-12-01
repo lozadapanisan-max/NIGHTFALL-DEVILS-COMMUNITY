@@ -4089,7 +4089,7 @@
 
 
         /* FINAL RESPONSIVE OVERRIDE */
-        .main-content{width:100%;min-width:0;}
+        .main-content{width:calc(100% - 245px);min-width:0;max-width:calc(100% - 245px);}
         .organization-chart-wrapper{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important;overflow-y:visible!important;padding:18px 8px 30px!important;}
         .organization-chart{width:100%!important;max-width:100%!important;min-width:0!important;}
         .organization-level{width:100%!important;max-width:1200px!important;min-width:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;justify-content:center!important;align-items:start!important;justify-items:stretch!important;padding-top:30px!important;margin-left:auto!important;margin-right:auto!important;}
@@ -4408,6 +4408,222 @@
 }
 
     </style>
+
+
+<style id="pc-light-theme-and-icons">
+:root {
+    --page-bg: #f4f6f8;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --border-light: #e5e7eb;
+    --text-dark: #1f2937;
+    --text-muted: #6b7280;
+}
+
+body {
+    background: var(--page-bg) !important;
+    color: var(--text-dark) !important;
+}
+
+.top-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+.brand-title,
+.page-header h1,
+.panel-title,
+.organization-title,
+.welcome-panel h2,
+.admin-chat-title {
+    color: #1f2937 !important;
+}
+
+.admin-label,
+.page-header p,
+.organization-subtitle,
+.admin-chat-subtitle {
+    color: #6b7280 !important;
+}
+
+.admin-email {
+    color: #1f2937 !important;
+}
+
+.sidebar {
+    background: #ffffff !important;
+    border-right: 1px solid #e5e7eb !important;
+}
+
+.sidebar-title {
+    color: #9ca3af !important;
+}
+
+.sidebar-link {
+    color: #4b5563 !important;
+}
+
+.sidebar-link:hover {
+    background: rgba(215, 25, 32, 0.06) !important;
+    color: #1f2937 !important;
+}
+
+.sidebar-link.active {
+    color: #1f2937 !important;
+    background: linear-gradient(
+        90deg,
+        rgba(215, 25, 32, 0.10),
+        rgba(215, 25, 32, 0.025)
+    ) !important;
+}
+
+.system-status {
+    background: #f0fdf4 !important;
+    color: #374151 !important;
+}
+
+.stat-card,
+.panel,
+.organization-panel,
+.admin-chat-panel {
+    background: #ffffff !important;
+    border-color: #e5e7eb !important;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06) !important;
+}
+
+.stat-number {
+    color: #111827 !important;
+}
+
+.stat-label,
+.quick-action-text {
+    color: #6b7280 !important;
+}
+
+.quick-action {
+    background: #f8fafc !important;
+    border-color: #e5e7eb !important;
+    color: #1f2937 !important;
+}
+
+.quick-action:hover {
+    background: #ffffff !important;
+}
+
+.activity-item {
+    background: #f8fafc !important;
+    border-color: #e5e7eb !important;
+}
+
+.activity-name {
+    color: #1f2937 !important;
+}
+
+.activity-date {
+    color: #9ca3af !important;
+}
+
+.welcome-panel {
+    background: linear-gradient(
+        135deg,
+        rgba(215, 25, 32, 0.07),
+        rgba(245, 197, 66, 0.08)
+    ) !important;
+    border-color: rgba(215, 25, 32, 0.18) !important;
+}
+
+.welcome-panel p {
+    color: #4b5563 !important;
+}
+
+.organization-node {
+    background: #ffffff !important;
+    border-color: #e5e7eb !important;
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.06) !important;
+}
+
+.organization-node.founder {
+    background: linear-gradient(
+        145deg,
+        rgba(215, 25, 32, 0.07),
+        rgba(245, 197, 66, 0.08)
+    ) !important;
+}
+
+.organization-name {
+    color: #1f2937 !important;
+}
+
+.organization-code {
+    color: #9ca3af !important;
+}
+
+.admin-chat-header {
+    background: linear-gradient(
+        90deg,
+        rgba(215, 25, 32, 0.06),
+        rgba(245, 197, 66, 0.04)
+    ) !important;
+}
+
+.chat-messages {
+    background: #f8fafc !important;
+}
+
+.chat-bubble {
+    background: #ffffff !important;
+    color: #374151 !important;
+    border-color: #e5e7eb !important;
+}
+
+.chat-message.mine .chat-bubble {
+    background: rgba(215, 25, 32, 0.08) !important;
+    color: #374151 !important;
+}
+
+.chat-input-area,
+.chat-helper {
+    background: #ffffff !important;
+}
+
+.chat-input {
+    background: #f8fafc !important;
+    color: #1f2937 !important;
+    border-color: #d1d5db !important;
+}
+
+/* Real SVG icons */
+.sidebar-icon svg,
+.stat-icon svg,
+.quick-action-icon svg,
+.mobile-menu-button svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 2;
+    vertical-align: middle;
+}
+
+.stat-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.quick-action-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.sidebar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    min-width: 25px;
+    line-height: 1;
+}
+</style>
+
+<script src="https://unpkg.com/lucide@latest"></script>
 
 </head>
 
@@ -8646,6 +8862,15 @@
 
     </script>
 
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+    }
+});
+</script>
 
 </body>
 
