@@ -1834,6 +1834,76 @@
             color: #1f2328 !important;
         }
 
+
+        /* =====================================================
+           REQUEST ROWS - FIXED HEIGHT + BLACK BOLD TEXT
+           Keeps every request row the same height even when
+           the submitted message is very long.
+        ===================================================== */
+        #requestsTableBody tr {
+            height: 82px !important;
+        }
+
+        #requestsTableBody td {
+            height: 82px !important;
+            max-height: 82px !important;
+            vertical-align: middle !important;
+            color: #000000 !important;
+            font-weight: 700 !important;
+        }
+
+        #requestsTableBody .message-cell {
+            width: 230px !important;
+            max-width: 230px !important;
+            height: 55px !important;
+            max-height: 55px !important;
+            overflow: hidden !important;
+            display: -webkit-box !important;
+            -webkit-box-orient: vertical !important;
+            -webkit-line-clamp: 3 !important;
+            line-clamp: 3 !important;
+            word-break: break-word !important;
+            overflow-wrap: anywhere !important;
+            text-overflow: ellipsis !important;
+            color: #000000 !important;
+            font-weight: 700 !important;
+            line-height: 1.35 !important;
+        }
+
+        #requestsTableBody .username,
+        #requestsTableBody .number-cell,
+        #requestsTableBody .date-cell {
+            color: #000000 !important;
+            font-weight: 700 !important;
+        }
+
+        #requestsTableBody .status-badge {
+            font-weight: 800 !important;
+            color: #000000 !important;
+        }
+
+        /* Keep the table card gray and prevent long content from
+           stretching the layout horizontally. */
+        #requestsTableBody td {
+            overflow: hidden !important;
+        }
+
+        @media (max-width: 700px) {
+            #requestsTableBody tr {
+                height: 82px !important;
+            }
+
+            #requestsTableBody td {
+                height: 82px !important;
+                max-height: 82px !important;
+            }
+
+            #requestsTableBody .message-cell {
+                width: 190px !important;
+                max-width: 190px !important;
+            }
+        }
+
     </style>
 
 </head>
