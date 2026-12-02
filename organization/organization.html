@@ -471,7 +471,7 @@
                 column;
 
             align-items:
-                stretch;
+                center;
 
         }
 
@@ -485,16 +485,16 @@
             width:
                 100%;
 
+            max-width:
+                1150px;
+
             display:
                 grid;
 
             grid-template-columns:
                 repeat(
                     auto-fit,
-                    minmax(
-                        210px,
-                        210px
-                    )
+                    minmax(210px, 1fr)
                 );
 
             justify-content:
@@ -503,11 +503,8 @@
             align-items:
                 start;
 
-            column-gap:
-                25px;
-
-            row-gap:
-                55px;
+            gap:
+                38px 25px;
 
             position:
                 relative;
@@ -899,53 +896,60 @@
 
 
         /* =====================================================
-           DESKTOP / TABLET RESPONSIVE ORGANIZATION ROWS
+           MOBILE
         ===================================================== */
 
-        @media (
-            max-width: 1100px
-        ) and (
-            min-width: 601px
-        ) {
+        /* =====================================================
+           AUTO ROW / NO OVERLAP FIX
+        ===================================================== */
 
-            .chart-container {
-                overflow-x: hidden;
-            }
-
-            .chart {
-                width: 100%;
-                min-width: 0;
-            }
+        @media (min-width: 601px) {
 
             .level {
+
                 grid-template-columns:
                     repeat(
                         auto-fit,
                         minmax(
-                            180px,
-                            210px
+                            210px,
+                            1fr
                         )
                     );
 
-                column-gap: 18px;
-                row-gap: 50px;
-            }
-
-            .org-card {
-                width: 100%;
-                max-width: 210px;
             }
 
         }
 
 
-        /* =====================================================
-           MOBILE
-        ===================================================== */
+        @media (max-width: 600px) {
 
-        @media (
-            max-width: 600px
-        ) {
+            .level {
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        minmax(
+                            0,
+                            1fr
+                        )
+                    );
+
+                gap:
+                    28px 10px;
+
+            }
+
+            .org-card {
+
+                width:
+                    100%;
+
+                max-width:
+                    210px;
+
+            }
+
+
 
             .header-inner {
 
@@ -1016,6 +1020,25 @@
 
             }
 
+            .level {
+
+                width:
+                    100%;
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        minmax(
+                            0,
+                            1fr
+                        )
+                    );
+
+                gap:
+                    30px 12px;
+
+            }
+
 
             .org-card {
 
@@ -1030,50 +1053,8 @@
 
             .level {
 
-                grid-template-columns:
-                    repeat(
-                        2,
-                        minmax(
-                            0,
-                            1fr
-                        )
-                    );
-
-                column-gap:
-                    12px;
-
-                row-gap:
-                    45px;
-
-            }
-
-            .org-card {
-
-                width: 100%;
-                max-width: 180px;
-
-            }
-
-        }
-
-        @media (
-            max-width: 390px
-        ) {
-
-            .level {
-
-                grid-template-columns:
-                    1fr;
-
-                row-gap:
-                    45px;
-
-            }
-
-            .org-card {
-
-                max-width:
-                    210px;
+                gap:
+                    15px;
 
             }
 
