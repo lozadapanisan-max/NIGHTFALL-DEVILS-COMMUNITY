@@ -1,47 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-    <meta name="theme-color" content="#080808">
+    <meta
+        name="theme-color"
+        content="#d71920"
+    >
 
-    <meta name="description"
-        content="NIGHTFALL DEVILS Admin Panel - Join Requests">
-
-    <title>Join Requests | NIGHTFALL DEVILS Admin</title>
-
-    <link rel="icon" href="../assets/logo.png">
+    <title>
+        Recruitment | NIGHTFALL DEVILS
+    </title>
 
     <style>
-
-        :root {
-            --red: #d71920;
-            --red-bright: #ef1b23;
-            --red-dark: #8f0e13;
-
-            --gold: #f5c542;
-            --gold-dark: #c99b18;
-
-            --black: #050505;
-            --dark: #090909;
-            --card: #111111;
-            --card2: #151515;
-            --card3: #191919;
-
-            --border: #292929;
-            --border-red: rgba(215, 25, 32, 0.38);
-
-            --text: #ffffff;
-            --muted: #999999;
-
-            --green: #22c55e;
-            --yellow: #f5c542;
-            --danger: #ef4444;
-            --blue: #3b82f6;
-        }
 
         * {
             box-sizing: border-box;
@@ -54,507 +31,481 @@
         }
 
         body {
-            min-height: 100vh;
-
             font-family:
                 "Segoe UI",
                 Arial,
-                Helvetica,
                 sans-serif;
-
-            color: var(--text);
-
-            background:
-                radial-gradient(
-                    circle at top right,
-                    rgba(215, 25, 32, 0.12),
-                    transparent 30%
-                ),
-                radial-gradient(
-                    circle at bottom left,
-                    rgba(245, 197, 66, 0.035),
-                    transparent 28%
-                ),
-                var(--black);
-        }
-
-        button,
-        input,
-        select,
-        textarea {
-            font: inherit;
-        }
-
-        button {
-            cursor: pointer;
-        }
-
-        button:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* =========================================
-           AUTH LOADING
-        ========================================= */
-
-        #authLoading {
-            position: fixed;
-            inset: 0;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            background:
-                radial-gradient(
-                    circle at center,
-                    rgba(215, 25, 32, 0.12),
-                    transparent 42%
-                ),
-                #050505;
-
-            z-index: 99999;
-        }
-
-        .auth-loading-box {
-            width: min(420px, calc(100% - 32px));
-
-            padding: 35px 25px;
-
-            text-align: center;
-
-            background: #111;
-
-            border: 1px solid #2b2b2b;
-
-            border-radius: 18px;
-
-            box-shadow:
-                0 25px 80px rgba(0, 0, 0, 0.65),
-                0 0 30px rgba(215, 25, 32, 0.06);
-        }
-
-        .auth-loading-logo {
-            width: 75px;
-            height: 75px;
-
-            object-fit: cover;
-
-            border-radius: 50%;
-
-            border: 2px solid var(--gold);
-
-            margin-bottom: 18px;
-
-            background: #090909;
-        }
-
-        .auth-spinner {
-            width: 34px;
-            height: 34px;
-
-            margin: 0 auto 18px;
-
-            border: 3px solid rgba(255,255,255,0.12);
-
-            border-top-color: var(--red);
-
-            border-right-color: var(--gold);
-
-            border-radius: 50%;
-
-            animation: spin 0.75s linear infinite;
-        }
-
-        .auth-loading-box h2 {
-            font-size: 20px;
-            margin-bottom: 7px;
-        }
-
-        .auth-loading-box p {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* =========================================
-           LOGIN REQUIRED
-        ========================================= */
-
-        #loginRequired {
-            display: none;
-
-            min-height: 100vh;
-
-            align-items: center;
-            justify-content: center;
-
-            padding: 20px;
 
             background:
                 radial-gradient(
                     circle at top,
-                    rgba(215, 25, 32, 0.10),
-                    transparent 40%
-                ),
-                #050505;
+                    #2a0909 0%,
+                    #090909 45%,
+                    #030303 100%
+                );
+
+            color: #ffffff;
+            min-height: 100vh;
         }
 
-        .login-required-card {
-            width: min(700px, 100%);
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
-            padding: 45px 30px;
+        button {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background:
+                rgba(5, 5, 5, 0.96);
+
+            border-bottom:
+                1px solid rgba(215, 25, 32, 0.45);
+
+            backdrop-filter: blur(12px);
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 1400px;
+
+            margin: auto;
+
+            min-height: 72px;
+
+            padding:
+                10px 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+
+        /* BRAND */
+
+        .brand {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            flex-shrink: 0;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .brand-name strong {
+            color: #d71920;
+        }
+
+
+        /* NAV */
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+
+            gap: 5px;
+
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            padding:
+                9px 11px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            color: #dddddd;
+
+            transition:
+                0.2s ease;
+        }
+
+        .nav-menu a:hover {
+            background:
+                rgba(215, 25, 32, 0.14);
+
+            color: #ffffff;
+        }
+
+        .nav-menu a.active {
+            background:
+                #d71920;
+
+            color: #ffffff;
+        }
+
+        .nav-menu .member-login-link {
+            border:
+                1px solid #d71920;
+
+            color: #ffffff;
+        }
+
+        .nav-menu .admin-link {
+            border:
+                1px solid #f5c542;
+
+            color: #f5c542;
+        }
+
+
+        /* MOBILE MENU BUTTON */
+
+        .menu-toggle {
+            display: none;
+
+            width: 42px;
+            height: 42px;
+
+            border: 1px solid
+                rgba(215, 25, 32, 0.6);
+
+            border-radius: 8px;
+
+            background:
+                rgba(215, 25, 32, 0.12);
+
+            cursor: pointer;
+
+            padding: 8px;
+        }
+
+        .menu-toggle span {
+            display: block;
+
+            width: 100%;
+            height: 3px;
+
+            margin: 5px 0;
+
+            border-radius: 3px;
+
+            background: #ffffff;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        main {
+            width: 100%;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .recruitment-hero {
+            position: relative;
+
+            padding:
+                80px 20px 70px;
 
             text-align: center;
 
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(255,255,255,0.025),
-                    rgba(255,255,255,0.008)
-                ),
-                #111;
-
-            border: 1px solid #2d2d2d;
-
-            border-radius: 22px;
-
-            box-shadow:
-                0 30px 80px rgba(0,0,0,0.65);
+            overflow: hidden;
         }
 
-        .login-required-logo {
-            width: 110px;
-            height: 60px;
+        .recruitment-hero::before {
+            content: "";
 
-            object-fit: contain;
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            left: 50%;
+            top: 0;
+
+            transform:
+                translateX(-50%);
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(215, 25, 32, 0.25),
+                    transparent 70%
+                );
+
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+
+            width: 100%;
+            max-width: 1000px;
+
+            margin: auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+
+            padding:
+                7px 14px;
+
+            border:
+                1px solid #d71920;
+
+            border-radius: 999px;
+
+            color: #f5c542;
+
+            font-size: 11px;
+            font-weight: 900;
+
+            letter-spacing: 2px;
 
             margin-bottom: 22px;
         }
 
-        .login-required-card h1 {
-            font-size: clamp(30px, 6vw, 48px);
+        .hero-logo {
+            display: block;
+            width: 180px;
+            height: 180px;
+            margin-left: auto;
+            margin-right: auto;
 
-            margin-bottom: 15px;
+            object-fit: contain;
+
+            margin-bottom: 18px;
+
+            filter:
+                drop-shadow(
+                    0 0 20px
+                    rgba(215, 25, 32, 0.45)
+                );
         }
 
-        .login-required-card p {
-            max-width: 570px;
+        .hero-title {
+            font-size:
+                clamp(36px, 7vw, 76px);
 
-            margin: 0 auto 28px;
+            line-height: 0.95;
 
-            color: var(--muted);
+            font-weight: 1000;
 
-            font-size: 17px;
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+        }
+
+        .hero-title span {
+            color: #d71920;
+        }
+
+        .hero-subtitle {
+            max-width: 760px;
+
+            margin:
+                25px auto 0;
+
+            color: #cfcfcf;
+
+            font-size:
+                clamp(14px, 2vw, 18px);
 
             line-height: 1.7;
         }
 
-        .admin-login-btn {
-            display: inline-flex;
+        .hero-date {
+            margin-top: 18px;
 
-            align-items: center;
-            justify-content: center;
+            color: #f5c542;
 
-            gap: 10px;
-
-            min-height: 52px;
-
-            padding: 0 28px;
-
-            background: var(--red);
-
-            color: white;
-
-            border: none;
-
-            border-radius: 12px;
-
-            font-size: 16px;
-
+            font-size: 13px;
             font-weight: 800;
-
-            transition: 0.2s ease;
         }
 
-        .admin-login-btn:hover {
-            background: var(--red-bright);
 
-            transform: translateY(-2px);
+        /* =====================================================
+           SECTION
+        ===================================================== */
 
-            box-shadow:
-                0 10px 30px rgba(215,25,32,0.28);
+        .section {
+            width: 100%;
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding:
+                30px 20px 70px;
         }
 
-        /* =========================================
-           MAIN APP
-        ========================================= */
+        .section-title {
+            text-align: center;
 
-        #app {
-            display: none;
-            min-height: 100vh;
+            margin-bottom: 35px;
         }
 
-        /* =========================================
-           SIDEBAR
-        ========================================= */
+        .section-title h2 {
+            font-size:
+                clamp(24px, 4vw, 38px);
 
-        .sidebar {
-            position: fixed;
+            font-weight: 1000;
 
-            left: 0;
-            top: 0;
-            bottom: 0;
+            text-transform: uppercase;
+        }
 
-            width: 250px;
+        .section-title h2 span {
+            color: #d71920;
+        }
 
-            display: flex;
+        .section-title p {
+            margin-top: 10px;
 
-            flex-direction: column;
+            color: #999999;
 
-            padding: 22px 15px;
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           REQUIREMENTS
+        ===================================================== */
+
+        .requirements {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 18px;
+
+            margin-bottom: 55px;
+        }
+
+        .requirement-card {
+            padding: 24px 20px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            border-radius: 14px;
 
             background:
-                linear-gradient(
-                    180deg,
-                    #0a0a0a,
-                    #0e0e0e 60%,
-                    #080808
-                );
+                rgba(255,255,255,0.035);
 
-            border-right: 1px solid var(--border);
-
-            z-index: 2000;
+            box-shadow:
+                0 12px 35px
+                rgba(0,0,0,0.25);
         }
 
-        .sidebar-brand {
-            display: flex;
+        .requirement-icon {
+            font-size: 30px;
 
-            align-items: center;
-
-            gap: 11px;
-
-            padding: 5px 8px 22px;
-
-            border-bottom: 1px solid #242424;
-
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
-        .sidebar-logo {
-            width: 48px;
-            height: 48px;
+        .requirement-card h3 {
+            font-size: 16px;
 
-            object-fit: cover;
+            margin-bottom: 8px;
 
-            border-radius: 50%;
-
-            border: 2px solid var(--red);
-
-            background: #111;
+            color: #ffffff;
         }
 
-        .sidebar-brand-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .sidebar-brand-name {
-            font-size: 15px;
-
-            font-weight: 950;
-
-            letter-spacing: 1px;
-        }
-
-        .sidebar-brand-subtitle {
-            margin-top: 3px;
-
-            color: var(--gold);
-
-            font-size: 9px;
-
-            font-weight: 800;
-
-            letter-spacing: 2px;
-        }
-
-        .sidebar-menu {
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 6px;
-        }
-
-        .nav-link {
-            display: flex;
-
-            align-items: center;
-
-            gap: 12px;
-
-            min-height: 45px;
-
-            padding: 0 13px;
-
-            border: 1px solid transparent;
-
-            border-radius: 9px;
-
-            color: #bdbdbd;
+        .requirement-card p {
+            color: #aaaaaa;
 
             font-size: 13px;
 
-            font-weight: 700;
-
-            transition: 0.2s ease;
+            line-height: 1.6;
         }
 
-        .nav-link:hover {
-            color: #fff;
 
-            background: rgba(255,255,255,0.035);
+        /* =====================================================
+           RECRUITMENT FLOW
+        ===================================================== */
 
-            border-color: #292929;
+        .flow-container {
+            position: relative;
         }
 
-        .nav-link.active {
-            color: #fff;
+        .flow-grid {
+            display: grid;
 
-            background:
-                linear-gradient(
-                    90deg,
-                    rgba(215,25,32,0.26),
-                    rgba(215,25,32,0.08)
-                );
-
-            border-color:
-                rgba(215,25,32,0.45);
-
-            box-shadow:
-                inset 3px 0 0 var(--red);
-        }
-
-        .nav-icon {
-            width: 24px;
-
-            text-align: center;
-
-            font-size: 17px;
-        }
-
-        .sidebar-bottom {
-            margin-top: auto;
-
-            padding-top: 18px;
-
-            border-top: 1px solid #242424;
-        }
-
-        .logout-btn {
-            width: 100%;
-
-            min-height: 44px;
-
-            border: 1px solid rgba(245,197,66,0.4);
-
-            border-radius: 9px;
-
-            color: var(--gold);
-
-            background: rgba(245,197,66,0.04);
-
-            font-size: 12px;
-
-            font-weight: 900;
-
-            transition: 0.2s ease;
-        }
-
-        .logout-btn:hover {
-            color: #111;
-
-            background: var(--gold);
-
-            transform: translateY(-1px);
-        }
-
-        /* =========================================
-           MAIN CONTENT
-        ========================================= */
-
-        .main {
-            margin-left: 250px;
-
-            min-height: 100vh;
-        }
-
-        .topbar {
-            min-height: 70px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
 
             gap: 20px;
 
-            padding: 0 28px;
+            position: relative;
+        }
+
+        .flow-card {
+            position: relative;
+
+            min-height: 190px;
+
+            padding: 25px 20px;
+
+            border:
+                1px solid
+                rgba(215,25,32,0.35);
+
+            border-radius: 16px;
 
             background:
-                rgba(8,8,8,0.94);
+                linear-gradient(
+                    145deg,
+                    rgba(215,25,32,0.10),
+                    rgba(255,255,255,0.035)
+                );
 
-            border-bottom: 1px solid var(--border);
-
-            backdrop-filter: blur(12px);
-
-            position: sticky;
-
-            top: 0;
-
-            z-index: 1500;
+            transition:
+                transform 0.2s ease,
+                border-color 0.2s ease;
         }
 
-        .topbar-title {
-            font-size: 16px;
+        .flow-card:hover {
+            transform:
+                translateY(-4px);
 
-            font-weight: 900;
+            border-color:
+                rgba(245,197,66,0.75);
         }
 
-        .topbar-title span {
-            color: var(--gold);
-        }
-
-        .admin-user {
-            display: flex;
-
-            align-items: center;
-
-            gap: 9px;
-
-            color: #d6d6d6;
-
-            font-size: 12px;
-
-            white-space: nowrap;
-        }
-
-        .admin-user-icon {
-            width: 34px;
-            height: 34px;
+        .flow-number {
+            width: 42px;
+            height: 42px;
 
             display: flex;
 
@@ -563,4996 +514,1585 @@
 
             border-radius: 50%;
 
-            background: #161616;
+            background:
+                #d71920;
 
-            border: 1px solid #333;
+            color: #ffffff;
+
+            font-size: 17px;
+            font-weight: 1000;
+
+            margin-bottom: 16px;
+
+            box-shadow:
+                0 0 18px
+                rgba(215,25,32,0.35);
         }
 
-        /* =========================================
-           CONTENT
-        ========================================= */
+        .flow-card h3 {
+            font-size: 17px;
 
-        .content {
-            padding: 30px;
+            margin-bottom: 9px;
+
+            font-weight: 900;
         }
 
-        .page-heading {
-            display: flex;
+        .flow-card p {
+            color: #a9a9a9;
 
-            align-items: flex-start;
+            font-size: 13px;
 
-            justify-content: space-between;
+            line-height: 1.6;
+        }
 
-            gap: 20px;
+        .flow-status {
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding:
+                5px 9px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(245,197,66,0.12);
+
+            border:
+                1px solid
+                rgba(245,197,66,0.35);
+
+            color: #f5c542;
+
+            font-size: 10px;
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =====================================================
+           IMPORTANT NOTICE
+        ===================================================== */
+
+        .notice {
+            margin-top: 45px;
+
+            padding: 25px;
+
+            border:
+                1px solid
+                rgba(245,197,66,0.4);
+
+            border-left:
+                5px solid #f5c542;
+
+            border-radius: 12px;
+
+            background:
+                rgba(245,197,66,0.06);
+        }
+
+        .notice h3 {
+            color: #f5c542;
+
+            font-size: 17px;
+
+            margin-bottom: 10px;
+        }
+
+        .notice p {
+            color: #cccccc;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           CTA
+        ===================================================== */
+
+        .cta {
+            margin-top: 55px;
+
+            text-align: center;
+
+            padding:
+                45px 25px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #35090b,
+                    #160505
+                );
+
+            border:
+                1px solid
+                rgba(215,25,32,0.5);
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,0,0,0.35);
+        }
+
+        .cta h2 {
+            font-size:
+                clamp(24px, 4vw, 36px);
+
+            font-weight: 1000;
+
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #aaaaaa;
+
+            font-size: 14px;
 
             margin-bottom: 25px;
         }
 
-        .page-heading-left {
+        .cta-buttons {
             display: flex;
 
-            align-items: flex-start;
-
-            gap: 14px;
-        }
-
-        .page-heading-icon {
-            width: 48px;
-            height: 48px;
-
-            display: flex;
-
-            align-items: center;
             justify-content: center;
 
-            border-radius: 12px;
+            flex-wrap: wrap;
 
-            background:
-                rgba(215,25,32,0.12);
-
-            border:
-                1px solid rgba(215,25,32,0.35);
-
-            font-size: 24px;
+            gap: 12px;
         }
 
-        .page-heading h1 {
-            font-size: clamp(25px, 4vw, 34px);
-
-            line-height: 1.1;
-
-            margin-bottom: 5px;
-        }
-
-        .page-heading p {
-            color: var(--muted);
-
-            font-size: 12px;
-        }
-
-        .refresh-btn {
+        .cta-button {
             display: inline-flex;
 
             align-items: center;
-
             justify-content: center;
 
-            gap: 8px;
+            min-height: 46px;
 
-            min-height: 40px;
+            padding:
+                12px 22px;
 
-            padding: 0 14px;
+            border-radius: 9px;
 
-            border: 1px solid #333;
+            font-size: 13px;
+            font-weight: 900;
 
-            border-radius: 8px;
+            transition:
+                0.2s ease;
+        }
 
-            background: #111;
+        .cta-primary {
+            background:
+                #d71920;
 
-            color: #ddd;
+            color: #ffffff;
 
-            font-size: 12px;
+            border:
+                1px solid #d71920;
+        }
 
-            font-weight: 700;
+        .cta-primary:hover {
+            background:
+                #b9141a;
+
+            transform:
+                translateY(-2px);
+        }
+
+        .cta-secondary {
+            background:
+                transparent;
+
+            color: #f5c542;
+
+            border:
+                1px solid #f5c542;
+        }
+
+        .cta-secondary:hover {
+            background:
+                rgba(245,197,66,0.1);
+
+            transform:
+                translateY(-2px);
+        }
+
+        /* =====================================================
+           TIKTOK RECRUITMENT GC BUTTON
+        ===================================================== */
+
+        .cta-tiktok {
+            background:
+                #000000;
+
+            color: #ffffff;
+
+            border:
+                1px solid #ffffff;
+        }
+
+        .cta-tiktok:hover {
+            background:
+                #151515;
+
+            border-color:
+                #d71920;
+
+            transform:
+                translateY(-2px);
+        }
+
+        .tiktok-gc-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-top: 15px;
+
+            width: 100%;
+
+            min-height: 46px;
+
+            padding: 12px 20px;
+
+            border-radius: 9px;
+
+            background: #000000;
+
+            color: #ffffff;
+
+            border: 1px solid #ffffff;
+
+            font-size: 13px;
+
+            font-weight: 900;
 
             transition: 0.2s ease;
         }
 
-        .refresh-btn:hover {
-            border-color: var(--gold);
-            color: var(--gold);
+        .tiktok-gc-button:hover {
+            background: #151515;
+            border-color: #d71920;
+            transform: translateY(-2px);
         }
 
-        .refresh-btn.loading {
-            opacity: 0.6;
-            pointer-events: none;
-        }
 
-        /* =========================================
-           STATS
-        ========================================= */
+        /* =====================================================
+           FOOTER
+        ===================================================== */
 
-        .stats-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(4, minmax(0, 1fr));
-
-            gap: 14px;
-
-            margin-bottom: 22px;
-        }
-
-        .stat-card {
-            min-height: 105px;
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 13px;
-
-            padding: 17px;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(255,255,255,0.025),
-                    rgba(255,255,255,0.008)
-                ),
-                #111;
-
-            border: 1px solid var(--border);
-
-            border-radius: 13px;
-        }
-
-        .stat-card.pending {
-            border-color:
-                rgba(245,197,66,0.28);
-        }
-
-        .stat-card.approved {
-            border-color:
-                rgba(34,197,94,0.25);
-        }
-
-        .stat-card.rejected {
-            border-color:
-                rgba(239,68,68,0.25);
-        }
-
-        .stat-icon {
-            width: 43px;
-            height: 43px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            flex-shrink: 0;
-
-            border-radius: 11px;
-
-            background: #191919;
-
-            font-size: 20px;
-        }
-
-        .stat-card.pending .stat-icon {
-            color: var(--gold);
-            background: rgba(245,197,66,0.08);
-        }
-
-        .stat-card.approved .stat-icon {
-            color: var(--green);
-            background: rgba(34,197,94,0.08);
-        }
-
-        .stat-card.rejected .stat-icon {
-            color: var(--danger);
-            background: rgba(239,68,68,0.08);
-        }
-
-        .stat-label {
-            color: var(--muted);
-
-            font-size: 10px;
-
-            font-weight: 800;
-
-            text-transform: uppercase;
-
-            letter-spacing: 0.7px;
-        }
-
-        .stat-value {
-            margin-top: 4px;
-
-            font-size: 26px;
-
-            font-weight: 950;
-        }
-
-        /* =========================================
-           CONTROLS
-        ========================================= */
-
-        .controls {
-            display: grid;
-
-            grid-template-columns:
-                minmax(250px, 1fr)
-                auto
-                auto;
-
-            align-items: center;
-
-            gap: 10px;
-
-            margin-bottom: 15px;
-        }
-
-        .search-wrap {
-            position: relative;
-        }
-
-        .search-icon {
-            position: absolute;
-
-            left: 13px;
-            top: 50%;
-
-            transform: translateY(-50%);
-
-            color: #777;
-
-            pointer-events: none;
-        }
-
-        .search-input {
-            width: 100%;
-
-            min-height: 44px;
+        footer {
+            margin-top: 30px;
 
             padding:
-                0 14px 0 39px;
-
-            background: #111;
-
-            color: #fff;
-
-            border: 1px solid var(--border);
-
-            border-radius: 9px;
-
-            outline: none;
-        }
-
-        .search-input:focus {
-            border-color: var(--gold);
-
-            box-shadow:
-                0 0 0 3px rgba(245,197,66,0.06);
-        }
-
-        .filter-select {
-            min-height: 44px;
-
-            padding: 0 35px 0 12px;
-
-            color: #ddd;
-
-            background: #111;
-
-            border: 1px solid var(--border);
-
-            border-radius: 9px;
-
-            outline: none;
-        }
-
-        .filter-select:focus {
-            border-color: var(--gold);
-        }
-
-        /* =========================================
-           TABLE
-        ========================================= */
-
-        .table-card {
-            background: #101010;
-
-            border: 1px solid var(--border);
-
-            border-radius: 14px;
-
-            overflow: hidden;
-
-            box-shadow:
-                0 18px 55px rgba(0,0,0,0.28);
-        }
-
-        .table-scroll {
-            width: 100%;
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            min-width: 1050px;
-            border-collapse: collapse;
-        }
-
-        thead {
-            background:
-                linear-gradient(
-                    90deg,
-                    #9f1016,
-                    #d71920,
-                    #a70e14
-                );
-        }
-
-        th {
-            padding: 13px 12px;
-
-            text-align: left;
-
-            color: #fff;
-
-            font-size: 10px;
-
-            font-weight: 900;
-
-            text-transform: uppercase;
-
-            letter-spacing: 0.6px;
-
-            white-space: nowrap;
-        }
-
-        td {
-            padding: 13px 12px;
-
-            border-bottom: 1px solid #222;
-
-            color: #ddd;
-
-            font-size: 11px;
-
-            vertical-align: middle;
-        }
-
-        tbody tr {
-            transition: 0.15s ease;
-        }
-
-        tbody tr:hover {
-            background:
-                rgba(215,25,32,0.035);
-        }
-
-        tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .number-cell {
-            color: #888;
-            font-weight: 800;
-        }
-
-        .username {
-            color: #fff;
-            font-weight: 800;
-        }
-
-        .message-cell {
-            max-width: 230px;
-
-            color: #999;
-
-            line-height: 1.4;
-        }
-
-        .date-cell {
-            color: #aaa;
-
-            white-space: nowrap;
-
-            line-height: 1.5;
-        }
-
-        .status-badge {
-            display: inline-flex;
-
-            align-items: center;
-
-            gap: 5px;
-
-            padding: 5px 9px;
-
-            border-radius: 999px;
-
-            font-size: 9px;
-
-            font-weight: 900;
-
-            text-transform: uppercase;
-        }
-
-        .status-pending {
-            color: #ffe58a;
-
-            background:
-                rgba(245,197,66,0.10);
-
-            border:
-                1px solid rgba(245,197,66,0.25);
-        }
-
-        .status-approved {
-            color: #9af0b6;
-
-            background:
-                rgba(34,197,94,0.10);
-
-            border:
-                1px solid rgba(34,197,94,0.25);
-        }
-
-        .status-rejected {
-            color: #ffaaaa;
-
-            background:
-                rgba(239,68,68,0.10);
-
-            border:
-                1px solid rgba(239,68,68,0.25);
-        }
-
-        .status-default {
-            color: #ccc;
-
-            background:
-                rgba(255,255,255,0.06);
-
-            border:
-                1px solid #333;
-        }
-
-        .actions {
-            display: flex;
-
-            align-items: center;
-
-            gap: 6px;
-
-            white-space: nowrap;
-        }
-
-        .action-btn {
-            min-height: 31px;
-
-            padding: 0 9px;
-
-            border-radius: 7px;
-
-            border: 1px solid transparent;
-
-            font-size: 9px;
-
-            font-weight: 900;
-
-            transition: 0.15s ease;
-        }
-
-        .approve-btn {
-            color: #baf8cd;
-
-            background:
-                rgba(34,197,94,0.10);
-
-            border-color:
-                rgba(34,197,94,0.25);
-        }
-
-        .approve-btn:hover {
-            color: #fff;
-            background: var(--green);
-        }
-
-        .reject-btn {
-            color: #ffb4b4;
-
-            background:
-                rgba(239,68,68,0.09);
-
-            border-color:
-                rgba(239,68,68,0.25);
-        }
-
-        .reject-btn:hover {
-            color: #fff;
-            background: var(--danger);
-        }
-
-        .delete-btn {
-            color: #bbb;
-
-            background: #181818;
-
-            border-color: #333;
-        }
-
-        .delete-btn:hover {
-            color: #fff;
-            background: #444;
-        }
-
-        .view-btn {
-            color: #a8c9ff;
-
-            background:
-                rgba(59,130,246,0.08);
-
-            border-color:
-                rgba(59,130,246,0.22);
-        }
-
-        .view-btn:hover {
-            color: #fff;
-            background: var(--blue);
-        }
-
-        /* =========================================
-           EMPTY / LOADING
-        ========================================= */
-
-        .table-message {
-            padding: 55px 20px;
+                30px 20px;
 
             text-align: center;
 
-            color: #777;
+            border-top:
+                1px solid
+                rgba(255,255,255,0.08);
 
-            font-size: 13px;
+            color: #777777;
+
+            font-size: 12px;
         }
 
-        .table-message-icon {
-            font-size: 35px;
-
-            margin-bottom: 10px;
-
-            opacity: 0.65;
+        footer strong {
+            color: #d71920;
         }
 
-        .table-loading {
-            display: inline-flex;
 
-            align-items: center;
+        /* =====================================================
+           TABLET
+        ===================================================== */
 
-            gap: 9px;
-        }
+        @media (max-width: 950px) {
 
-        .small-spinner {
-            width: 15px;
-            height: 15px;
-
-            border: 2px solid #333;
-
-            border-top-color: var(--red);
-
-            border-radius: 50%;
-
-            animation: spin 0.7s linear infinite;
-        }
-
-        /* =========================================
-           FOOTER / PAGINATION
-        ========================================= */
-
-        .table-footer {
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            gap: 15px;
-
-            padding: 13px 15px;
-
-            border-top: 1px solid #222;
-
-            color: #777;
-
-            font-size: 10px;
-        }
-
-        .pagination {
-            display: flex;
-
-            align-items: center;
-
-            gap: 5px;
-        }
-
-        .page-btn {
-            min-width: 32px;
-            height: 30px;
-
-            border: 1px solid #2d2d2d;
-
-            border-radius: 6px;
-
-            color: #999;
-
-            background: #151515;
-
-            font-size: 10px;
-        }
-
-        .page-btn.active {
-            color: #fff;
-
-            background: var(--red);
-
-            border-color: var(--red);
-        }
-
-        .page-btn:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        /* =========================================
-           MODAL
-        ========================================= */
-
-        .modal-overlay {
-            position: fixed;
-
-            inset: 0;
-
-            display: none;
-
-            align-items: center;
-
-            justify-content: center;
-
-            padding: 20px;
-
-            background:
-                rgba(0,0,0,0.78);
-
-            backdrop-filter: blur(7px);
-
-            z-index: 9999;
-        }
-
-        .modal-overlay.show {
-            display: flex;
-        }
-
-        .modal {
-            width: min(570px, 100%);
-
-            max-height: 90vh;
-
-            overflow-y: auto;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(255,255,255,0.025),
-                    rgba(255,255,255,0.01)
-                ),
-                #111;
-
-            border: 1px solid #333;
-
-            border-radius: 16px;
-
-            box-shadow:
-                0 30px 100px rgba(0,0,0,0.7);
-        }
-
-        .modal-header {
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            gap: 15px;
-
-            padding: 18px 20px;
-
-            border-bottom: 1px solid #282828;
-        }
-
-        .modal-header h2 {
-            font-size: 17px;
-        }
-
-        .modal-close {
-            width: 34px;
-            height: 34px;
-
-            border: 1px solid #333;
-
-            border-radius: 8px;
-
-            background: #181818;
-
-            color: #aaa;
-
-            font-size: 18px;
-        }
-
-        .modal-close:hover {
-            color: #fff;
-            border-color: var(--red);
-        }
-
-        .modal-body {
-            padding: 20px;
-        }
-
-        .modal-info {
-            padding: 14px;
-
-            margin-bottom: 17px;
-
-            background: #171717;
-
-            border: 1px solid #292929;
-
-            border-radius: 10px;
-        }
-
-        .modal-info-row {
-            display: grid;
-
-            grid-template-columns: 120px 1fr;
-
-            gap: 10px;
-
-            padding: 6px 0;
-
-            font-size: 11px;
-        }
-
-        .modal-info-row span:first-child {
-            color: #777;
-            font-weight: 700;
-        }
-
-        .modal-info-row span:last-child {
-            color: #ddd;
-            word-break: break-word;
-        }
-
-        .modal-label {
-            display: block;
-
-            margin-bottom: 7px;
-
-            color: #ddd;
-
-            font-size: 11px;
-
-            font-weight: 800;
-        }
-
-        .modal-input,
-        .modal-select,
-        .modal-textarea {
-            width: 100%;
-
-            min-height: 44px;
-
-            padding: 10px 12px;
-
-            color: #fff;
-
-            background: #171717;
-
-            border: 1px solid #303030;
-
-            border-radius: 8px;
-
-            outline: none;
-        }
-
-        .modal-input:focus,
-        .modal-select:focus,
-        .modal-textarea:focus {
-            border-color: var(--gold);
-
-            box-shadow:
-                0 0 0 3px rgba(245,197,66,0.05);
-        }
-
-        .modal-textarea {
-            min-height: 95px;
-            resize: vertical;
-        }
-
-        .modal-field {
-            margin-bottom: 14px;
-        }
-
-        .password-wrap {
-            position: relative;
-        }
-
-        .password-wrap .modal-input {
-            padding-right: 50px;
-        }
-
-        .password-toggle {
-            position: absolute;
-
-            right: 7px;
-            top: 50%;
-
-            transform: translateY(-50%);
-
-            width: 36px;
-            height: 34px;
-
-            border: 1px solid #333;
-
-            border-radius: 7px;
-
-            color: #aaa;
-
-            background: #111;
-
-            font-size: 13px;
-        }
-
-        .password-toggle:hover {
-            color: #fff;
-            border-color: var(--gold);
-        }
-
-        .field-help {
-            margin-top: 6px;
-
-            color: #777;
-
-            font-size: 9px;
-
-            line-height: 1.5;
-        }
-
-        .account-warning {
-            padding: 11px 12px;
-
-            margin-top: 5px;
-
-            color: #ffe58a;
-
-            background:
-                rgba(245,197,66,0.06);
-
-            border:
-                1px solid rgba(245,197,66,0.20);
-
-            border-radius: 8px;
-
-            font-size: 10px;
-
-            line-height: 1.5;
-        }
-
-        .modal-footer {
-            display: flex;
-
-            justify-content: flex-end;
-
-            gap: 8px;
-
-            padding: 15px 20px;
-
-            border-top: 1px solid #282828;
-        }
-
-        .modal-btn {
-            min-height: 40px;
-
-            padding: 0 15px;
-
-            border-radius: 8px;
-
-            font-size: 11px;
-
-            font-weight: 900;
-        }
-
-        .modal-cancel {
-            color: #bbb;
-
-            background: #181818;
-
-            border: 1px solid #333;
-        }
-
-        .modal-confirm {
-            color: #fff;
-
-            background: var(--green);
-
-            border: 1px solid var(--green);
-        }
-
-        .modal-confirm.reject-confirm {
-            background: var(--red);
-            border-color: var(--red);
-        }
-
-        /* =========================================
-           TOAST
-        ========================================= */
-
-        #toastContainer {
-            position: fixed;
-
-            right: 20px;
-
-            bottom: 20px;
-
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 9px;
-
-            z-index: 20000;
-        }
-
-        .toast {
-            width: min(360px, calc(100vw - 40px));
-
-            padding: 13px 15px;
-
-            background: #151515;
-
-            border: 1px solid #333;
-
-            border-left: 4px solid var(--red);
-
-            border-radius: 9px;
-
-            box-shadow:
-                0 15px 40px rgba(0,0,0,0.5);
-
-            color: #ddd;
-
-            font-size: 11px;
-
-            line-height: 1.5;
-
-            animation: toastIn 0.2s ease;
-        }
-
-        .toast.success {
-            border-left-color: var(--green);
-        }
-
-        .toast.error {
-            border-left-color: var(--danger);
-        }
-
-        .toast.info {
-            border-left-color: var(--gold);
-        }
-
-        @keyframes toastIn {
-
-            from {
-                opacity: 0;
-                transform: translateY(10px);
+            .header-container {
+                padding:
+                    10px 15px;
             }
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
+            .nav-menu {
+                gap: 2px;
             }
 
-        }
+            .nav-menu a {
+                padding:
+                    8px 8px;
 
-        /* =========================================
-           MOBILE MENU
-        ========================================= */
-
-        .mobile-menu-btn {
-            display: none;
-
-            width: 38px;
-            height: 38px;
-
-            border: 1px solid #333;
-
-            border-radius: 8px;
-
-            color: #fff;
-
-            background: #111;
-
-            font-size: 18px;
-        }
-
-        .sidebar-overlay {
-            display: none;
-
-            position: fixed;
-
-            inset: 0;
-
-            background: rgba(0,0,0,0.65);
-
-            z-index: 1900;
-        }
-
-        /* =========================================
-           RESPONSIVE
-        ========================================= */
-
-        @media (max-width: 1050px) {
-
-            .sidebar {
-                width: 220px;
+                font-size: 11px;
             }
 
-            .main {
-                margin-left: 220px;
-            }
-
-            .stats-grid {
+            .requirements {
                 grid-template-columns:
                     repeat(2, minmax(0, 1fr));
             }
 
-            .controls {
+            .flow-grid {
                 grid-template-columns:
-                    1fr auto auto;
+                    repeat(2, minmax(0, 1fr));
             }
 
         }
 
-        @media (max-width: 800px) {
 
-            .sidebar {
-                transform: translateX(-100%);
+        /* =====================================================
+           MOBILE
+        ===================================================== */
 
-                transition: transform 0.25s ease;
+        @media (max-width: 700px) {
 
-                width: 250px;
+            .header-container {
+                min-height: 62px;
             }
 
-            .sidebar.open {
-                transform: translateX(0);
+            .brand img {
+                width: 40px;
+                height: 40px;
             }
 
-            .sidebar-overlay.open {
+            .brand-name {
+                font-size: 14px;
+            }
+
+            .menu-toggle {
                 display: block;
             }
 
-            .main {
-                margin-left: 0;
+            .nav-menu {
+                position: absolute;
+
+                left: 10px;
+                right: 10px;
+                top: 67px;
+
+                display: none;
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                padding: 10px;
+
+                border:
+                    1px solid
+                    rgba(215,25,32,0.4);
+
+                border-radius: 12px;
+
+                background:
+                    rgba(10,10,10,0.98);
+
+                box-shadow:
+                    0 20px 50px
+                    rgba(0,0,0,0.5);
             }
 
-            .mobile-menu-btn {
-                display: inline-flex;
-
-                align-items: center;
-                justify-content: center;
+            .nav-menu.show {
+                display: flex;
             }
 
-            .topbar {
-                padding: 0 15px;
-            }
+            .nav-menu a {
+                width: 100%;
 
-            .topbar-title {
+                padding:
+                    12px;
+
+                text-align: center;
+
                 font-size: 13px;
             }
 
-            .admin-user {
-                display: none;
+            .recruitment-hero {
+                padding:
+                    55px 15px 45px;
             }
 
-            .content {
-                padding: 20px 14px 30px;
+            .hero-logo {
+                width: 90px;
+                height: 90px;
             }
 
-        }
-
-        @media (max-width: 600px) {
-
-            .page-heading {
-                flex-direction: column;
+            .section {
+                padding:
+                    20px 12px 50px;
             }
 
-            .page-heading-left {
-                width: 100%;
-            }
-
-            .refresh-btn {
-                width: 100%;
-            }
-
-            .stats-grid {
-                grid-template-columns:
-                    repeat(2, minmax(0, 1fr));
-
-                gap: 9px;
-            }
-
-            .stat-card {
-                min-height: 90px;
-
-                padding: 12px;
-
-                gap: 9px;
-            }
-
-            .stat-icon {
-                width: 36px;
-                height: 36px;
-
-                font-size: 16px;
-            }
-
-            .stat-label {
-                font-size: 8px;
-            }
-
-            .stat-value {
-                font-size: 21px;
-            }
-
-            .controls {
+            .requirements {
                 grid-template-columns: 1fr;
-                gap: 8px;
             }
 
-            .table-footer {
-                align-items: flex-start;
+            .flow-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-card {
+                min-height: auto;
+            }
+
+            .cta {
+                padding:
+                    35px 18px;
+            }
+
+            .cta-buttons {
                 flex-direction: column;
             }
 
-            .modal-info-row {
-                grid-template-columns: 95px 1fr;
-            }
-
-            .modal-footer {
-                flex-direction: column-reverse;
-            }
-
-            .modal-btn {
+            .cta-button {
                 width: 100%;
             }
 
         }
 
-        @media (max-width: 400px) {
 
-            .content {
-                padding: 17px 10px 25px;
+        /* =====================================================
+           SMALL PHONES
+        ===================================================== */
+
+        @media (max-width: 380px) {
+
+            .brand-name {
+                font-size: 12px;
             }
 
-            .page-heading h1 {
+            .hero-title {
+                font-size: 34px;
+            }
+
+            .hero-subtitle {
+                font-size: 13px;
+            }
+
+            .section-title h2 {
+                font-size: 23px;
+            }
+
+            .flow-card {
+                padding:
+                    20px 15px;
+            }
+
+        }
+
+        /* =====================================================
+           ADMIN PANEL MATCHED BACKGROUND
+        ===================================================== */
+
+        body {
+            background: #b8bcc2 !important;
+            color: #111111;
+        }
+
+        .site-header {
+            background: #aeb3b9 !important;
+            border-bottom-color: rgba(215, 25, 32, 0.45);
+        }
+
+        .nav-menu a {
+            color: #111111;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(215, 25, 32, 0.12);
+            color: #111111;
+        }
+
+        .nav-menu a.active {
+            color: #ffffff;
+        }
+
+        .nav-menu .member-login-link {
+            color: #111111;
+        }
+
+        .hero-subtitle,
+        .section-title p,
+        .requirement-card p,
+        .flow-card p,
+        .notice p,
+        .cta p {
+            color: #333333;
+        }
+
+        .requirement-card,
+        .flow-card {
+            background: #d2d5d9 !important;
+            border-color: rgba(0, 0, 0, 0.12);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+        }
+
+        .requirement-card h3,
+        .flow-card h3,
+        .section-title h2,
+        .cta h2 {
+            color: #111111;
+        }
+
+        .notice {
+            background: #d2d5d9 !important;
+            border-color: rgba(245,197,66,0.75);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .cta {
+            background: #d2d5d9 !important;
+            border-color: rgba(215,25,32,0.45);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        footer {
+            color: #333333;
+            border-top-color: rgba(0,0,0,0.12);
+        }
+
+        /* =====================================================
+           RECRUITMENT STATISTICS
+        ===================================================== */
+
+        .recruitment-stats {
+            width: 100%;
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 20px 35px;
+        }
+
+        .stats-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .stats-title h2 {
+            font-size: clamp(22px, 4vw, 32px);
+            font-weight: 1000;
+            text-transform: uppercase;
+            color: #111111;
+        }
+
+        .stats-title h2 span {
+            color: #d71920;
+        }
+
+        .stats-title p {
+            margin-top: 7px;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .stats-grid-public {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .public-stat-card {
+            background: #d2d5d9;
+            border: 1px solid rgba(0,0,0,0.12);
+            border-radius: 14px;
+            padding: 20px 16px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+        }
+
+        .public-stat-icon {
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .public-stat-number {
+            font-size: 30px;
+            line-height: 1;
+            font-weight: 1000;
+            color: #111111;
+        }
+
+        .public-stat-label {
+            margin-top: 8px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: .6px;
+            color: #333333;
+        }
+
+        .stats-status {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: #555555;
+        }
+
+        @media (max-width: 950px) {
+            .stats-grid-public {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .recruitment-stats {
+                padding: 0 12px 25px;
+            }
+
+            .stats-grid-public {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .public-stat-card {
+                padding: 16px 10px;
+            }
+
+            .public-stat-number {
                 font-size: 25px;
             }
 
-            .page-heading p {
-                font-size: 10px;
+            .public-stat-label {
+                font-size: 9px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .stats-grid-public {
+                grid-template-columns: 1fr 1fr;
             }
 
-            .stat-card {
-                min-height: 83px;
-                padding: 10px;
+            .public-stat-number {
+                font-size: 22px;
             }
+        }
 
-            .stat-value {
-                font-size: 19px;
+        /* =====================================================
+           FINAL LIGHT GRAY / BLACK / RED THEME
+        ===================================================== */
+
+        body,
+        main {
+            background: #b8bcc2 !important;
+            color: #111111 !important;
+        }
+
+        .site-header {
+            background: #aeb3b9 !important;
+            border-bottom-color: rgba(215, 25, 32, 0.55) !important;
+        }
+
+        .nav-menu a,
+        .brand-name,
+        .hero-title,
+        .section-title h2,
+        .requirement-card h3,
+        .flow-card h3,
+        .stats-title h2,
+        .public-stat-number,
+        .public-stat-label,
+        .cta h2,
+        footer {
+            color: #111111 !important;
+        }
+
+        .hero-title span,
+        .section-title h2 span,
+        .stats-title h2 span,
+        .brand-name strong,
+        footer strong {
+            color: #d71920 !important;
+        }
+
+        .hero-subtitle,
+        .section-title p,
+        .requirement-card p,
+        .flow-card p,
+        .notice p,
+        .cta p,
+        .stats-title p,
+        .stats-status {
+            color: #111111 !important;
+        }
+
+        .hero-date,
+        .hero-badge,
+        .flow-status {
+            color: #d71920 !important;
+        }
+
+        .requirement-card,
+        .flow-card,
+        .public-stat-card {
+            background: #d2d5d9 !important;
+            border-color: rgba(0,0,0,0.16) !important;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.12) !important;
+        }
+
+        .cta {
+            background: #d2d5d9 !important;
+            border-color: rgba(215,25,32,0.45) !important;
+        }
+
+        .notice {
+            background: #d2d5d9 !important;
+            border-color: rgba(215,25,32,0.35) !important;
+            border-left-color: #d71920 !important;
+        }
+
+        .notice h3 {
+            color: #d71920 !important;
+        }
+
+        .stats-title {
+            color: #111111 !important;
+        }
+
+        .public-stat-icon,
+        .requirement-icon,
+        .flow-number,
+        .cta-button svg,
+        .tiktok-gc-button svg,
+        .nav-menu svg {
+            color: #d71920 !important;
+            stroke: #d71920 !important;
+        }
+
+        .public-stat-icon,
+        .requirement-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 12px;
+        }
+
+        .public-stat-icon svg,
+        .requirement-icon svg {
+            width: 34px;
+            height: 34px;
+            stroke-width: 2.4;
+        }
+
+        .flow-number {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .flow-card {
+            text-align: center;
+        }
+
+        .flow-card .flow-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tiktok-gc-button,
+        .cta-button {
+            gap: 8px;
+        }
+
+        .tiktok-gc-button {
+            background: transparent !important;
+            color: #d71920 !important;
+            border-color: #d71920 !important;
+        }
+
+        .cta-primary {
+            background: #d71920 !important;
+            color: #111111 !important;
+        }
+
+        .cta-secondary,
+        .cta-tiktok {
+            background: transparent !important;
+            color: #d71920 !important;
+            border-color: #d71920 !important;
+        }
+
+        .nav-menu .member-login-link,
+        .nav-menu .admin-link {
+            color: #111111 !important;
+        }
+
+        .nav-menu a.active {
+            color: #111111 !important;
+            background: #d71920 !important;
+        }
+
+        @media (max-width: 700px) {
+            .hero-logo {
+                width: 145px;
+                height: 145px;
+                margin-left: auto;
+                margin-right: auto;
             }
-
-            .login-required-card {
-                padding: 35px 20px;
-            }
-
         }
 
     </style>
+
+    <!-- REAL SVG ICONS -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
 </head>
 
 
 <body>
 
-    <!-- AUTH LOADING -->
 
-    <div id="authLoading">
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
 
-        <div class="auth-loading-box">
+    <header class="site-header">
 
-            <img
-                src="../assets/logo.png"
-                class="auth-loading-logo"
-                alt="NIGHTFALL DEVILS"
-                onerror="this.style.display='none';"
-            >
-
-            <div class="auth-spinner"></div>
-
-            <h2>
-                Checking Admin Session
-            </h2>
-
-            <p>
-                Please wait while NIGHTFALL DEVILS verifies your login.
-            </p>
-
-        </div>
-
-    </div>
+        <div class="header-container">
 
 
-    <!-- LOGIN REQUIRED -->
-
-    <section id="loginRequired">
-
-        <div class="login-required-card">
-
-            <img
-                src="../assets/logo.png"
-                class="login-required-logo"
-                alt="NIGHTFALL DEVILS"
-                onerror="this.style.display='none';"
-            >
-
-            <h1>
-                Login Required
-            </h1>
-
-            <p>
-                You must be logged in as an administrator
-                to access Member Requests.
-            </p>
+            <!-- BRAND -->
 
             <a
-                href="login.html"
-                class="admin-login-btn"
+                href="../index.html"
+                class="brand"
             >
-                🔐 ADMIN LOGIN
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- MAIN APP -->
-
-    <div id="app">
-
-
-        <!-- SIDEBAR -->
-
-        <aside
-            class="sidebar"
-            id="sidebar"
-        >
-
-            <div class="sidebar-brand">
 
                 <img
-                    src="../assets/logo.png"
-                    class="sidebar-logo"
-                    alt="NIGHTFALL DEVILS"
-                    onerror="this.style.display='none';"
+                    src="../assets/logo/nightfall-devils-logo.png"
+                    alt="NIGHTFALL DEVILS Official Logo"
                 >
 
-                <div class="sidebar-brand-text">
+                <span class="brand-name">
 
-                    <div class="sidebar-brand-name">
-                        NIGHTFALL DEVILS
-                    </div>
+                    NIGHTFALL
+                    <strong>DEVILS</strong>
 
-                    <div class="sidebar-brand-subtitle">
-                        ADMIN PANEL
-                    </div>
+                </span>
 
-                </div>
-
-            </div>
+            </a>
 
 
-            <nav class="sidebar-menu">
+            <!-- NAVIGATION -->
 
-                <a
-                    href="dashboard.html"
-                    class="nav-link"
-                >
-                    <span class="nav-icon">🏠</span>
-                    <span>Dashboard</span>
+            <nav
+                class="nav-menu"
+                id="mainNav"
+            >
+
+                <a href="../index.html">
+                    Home
                 </a>
 
+                <a href="rules.html"><i data-lucide="scroll-text" aria-hidden="true"></i> Rules</a>
+
+                <a href="join.html"><i data-lucide="user-plus" aria-hidden="true"></i> Join</a>
+
+                <a href="recruitment.html" class="active"><i data-lucide="badge-check" aria-hidden="true"></i> Recruitment</a>
+
+                <a href="schedule.html"><i data-lucide="calendar-days" aria-hidden="true"></i> Schedule</a>
+
+                <a href="../index.html#organization"><i data-lucide="network" aria-hidden="true"></i> Organization</a>
+
+                <a href="members.html"><i data-lucide="users" aria-hidden="true"></i> Members</a>
 
                 <a
-                    href="requests.html"
-                    class="nav-link active"
-                >
-                    <span class="nav-icon">📝</span>
-                    <span>Join Requests</span>
-                </a>
-
+                    href="member-login.html"
+                    class="member-login-link"
+                ><i data-lucide="log-in" aria-hidden="true"></i> Member Login</a>
 
                 <a
-                    href="members.html"
-                    class="nav-link"
-                >
-                    <span class="nav-icon">👥</span>
-                    <span>Members</span>
-                </a>
-
-
-                <a
-                    href="schedule.html"
-                    class="nav-link"
-                >
-                    <span class="nav-icon">📅</span>
-                    <span>Schedule</span>
-                </a>
-
-
-                <a
-                    href="announcements.html"
-                    class="nav-link"
-                >
-                    <span class="nav-icon">📢</span>
-                    <span>Announcements</span>
-                </a>
+                    href="../admin/login.html"
+                    class="admin-link"
+                ><i data-lucide="shield" aria-hidden="true"></i> Admin</a>
 
             </nav>
 
 
-            <div class="sidebar-bottom">
+            <!-- MOBILE MENU -->
 
-                <button
-                    type="button"
-                    class="logout-btn"
-                    id="logoutBtn"
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="recruitment-hero">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    OFFICIAL RECRUITMENT
+                </div>
+
+
+                <img
+                    src="../assets/logo/nightfall-devils-logo.png"
+                    alt="NIGHTFALL DEVILS"
+                    class="hero-logo"
                 >
-                    🚪 LOGOUT
-                </button>
+
+
+                <h1 class="hero-title">
+
+                    NIGHTFALL
+                    <span>DEVILS</span>
+
+                </h1>
+
+
+                <p class="hero-subtitle">
+
+                    Welcome to the official
+                    NIGHTFALL DEVILS recruitment
+                    process.
+
+                    We are looking for respectful,
+                    active, and supportive members
+                    who want to be part of our
+                    growing community.
+
+                </p>
+
+
+                <div class="hero-date">
+
+                    👿 Recruitment • Screening • Approval
+
+                </div>
 
             </div>
 
-        </aside>
+
+        </section>
 
 
-        <div
-            class="sidebar-overlay"
-            id="sidebarOverlay"
-        ></div>
+        <!-- =================================================
+             RECRUITMENT STATISTICS
+        ================================================== -->
+
+        <section class="recruitment-stats">
+
+            <div class="stats-title">
+
+                <h2>
+                    Recruitment <span>Statistics</span>
+                </h2>
+
+                <p>
+                    Live recruitment application status summary from the NIGHTFALL DEVILS recruitment system.
+                </p>
+
+            </div>
+
+            <div class="stats-grid-public">
+
+                <div class="public-stat-card">
+                    <div class="public-stat-icon"><i data-lucide="users" aria-hidden="true"></i></div>
+                    <div class="public-stat-number" id="totalMembersStat">0</div>
+                    <div class="public-stat-label">TOTAL APPLICANTS</div>
+                </div>
+
+                <div class="public-stat-card">
+                    <div class="public-stat-icon"><i data-lucide="circle-check" aria-hidden="true"></i></div>
+                    <div class="public-stat-number" id="approvedStat">0</div>
+                    <div class="public-stat-label">APPROVED</div>
+                </div>
+
+                <div class="public-stat-card">
+                    <div class="public-stat-icon"><i data-lucide="clock-3" aria-hidden="true"></i></div>
+                    <div class="public-stat-number" id="pendingStat">0</div>
+                    <div class="public-stat-label">PENDING</div>
+                </div>
+
+                <div class="public-stat-card">
+                    <div class="public-stat-icon"><i data-lucide="circle-x" aria-hidden="true"></i></div>
+                    <div class="public-stat-number" id="rejectedStat">0</div>
+                    <div class="public-stat-label">REJECTED</div>
+                </div>
+
+            </div>
+
+            <div class="stats-status" id="statsStatus">
+                ● Connecting to live statistics...
+            </div>
+
+        </section>
 
 
-        <!-- MAIN -->
 
-        <main class="main">
+        <!-- =================================================
+             REQUIREMENTS
+        ================================================== -->
+
+        <section class="section">
+
+            <div class="section-title">
+
+                <h2>
+                    Before You <span>Join</span>
+                </h2>
+
+                <p>
+                    Please understand the basic requirements
+                    before entering the recruitment process.
+                </p>
+
+            </div>
 
 
-            <!-- TOPBAR -->
+            <div class="requirements">
 
-            <header class="topbar">
 
-                <div
-                    style="
-                        display:flex;
-                        align-items:center;
-                        gap:10px;
-                    "
-                >
+                <div class="requirement-card">
 
-                    <button
-                        type="button"
-                        class="mobile-menu-btn"
-                        id="mobileMenuBtn"
-                        aria-label="Open menu"
-                    >
-                        ☰
-                    </button>
+                    <div class="requirement-icon"><i data-lucide="users" aria-hidden="true"></i></div>
 
-                    <div class="topbar-title">
+                    <h3>
+                        Community First
+                    </h3>
 
-                        👿 NIGHTFALL DEVILS
+                    <p>
+                        Be respectful and supportive
+                        of other NIGHTFALL DEVILS
+                        members and streamers.
+                    </p>
 
-                        <span>
-                            Admin Panel
+                </div>
+
+
+                <div class="requirement-card">
+
+                    <div class="requirement-icon"><i data-lucide="handshake" aria-hidden="true"></i></div>
+
+                    <h3>
+                        Respect
+                    </h3>
+
+                    <p>
+                        Treat everyone fairly.
+                        Harassment, unnecessary
+                        conflict, and disrespect are
+                        not welcome.
+                    </p>
+
+                </div>
+
+
+                <div class="requirement-card">
+
+                    <div class="requirement-icon"><i data-lucide="shield-check" aria-hidden="true"></i></div>
+
+                    <h3>
+                        Privacy
+                    </h3>
+
+                    <p>
+                        Never disclose or share
+                        another member's personal
+                        information.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RECRUITMENT PROCESS
+            ================================================== -->
+
+            <div class="section-title">
+
+                <h2>
+                    Recruitment <span>Process</span>
+                </h2>
+
+                <p>
+                    Follow the steps below from recruitment
+                    until final membership approval.
+                </p>
+
+            </div>
+
+
+            <div class="flow-container">
+
+                <div class="flow-grid">
+
+
+                    <!-- STEP 1 -->
+
+                    <div class="flow-card">
+
+                        <div class="flow-number">
+                            1
+                        </div>
+
+                        <h3>
+                            Recruitment GC
+                        </h3>
+
+                        <p>
+                            Enter the official TikTok
+                            recruitment group and wait for
+                            the recruitment team to assist you.
+                        </p>
+
+                        <a
+                            href="https://tiktok.me/group/ZSshxhc6W/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="tiktok-gc-button"
+                        ><i data-lucide="music-2" aria-hidden="true"></i> JOIN TIKTOK RECRUITMENT GC</a>
+
+                        <span class="flow-status">
+                            Start
                         </span>
 
                     </div>
 
-                </div>
 
+                    <!-- STEP 2 -->
 
-                <div class="admin-user">
+                    <div class="flow-card">
 
-                    <div class="admin-user-icon">
-                        👤
-                    </div>
-
-                    <span id="adminUserEmail">
-                        Admin
-                    </span>
-
-                </div>
-
-            </header>
-
-
-            <!-- CONTENT -->
-
-            <section class="content">
-
-
-                <div class="page-heading">
-
-                    <div class="page-heading-left">
-
-                        <div class="page-heading-icon">
-                            👥
+                        <div class="flow-number">
+                            2
                         </div>
 
-                        <div>
+                        <h3>
+                            Screening
+                        </h3>
 
-                            <h1>
-                                Join Requests
-                            </h1>
+                        <p>
+                            The recruitment team will check
+                            your basic information and discuss
+                            the community requirements with you.
+                        </p>
 
-                            <p>
-                                Review, approve, or reject membership requests.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <button
-                        type="button"
-                        class="refresh-btn"
-                        id="refreshBtn"
-                    >
-                        🔄 Refresh
-                    </button>
-
-                </div>
-
-
-                <!-- STATS -->
-
-                <div class="stats-grid">
-
-                    <div class="stat-card">
-
-                        <div class="stat-icon">
-                            👥
-                        </div>
-
-                        <div>
-
-                            <div class="stat-label">
-                                Total Requests
-                            </div>
-
-                            <div
-                                class="stat-value"
-                                id="totalCount"
-                            >
-                                0
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="stat-card pending">
-
-                        <div class="stat-icon">
-                            ⏱
-                        </div>
-
-                        <div>
-
-                            <div class="stat-label">
-                                Pending
-                            </div>
-
-                            <div
-                                class="stat-value"
-                                id="pendingCount"
-                            >
-                                0
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="stat-card approved">
-
-                        <div class="stat-icon">
-                            ✓
-                        </div>
-
-                        <div>
-
-                            <div class="stat-label">
-                                Approved
-                            </div>
-
-                            <div
-                                class="stat-value"
-                                id="approvedCount"
-                            >
-                                0
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="stat-card rejected">
-
-                        <div class="stat-icon">
-                            ✕
-                        </div>
-
-                        <div>
-
-                            <div class="stat-label">
-                                Rejected
-                            </div>
-
-                            <div
-                                class="stat-value"
-                                id="rejectedCount"
-                            >
-                                0
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- CONTROLS -->
-
-                <div class="controls">
-
-                    <div class="search-wrap">
-
-                        <span class="search-icon">
-                            🔍
+                        <span class="flow-status">
+                            Screening
                         </span>
 
-                        <input
-                            type="search"
-                            id="searchInput"
-                            class="search-input"
-                            placeholder="Search by username, display name, referred by, or message..."
-                            autocomplete="off"
-                        >
+                    </div>
+
+
+                    <!-- STEP 3 -->
+
+                    <div class="flow-card">
+
+                        <div class="flow-number">
+                            3
+                        </div>
+
+                        <h3>
+                            Passed Recruitment
+                        </h3>
+
+                        <p>
+                            If you pass the recruitment
+                            screening, you will proceed to
+                            the official website application.
+                        </p>
+
+                        <span class="flow-status">
+                            Passed
+                        </span>
 
                     </div>
 
 
-                    <select
-                        id="statusFilter"
-                        class="filter-select"
-                    >
+                    <!-- STEP 4 -->
 
-                        <option value="all">
-                            Status: All Requests
-                        </option>
+                    <div class="flow-card">
 
-                        <option value="pending">
-                            Pending
-                        </option>
+                        <div class="flow-number">
+                            4
+                        </div>
 
-                        <option value="approved">
+                        <h3>
+                            Website Form
+                        </h3>
+
+                        <p>
+                            Complete the official NIGHTFALL
+                            DEVILS membership form with your
+                            required information.
+                        </p>
+
+                        <span class="flow-status">
+                            Application
+                        </span>
+
+                    </div>
+
+
+                    <!-- STEP 5 -->
+
+                    <div class="flow-card">
+
+                        <div class="flow-number">
+                            5
+                        </div>
+
+                        <h3>
+                            Admin Review
+                        </h3>
+
+                        <p>
+                            The administration will review
+                            the submitted application and the
+                            recruitment information.
+                        </p>
+
+                        <span class="flow-status">
+                            Review
+                        </span>
+
+                    </div>
+
+
+                    <!-- STEP 6 -->
+
+                    <div class="flow-card">
+
+                        <div class="flow-number">
+                            6
+                        </div>
+
+                        <h3>
                             Approved
-                        </option>
+                        </h3>
 
-                        <option value="rejected">
-                            Rejected
-                        </option>
+                        <p>
+                            Once approved, the applicant
+                            becomes an official NIGHTFALL
+                            DEVILS member and can access
+                            the member dashboard.
+                        </p>
 
-                    </select>
-
-
-                    <button
-                        type="button"
-                        class="refresh-btn"
-                        id="refreshBtn2"
-                    >
-                        🔄 Refresh
-                    </button>
-
-                </div>
-
-
-                <!-- TABLE -->
-
-                <div class="table-card">
-
-                    <div class="table-scroll">
-
-                        <table>
-
-                            <thead>
-
-                                <tr>
-
-                                    <th>#</th>
-                                    <th>TikTok Username</th>
-                                    <th>Display Name</th>
-                                    <th>Referred By</th>
-                                    <th>Message</th>
-                                    <th>Submitted</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-
-                                </tr>
-
-                            </thead>
-
-
-                            <tbody id="requestsTableBody">
-
-                                <tr>
-
-                                    <td
-                                        colspan="8"
-                                        class="table-message"
-                                    >
-
-                                        <div class="table-loading">
-
-                                            <span class="small-spinner"></span>
-
-                                            Loading requests...
-
-                                        </div>
-
-                                    </td>
-
-                                </tr>
-
-                            </tbody>
-
-                        </table>
+                        <span class="flow-status">
+                            Approved
+                        </span>
 
                     </div>
 
 
-                    <div class="table-footer">
-
-                        <div id="showingText">
-                            Showing 0 to 0 of 0 requests
-                        </div>
-
-
-                        <div class="pagination">
-
-                            <button
-                                type="button"
-                                class="page-btn"
-                                id="prevPageBtn"
-                            >
-                                ‹ Prev
-                            </button>
-
-                            <button
-                                type="button"
-                                class="page-btn active"
-                                id="currentPageBtn"
-                            >
-                                1
-                            </button>
-
-                            <button
-                                type="button"
-                                class="page-btn"
-                                id="nextPageBtn"
-                            >
-                                Next ›
-                            </button>
-
-                        </div>
-
-                    </div>
-
                 </div>
 
-            </section>
-
-        </main>
-
-    </div>
+            </div>
 
 
-    <!-- APPROVE MODAL -->
 
-    <div
-        class="modal-overlay"
-        id="approveModal"
-    >
+            <!-- =================================================
+                 NOTICE
+            ================================================== -->
 
-        <div class="modal">
+            <div class="notice">
 
-            <div class="modal-header">
+                <h3><i data-lucide="triangle-alert" aria-hidden="true"></i> Important Recruitment Notice</h3>
+
+                <p>
+
+                    Passing recruitment does not automatically
+                    mean that membership is approved.
+
+                    The official membership application must
+                    still be completed and reviewed by the
+                    NIGHTFALL DEVILS administration.
+
+                    Please provide accurate information and
+                    respect the recruitment team throughout
+                    the process.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CTA
+            ================================================== -->
+
+            <div class="cta">
 
                 <h2>
-                    ✅ Create Member Account
+                    Ready to Start?
                 </h2>
 
-                <button
-                    type="button"
-                    class="modal-close"
-                    data-close-modal="approveModal"
-                >
-                    ×
-                </button>
-
-            </div>
+                <p>
+                    Begin your NIGHTFALL DEVILS recruitment
+                    process and become part of the community.
+                </p>
 
 
-            <div class="modal-body">
+                <div class="cta-buttons">
 
-                <div
-                    class="modal-info"
-                    id="approveInfo"
-                ></div>
+                    <a
+                        href="https://tiktok.me/group/ZSshxhc6W/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="cta-button cta-primary"
+                    ><i data-lucide="music-2" aria-hidden="true"></i> JOIN TIKTOK RECRUITMENT GC</a>
 
-
-                <div class="modal-field">
-
-                    <label
-                        class="modal-label"
-                        for="memberCodeInput"
+                    <a
+                        href="join.html"
+                        class="cta-button cta-secondary"
                     >
-                        Member Code
-                    </label>
+                        👿 GO TO MEMBERSHIP FORM
+                    </a>
 
-                    <input
-                        type="text"
-                        id="memberCodeInput"
-                        class="modal-input"
-                        maxlength="40"
+                    <a
+                        href="../index.html"
+                        class="cta-button cta-tiktok"
                     >
-
-                </div>
-
-
-                <div class="modal-field">
-
-                    <label
-                        class="modal-label"
-                        for="memberEmailInput"
-                    >
-                        Login Email
-                    </label>
-
-                    <input
-                        type="email"
-                        id="memberEmailInput"
-                        class="modal-input"
-                        placeholder="member@email.com"
-                        autocomplete="email"
-                    >
-
-                    <div class="field-help">
-                        This email will be used by the member to log in.
-                    </div>
-
-                </div>
-
-
-                <div class="modal-field">
-
-                    <label
-                        class="modal-label"
-                        for="memberPasswordInput"
-                    >
-                        Temporary Password
-                    </label>
-
-                    <div class="password-wrap">
-
-                        <input
-                            type="password"
-                            id="memberPasswordInput"
-                            class="modal-input"
-                            placeholder="Minimum 6 characters"
-                            minlength="6"
-                            autocomplete="new-password"
-                        >
-
-                        <button
-                            type="button"
-                            class="password-toggle"
-                            id="togglePasswordBtn"
-                            aria-label="Show password"
-                        >
-                            👁
-                        </button>
-
-                    </div>
-
-                    <div class="field-help">
-                        Give this temporary password to the member.
-                        The member can use Firebase password reset later.
-                    </div>
-
-                </div>
-
-
-                <div class="modal-field">
-
-                    <label
-                        class="modal-label"
-                        for="memberRoleInput"
-                    >
-                        Member Role
-                    </label>
-
-                    <select
-                        id="memberRoleInput"
-                        class="modal-select"
-                    >
-
-                        <option value="member">
-                            Member
-                        </option>
-
-                        <option value="streamer">
-                            Streamer
-                        </option>
-
-                        <option value="moderator">
-                            Moderator
-                        </option>
-
-                        <option value="founder">
-                            Founder
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <div class="account-warning">
-
-                    ⚠️ <strong>Important:</strong>
-                    The password is used only to create the Firebase
-                    Authentication account. It will NOT be saved in
-                    Firestore.
+                        ← BACK TO HOME
+                    </a>
 
                 </div>
 
             </div>
 
+        </section>
 
-            <div class="modal-footer">
+    </main>
 
-                <button
-                    type="button"
-                    class="modal-btn modal-cancel"
-                    data-close-modal="approveModal"
-                >
-                    Cancel
-                </button>
 
-                <button
-                    type="button"
-                    class="modal-btn modal-confirm"
-                    id="confirmApproveBtn"
-                >
-                    ✓ Create Account & Approve
-                </button>
 
-            </div>
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
 
-        </div>
+    <footer>
 
-    </div>
+        <strong>
+            NIGHTFALL DEVILS
+        </strong>
 
+        <br>
 
-    <!-- REJECT MODAL -->
+        Official Community • Established October 18, 2026
 
-    <div
-        class="modal-overlay"
-        id="rejectModal"
-    >
+        <br><br>
 
-        <div class="modal">
+        Built on friendship, respect, unity, and support.
 
-            <div class="modal-header">
+    </footer>
 
-                <h2>
-                    ✕ Reject Member Request
-                </h2>
 
-                <button
-                    type="button"
-                    class="modal-close"
-                    data-close-modal="rejectModal"
-                >
-                    ×
-                </button>
 
-            </div>
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
 
+    <script>
 
-            <div class="modal-body">
+        const menuToggle =
+            document.getElementById("menuToggle");
 
-                <div
-                    class="modal-info"
-                    id="rejectInfo"
-                ></div>
+        const mainNav =
+            document.getElementById("mainNav");
 
 
-                <div class="modal-field">
+        if (menuToggle && mainNav) {
 
-                    <label
-                        class="modal-label"
-                        for="rejectReasonInput"
-                    >
-                        Rejection Reason
-                    </label>
+            menuToggle.addEventListener(
+                "click",
+                function () {
 
-                    <textarea
-                        id="rejectReasonInput"
-                        class="modal-textarea"
-                        maxlength="500"
-                        placeholder="Enter the reason for rejecting this request..."
-                    ></textarea>
+                    const isOpen =
+                        mainNav.classList.toggle("show");
 
-                </div>
-
-            </div>
-
-
-            <div class="modal-footer">
-
-                <button
-                    type="button"
-                    class="modal-btn modal-cancel"
-                    data-close-modal="rejectModal"
-                >
-                    Cancel
-                </button>
-
-                <button
-                    type="button"
-                    class="modal-btn modal-confirm reject-confirm"
-                    id="confirmRejectBtn"
-                >
-                    ✕ Reject Request
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- VIEW MODAL -->
-
-    <div
-        class="modal-overlay"
-        id="viewModal"
-    >
-
-        <div class="modal">
-
-            <div class="modal-header">
-
-                <h2>
-                    👤 Request Details
-                </h2>
-
-                <button
-                    type="button"
-                    class="modal-close"
-                    data-close-modal="viewModal"
-                >
-                    ×
-                </button>
-
-            </div>
-
-
-            <div
-                class="modal-body"
-                id="viewInfo"
-            ></div>
-
-
-            <div class="modal-footer">
-
-                <button
-                    type="button"
-                    class="modal-btn modal-cancel"
-                    data-close-modal="viewModal"
-                >
-                    Close
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- TOAST -->
-
-    <div id="toastContainer"></div>
-
-
-    <!-- FIREBASE -->
-
-    <script type="module">
-
-        /*
-         * =====================================================
-         * NIGHTFALL DEVILS
-         * ADMIN JOIN REQUESTS
-         *
-         * APPROVAL FLOW:
-         *
-         * memberRequests/{requestId}
-         *          ↓
-         * ADMIN APPROVES
-         *          ↓
-         * Firebase Authentication account created
-         *          ↓
-         * members/{firebaseAuthUID}
-         *          ↓
-         * status = approved
-         *          ↓
-         * MEMBER LOGIN
-         *          ↓
-         * member-dashboard.html
-         *
-         * This uses a SECONDARY Firebase App so the admin
-         * session stays logged in.
-         * =====================================================
-         */
-
-        import {
-            auth,
-            db
-        } from "../js/firebase.js";
-
-
-        import {
-            initializeApp
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
-
-
-        import {
-            getAuth,
-            createUserWithEmailAndPassword,
-            signOut as signOutSecondary
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
-
-
-        import {
-            onAuthStateChanged,
-            signOut,
-            getIdTokenResult
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
-
-
-        import {
-            collection,
-            doc,
-            getDoc,
-            getDocs,
-            setDoc,
-            updateDoc,
-            deleteDoc,
-            query,
-            where,
-            onSnapshot,
-            serverTimestamp
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
-
-
-        /* ==========================================
-           ADMIN SETTINGS
-        ========================================== */
-
-        const ADMIN_EMAILS = [
-            "nightfalldevils@gmail.com"
-        ];
-
-
-        const ADMIN_ROLES = [
-            "admin",
-            "super admin",
-            "superadmin",
-            "founder",
-            "administrator"
-        ];
-
-
-        /* ==========================================
-           STATE
-        ========================================== */
-
-        let currentUser = null;
-
-        let requests = [];
-
-        let filteredRequests = [];
-
-        let currentPage = 1;
-
-        const PAGE_SIZE = 10;
-
-        let unsubscribeRequests = null;
-
-        let selectedRequest = null;
-
-
-        /* ==========================================
-           ELEMENTS
-        ========================================== */
-
-        const authLoading =
-            document.getElementById("authLoading");
-
-        const loginRequired =
-            document.getElementById("loginRequired");
-
-        const app =
-            document.getElementById("app");
-
-        const sidebar =
-            document.getElementById("sidebar");
-
-        const sidebarOverlay =
-            document.getElementById("sidebarOverlay");
-
-        const mobileMenuBtn =
-            document.getElementById("mobileMenuBtn");
-
-        const adminUserEmail =
-            document.getElementById("adminUserEmail");
-
-        const requestsTableBody =
-            document.getElementById("requestsTableBody");
-
-        const searchInput =
-            document.getElementById("searchInput");
-
-        const statusFilter =
-            document.getElementById("statusFilter");
-
-        const refreshBtn =
-            document.getElementById("refreshBtn");
-
-        const refreshBtn2 =
-            document.getElementById("refreshBtn2");
-
-        const totalCount =
-            document.getElementById("totalCount");
-
-        const pendingCount =
-            document.getElementById("pendingCount");
-
-        const approvedCount =
-            document.getElementById("approvedCount");
-
-        const rejectedCount =
-            document.getElementById("rejectedCount");
-
-        const showingText =
-            document.getElementById("showingText");
-
-        const prevPageBtn =
-            document.getElementById("prevPageBtn");
-
-        const nextPageBtn =
-            document.getElementById("nextPageBtn");
-
-        const currentPageBtn =
-            document.getElementById("currentPageBtn");
-
-        const approveModal =
-            document.getElementById("approveModal");
-
-        const rejectModal =
-            document.getElementById("rejectModal");
-
-        const viewModal =
-            document.getElementById("viewModal");
-
-        const approveInfo =
-            document.getElementById("approveInfo");
-
-        const rejectInfo =
-            document.getElementById("rejectInfo");
-
-        const viewInfo =
-            document.getElementById("viewInfo");
-
-        const memberCodeInput =
-            document.getElementById("memberCodeInput");
-
-        const memberEmailInput =
-            document.getElementById("memberEmailInput");
-
-        const memberPasswordInput =
-            document.getElementById("memberPasswordInput");
-
-        const memberRoleInput =
-            document.getElementById("memberRoleInput");
-
-        const rejectReasonInput =
-            document.getElementById("rejectReasonInput");
-
-        const confirmApproveBtn =
-            document.getElementById("confirmApproveBtn");
-
-        const confirmRejectBtn =
-            document.getElementById("confirmRejectBtn");
-
-        const togglePasswordBtn =
-            document.getElementById("togglePasswordBtn");
-
-        const logoutBtn =
-            document.getElementById("logoutBtn");
-
-
-        /* ==========================================
-           ESCAPE HTML
-        ========================================== */
-
-        function escapeHTML(value) {
-
-            return String(value ?? "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-
-        }
-
-
-        /* ==========================================
-           TOAST
-        ========================================== */
-
-        function showToast(
-            message,
-            type = "info"
-        ) {
-
-            const container =
-                document.getElementById(
-                    "toastContainer"
-                );
-
-            const toast =
-                document.createElement("div");
-
-            toast.className =
-                "toast " + type;
-
-            toast.textContent =
-                message;
-
-            container.appendChild(
-                toast
-            );
-
-            setTimeout(() => {
-
-                toast.style.opacity = "0";
-
-                toast.style.transform =
-                    "translateY(10px)";
-
-                setTimeout(
-                    () => toast.remove(),
-                    200
-                );
-
-            }, 3500);
-
-        }
-
-
-        /* ==========================================
-           DATE FORMAT
-        ========================================== */
-
-        function formatDate(timestamp) {
-
-            if (!timestamp) {
-                return "—";
-            }
-
-            let date = null;
-
-            if (
-                timestamp &&
-                typeof timestamp.toDate === "function"
-            ) {
-
-                date = timestamp.toDate();
-
-            } else if (
-                timestamp instanceof Date
-            ) {
-
-                date = timestamp;
-
-            } else if (
-                typeof timestamp === "number"
-            ) {
-
-                date = new Date(timestamp);
-
-            } else if (
-                typeof timestamp === "string"
-            ) {
-
-                date = new Date(timestamp);
-
-            }
-
-            if (
-                !date ||
-                Number.isNaN(date.getTime())
-            ) {
-
-                return "—";
-
-            }
-
-            return date.toLocaleString(
-                undefined,
-                {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                    hour: "numeric",
-                    minute: "2-digit"
-                }
-            );
-
-        }
-
-
-        /* ==========================================
-           TIMESTAMP VALUE
-        ========================================== */
-
-        function timestampValue(timestamp) {
-
-            if (!timestamp) {
-                return 0;
-            }
-
-            if (
-                typeof timestamp.toMillis ===
-                "function"
-            ) {
-
-                return timestamp.toMillis();
-
-            }
-
-            if (
-                timestamp instanceof Date
-            ) {
-
-                return timestamp.getTime();
-
-            }
-
-            if (
-                typeof timestamp === "number"
-            ) {
-
-                return timestamp;
-
-            }
-
-            const parsed =
-                Date.parse(
-                    String(timestamp)
-                );
-
-            return Number.isNaN(parsed)
-                ? 0
-                : parsed;
-
-        }
-
-
-        /* ==========================================
-           ADMIN CHECK
-        ========================================== */
-
-        async function verifyAdmin(user) {
-
-            if (!user) {
-                return false;
-            }
-
-            const email =
-                (
-                    user.email || ""
-                ).toLowerCase();
-
-            if (
-                ADMIN_EMAILS
-                    .map(
-                        value =>
-                            value.toLowerCase()
-                    )
-                    .includes(email)
-            ) {
-
-                return true;
-
-            }
-
-            try {
-
-                const tokenResult =
-                    await getIdTokenResult(
-                        user,
-                        true
-                    );
-
-                const claims =
-                    tokenResult.claims || {};
-
-                if (
-                    claims.admin === true
-                ) {
-
-                    return true;
-
-                }
-
-                const claimRole =
-                    String(
-                        claims.role || ""
-                    )
-                    .toLowerCase()
-                    .trim();
-
-                if (
-                    ADMIN_ROLES.includes(
-                        claimRole
-                    )
-                ) {
-
-                    return true;
-
-                }
-
-            } catch (error) {
-
-                console.warn(
-                    "Custom claim check failed:",
-                    error
-                );
-
-            }
-
-
-            try {
-
-                const memberQuery =
-                    query(
-                        collection(
-                            db,
-                            "members"
-                        ),
-                        where(
-                            "uid",
-                            "==",
-                            user.uid
-                        )
-                    );
-
-                const snapshot =
-                    await getDocs(
-                        memberQuery
-                    );
-
-                if (
-                    !snapshot.empty
-                ) {
-
-                    const member =
-                        snapshot
-                            .docs[0]
-                            .data();
-
-                    const role =
-                        String(
-                            member.role || ""
-                        )
-                        .toLowerCase()
-                        .trim();
-
-                    if (
-                        ADMIN_ROLES.includes(
-                            role
-                        )
-                    ) {
-
-                        return true;
-
-                    }
-
-                }
-
-            } catch (error) {
-
-                console.warn(
-                    "Member role check failed:",
-                    error
-                );
-
-            }
-
-            return false;
-
-        }
-
-
-        /* ==========================================
-           SHOW APP
-        ========================================== */
-
-        function showApp(user) {
-
-            currentUser = user;
-
-            authLoading.style.display =
-                "none";
-
-            loginRequired.style.display =
-                "none";
-
-            app.style.display =
-                "block";
-
-            adminUserEmail.textContent =
-                user.email ||
-                "Administrator";
-
-        }
-
-
-        /* ==========================================
-           LOGIN REQUIRED
-        ========================================== */
-
-        function showLoginRequired() {
-
-            if (
-                unsubscribeRequests
-            ) {
-
-                unsubscribeRequests();
-
-                unsubscribeRequests =
-                    null;
-
-            }
-
-            authLoading.style.display =
-                "none";
-
-            app.style.display =
-                "none";
-
-            loginRequired.style.display =
-                "flex";
-
-        }
-
-
-        /* ==========================================
-           LOAD REQUESTS
-        ========================================== */
-
-        function loadRequests() {
-
-            if (
-                unsubscribeRequests
-            ) {
-
-                unsubscribeRequests();
-
-                unsubscribeRequests =
-                    null;
-
-            }
-
-            requestsTableBody.innerHTML = `
-
-                <tr>
-
-                    <td
-                        colspan="8"
-                        class="table-message"
-                    >
-
-                        <div class="table-loading">
-
-                            <span class="small-spinner"></span>
-
-                            Loading requests...
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
-            `;
-
-            const requestsRef =
-                collection(
-                    db,
-                    "memberRequests"
-                );
-
-            unsubscribeRequests =
-                onSnapshot(
-                    requestsRef,
-
-                    snapshot => {
-
-                        requests =
-                            snapshot.docs
-                                .map(
-                                    item => ({
-                                        id: item.id,
-                                        ...item.data()
-                                    })
-                                )
-                                .sort(
-                                    (a, b) =>
-                                        timestampValue(
-                                            b.createdAt
-                                        ) -
-                                        timestampValue(
-                                            a.createdAt
-                                        )
-                                );
-
-                        updateStatistics();
-
-                        syncRecruitmentStatistics();
-
-                        applyFilters();
-
-                    },
-
-                    error => {
-
-                        console.error(
-                            "Requests listener error:",
-                            error
-                        );
-
-                        requestsTableBody.innerHTML = `
-
-                            <tr>
-
-                                <td
-                                    colspan="8"
-                                    class="table-message"
-                                >
-
-                                    <div class="table-message-icon">
-                                        ⚠️
-                                    </div>
-
-                                    Unable to load member requests.
-
-                                    <br>
-
-                                    <small>
-                                        ${escapeHTML(
-                                            error.message ||
-                                            "Firebase error"
-                                        )}
-                                    </small>
-
-                                </td>
-
-                            </tr>
-
-                        `;
-
-                        showToast(
-                            "Unable to load member requests.",
-                            "error"
-                        );
-
-                    }
-                );
-
-        }
-
-
-        /* ==========================================
-           STATISTICS
-        ========================================== */
-
-        function updateStatistics() {
-
-            const total =
-                requests.length;
-
-            const pending =
-                requests.filter(
-                    item =>
-                        String(
-                            item.status || ""
-                        ).toLowerCase() ===
-                        "pending"
-                ).length;
-
-            const approved =
-                requests.filter(
-                    item =>
-                        String(
-                            item.status || ""
-                        ).toLowerCase() ===
-                        "approved"
-                ).length;
-
-            const rejected =
-                requests.filter(
-                    item =>
-                        String(
-                            item.status || ""
-                        ).toLowerCase() ===
-                        "rejected"
-                ).length;
-
-            totalCount.textContent =
-                total;
-
-            pendingCount.textContent =
-                pending;
-
-            approvedCount.textContent =
-                approved;
-
-            rejectedCount.textContent =
-                rejected;
-
-        }
-
-
-        /* ==========================================
-           PUBLIC RECRUITMENT STATISTICS SYNC
-        ========================================== */
-
-        async function syncRecruitmentStatistics() {
-
-            const totalApplicants =
-                requests.length;
-
-            const pending =
-                requests.filter(
-                    item =>
-                        String(item.status || "pending").toLowerCase() ===
-                        "pending"
-                ).length;
-
-            const approved =
-                requests.filter(
-                    item =>
-                        String(item.status || "").toLowerCase() ===
-                        "approved"
-                ).length;
-
-            const rejected =
-                requests.filter(
-                    item =>
-                        String(item.status || "").toLowerCase() ===
-                        "rejected"
-                ).length;
-
-            try {
-
-                await setDoc(
-                    doc(db, "recruitmentStats", "public"),
-                    {
-                        totalApplicants,
-                        pending,
-                        approved,
-                        rejected,
-                        totalMembers: approved,
-                        updatedAt: serverTimestamp(),
-                        updatedBy: currentUser?.uid || ""
-                    },
-                    { merge: true }
-                );
-
-                console.log(
-                    "Recruitment statistics synced:",
-                    {
-                        totalApplicants,
-                        pending,
-                        approved,
-                        rejected
-                    }
-                );
-
-            } catch (error) {
-
-                console.error(
-                    "Recruitment statistics sync error:",
-                    error
-                );
-
-            }
-
-        }
-
-
-        /* ==========================================
-           FILTER
-        ========================================== */
-
-        function applyFilters() {
-
-            const search =
-                searchInput.value
-                    .trim()
-                    .toLowerCase();
-
-            const status =
-                statusFilter.value;
-
-            filteredRequests =
-                requests.filter(
-                    request => {
-
-                        const searchableText =
-                            [
-                                request.tiktokUsername,
-                                request.displayName,
-                                request.referredBy,
-                                request.message,
-                                request.memberCode,
-                                request.email
-                            ]
-                            .join(" ")
-                            .toLowerCase();
-
-                        const matchesSearch =
-                            !search ||
-                            searchableText.includes(
-                                search
-                            );
-
-                        const requestStatus =
-                            String(
-                                request.status || ""
-                            ).toLowerCase();
-
-                        const matchesStatus =
-                            status === "all" ||
-                            requestStatus === status;
-
-                        return (
-                            matchesSearch &&
-                            matchesStatus
-                        );
-
-                    }
-                );
-
-            currentPage = 1;
-
-            renderTable();
-
-        }
-
-
-        /* ==========================================
-           RENDER TABLE
-        ========================================== */
-
-        function renderTable() {
-
-            const total =
-                filteredRequests.length;
-
-            const totalPages =
-                Math.max(
-                    1,
-                    Math.ceil(
-                        total /
-                        PAGE_SIZE
-                    )
-                );
-
-            if (
-                currentPage >
-                totalPages
-            ) {
-
-                currentPage =
-                    totalPages;
-
-            }
-
-            const start =
-                (
-                    currentPage -
-                    1
-                ) *
-                PAGE_SIZE;
-
-            const end =
-                Math.min(
-                    start +
-                    PAGE_SIZE,
-                    total
-                );
-
-            const pageItems =
-                filteredRequests.slice(
-                    start,
-                    end
-                );
-
-            if (
-                pageItems.length === 0
-            ) {
-
-                requestsTableBody.innerHTML = `
-
-                    <tr>
-
-                        <td
-                            colspan="8"
-                            class="table-message"
-                        >
-
-                            <div class="table-message-icon">
-                                📝
-                            </div>
-
-                            No membership requests found.
-
-                        </td>
-
-                    </tr>
-
-                `;
-
-            } else {
-
-                requestsTableBody.innerHTML =
-                    pageItems
-                        .map(
-                            (
-                                request,
-                                index
-                            ) =>
-                                renderRequestRow(
-                                    request,
-                                    start +
-                                    index +
-                                    1
-                                )
-                        )
-                        .join("");
-
-            }
-
-            showingText.textContent =
-                total === 0
-                    ? "Showing 0 to 0 of 0 requests"
-                    :
-                    `Showing ${
-                        start + 1
-                    } to ${
-                        end
-                    } of ${
-                        total
-                    } requests`;
-
-            currentPageBtn.textContent =
-                currentPage;
-
-            prevPageBtn.disabled =
-                currentPage <= 1;
-
-            nextPageBtn.disabled =
-                currentPage >= totalPages;
-
-        }
-
-
-        /* ==========================================
-           RENDER ROW
-        ========================================== */
-
-        function renderRequestRow(
-            request,
-            number
-        ) {
-
-            const status =
-                String(
-                    request.status ||
-                    "pending"
-                ).toLowerCase();
-
-            let statusClass =
-                "status-default";
-
-            let statusIcon =
-                "•";
-
-            if (
-                status === "pending"
-            ) {
-
-                statusClass =
-                    "status-pending";
-
-                statusIcon =
-                    "⏱";
-
-            } else if (
-                status === "approved"
-            ) {
-
-                statusClass =
-                    "status-approved";
-
-                statusIcon =
-                    "✓";
-
-            } else if (
-                status === "rejected"
-            ) {
-
-                statusClass =
-                    "status-rejected";
-
-                statusIcon =
-                    "✕";
-
-            }
-
-            const isPending =
-                status === "pending";
-
-            return `
-
-                <tr>
-
-                    <td class="number-cell">
-                        ${number}
-                    </td>
-
-                    <td>
-
-                        <div class="username">
-                            @${escapeHTML(
-                                request.tiktokUsername ||
-                                ""
-                            )}
-                        </div>
-
-                    </td>
-
-                    <td>
-                        ${escapeHTML(
-                            request.displayName ||
-                            "—"
-                        )}
-                    </td>
-
-                    <td>
-                        ${escapeHTML(
-                            request.referredBy ||
-                            "—"
-                        )}
-                    </td>
-
-                    <td>
-
-                        <div class="message-cell">
-                            ${escapeHTML(
-                                request.message ||
-                                "—"
-                            )}
-                        </div>
-
-                    </td>
-
-                    <td>
-
-                        <div class="date-cell">
-
-                            📅
-                            ${escapeHTML(
-                                formatDate(
-                                    request.createdAt
-                                )
-                            )}
-
-                        </div>
-
-                    </td>
-
-                    <td>
-
-                        <span
-                            class="status-badge ${statusClass}"
-                        >
-
-                            ${statusIcon}
-
-                            ${escapeHTML(
-                                status
-                            )}
-
-                        </span>
-
-                    </td>
-
-                    <td>
-
-                        <div class="actions">
-
-                            <button
-                                type="button"
-                                class="action-btn view-btn"
-                                data-action="view"
-                                data-id="${escapeHTML(
-                                    request.id
-                                )}"
-                            >
-                                👁 View
-                            </button>
-
-                            ${
-                                isPending
-                                ?
-                                `
-                                <button
-                                    type="button"
-                                    class="action-btn approve-btn"
-                                    data-action="approve"
-                                    data-id="${escapeHTML(
-                                        request.id
-                                    )}"
-                                >
-                                    ✓ Approve
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="action-btn reject-btn"
-                                    data-action="reject"
-                                    data-id="${escapeHTML(
-                                        request.id
-                                    )}"
-                                >
-                                    ✕ Reject
-                                </button>
-                                `
-                                :
-                                ""
-                            }
-
-                            <button
-                                type="button"
-                                class="action-btn delete-btn"
-                                data-action="delete"
-                                data-id="${escapeHTML(
-                                    request.id
-                                )}"
-                            >
-                                🗑 Delete
-                            </button>
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
-            `;
-
-        }
-
-
-        /* ==========================================
-           FIND REQUEST
-        ========================================== */
-
-        function findRequest(id) {
-
-            return requests.find(
-                item =>
-                    item.id === id
-            );
-
-        }
-
-
-        /* ==========================================
-           GENERATE MEMBER CODE
-        ========================================== */
-
-        function generateMemberCode(
-            request
-        ) {
-
-            const name =
-                String(
-                    request.displayName ||
-                    request.tiktokUsername ||
-                    "MEMBER"
-                )
-                .trim()
-                .toUpperCase();
-
-            const parts =
-                name
-                    .replace(
-                        /[^A-Z0-9 ]/g,
-                        " "
-                    )
-                    .split(/\s+/)
-                    .filter(Boolean);
-
-            let initials = "";
-
-            if (
-                parts.length >= 2
-            ) {
-
-                initials =
-                    parts[0].charAt(0) +
-                    parts[1].charAt(0);
-
-            } else {
-
-                initials =
-                    parts[0]
-                        ?.substring(0, 2) ||
-                    "MB";
-
-            }
-
-            const randomNumber =
-                Math.floor(
-                    1000 +
-                    Math.random() *
-                    9000
-                );
-
-            return `NFD-26-MEM-${initials}${randomNumber}`;
-
-        }
-
-
-        /* ==========================================
-           MEMBER CODE EXISTS
-        ========================================== */
-
-        async function memberCodeExists(
-            memberCode
-        ) {
-
-            const q =
-                query(
-                    collection(
-                        db,
-                        "members"
-                    ),
-                    where(
-                        "memberCode",
-                        "==",
-                        memberCode
-                    )
-                );
-
-            const snapshot =
-                await getDocs(q);
-
-            return !snapshot.empty;
-
-        }
-
-
-        /* ==========================================
-           OPEN APPROVE MODAL
-        ========================================== */
-
-        function openApproveModal(
-            request
-        ) {
-
-            selectedRequest =
-                request;
-
-            approveInfo.innerHTML = `
-
-                <div class="modal-info-row">
-
-                    <span>TikTok</span>
-
-                    <span>
-                        @${escapeHTML(
-                            request.tiktokUsername ||
-                            ""
-                        )}
-                    </span>
-
-                </div>
-
-                <div class="modal-info-row">
-
-                    <span>Display Name</span>
-
-                    <span>
-                        ${escapeHTML(
-                            request.displayName ||
-                            "—"
-                        )}
-                    </span>
-
-                </div>
-
-                <div class="modal-info-row">
-
-                    <span>Referred By</span>
-
-                    <span>
-                        ${escapeHTML(
-                            request.referredBy ||
-                            "—"
-                        )}
-                    </span>
-
-                </div>
-
-            `;
-
-            memberCodeInput.value =
-                request.memberCode ||
-                generateMemberCode(
-                    request
-                );
-
-            memberEmailInput.value =
-                request.email ||
-                "";
-
-            memberPasswordInput.value =
-                "";
-
-            memberRoleInput.value =
-                request.role ||
-                "member";
-
-            approveModal.classList.add(
-                "show"
-            );
-
-        }
-
-
-        /* ==========================================
-           OPEN REJECT MODAL
-        ========================================== */
-
-        function openRejectModal(
-            request
-        ) {
-
-            selectedRequest =
-                request;
-
-            rejectInfo.innerHTML = `
-
-                <div class="modal-info-row">
-
-                    <span>TikTok</span>
-
-                    <span>
-                        @${escapeHTML(
-                            request.tiktokUsername ||
-                            ""
-                        )}
-                    </span>
-
-                </div>
-
-                <div class="modal-info-row">
-
-                    <span>Display Name</span>
-
-                    <span>
-                        ${escapeHTML(
-                            request.displayName ||
-                            "—"
-                        )}
-                    </span>
-
-                </div>
-
-            `;
-
-            rejectReasonInput.value =
-                "";
-
-            rejectModal.classList.add(
-                "show"
-            );
-
-        }
-
-
-        /* ==========================================
-           OPEN VIEW MODAL
-        ========================================== */
-
-        function openViewModal(
-            request
-        ) {
-
-            selectedRequest =
-                request;
-
-            const status =
-                request.status ||
-                "pending";
-
-            viewInfo.innerHTML = `
-
-                <div class="modal-info">
-
-                    <div class="modal-info-row">
-
-                        <span>
-                            TikTok Username
-                        </span>
-
-                        <span>
-                            @${escapeHTML(
-                                request.tiktokUsername ||
-                                "—"
-                            )}
-                        </span>
-
-                    </div>
-
-                    <div class="modal-info-row">
-
-                        <span>
-                            Display Name
-                        </span>
-
-                        <span>
-                            ${escapeHTML(
-                                request.displayName ||
-                                "—"
-                            )}
-                        </span>
-
-                    </div>
-
-                    <div class="modal-info-row">
-
-                        <span>
-                            Referred By
-                        </span>
-
-                        <span>
-                            ${escapeHTML(
-                                request.referredBy ||
-                                "—"
-                            )}
-                        </span>
-
-                    </div>
-
-                    <div class="modal-info-row">
-
-                        <span>
-                            Email
-                        </span>
-
-                        <span>
-                            ${escapeHTML(
-                                request.email ||
-                                "—"
-                            )}
-                        </span>
-
-                    </div>
-
-                    <div class="modal-info-row">
-
-                        <span>
-                            Message
-                        </span>
-
-                        <span>
-                            ${escapeHTML(
-                                request.message ||
-                                "—"
-                            )}
-                        </span>
-
-                    </div>
-
-                    <div class="modal-info-row">
-
-                        <span>
-                            Status
-                        </span>
-
-                        <span>
-                            ${escapeHTML(
-                                status
-                            )}
-                        </span>
-
-                    </div>
-
-                    <div class="modal-info-row">
-
-                        <span>
-                            Member Code
-                        </span>
-
-                        <span>
-                            ${escapeHTML(
-                                request.memberCode ||
-                                "—"
-                            )}
-                        </span>
-
-                    </div>
-
-                    <div class="modal-info-row">
-
-                        <span>
-                            Member UID
-                        </span>
-
-                        <span>
-                            ${escapeHTML(
-                                request.uid ||
-                                "Not created"
-                            )}
-                        </span>
-
-                    </div>
-
-                    <div class="modal-info-row">
-
-                        <span>
-                            Submitted
-                        </span>
-
-                        <span>
-                            ${escapeHTML(
-                                formatDate(
-                                    request.createdAt
-                                )
-                            )}
-                        </span>
-
-                    </div>
-
-                    ${
-                        request.approvedAt
-                        ?
-                        `
-                        <div class="modal-info-row">
-
-                            <span>
-                                Approved
-                            </span>
-
-                            <span>
-                                ${escapeHTML(
-                                    formatDate(
-                                        request.approvedAt
-                                    )
-                                )}
-                            </span>
-
-                        </div>
-                        `
-                        :
-                        ""
-                    }
-
-                    ${
-                        request.rejectionReason
-                        ?
-                        `
-                        <div class="modal-info-row">
-
-                            <span>
-                                Rejection Reason
-                            </span>
-
-                            <span>
-                                ${escapeHTML(
-                                    request.rejectionReason
-                                )}
-                            </span>
-
-                        </div>
-                        `
-                        :
-                        ""
-                    }
-
-                </div>
-
-            `;
-
-            viewModal.classList.add(
-                "show"
-            );
-
-        }
-
-
-        /* ==========================================
-           CLOSE MODALS
-        ========================================== */
-
-        function closeModal(
-            modal
-        ) {
-
-            modal.classList.remove(
-                "show"
-            );
-
-        }
-
-
-        document
-            .querySelectorAll(
-                "[data-close-modal]"
-            )
-            .forEach(
-                button => {
-
-                    button.addEventListener(
-                        "click",
-                        () => {
-
-                            const id =
-                                button.dataset
-                                    .closeModal;
-
-                            const modal =
-                                document.getElementById(
-                                    id
-                                );
-
-                            if (modal) {
-
-                                closeModal(
-                                    modal
-                                );
-
-                            }
-
-                        }
+                    menuToggle.setAttribute(
+                        "aria-expanded",
+                        isOpen ? "true" : "false"
                     );
 
                 }
             );
 
 
-        [
-            approveModal,
-            rejectModal,
-            viewModal
-        ]
-        .forEach(
-            modal => {
-
-                modal.addEventListener(
-                    "click",
-                    event => {
-
-                        if (
-                            event.target ===
-                            modal
-                        ) {
-
-                            closeModal(
-                                modal
-                            );
-
-                        }
-
-                    }
-                );
-
-            }
-        );
-
-
-        /* ==========================================
-           CREATE MEMBER AUTH ACCOUNT
-        ========================================== */
-
-        async function createMemberAuthAccount(
-            email,
-            password
-        ) {
-
-            /*
-             * Use the same Firebase configuration
-             * as the primary admin app.
-             *
-             * auth.app.options contains the existing
-             * Firebase configuration.
-             */
-
-            const secondaryApp =
-                initializeApp(
-                    auth.app.options,
-                    "MemberCreation-" +
-                    Date.now()
-                );
-
-            const secondaryAuth =
-                getAuth(
-                    secondaryApp
-                );
-
-
-            try {
-
-                const result =
-                    await createUserWithEmailAndPassword(
-                        secondaryAuth,
-                        email,
-                        password
-                    );
-
-                return result.user;
-
-            } finally {
-
-                /*
-                 * Sign out the secondary account.
-                 *
-                 * This does NOT sign out the admin.
-                 */
-
-                try {
-
-                    await signOutSecondary(
-                        secondaryAuth
-                    );
-
-                } catch (error) {
-
-                    console.warn(
-                        "Secondary signout:",
-                        error
-                    );
-
-                }
-
-            }
-
-        }
-
-
-        /* ==========================================
-           APPROVE REQUEST
-        ========================================== */
-
-        async function approveRequest() {
-
-            if (!selectedRequest) {
-                return;
-            }
-
-            const request =
-                selectedRequest;
-
-            const memberCode =
-                memberCodeInput.value
-                    .trim()
-                    .toUpperCase();
-
-            const email =
-                memberEmailInput.value
-                    .trim()
-                    .toLowerCase();
-
-            const password =
-                memberPasswordInput.value;
-
-            const role =
-                memberRoleInput.value ||
-                "member";
-
-
-            /* VALIDATION */
-
-            if (!memberCode) {
-
-                showToast(
-                    "Member code is required.",
-                    "error"
-                );
-
-                memberCodeInput.focus();
-
-                return;
-
-            }
-
-
-            if (!email) {
-
-                showToast(
-                    "Login email is required.",
-                    "error"
-                );
-
-                memberEmailInput.focus();
-
-                return;
-
-            }
-
-
-            if (
-                !/^[^\s@]+@[^\s@]+\.[^\s@]+$/
-                    .test(email)
-            ) {
-
-                showToast(
-                    "Please enter a valid email address.",
-                    "error"
-                );
-
-                memberEmailInput.focus();
-
-                return;
-
-            }
-
-
-            if (
-                !password ||
-                password.length < 6
-            ) {
-
-                showToast(
-                    "Password must be at least 6 characters.",
-                    "error"
-                );
-
-                memberPasswordInput.focus();
-
-                return;
-
-            }
-
-
-            confirmApproveBtn.disabled =
-                true;
-
-            confirmApproveBtn.textContent =
-                "Creating Account...";
-
-
-            let newAuthUser = null;
-
-
-            try {
-
-                /*
-                 * Check if request is still pending.
-                 */
-
-                const freshRequestSnapshot =
-                    await getDoc(
-                        doc(
-                            db,
-                            "memberRequests",
-                            request.id
-                        )
-                    );
-
-
-                if (
-                    !freshRequestSnapshot.exists()
-                ) {
-
-                    throw new Error(
-                        "This membership request no longer exists."
-                    );
-
-                }
-
-
-                const freshRequest =
-                    freshRequestSnapshot.data();
-
-
-                if (
-                    String(
-                        freshRequest.status ||
-                        "pending"
-                    ).toLowerCase() !==
-                    "pending"
-                ) {
-
-                    throw new Error(
-                        "This request has already been processed."
-                    );
-
-                }
-
-
-                /*
-                 * Check member code.
-                 */
-
-                const exists =
-                    await memberCodeExists(
-                        memberCode
-                    );
-
-
-                if (exists) {
-
-                    throw new Error(
-                        "That member code already exists. Please use another code."
-                    );
-
-                }
-
-
-                /*
-                 * STEP 1
-                 *
-                 * Create Firebase Authentication
-                 * account using SECONDARY app.
-                 */
-
-                confirmApproveBtn.textContent =
-                    "Creating Login...";
-
-
-                newAuthUser =
-                    await createMemberAuthAccount(
-                        email,
-                        password
-                    );
-
-
-                if (
-                    !newAuthUser ||
-                    !newAuthUser.uid
-                ) {
-
-                    throw new Error(
-                        "Firebase could not create the member account."
-                    );
-
-                }
-
-
-                const memberUID =
-                    newAuthUser.uid;
-
-
-                /*
-                 * STEP 2
-                 *
-                 * Create member document.
-                 *
-                 * IMPORTANT:
-                 * Document ID = Firebase Auth UID.
-                 */
-
-                confirmApproveBtn.textContent =
-                    "Saving Member...";
-
-
-                const memberRef =
-                    doc(
-                        db,
-                        "members",
-                        memberUID
-                    );
-
-
-                await setDoc(
-                    memberRef,
-                    {
-
-                        uid:
-                            memberUID,
-
-                        memberCode:
-
-                            memberCode,
-
-                        displayName:
-
-                            freshRequest.displayName ||
-                            "",
-
-                        tiktokUsername:
-
-                            freshRequest.tiktokUsername ||
-                            "",
-
-                        email:
-
-                            email,
-
-                        photoURL:
-
-                            freshRequest.photoURL ||
-                            "",
-
-                        role:
-
-                            role,
-
-                        status:
-
-                            "approved",
-
-                        active:
-
-                            true,
-
-                        referredBy:
-
-                            freshRequest.referredBy ||
-                            "",
-
-                        requestId:
-
-                            request.id,
-
-                        accountCreated:
-
-                            true,
-
-                        joinedAt:
-
-                            serverTimestamp(),
-
-                        approvedAt:
-
-                            serverTimestamp(),
-
-                        approvedBy:
-
-                            currentUser?.uid ||
-                            "",
-
-                        approvedByEmail:
-
-                            currentUser?.email ||
-                            "",
-
-                        createdAt:
-
-                            serverTimestamp(),
-
-                        updatedAt:
-
-                            serverTimestamp()
-
-                    }
-                );
-
-
-                /*
-                 * STEP 3
-                 *
-                 * Update original request.
-                 */
-
-                confirmApproveBtn.textContent =
-                    "Updating Request...";
-
-
-                await updateDoc(
-                    doc(
-                        db,
-                        "memberRequests",
-                        request.id
-                    ),
-                    {
-
-                        status:
-
-                            "approved",
-
-                        uid:
-
-                            memberUID,
-
-                        memberCode:
-
-                            memberCode,
-
-                        email:
-
-                            email,
-
-                        role:
-
-                            role,
-
-                        accountCreated:
-
-                            true,
-
-                        approvedAt:
-
-                            serverTimestamp(),
-
-                        approvedBy:
-
-                            currentUser?.uid ||
-                            "",
-
-                        approvedByEmail:
-
-                            currentUser?.email ||
-                            "",
-
-                        updatedAt:
-
-                            serverTimestamp()
-
-                    }
-                );
-
-
-                /*
-                 * SUCCESS
-                 */
-
-                closeModal(
-                    approveModal
-                );
-
-
-                selectedRequest =
-                    null;
-
-
-                showToast(
-                    "Member account created and request approved successfully.",
-                    "success"
-                );
-
-
-                /*
-                 * Clear sensitive password field.
-                 */
-
-                memberPasswordInput.value =
-                    "";
-
-
-            } catch (error) {
-
-                console.error(
-                    "Approve request error:",
-                    error
-                );
-
-
-                /*
-                 * Firebase Auth errors.
-                 */
-
-                let message =
-                    error?.message ||
-                    "Unable to approve this request.";
-
-
-                if (
-                    error?.code ===
-                    "auth/email-already-in-use"
-                ) {
-
-                    message =
-                        "This email is already registered in Firebase Authentication. Use another email.";
-
-                } else if (
-                    error?.code ===
-                    "auth/invalid-email"
-                ) {
-
-                    message =
-                        "The email address is invalid.";
-
-                } else if (
-                    error?.code ===
-                    "auth/weak-password"
-                ) {
-
-                    message =
-                        "The password is too weak. Use at least 6 characters.";
-
-                } else if (
-                    error?.code ===
-                    "permission-denied"
-                ) {
-
-                    message =
-                        "Firestore permission denied. Make sure the admin rules allow this operation.";
-
-                }
-
-
-                showToast(
-                    message,
-                    "error"
-                );
-
-            } finally {
-
-                confirmApproveBtn.disabled =
-                    false;
-
-                confirmApproveBtn.textContent =
-                    "✓ Create Account & Approve";
-
-            }
-
-        }
-
-
-        /* ==========================================
-           REJECT REQUEST
-        ========================================== */
-
-        async function rejectRequest() {
-
-            if (!selectedRequest) {
-                return;
-            }
-
-            const request =
-                selectedRequest;
-
-            const reason =
-                rejectReasonInput.value
-                    .trim();
-
-            confirmRejectBtn.disabled =
-                true;
-
-            confirmRejectBtn.textContent =
-                "Rejecting...";
-
-
-            try {
-
-                await updateDoc(
-                    doc(
-                        db,
-                        "memberRequests",
-                        request.id
-                    ),
-                    {
-
-                        status:
-                            "rejected",
-
-                        rejectionReason:
-                            reason,
-
-                        rejectedAt:
-                            serverTimestamp(),
-
-                        rejectedBy:
-                            currentUser?.uid ||
-                            "",
-
-                        rejectedByEmail:
-                            currentUser?.email ||
-                            "",
-
-                        updatedAt:
-                            serverTimestamp()
-
-                    }
-                );
-
-
-                closeModal(
-                    rejectModal
-                );
-
-
-                selectedRequest =
-                    null;
-
-
-                showToast(
-                    "Membership request rejected.",
-                    "success"
-                );
-
-
-            } catch (error) {
-
-                console.error(
-                    "Reject request error:",
-                    error
-                );
-
-
-                showToast(
-                    error?.message ||
-                    "Unable to reject this request.",
-                    "error"
-                );
-
-            } finally {
-
-                confirmRejectBtn.disabled =
-                    false;
-
-                confirmRejectBtn.textContent =
-                    "✕ Reject Request";
-
-            }
-
-        }
-
-
-        /* ==========================================
-           DELETE REQUEST
-        ========================================== */
-
-        async function deleteRequest(
-            request
-        ) {
-
-            if (!request) {
-                return;
-            }
-
-            const confirmed =
-                confirm(
-                    `Delete the membership request from "${
-                        request.displayName ||
-                        request.tiktokUsername ||
-                        "this member"
-                    }"?\n\nThis action cannot be undone.`
-                );
-
-
-            if (!confirmed) {
-                return;
-            }
-
-
-            try {
-
-                await deleteDoc(
-                    doc(
-                        db,
-                        "memberRequests",
-                        request.id
-                    )
-                );
-
-
-                showToast(
-                    "Membership request deleted.",
-                    "success"
-                );
-
-
-            } catch (error) {
-
-                console.error(
-                    "Delete request error:",
-                    error
-                );
-
-
-                showToast(
-                    error?.message ||
-                    "Unable to delete request.",
-                    "error"
-                );
-
-            }
-
-        }
-
-
-        /* ==========================================
-           TABLE ACTIONS
-        ========================================== */
-
-        requestsTableBody.addEventListener(
-            "click",
-            event => {
-
-                const button =
-                    event.target.closest(
-                        "[data-action]"
-                    );
-
-                if (!button) {
-                    return;
-                }
-
-                const action =
-                    button.dataset.action;
-
-                const id =
-                    button.dataset.id;
-
-                const request =
-                    findRequest(id);
-
-
-                if (!request) {
-
-                    showToast(
-                        "Request could not be found.",
-                        "error"
-                    );
-
-                    return;
-
-                }
-
-
-                if (
-                    action === "view"
-                ) {
-
-                    openViewModal(
-                        request
-                    );
-
-                }
-
-
-                if (
-                    action === "approve"
-                ) {
-
-                    openApproveModal(
-                        request
-                    );
-
-                }
-
-
-                if (
-                    action === "reject"
-                ) {
-
-                    openRejectModal(
-                        request
-                    );
-
-                }
-
-
-                if (
-                    action === "delete"
-                ) {
-
-                    deleteRequest(
-                        request
-                    );
-
-                }
-
-            }
-        );
-
-
-        /* ==========================================
-           SEARCH
-        ========================================== */
-
-        searchInput.addEventListener(
-            "input",
-            applyFilters
-        );
-
-
-        /* ==========================================
-           STATUS FILTER
-        ========================================== */
-
-        statusFilter.addEventListener(
-            "change",
-            applyFilters
-        );
-
-
-        /* ==========================================
-           PAGINATION
-        ========================================== */
-
-        prevPageBtn.addEventListener(
-            "click",
-            () => {
-
-                if (
-                    currentPage >
-                    1
-                ) {
-
-                    currentPage--;
-
-                    renderTable();
-
-                }
-
-            }
-        );
-
-
-        nextPageBtn.addEventListener(
-            "click",
-            () => {
-
-                const totalPages =
-                    Math.max(
-                        1,
-                        Math.ceil(
-                            filteredRequests.length /
-                            PAGE_SIZE
-                        )
-                    );
-
-                if (
-                    currentPage <
-                    totalPages
-                ) {
-
-                    currentPage++;
-
-                    renderTable();
-
-                }
-
-            }
-        );
-
-
-        /* ==========================================
-           REFRESH
-        ========================================== */
-
-        function refreshRequests() {
-
-            refreshBtn.classList.add(
-                "loading"
-            );
-
-            refreshBtn2.classList.add(
-                "loading"
-            );
-
-
-            updateStatistics();
-
-            applyFilters();
-
-
-            setTimeout(
-                () => {
-
-                    refreshBtn.classList.remove(
-                        "loading"
-                    );
-
-                    refreshBtn2.classList.remove(
-                        "loading"
-                    );
-
-                    showToast(
-                        "Requests refreshed.",
-                        "info"
-                    );
-
-                },
-                450
-            );
-
-        }
-
-
-        refreshBtn.addEventListener(
-            "click",
-            refreshRequests
-        );
-
-
-        refreshBtn2.addEventListener(
-            "click",
-            refreshRequests
-        );
-
-
-        /* ==========================================
-           APPROVE
-        ========================================== */
-
-        confirmApproveBtn.addEventListener(
-            "click",
-            approveRequest
-        );
-
-
-        /* ==========================================
-           REJECT
-        ========================================== */
-
-        confirmRejectBtn.addEventListener(
-            "click",
-            rejectRequest
-        );
-
-
-        /* ==========================================
-           PASSWORD SHOW / HIDE
-        ========================================== */
-
-        togglePasswordBtn.addEventListener(
-            "click",
-            () => {
-
-                if (
-                    memberPasswordInput.type ===
-                    "password"
-                ) {
-
-                    memberPasswordInput.type =
-                        "text";
-
-                    togglePasswordBtn.textContent =
-                        "🙈";
-
-                } else {
-
-                    memberPasswordInput.type =
-                        "password";
-
-                    togglePasswordBtn.textContent =
-                        "👁";
-
-                }
-
-            }
-        );
-
-
-        /* ==========================================
-           MOBILE SIDEBAR
-        ========================================== */
-
-        function openSidebar() {
-
-            sidebar.classList.add(
-                "open"
-            );
-
-            sidebarOverlay.classList.add(
-                "open"
-            );
-
-        }
-
-
-        function closeSidebar() {
-
-            sidebar.classList.remove(
-                "open"
-            );
-
-            sidebarOverlay.classList.remove(
-                "open"
-            );
-
-        }
-
-
-        mobileMenuBtn.addEventListener(
-            "click",
-            openSidebar
-        );
-
-
-        sidebarOverlay.addEventListener(
-            "click",
-            closeSidebar
-        );
-
-
-        document
-            .querySelectorAll(
-                ".sidebar .nav-link"
-            )
-            .forEach(
-                link => {
+            mainNav
+                .querySelectorAll("a")
+                .forEach(function (link) {
 
                     link.addEventListener(
                         "click",
-                        closeSidebar
-                    );
+                        function () {
 
-                }
-            );
+                            mainNav.classList.remove("show");
 
-
-        /* ==========================================
-           LOGOUT
-        ========================================== */
-
-        logoutBtn.addEventListener(
-            "click",
-            async () => {
-
-                try {
-
-                    if (
-                        unsubscribeRequests
-                    ) {
-
-                        unsubscribeRequests();
-
-                        unsubscribeRequests =
-                            null;
-
-                    }
-
-
-                    await signOut(
-                        auth
-                    );
-
-
-                    window.location.href =
-                        "login.html";
-
-
-                } catch (error) {
-
-                    console.error(
-                        "Logout error:",
-                        error
-                    );
-
-
-                    showToast(
-                        "Unable to logout. Please try again.",
-                        "error"
-                    );
-
-                }
-
-            }
-        );
-
-
-        /* ==========================================
-           AUTH STATE
-        ========================================== */
-
-        let authCheckCompleted =
-            false;
-
-
-        onAuthStateChanged(
-            auth,
-            async user => {
-
-                if (
-                    authCheckCompleted &&
-                    !user
-                ) {
-
-                    showLoginRequired();
-
-                    return;
-
-                }
-
-
-                if (!user) {
-
-                    authCheckCompleted =
-                        true;
-
-                    showLoginRequired();
-
-                    return;
-
-                }
-
-
-                try {
-
-                    const isAdmin =
-                        await verifyAdmin(
-                            user
-                        );
-
-
-                    if (!isAdmin) {
-
-                        console.warn(
-                            "Authenticated user is not an admin."
-                        );
-
-
-                        authCheckCompleted =
-                            true;
-
-
-                        await signOut(
-                            auth
-                        );
-
-
-                        showLoginRequired();
-
-                        return;
-
-                    }
-
-
-                    authCheckCompleted =
-                        true;
-
-
-                    showApp(
-                        user
-                    );
-
-
-                    loadRequests();
-
-
-                } catch (error) {
-
-                    console.error(
-                        "Admin authentication error:",
-                        error
-                    );
-
-
-                    authCheckCompleted =
-                        true;
-
-
-                    showLoginRequired();
-
-                }
-
-            }
-        );
-
-
-        /* ==========================================
-           ESC KEY
-        ========================================== */
-
-        document.addEventListener(
-            "keydown",
-            event => {
-
-                if (
-                    event.key === "Escape"
-                ) {
-
-                    [
-                        approveModal,
-                        rejectModal,
-                        viewModal
-                    ]
-                    .forEach(
-                        modal => {
-
-                            modal.classList.remove(
-                                "show"
+                            menuToggle.setAttribute(
+                                "aria-expanded",
+                                "false"
                             );
 
                         }
                     );
 
+                });
 
-                    closeSidebar();
+        }
+
+    </script>
+
+
+
+    <!-- =====================================================
+         RECRUITMENT STATISTICS - PUBLIC SAFE STATS
+         Reads only /recruitmentStats/public.
+         Applicant details remain private in memberRequests.
+    ====================================================== -->
+
+    <script type="module">
+
+        import {
+            doc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+        import { db } from "../js/firebase.js";
+
+
+        const totalApplicantsStat =
+            document.getElementById("totalMembersStat");
+
+        const approvedStat =
+            document.getElementById("approvedStat");
+
+        const pendingStat =
+            document.getElementById("pendingStat");
+
+        const rejectedStat =
+            document.getElementById("rejectedStat");
+
+        const statsStatus =
+            document.getElementById("statsStatus");
+
+
+        function setStat(element, value) {
+
+            if (element) {
+
+                element.textContent =
+                    Number(value || 0).toLocaleString();
+
+            }
+
+        }
+
+
+        onSnapshot(
+
+            doc(db, "recruitmentStats", "public"),
+
+            (snapshot) => {
+
+                if (!snapshot.exists()) {
+
+                    setStat(totalApplicantsStat, 0);
+                    setStat(approvedStat, 0);
+                    setStat(pendingStat, 0);
+                    setStat(rejectedStat, 0);
+
+                    if (statsStatus) {
+                        statsStatus.textContent =
+                            "● Waiting for recruitment statistics...";
+                        statsStatus.style.color = "#b45309";
+                    }
+
+                    return;
 
                 }
 
+                const stats = snapshot.data() || {};
+
+                setStat(
+                    totalApplicantsStat,
+                    stats.totalApplicants
+                );
+
+                setStat(
+                    approvedStat,
+                    stats.approved
+                );
+
+                setStat(
+                    pendingStat,
+                    stats.pending
+                );
+
+                setStat(
+                    rejectedStat,
+                    stats.rejected
+                );
+
+                if (statsStatus) {
+                    statsStatus.textContent =
+                        "● Live recruitment statistics updated";
+                    statsStatus.style.color = "#15803d";
+                }
+
+            },
+
+            (error) => {
+
+                console.error(
+                    "Recruitment statistics error:",
+                    error
+                );
+
+                if (statsStatus) {
+                    statsStatus.textContent =
+                        "Statistics unavailable";
+                    statsStatus.style.color = "#b91c1c";
+                }
+
             }
-        );
 
-
-        console.log(
-            "NIGHTFALL DEVILS Admin Requests ready."
         );
 
     </script>
 
-</body>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
 
+</body>
 </html>
