@@ -1542,10 +1542,6 @@
 
             </div>
 
-            <div class="stats-status" id="statsStatus">
-                ● Connecting to live statistics...
-            </div>
-
         </section>
 
 
@@ -1974,6 +1970,7 @@
          RECRUITMENT STATISTICS - PUBLIC SAFE STATS
          Reads only /recruitmentStats/public.
          Applicant details remain private in memberRequests.
+         Numbers update in real time.
     ====================================================== -->
 
     <script type="module">
@@ -1985,6 +1982,10 @@
 
         import { db } from "../js/firebase.js";
 
+
+        // =================================================
+        // STATISTIC ELEMENTS
+        // =================================================
 
         const totalApplicantsStat =
             document.getElementById("totalMembersStat");
@@ -1998,27 +1999,38 @@
         const rejectedStat =
             document.getElementById("rejectedStat");
 
-        const statsStatus =
-            document.getElementById("statsStatus");
 
+        // =================================================
+        // SET STAT NUMBER
+        // =================================================
 
         function setStat(element, value) {
 
-            if (element) {
+            if (!element) return;
 
-                element.textContent =
-                    Number(value || 0).toLocaleString();
-
-            }
+            element.textContent =
+                Number(value || 0).toLocaleString();
 
         }
 
 
+        // =================================================
+        // REAL-TIME FIREBASE LISTENER
+        // =================================================
+
+        const recruitmentStatsRef =
+            doc(db, "recruitmentStats", "public");
+
+
         onSnapshot(
 
-            doc(db, "recruitmentStats", "public"),
+            recruitmentStatsRef,
 
             (snapshot) => {
+
+                // -----------------------------------------
+                // NO STATISTICS DOCUMENT
+                // -----------------------------------------
 
                 if (!snapshot.exists()) {
 
@@ -2027,17 +2039,21 @@
                     setStat(pendingStat, 0);
                     setStat(rejectedStat, 0);
 
-                    if (statsStatus) {
-                        statsStatus.textContent =
-                            "● Waiting for recruitment statistics...";
-                        statsStatus.style.color = "#b45309";
-                    }
-
                     return;
 
                 }
 
+
+                // -----------------------------------------
+                // GET STATISTICS
+                // -----------------------------------------
+
                 const stats = snapshot.data() || {};
+
+
+                // -----------------------------------------
+                // UPDATE NUMBERS ONLY
+                // -----------------------------------------
 
                 setStat(
                     totalApplicantsStat,
@@ -2059,12 +2075,6 @@
                     stats.rejected
                 );
 
-                if (statsStatus) {
-                    statsStatus.textContent =
-                        "● Live recruitment statistics updated";
-                    statsStatus.style.color = "#15803d";
-                }
-
             },
 
             (error) => {
@@ -2074,11 +2084,13 @@
                     error
                 );
 
-                if (statsStatus) {
-                    statsStatus.textContent =
-                        "Statistics unavailable";
-                    statsStatus.style.color = "#b91c1c";
-                }
+                // Keep the public page clean.
+                // No status/error message is displayed.
+
+                setStat(totalApplicantsStat, 0);
+                setStat(approvedStat, 0);
+                setStat(pendingStat, 0);
+                setStat(rejectedStat, 0);
 
             }
 
