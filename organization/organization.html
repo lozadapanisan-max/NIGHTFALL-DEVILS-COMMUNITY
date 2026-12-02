@@ -471,7 +471,7 @@
                 column;
 
             align-items:
-                center;
+                stretch;
 
         }
 
@@ -485,16 +485,16 @@
             width:
                 100%;
 
-            max-width:
-                1150px;
-
             display:
                 grid;
 
             grid-template-columns:
                 repeat(
                     auto-fit,
-                    minmax(210px, 1fr)
+                    minmax(
+                        210px,
+                        210px
+                    )
                 );
 
             justify-content:
@@ -503,8 +503,11 @@
             align-items:
                 start;
 
-            gap:
-                38px 25px;
+            column-gap:
+                25px;
+
+            row-gap:
+                55px;
 
             position:
                 relative;
@@ -896,60 +899,53 @@
 
 
         /* =====================================================
-           MOBILE
+           DESKTOP / TABLET RESPONSIVE ORGANIZATION ROWS
         ===================================================== */
 
-        /* =====================================================
-           AUTO ROW / NO OVERLAP FIX
-        ===================================================== */
+        @media (
+            max-width: 1100px
+        ) and (
+            min-width: 601px
+        ) {
 
-        @media (min-width: 601px) {
+            .chart-container {
+                overflow-x: hidden;
+            }
+
+            .chart {
+                width: 100%;
+                min-width: 0;
+            }
 
             .level {
-
                 grid-template-columns:
                     repeat(
                         auto-fit,
                         minmax(
-                            210px,
-                            1fr
+                            180px,
+                            210px
                         )
                     );
 
+                column-gap: 18px;
+                row-gap: 50px;
+            }
+
+            .org-card {
+                width: 100%;
+                max-width: 210px;
             }
 
         }
 
 
-        @media (max-width: 600px) {
+        /* =====================================================
+           MOBILE
+        ===================================================== */
 
-            .level {
-
-                grid-template-columns:
-                    repeat(
-                        2,
-                        minmax(
-                            0,
-                            1fr
-                        )
-                    );
-
-                gap:
-                    28px 10px;
-
-            }
-
-            .org-card {
-
-                width:
-                    100%;
-
-                max-width:
-                    210px;
-
-            }
-
-
+        @media (
+            max-width: 600px
+        ) {
 
             .header-inner {
 
@@ -1020,25 +1016,6 @@
 
             }
 
-            .level {
-
-                width:
-                    100%;
-
-                grid-template-columns:
-                    repeat(
-                        2,
-                        minmax(
-                            0,
-                            1fr
-                        )
-                    );
-
-                gap:
-                    30px 12px;
-
-            }
-
 
             .org-card {
 
@@ -1053,8 +1030,50 @@
 
             .level {
 
-                gap:
-                    15px;
+                grid-template-columns:
+                    repeat(
+                        2,
+                        minmax(
+                            0,
+                            1fr
+                        )
+                    );
+
+                column-gap:
+                    12px;
+
+                row-gap:
+                    45px;
+
+            }
+
+            .org-card {
+
+                width: 100%;
+                max-width: 180px;
+
+            }
+
+        }
+
+        @media (
+            max-width: 390px
+        ) {
+
+            .level {
+
+                grid-template-columns:
+                    1fr;
+
+                row-gap:
+                    45px;
+
+            }
+
+            .org-card {
+
+                max-width:
+                    210px;
 
             }
 
