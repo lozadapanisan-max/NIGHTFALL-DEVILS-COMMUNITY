@@ -1,0 +1,1519 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#d71920"
+    >
+
+    <title>
+        Recruitment | NIGHTFALL DEVILS
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #2a0909 0%,
+                    #090909 45%,
+                    #030303 100%
+                );
+
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background:
+                rgba(5, 5, 5, 0.96);
+
+            border-bottom:
+                1px solid rgba(215, 25, 32, 0.45);
+
+            backdrop-filter: blur(12px);
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 1400px;
+
+            margin: auto;
+
+            min-height: 72px;
+
+            padding:
+                10px 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+
+        /* BRAND */
+
+        .brand {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            flex-shrink: 0;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .brand-name strong {
+            color: #d71920;
+        }
+
+
+        /* NAV */
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+
+            gap: 5px;
+
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            padding:
+                9px 11px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            color: #dddddd;
+
+            transition:
+                0.2s ease;
+        }
+
+        .nav-menu a:hover {
+            background:
+                rgba(215, 25, 32, 0.14);
+
+            color: #ffffff;
+        }
+
+        .nav-menu a.active {
+            background:
+                #d71920;
+
+            color: #ffffff;
+        }
+
+        .nav-menu .member-login-link {
+            border:
+                1px solid #d71920;
+
+            color: #ffffff;
+        }
+
+        .nav-menu .admin-link {
+            border:
+                1px solid #f5c542;
+
+            color: #f5c542;
+        }
+
+
+        /* MOBILE MENU BUTTON */
+
+        .menu-toggle {
+            display: none;
+
+            width: 42px;
+            height: 42px;
+
+            border: 1px solid
+                rgba(215, 25, 32, 0.6);
+
+            border-radius: 8px;
+
+            background:
+                rgba(215, 25, 32, 0.12);
+
+            cursor: pointer;
+
+            padding: 8px;
+        }
+
+        .menu-toggle span {
+            display: block;
+
+            width: 100%;
+            height: 3px;
+
+            margin: 5px 0;
+
+            border-radius: 3px;
+
+            background: #ffffff;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        main {
+            width: 100%;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .recruitment-hero {
+            position: relative;
+
+            padding:
+                80px 20px 70px;
+
+            text-align: center;
+
+            overflow: hidden;
+        }
+
+        .recruitment-hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            left: 50%;
+            top: 0;
+
+            transform:
+                translateX(-50%);
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(215, 25, 32, 0.25),
+                    transparent 70%
+                );
+
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+
+            width: 100%;
+            max-width: 1000px;
+
+            margin: auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+
+            padding:
+                7px 14px;
+
+            border:
+                1px solid #d71920;
+
+            border-radius: 999px;
+
+            color: #f5c542;
+
+            font-size: 11px;
+            font-weight: 900;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 22px;
+        }
+
+        .hero-logo {
+            width: 115px;
+            height: 115px;
+
+            object-fit: contain;
+
+            margin-bottom: 18px;
+
+            filter:
+                drop-shadow(
+                    0 0 20px
+                    rgba(215, 25, 32, 0.45)
+                );
+        }
+
+        .hero-title {
+            font-size:
+                clamp(36px, 7vw, 76px);
+
+            line-height: 0.95;
+
+            font-weight: 1000;
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+        }
+
+        .hero-title span {
+            color: #d71920;
+        }
+
+        .hero-subtitle {
+            max-width: 760px;
+
+            margin:
+                25px auto 0;
+
+            color: #cfcfcf;
+
+            font-size:
+                clamp(14px, 2vw, 18px);
+
+            line-height: 1.7;
+        }
+
+        .hero-date {
+            margin-top: 18px;
+
+            color: #f5c542;
+
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           SECTION
+        ===================================================== */
+
+        .section {
+            width: 100%;
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding:
+                30px 20px 70px;
+        }
+
+        .section-title {
+            text-align: center;
+
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size:
+                clamp(24px, 4vw, 38px);
+
+            font-weight: 1000;
+
+            text-transform: uppercase;
+        }
+
+        .section-title h2 span {
+            color: #d71920;
+        }
+
+        .section-title p {
+            margin-top: 10px;
+
+            color: #999999;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           REQUIREMENTS
+        ===================================================== */
+
+        .requirements {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 18px;
+
+            margin-bottom: 55px;
+        }
+
+        .requirement-card {
+            padding: 24px 20px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            border-radius: 14px;
+
+            background:
+                rgba(255,255,255,0.035);
+
+            box-shadow:
+                0 12px 35px
+                rgba(0,0,0,0.25);
+        }
+
+        .requirement-icon {
+            font-size: 30px;
+
+            margin-bottom: 14px;
+        }
+
+        .requirement-card h3 {
+            font-size: 16px;
+
+            margin-bottom: 8px;
+
+            color: #ffffff;
+        }
+
+        .requirement-card p {
+            color: #aaaaaa;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           RECRUITMENT FLOW
+        ===================================================== */
+
+        .flow-container {
+            position: relative;
+        }
+
+        .flow-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 20px;
+
+            position: relative;
+        }
+
+        .flow-card {
+            position: relative;
+
+            min-height: 190px;
+
+            padding: 25px 20px;
+
+            border:
+                1px solid
+                rgba(215,25,32,0.35);
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(215,25,32,0.10),
+                    rgba(255,255,255,0.035)
+                );
+
+            transition:
+                transform 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .flow-card:hover {
+            transform:
+                translateY(-4px);
+
+            border-color:
+                rgba(245,197,66,0.75);
+        }
+
+        .flow-number {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                #d71920;
+
+            color: #ffffff;
+
+            font-size: 17px;
+            font-weight: 1000;
+
+            margin-bottom: 16px;
+
+            box-shadow:
+                0 0 18px
+                rgba(215,25,32,0.35);
+        }
+
+        .flow-card h3 {
+            font-size: 17px;
+
+            margin-bottom: 9px;
+
+            font-weight: 900;
+        }
+
+        .flow-card p {
+            color: #a9a9a9;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+        .flow-status {
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding:
+                5px 9px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(245,197,66,0.12);
+
+            border:
+                1px solid
+                rgba(245,197,66,0.35);
+
+            color: #f5c542;
+
+            font-size: 10px;
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =====================================================
+           IMPORTANT NOTICE
+        ===================================================== */
+
+        .notice {
+            margin-top: 45px;
+
+            padding: 25px;
+
+            border:
+                1px solid
+                rgba(245,197,66,0.4);
+
+            border-left:
+                5px solid #f5c542;
+
+            border-radius: 12px;
+
+            background:
+                rgba(245,197,66,0.06);
+        }
+
+        .notice h3 {
+            color: #f5c542;
+
+            font-size: 17px;
+
+            margin-bottom: 10px;
+        }
+
+        .notice p {
+            color: #cccccc;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           CTA
+        ===================================================== */
+
+        .cta {
+            margin-top: 55px;
+
+            text-align: center;
+
+            padding:
+                45px 25px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #35090b,
+                    #160505
+                );
+
+            border:
+                1px solid
+                rgba(215,25,32,0.5);
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,0,0,0.35);
+        }
+
+        .cta h2 {
+            font-size:
+                clamp(24px, 4vw, 36px);
+
+            font-weight: 1000;
+
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #aaaaaa;
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+        }
+
+        .cta-buttons {
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            min-height: 46px;
+
+            padding:
+                12px 22px;
+
+            border-radius: 9px;
+
+            font-size: 13px;
+            font-weight: 900;
+
+            transition:
+                0.2s ease;
+        }
+
+        .cta-primary {
+            background:
+                #d71920;
+
+            color: #ffffff;
+
+            border:
+                1px solid #d71920;
+        }
+
+        .cta-primary:hover {
+            background:
+                #b9141a;
+
+            transform:
+                translateY(-2px);
+        }
+
+        .cta-secondary {
+            background:
+                transparent;
+
+            color: #f5c542;
+
+            border:
+                1px solid #f5c542;
+        }
+
+        .cta-secondary:hover {
+            background:
+                rgba(245,197,66,0.1);
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            margin-top: 30px;
+
+            padding:
+                30px 20px;
+
+            text-align: center;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            color: #777777;
+
+            font-size: 12px;
+        }
+
+        footer strong {
+            color: #d71920;
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 950px) {
+
+            .header-container {
+                padding:
+                    10px 15px;
+            }
+
+            .nav-menu {
+                gap: 2px;
+            }
+
+            .nav-menu a {
+                padding:
+                    8px 8px;
+
+                font-size: 11px;
+            }
+
+            .requirements {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .flow-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .header-container {
+                min-height: 62px;
+            }
+
+            .brand img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .brand-name {
+                font-size: 14px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: absolute;
+
+                left: 10px;
+                right: 10px;
+                top: 67px;
+
+                display: none;
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                padding: 10px;
+
+                border:
+                    1px solid
+                    rgba(215,25,32,0.4);
+
+                border-radius: 12px;
+
+                background:
+                    rgba(10,10,10,0.98);
+
+                box-shadow:
+                    0 20px 50px
+                    rgba(0,0,0,0.5);
+            }
+
+            .nav-menu.show {
+                display: flex;
+            }
+
+            .nav-menu a {
+                width: 100%;
+
+                padding:
+                    12px;
+
+                text-align: center;
+
+                font-size: 13px;
+            }
+
+            .recruitment-hero {
+                padding:
+                    55px 15px 45px;
+            }
+
+            .hero-logo {
+                width: 90px;
+                height: 90px;
+            }
+
+            .section {
+                padding:
+                    20px 12px 50px;
+            }
+
+            .requirements {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-card {
+                min-height: auto;
+            }
+
+            .cta {
+                padding:
+                    35px 18px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .cta-button {
+                width: 100%;
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL PHONES
+        ===================================================== */
+
+        @media (max-width: 380px) {
+
+            .brand-name {
+                font-size: 12px;
+            }
+
+            .hero-title {
+                font-size: 34px;
+            }
+
+            .hero-subtitle {
+                font-size: 13px;
+            }
+
+            .section-title h2 {
+                font-size: 23px;
+            }
+
+            .flow-card {
+                padding:
+                    20px 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+
+            <!-- BRAND -->
+
+            <a
+                href="../index.html"
+                class="brand"
+            >
+
+                <img
+                    src="../assets/logo/nightfall-devils-logo.png"
+                    alt="NIGHTFALL DEVILS Official Logo"
+                >
+
+                <span class="brand-name">
+
+                    NIGHTFALL
+                    <strong>DEVILS</strong>
+
+                </span>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav
+                class="nav-menu"
+                id="mainNav"
+            >
+
+                <a href="../index.html">
+                    Home
+                </a>
+
+                <a href="rules.html">
+                    Rules
+                </a>
+
+                <a href="join.html">
+                    Join
+                </a>
+
+                <a
+                    href="recruitment.html"
+                    class="active"
+                >
+                    Recruitment
+                </a>
+
+                <a href="schedule.html">
+                    Schedule
+                </a>
+
+                <a href="../index.html#organization">
+                    Organization
+                </a>
+
+                <a href="members.html">
+                    Members
+                </a>
+
+                <a
+                    href="member-login.html"
+                    class="member-login-link"
+                >
+                    🔐 Member Login
+                </a>
+
+                <a
+                    href="../admin/login.html"
+                    class="admin-link"
+                >
+                    Admin
+                </a>
+
+            </nav>
+
+
+            <!-- MOBILE MENU -->
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="recruitment-hero">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    OFFICIAL RECRUITMENT
+                </div>
+
+
+                <img
+                    src="../assets/logo/nightfall-devils-logo.png"
+                    alt="NIGHTFALL DEVILS"
+                    class="hero-logo"
+                >
+
+
+                <h1 class="hero-title">
+
+                    NIGHTFALL
+                    <span>DEVILS</span>
+
+                </h1>
+
+
+                <p class="hero-subtitle">
+
+                    Welcome to the official
+                    NIGHTFALL DEVILS recruitment
+                    process.
+
+                    We are looking for respectful,
+                    active, and supportive members
+                    who want to be part of our
+                    growing community.
+
+                </p>
+
+
+                <div class="hero-date">
+
+                    👿 Recruitment • Screening • Approval
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             REQUIREMENTS
+        ================================================== -->
+
+        <section class="section">
+
+            <div class="section-title">
+
+                <h2>
+                    Before You <span>Join</span>
+                </h2>
+
+                <p>
+                    Please understand the basic requirements
+                    before entering the recruitment process.
+                </p>
+
+            </div>
+
+
+            <div class="requirements">
+
+
+                <div class="requirement-card">
+
+                    <div class="requirement-icon">
+                        👥
+                    </div>
+
+                    <h3>
+                        Community First
+                    </h3>
+
+                    <p>
+                        Be respectful and supportive
+                        of other NIGHTFALL DEVILS
+                        members and streamers.
+                    </p>
+
+                </div>
+
+
+                <div class="requirement-card">
+
+                    <div class="requirement-icon">
+                        🤝
+                    </div>
+
+                    <h3>
+                        Respect
+                    </h3>
+
+                    <p>
+                        Treat everyone fairly.
+                        Harassment, unnecessary
+                        conflict, and disrespect are
+                        not welcome.
+                    </p>
+
+                </div>
+
+
+                <div class="requirement-card">
+
+                    <div class="requirement-icon">
+                        🔒
+                    </div>
+
+                    <h3>
+                        Privacy
+                    </h3>
+
+                    <p>
+                        Never disclose or share
+                        another member's personal
+                        information.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RECRUITMENT PROCESS
+            ================================================== -->
+
+            <div class="section-title">
+
+                <h2>
+                    Recruitment <span>Process</span>
+                </h2>
+
+                <p>
+                    Follow the steps below from recruitment
+                    until final membership approval.
+                </p>
+
+            </div>
+
+
+            <div class="flow-container">
+
+                <div class="flow-grid">
+
+
+                    <!-- STEP 1 -->
+
+                    <div class="flow-card">
+
+                        <div class="flow-number">
+                            1
+                        </div>
+
+                        <h3>
+                            Recruitment GC
+                        </h3>
+
+                        <p>
+                            Enter the official recruitment
+                            group and wait for the recruitment
+                            team to assist you.
+                        </p>
+
+                        <span class="flow-status">
+                            Start
+                        </span>
+
+                    </div>
+
+
+                    <!-- STEP 2 -->
+
+                    <div class="flow-card">
+
+                        <div class="flow-number">
+                            2
+                        </div>
+
+                        <h3>
+                            Screening
+                        </h3>
+
+                        <p>
+                            The recruitment team will check
+                            your basic information and discuss
+                            the community requirements with you.
+                        </p>
+
+                        <span class="flow-status">
+                            Screening
+                        </span>
+
+                    </div>
+
+
+                    <!-- STEP 3 -->
+
+                    <div class="flow-card">
+
+                        <div class="flow-number">
+                            3
+                        </div>
+
+                        <h3>
+                            Passed Recruitment
+                        </h3>
+
+                        <p>
+                            If you pass the recruitment
+                            screening, you will proceed to
+                            the official website application.
+                        </p>
+
+                        <span class="flow-status">
+                            Passed
+                        </span>
+
+                    </div>
+
+
+                    <!-- STEP 4 -->
+
+                    <div class="flow-card">
+
+                        <div class="flow-number">
+                            4
+                        </div>
+
+                        <h3>
+                            Website Form
+                        </h3>
+
+                        <p>
+                            Complete the official NIGHTFALL
+                            DEVILS membership form with your
+                            required information.
+                        </p>
+
+                        <span class="flow-status">
+                            Application
+                        </span>
+
+                    </div>
+
+
+                    <!-- STEP 5 -->
+
+                    <div class="flow-card">
+
+                        <div class="flow-number">
+                            5
+                        </div>
+
+                        <h3>
+                            Admin Review
+                        </h3>
+
+                        <p>
+                            The administration will review
+                            the submitted application and the
+                            recruitment information.
+                        </p>
+
+                        <span class="flow-status">
+                            Review
+                        </span>
+
+                    </div>
+
+
+                    <!-- STEP 6 -->
+
+                    <div class="flow-card">
+
+                        <div class="flow-number">
+                            6
+                        </div>
+
+                        <h3>
+                            Approved
+                        </h3>
+
+                        <p>
+                            Once approved, the applicant
+                            becomes an official NIGHTFALL
+                            DEVILS member and can access
+                            the member dashboard.
+                        </p>
+
+                        <span class="flow-status">
+                            Approved
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 NOTICE
+            ================================================== -->
+
+            <div class="notice">
+
+                <h3>
+                    ⚠️ Important Recruitment Notice
+                </h3>
+
+                <p>
+
+                    Passing recruitment does not automatically
+                    mean that membership is approved.
+
+                    The official membership application must
+                    still be completed and reviewed by the
+                    NIGHTFALL DEVILS administration.
+
+                    Please provide accurate information and
+                    respect the recruitment team throughout
+                    the process.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CTA
+            ================================================== -->
+
+            <div class="cta">
+
+                <h2>
+                    Ready to Start?
+                </h2>
+
+                <p>
+                    Begin your NIGHTFALL DEVILS recruitment
+                    process and become part of the community.
+                </p>
+
+
+                <div class="cta-buttons">
+
+                    <a
+                        href="join.html"
+                        class="cta-button cta-primary"
+                    >
+                        👿 GO TO MEMBERSHIP FORM
+                    </a>
+
+
+                    <a
+                        href="../index.html"
+                        class="cta-button cta-secondary"
+                    >
+                        ← BACK TO HOME
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer>
+
+        <strong>
+            NIGHTFALL DEVILS
+        </strong>
+
+        <br>
+
+        Official Community • Established October 18, 2026
+
+        <br><br>
+
+        Built on friendship, respect, unity, and support.
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const mainNav =
+            document.getElementById("mainNav");
+
+
+        if (menuToggle && mainNav) {
+
+            menuToggle.addEventListener(
+                "click",
+                function () {
+
+                    const isOpen =
+                        mainNav.classList.toggle("show");
+
+                    menuToggle.setAttribute(
+                        "aria-expanded",
+                        isOpen ? "true" : "false"
+                    );
+
+                }
+            );
+
+
+            mainNav
+                .querySelectorAll("a")
+                .forEach(function (link) {
+
+                    link.addEventListener(
+                        "click",
+                        function () {
+
+                            mainNav.classList.remove("show");
+
+                            menuToggle.setAttribute(
+                                "aria-expanded",
+                                "false"
+                            );
+
+                        }
+                    );
+
+                });
+
+        }
+
+    </script>
+
+
+</body>
+</html>
+```
