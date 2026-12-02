@@ -1967,16 +1967,15 @@
 
 
     <!-- =====================================================
-         RECRUITMENT STATISTICS - PUBLIC SAFE STATS
-         Reads only /recruitmentStats/public.
-         Applicant details remain private in memberRequests.
-         Numbers update in real time.
+         RECRUITMENT STATISTICS - LIVE MEMBER REQUEST COUNTS
+         Reads the actual memberRequests collection.
+         Numbers update automatically in real time.
     ====================================================== -->
 
     <script type="module">
 
         import {
-            doc,
+            collection,
             onSnapshot
         } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
@@ -2015,82 +2014,159 @@
 
 
         // =================================================
-        // REAL-TIME FIREBASE LISTENER
+        // LIVE MEMBER REQUESTS COLLECTION
+        //
+        // Statistics are calculated directly from the
+        // actual recruitment records in memberRequests.
+        //
+        // Every document = 1 applicant.
         // =================================================
 
-        const recruitmentStatsRef =
-            doc(db, "recruitmentStats", "public");
+        const memberRequestsRef =
+            collection(db, "memberRequests");
 
 
         onSnapshot(
 
-            recruitmentStatsRef,
+            memberRequestsRef,
 
             (snapshot) => {
 
-                // -----------------------------------------
-                // NO STATISTICS DOCUMENT
-                // -----------------------------------------
-
-                if (!snapshot.exists()) {
-
-                    setStat(totalApplicantsStat, 0);
-                    setStat(approvedStat, 0);
-                    setStat(pendingStat, 0);
-                    setStat(rejectedStat, 0);
-
-                    return;
-
-                }
+                let totalApplicants = 0;
+                let approved = 0;
+                let pending = 0;
+                let rejected = 0;
 
 
-                // -----------------------------------------
-                // GET STATISTICS
-                // -----------------------------------------
+                // =================================================
+                // COUNT ACTUAL RECORDS
+                // =================================================
 
-                const stats = snapshot.data() || {};
+                snapshot.forEach((requestDoc) => {
+
+                    const data =
+                        requestDoc.data() || {};
 
 
-                // -----------------------------------------
-                // UPDATE NUMBERS ONLY
-                // -----------------------------------------
+                    // Every record is one applicant.
+                    totalApplicants++;
+
+
+                    // ---------------------------------------------
+                    // Read application status
+                    // ---------------------------------------------
+
+                    const status =
+                        String(data.status || "pending")
+                            .trim()
+                            .toLowerCase();
+
+
+                    // ---------------------------------------------
+                    // Count status
+                    // ---------------------------------------------
+
+                    if (status === "approved") {
+
+                        approved++;
+
+                    }
+
+                    else if (
+                        status === "rejected" ||
+                        status === "declined"
+                    ) {
+
+                        rejected++;
+
+                    }
+
+                    else {
+
+                        // Any other status is treated as pending.
+                        pending++;
+
+                    }
+
+                });
+
+
+                // =================================================
+                // DISPLAY ACTUAL COUNTS
+                // =================================================
 
                 setStat(
                     totalApplicantsStat,
-                    stats.totalApplicants
+                    totalApplicants
                 );
 
                 setStat(
                     approvedStat,
-                    stats.approved
+                    approved
                 );
 
                 setStat(
                     pendingStat,
-                    stats.pending
+                    pending
                 );
 
                 setStat(
                     rejectedStat,
-                    stats.rejected
+                    rejected
+                );
+
+
+                // =================================================
+                // CONSOLE DEBUG
+                // =================================================
+
+                console.log(
+                    "NIGHTFALL DEVILS Recruitment Statistics:",
+                    {
+                        totalApplicants: totalApplicants,
+                        approved: approved,
+                        pending: pending,
+                        rejected: rejected
+                    }
                 );
 
             },
 
+
+            // =================================================
+            // FIREBASE ERROR
+            // =================================================
+
             (error) => {
 
                 console.error(
-                    "Recruitment statistics error:",
+                    "Unable to load recruitment statistics:",
                     error
                 );
 
-                // Keep the public page clean.
-                // No status/error message is displayed.
 
-                setStat(totalApplicantsStat, 0);
-                setStat(approvedStat, 0);
-                setStat(pendingStat, 0);
-                setStat(rejectedStat, 0);
+                // Keep the public page clean.
+                // No error/status text is displayed.
+
+                setStat(
+                    totalApplicantsStat,
+                    0
+                );
+
+                setStat(
+                    approvedStat,
+                    0
+                );
+
+                setStat(
+                    pendingStat,
+                    0
+                );
+
+                setStat(
+                    rejectedStat,
+                    0
+                );
 
             }
 
