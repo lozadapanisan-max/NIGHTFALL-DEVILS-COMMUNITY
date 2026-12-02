@@ -782,6 +782,128 @@
 
 
         /* =====================================================
+           RECRUITMENT STATISTICS
+        ===================================================== */
+
+        .stats-section {
+            width: 100%;
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 20px 20px;
+        }
+
+        .stats-title {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .stats-title h2 {
+            font-size: clamp(22px, 3vw, 30px);
+            font-weight: 1000;
+            text-transform: uppercase;
+        }
+
+        .stats-title h2 span {
+            color: #d71920;
+        }
+
+        .stats-title p {
+            margin-top: 8px;
+            color: #999999;
+            font-size: 13px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card {
+            position: relative;
+            padding: 22px 18px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            background: rgba(255,255,255,0.035);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 3px;
+            background: #d71920;
+        }
+
+        .stat-icon {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 34px;
+            line-height: 1;
+            font-weight: 1000;
+            color: #ffffff;
+        }
+
+        .stat-label {
+            display: block;
+            margin-top: 9px;
+            color: #aaaaaa;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .stat-approved::before { background: #22c55e; }
+        .stat-pending::before { background: #f5c542; }
+        .stat-rejected::before { background: #ef4444; }
+
+        .stats-loading {
+            color: #999999;
+            font-size: 11px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        @media (max-width: 950px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .stats-section {
+                padding: 0 12px 10px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 18px 10px;
+            }
+
+            .stat-number {
+                font-size: 28px;
+            }
+
+            .stat-label {
+                font-size: 9px;
+            }
+        }
+
+        /* =====================================================
            FOOTER
         ===================================================== */
 
@@ -1153,6 +1275,52 @@
 
                 </div>
 
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RECRUITMENT STATISTICS
+        ================================================== -->
+
+        <section class="stats-section" aria-label="Recruitment Statistics">
+
+            <div class="stats-title">
+                <h2>Recruitment <span>Statistics</span></h2>
+                <p>Live membership status from the NIGHTFALL DEVILS system.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <span class="stat-number" id="totalMembersStat">0</span>
+                    <span class="stat-label">Total Members</span>
+                </div>
+
+                <div class="stat-card stat-approved">
+                    <div class="stat-icon">✅</div>
+                    <span class="stat-number" id="approvedStat">0</span>
+                    <span class="stat-label">Approved</span>
+                </div>
+
+                <div class="stat-card stat-pending">
+                    <div class="stat-icon">⏳</div>
+                    <span class="stat-number" id="pendingStat">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+
+                <div class="stat-card stat-rejected">
+                    <div class="stat-icon">❌</div>
+                    <span class="stat-number" id="rejectedStat">0</span>
+                    <span class="stat-label">Rejected</span>
+                </div>
+
+            </div>
+
+            <div class="stats-loading" id="statsStatus">
+                Loading live statistics...
             </div>
 
         </section>
@@ -1532,6 +1700,86 @@
 
     </footer>
 
+
+
+    <!-- =====================================================
+         FIREBASE RECRUITMENT STATISTICS
+    ===================================================== -->
+
+    <script type="module">
+        import {
+            collection,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+        import { db } from "../js/firebase.js";
+
+        const totalMembersStat = document.getElementById("totalMembersStat");
+        const approvedStat = document.getElementById("approvedStat");
+        const pendingStat = document.getElementById("pendingStat");
+        const rejectedStat = document.getElementById("rejectedStat");
+        const statsStatus = document.getElementById("statsStatus");
+
+        function setStat(element, value) {
+            if (element) {
+                element.textContent = Number(value || 0).toLocaleString();
+            }
+        }
+
+        function getMemberStatus(member) {
+            const status = String(member.status || "").trim().toLowerCase();
+
+            if (status === "pending") return "pending";
+            if (status === "rejected" || status === "blocked") return "rejected";
+            if (["inactive", "disabled", "suspended"].includes(status)) return "inactive";
+
+            // Existing approved members may have no status but have active:true.
+            if (status === "approved" || status === "active" || status === "") {
+                return member.active === false ? "inactive" : "approved";
+            }
+
+            return status;
+        }
+
+        onSnapshot(
+            collection(db, "members"),
+            (snapshot) => {
+                let total = 0;
+                let approved = 0;
+                let pending = 0;
+                let rejected = 0;
+
+                snapshot.forEach((docSnap) => {
+                    const member = docSnap.data() || {};
+                    total++;
+
+                    const status = getMemberStatus(member);
+
+                    if (status === "approved") approved++;
+                    if (status === "pending") pending++;
+                    if (status === "rejected") rejected++;
+                });
+
+                setStat(totalMembersStat, total);
+                setStat(approvedStat, approved);
+                setStat(pendingStat, pending);
+                setStat(rejectedStat, rejected);
+
+                if (statsStatus) {
+                    statsStatus.textContent = "● Live statistics updated";
+                    statsStatus.style.color = "#22c55e";
+                }
+            },
+            (error) => {
+                console.error("Recruitment statistics error:", error);
+
+                if (statsStatus) {
+                    statsStatus.textContent = "Statistics unavailable";
+                    statsStatus.style.color = "#ef4444";
+                }
+            }
+        );
+    </script>
 
 
     <!-- =====================================================
