@@ -3578,17 +3578,12 @@
                 Important <span>Announcement</span>
             </h2>
 
-            <div class="announcement-date">
-                December 3, 2026
+            <div class="announcement-date" id="announcementDate">
+                Loading announcement...
             </div>
 
-            <div class="announcement-message">
-                <strong>Attention, all NIGHTFALL DEVILS members!</strong><br><br>
-                Members who have not yet submitted the required form are reminded to complete it within <strong>5 days</strong> from the official notice.
-                <br><br>
-                Failure to submit the form within the given period may result in the member being <strong>subject to removal from the community</strong>.
-                <br><br>
-                Please make sure your information and submission are complete. Thank you for your cooperation and support for NIGHTFALL DEVILS.
+            <div class="announcement-message" id="announcementMessage">
+                Loading the latest announcement...
             </div>
 
             <div class="announcement-actions">
@@ -4630,177 +4625,235 @@
 
 
     <!-- =====================================================
-         ANNOUNCEMENT POPUP JAVASCRIPT
+         FIREBASE ANNOUNCEMENT POPUP
+         PUBLIC HOMEPAGE -> announcements COLLECTION
     ===================================================== -->
 
-    <script>
+    <script type="module">
 
-        document.addEventListener(
-            "DOMContentLoaded",
-            function () {
+        import {
+            collection,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
-                const announcementModal =
-                    document.getElementById(
-                        "announcementModal"
-                    );
-
-                const announcementNav =
-                    document.getElementById(
-                        "announcementNav"
-                    );
-
-                const announcementClose =
-                    document.getElementById(
-                        "announcementClose"
-                    );
-
-                const announcementCloseX =
-                    document.getElementById(
-                        "announcementCloseX"
-                    );
-
-                const announcementGotIt =
-                    document.getElementById(
-                        "announcementGotIt"
-                    );
-
-                const announcementDontShow =
-                    document.getElementById(
-                        "announcementDontShow"
-                    );
-
-                const ANNOUNCEMENT_STORAGE_KEY =
-                    "nightfallDevilsAnnouncementDismissed";
+        import {
+            db
+        } from "./js/firebase.js";
 
 
-                function openAnnouncement() {
+        document.addEventListener("DOMContentLoaded", function () {
 
-                    if (!announcementModal) return;
+            const modal = document.getElementById("announcementModal");
+            const nav = document.getElementById("announcementNav");
+            const closeBtn = document.getElementById("announcementClose");
+            const closeX = document.getElementById("announcementCloseX");
+            const gotItBtn = document.getElementById("announcementGotIt");
+            const dontShow = document.getElementById("announcementDontShow");
+            const titleEl = document.getElementById("announcementTitle");
+            const dateEl = document.getElementById("announcementDate");
+            const messageEl = document.getElementById("announcementMessage");
 
-                    announcementModal.classList.add("show");
-                    announcementModal.setAttribute("aria-hidden", "false");
-                    document.body.classList.add("announcement-open");
+            const dismissedKey = "nightfallDevilsAnnouncementDismissedId";
+            let latestAnnouncement = null;
+            let announcementsLoaded = false;
+            let autoOpenTimer = null;
 
+
+            function escapeHtml(value) {
+                return String(value == null ? "" : value)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+
+            function formatMessage(value) {
+                return escapeHtml(value).replace(/\r?\n/g, "<br>");
+            }
+
+
+            function timestampValue(value) {
+                if (!value) return 0;
+
+                if (typeof value.toMillis === "function") {
+                    return value.toMillis();
                 }
 
-
-                function closeAnnouncement() {
-
-                    if (!announcementModal) return;
-
-                    if (
-                        announcementDontShow &&
-                        announcementDontShow.checked
-                    ) {
-
-                        localStorage.setItem(
-                            ANNOUNCEMENT_STORAGE_KEY,
-                            "true"
-                        );
-
-                    }
-
-                    announcementModal.classList.remove("show");
-                    announcementModal.setAttribute("aria-hidden", "true");
-                    document.body.classList.remove("announcement-open");
-
+                if (value.seconds) {
+                    return Number(value.seconds) * 1000;
                 }
 
+                const parsed = new Date(value).getTime();
+                return Number.isFinite(parsed) ? parsed : 0;
+            }
 
-                function handleNavigation(event) {
 
+            function announcementTime(item) {
+                return Math.max(
+                    timestampValue(item.updatedAt),
+                    timestampValue(item.createdAt)
+                );
+            }
+
+
+            function formatDate(value) {
+                const millis = timestampValue(value);
+
+                if (!millis) {
+                    return "Official Announcement";
+                }
+
+                return new Intl.DateTimeFormat("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                }).format(new Date(millis));
+            }
+
+
+            function chooseLatestAnnouncement(items) {
+                return items
+                    .filter(function (item) {
+                        return item && item.published === true;
+                    })
+                    .sort(function (a, b) {
+
+                        if (Boolean(a.pinned) !== Boolean(b.pinned)) {
+                            return Boolean(b.pinned) - Boolean(a.pinned);
+                        }
+
+                        return announcementTime(b) - announcementTime(a);
+                    })[0] || null;
+            }
+
+
+            function renderAnnouncement(item) {
+                if (!item) return;
+
+                titleEl.textContent = item.title || "Important Announcement";
+                dateEl.textContent = formatDate(
+                    item.updatedAt || item.createdAt
+                );
+                messageEl.innerHTML = formatMessage(
+                    item.message || "No announcement message available."
+                );
+            }
+
+
+            function openAnnouncement() {
+                if (!modal) return;
+
+                if (latestAnnouncement) {
+                    renderAnnouncement(latestAnnouncement);
+                } else if (announcementsLoaded) {
+                    titleEl.textContent = "No Announcement";
+                    dateEl.textContent = "Currently unavailable";
+                    messageEl.textContent =
+                        "There is no published announcement available at this time.";
+                }
+
+                modal.classList.add("show");
+                modal.setAttribute("aria-hidden", "false");
+                document.body.classList.add("announcement-open");
+            }
+
+
+            function closeAnnouncement() {
+                if (!modal) return;
+
+                if (
+                    dontShow &&
+                    dontShow.checked &&
+                    latestAnnouncement
+                ) {
+                    localStorage.setItem(
+                        dismissedKey,
+                        latestAnnouncement.id
+                    );
+                }
+
+                modal.classList.remove("show");
+                modal.setAttribute("aria-hidden", "true");
+                document.body.classList.remove("announcement-open");
+            }
+
+
+            if (nav) {
+                nav.addEventListener("click", function (event) {
                     event.preventDefault();
                     event.stopPropagation();
-
                     openAnnouncement();
-
-                }
-
-
-                if (announcementNav) {
-                    announcementNav.addEventListener(
-                        "click",
-                        handleNavigation
-                    );
-                }
-
-
-                if (announcementClose) {
-                    announcementClose.addEventListener(
-                        "click",
-                        closeAnnouncement
-                    );
-                }
-
-
-                if (announcementCloseX) {
-                    announcementCloseX.addEventListener(
-                        "click",
-                        closeAnnouncement
-                    );
-                }
-
-
-                if (announcementGotIt) {
-                    announcementGotIt.addEventListener(
-                        "click",
-                        closeAnnouncement
-                    );
-                }
-
-
-                if (announcementModal) {
-
-                    announcementModal.addEventListener(
-                        "click",
-                        function (event) {
-
-                            if (
-                                event.target ===
-                                announcementModal
-                            ) {
-                                closeAnnouncement();
-                            }
-
-                        }
-                    );
-
-                }
-
-
-                document.addEventListener(
-                    "keydown",
-                    function (event) {
-
-                        if (
-                            event.key === "Escape" &&
-                            announcementModal &&
-                            announcementModal.classList.contains("show")
-                        ) {
-                            closeAnnouncement();
-                        }
-
-                    }
-                );
-
-
-                const wasDismissed =
-                    localStorage.getItem(
-                        ANNOUNCEMENT_STORAGE_KEY
-                    ) === "true";
-
-
-                if (!wasDismissed) {
-
-                    setTimeout(
-                        openAnnouncement,
-                        450
-                    );
-
-                }
-
+                });
             }
-        );
+
+            if (closeBtn) closeBtn.addEventListener("click", closeAnnouncement);
+            if (closeX) closeX.addEventListener("click", closeAnnouncement);
+            if (gotItBtn) gotItBtn.addEventListener("click", closeAnnouncement);
+
+            if (modal) {
+                modal.addEventListener("click", function (event) {
+                    if (event.target === modal) {
+                        closeAnnouncement();
+                    }
+                });
+            }
+
+            document.addEventListener("keydown", function (event) {
+                if (
+                    event.key === "Escape" &&
+                    modal &&
+                    modal.classList.contains("show")
+                ) {
+                    closeAnnouncement();
+                }
+            });
+
+
+            onSnapshot(
+                collection(db, "announcements"),
+                function (snapshot) {
+
+                    const items = [];
+
+                    snapshot.forEach(function (docSnap) {
+                        items.push({
+                            id: docSnap.id,
+                            ...docSnap.data()
+                        });
+                    });
+
+                    latestAnnouncement = chooseLatestAnnouncement(items);
+                    announcementsLoaded = true;
+
+                    if (!latestAnnouncement) return;
+
+                    renderAnnouncement(latestAnnouncement);
+
+                    const dismissedId =
+                        localStorage.getItem(dismissedKey);
+
+                    if (dismissedId !== latestAnnouncement.id) {
+
+                        clearTimeout(autoOpenTimer);
+
+                        autoOpenTimer = setTimeout(
+                            openAnnouncement,
+                            450
+                        );
+                    }
+                },
+                function (error) {
+                    console.error(
+                        "NIGHTFALL DEVILS announcements error:",
+                        error
+                    );
+                    announcementsLoaded = true;
+                }
+            );
+
+        });
 
     </script>
 
