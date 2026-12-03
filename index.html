@@ -3176,6 +3176,237 @@
 
         }
 
+
+
+        /* =====================================================
+           ANNOUNCEMENT NAVIGATION
+        ===================================================== */
+
+        .site-header .nav-menu a.announcement-nav-link {
+            color: var(--gold);
+            border: 1px solid rgba(215, 25, 32, 0.55);
+            background: rgba(215, 25, 32, 0.08);
+        }
+
+        .site-header .nav-menu a.announcement-nav-link:hover {
+            color: #ffffff;
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+
+        /* =====================================================
+           ANNOUNCEMENT POPUP
+        ===================================================== */
+
+        .announcement-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 200000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .announcement-modal.show {
+            display: flex;
+            animation: announcementFadeIn 0.25s ease;
+        }
+
+        .announcement-box {
+            width: 100%;
+            max-width: 560px;
+            max-height: min(90vh, 700px);
+            overflow-y: auto;
+            padding: 30px 28px 26px;
+            position: relative;
+            background: linear-gradient(145deg, #181818, #090909);
+            border: 2px solid var(--gold);
+            border-radius: 18px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.65), 0 0 35px rgba(215,25,32,0.22);
+            text-align: center;
+        }
+
+        .announcement-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(215,25,32,0.15);
+            border: 2px solid var(--red);
+            color: var(--gold);
+            font-size: 30px;
+            box-shadow: 0 0 25px rgba(215,25,32,0.2);
+        }
+
+        .announcement-label {
+            margin-bottom: 7px;
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .announcement-box h2 {
+            margin: 0 0 12px;
+            color: #ffffff;
+            font-size: clamp(24px, 5vw, 34px);
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        .announcement-box h2 span {
+            color: var(--red);
+        }
+
+        .announcement-date {
+            margin-bottom: 18px;
+            color: #999999;
+            font-size: 12px;
+        }
+
+        .announcement-message {
+            margin: 0 auto 20px;
+            padding: 18px;
+            color: #dddddd;
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(245,197,66,0.20);
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.75;
+            text-align: left;
+        }
+
+        .announcement-message strong {
+            color: var(--gold);
+        }
+
+        .announcement-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .announcement-btn {
+            min-width: 150px;
+            padding: 12px 20px;
+            border-radius: 9px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .announcement-btn-primary {
+            color: #ffffff;
+            background: var(--red);
+            border: 2px solid var(--red);
+        }
+
+        .announcement-btn-primary:hover {
+            background: var(--red-dark);
+            transform: translateY(-2px);
+        }
+
+        .announcement-btn-secondary {
+            color: var(--gold);
+            background: transparent;
+            border: 2px solid var(--gold);
+        }
+
+        .announcement-btn-secondary:hover {
+            color: #111111;
+            background: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .announcement-dismiss {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            color: #999999;
+            font-size: 11px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .announcement-dismiss input {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--red);
+            cursor: pointer;
+        }
+
+        .announcement-close-x {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            background: transparent;
+            color: #aaaaaa;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .announcement-close-x:hover {
+            color: #ffffff;
+            background: rgba(215,25,32,0.18);
+        }
+
+        body.announcement-open {
+            overflow: hidden;
+        }
+
+        @keyframes announcementFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 700px) {
+            .announcement-modal {
+                padding: 12px;
+            }
+
+            .announcement-box {
+                padding: 28px 17px 20px;
+                border-radius: 15px;
+            }
+
+            .announcement-message {
+                padding: 15px;
+                font-size: 13px;
+            }
+
+            .announcement-actions {
+                flex-direction: column;
+            }
+
+            .announcement-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
     </style>
 
 </head>
@@ -3253,6 +3484,20 @@
 
 
                 <!-- =================================================
+                     ANNOUNCEMENT
+                ================================================== -->
+
+                <a
+                    href="#"
+                    id="announcementNav"
+                    class="announcement-nav-link"
+                    aria-label="Open announcements"
+                >
+                    📢 Announcement
+                </a>
+
+
+                <!-- =================================================
                      NEW MEMBER LOGIN
                 ================================================== -->
 
@@ -3294,6 +3539,89 @@
 
     </header>
 
+
+
+
+
+    <!-- =====================================================
+         ANNOUNCEMENT POPUP
+         Opens automatically on first visit unless dismissed.
+    ===================================================== -->
+
+    <div
+        class="announcement-modal"
+        id="announcementModal"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="announcementTitle"
+    >
+
+        <div class="announcement-box">
+
+            <button
+                type="button"
+                class="announcement-close-x"
+                id="announcementCloseX"
+                aria-label="Close announcement"
+            >
+                ×
+            </button>
+
+            <div class="announcement-icon">📢</div>
+
+            <div class="announcement-label">
+                NIGHTFALL DEVILS OFFICIAL ANNOUNCEMENT
+            </div>
+
+            <h2 id="announcementTitle">
+                Important <span>Announcement</span>
+            </h2>
+
+            <div class="announcement-date">
+                December 3, 2026
+            </div>
+
+            <div class="announcement-message">
+                <strong>Attention, all NIGHTFALL DEVILS members!</strong><br><br>
+                Members who have not yet submitted the required form are reminded to complete it within <strong>5 days</strong> from the official notice.
+                <br><br>
+                Failure to submit the form within the given period may result in the member being <strong>subject to removal from the community</strong>.
+                <br><br>
+                Please make sure your information and submission are complete. Thank you for your cooperation and support for NIGHTFALL DEVILS.
+            </div>
+
+            <div class="announcement-actions">
+
+                <button
+                    type="button"
+                    class="announcement-btn announcement-btn-primary"
+                    id="announcementGotIt"
+                >
+                    ✓ Got It
+                </button>
+
+                <button
+                    type="button"
+                    class="announcement-btn announcement-btn-secondary"
+                    id="announcementClose"
+                >
+                    Close
+                </button>
+
+            </div>
+
+            <label class="announcement-dismiss">
+                <input
+                    type="checkbox"
+                    id="announcementDontShow"
+                >
+                Don't show this announcement again on this device
+            </label>
+
+        </div>
+
+    </div>
 
 
     <!-- =====================================================
@@ -4297,6 +4625,184 @@
 
     </footer>
 
+
+
+
+
+    <!-- =====================================================
+         ANNOUNCEMENT POPUP JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const announcementModal =
+                    document.getElementById(
+                        "announcementModal"
+                    );
+
+                const announcementNav =
+                    document.getElementById(
+                        "announcementNav"
+                    );
+
+                const announcementClose =
+                    document.getElementById(
+                        "announcementClose"
+                    );
+
+                const announcementCloseX =
+                    document.getElementById(
+                        "announcementCloseX"
+                    );
+
+                const announcementGotIt =
+                    document.getElementById(
+                        "announcementGotIt"
+                    );
+
+                const announcementDontShow =
+                    document.getElementById(
+                        "announcementDontShow"
+                    );
+
+                const ANNOUNCEMENT_STORAGE_KEY =
+                    "nightfallDevilsAnnouncementDismissed";
+
+
+                function openAnnouncement() {
+
+                    if (!announcementModal) return;
+
+                    announcementModal.classList.add("show");
+                    announcementModal.setAttribute("aria-hidden", "false");
+                    document.body.classList.add("announcement-open");
+
+                }
+
+
+                function closeAnnouncement() {
+
+                    if (!announcementModal) return;
+
+                    if (
+                        announcementDontShow &&
+                        announcementDontShow.checked
+                    ) {
+
+                        localStorage.setItem(
+                            ANNOUNCEMENT_STORAGE_KEY,
+                            "true"
+                        );
+
+                    }
+
+                    announcementModal.classList.remove("show");
+                    announcementModal.setAttribute("aria-hidden", "true");
+                    document.body.classList.remove("announcement-open");
+
+                }
+
+
+                function handleNavigation(event) {
+
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    openAnnouncement();
+
+                }
+
+
+                if (announcementNav) {
+                    announcementNav.addEventListener(
+                        "click",
+                        handleNavigation
+                    );
+                }
+
+
+                if (announcementClose) {
+                    announcementClose.addEventListener(
+                        "click",
+                        closeAnnouncement
+                    );
+                }
+
+
+                if (announcementCloseX) {
+                    announcementCloseX.addEventListener(
+                        "click",
+                        closeAnnouncement
+                    );
+                }
+
+
+                if (announcementGotIt) {
+                    announcementGotIt.addEventListener(
+                        "click",
+                        closeAnnouncement
+                    );
+                }
+
+
+                if (announcementModal) {
+
+                    announcementModal.addEventListener(
+                        "click",
+                        function (event) {
+
+                            if (
+                                event.target ===
+                                announcementModal
+                            ) {
+                                closeAnnouncement();
+                            }
+
+                        }
+                    );
+
+                }
+
+
+                document.addEventListener(
+                    "keydown",
+                    function (event) {
+
+                        if (
+                            event.key === "Escape" &&
+                            announcementModal &&
+                            announcementModal.classList.contains("show")
+                        ) {
+                            closeAnnouncement();
+                        }
+
+                    }
+                );
+
+
+                const wasDismissed =
+                    localStorage.getItem(
+                        ANNOUNCEMENT_STORAGE_KEY
+                    ) === "true";
+
+
+                if (!wasDismissed) {
+
+                    setTimeout(
+                        openAnnouncement,
+                        450
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
 
 
     <!-- =====================================================
