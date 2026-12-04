@@ -863,8 +863,10 @@
          * =====================================================
          */
 
-        const ADMIN_EMAIL =
-            "nightfalldevils@gmail.com";
+        const ADMIN_EMAILS = [
+            "nightfalldevils@gmail.com",
+            "richmond009hari@gmail.com"
+        ];
 
 
         /*
@@ -1119,10 +1121,7 @@
                  * =================================================
                  */
 
-                if (
-                    email !==
-                    ADMIN_EMAIL
-                ) {
+                if (!ADMIN_EMAILS.includes(email)) {
 
                     showMessage(
                         "Access denied. Administrator account required.",
@@ -1209,10 +1208,7 @@
                      * =================================================
                      */
 
-                    if (
-                        loggedEmail !==
-                        ADMIN_EMAIL
-                    ) {
+                    if (!ADMIN_EMAILS.includes(loggedEmail)) {
 
                         await signOut(
                             auth
