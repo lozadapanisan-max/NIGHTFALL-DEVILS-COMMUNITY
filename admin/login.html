@@ -1121,7 +1121,9 @@
                  * =================================================
                  */
 
-                if (!ADMIN_EMAILS.includes(email)) {
+                if (
+                    !ADMIN_EMAILS.includes(email)
+                ) {
 
                     showMessage(
                         "Access denied. Administrator account required.",
@@ -1208,7 +1210,9 @@
                      * =================================================
                      */
 
-                    if (!ADMIN_EMAILS.includes(loggedEmail)) {
+                    if (
+                        !ADMIN_EMAILS.includes(loggedEmail)
+                    ) {
 
                         await signOut(
                             auth
