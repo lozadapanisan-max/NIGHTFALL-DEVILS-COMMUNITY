@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Achievements | NIGHTFALL DEVILS</title>
+
+    <meta name="description"
+        content="NIGHTFALL DEVILS official achievements, victories, milestones and community accomplishments.">
+
+    <link rel="icon" href="../assets/nightfall-logo.png">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --red: #d71920;
+            --red-dark: #a9080e;
+            --gold: #f5c542;
+            --white: #ffffff;
+            --black: #050505;
+            --dark: #090909;
+            --dark-2: #111111;
+            --dark-3: #171717;
+            --gray: #a7a7a7;
+            --border: rgba(255,255,255,0.10);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background:
+                radial-gradient(
+                    circle at top center,
+                    rgba(215, 25, 32, 0.15),
+                    transparent 35%
+                ),
+                var(--black);
+            color: var(--white);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            background: rgba(5, 5, 5, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            width: min(1200px, 92%);
+            margin: auto;
+            min-height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--red);
+            background: var(--dark-2);
+        }
+
+        .brand-text span {
+            color: var(--red);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            padding: 9px 12px;
+            border-radius: 8px;
+            color: #ddd;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(215,25,32,0.12);
+            color: var(--white);
+        }
+
+        .nav-links a.active {
+            color: var(--white);
+            background: var(--red);
+        }
+
+        .menu-btn {
+            display: none;
+            border: 0;
+            background: transparent;
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 90px 20px 70px;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: rgba(215,25,32,0.10);
+            filter: blur(80px);
+            left: 50%;
+            top: 10px;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .hero-trophy {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+            border: 2px solid rgba(245,197,66,0.55);
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(245,197,66,0.20),
+                    rgba(245,197,66,0.04)
+                );
+
+            box-shadow:
+                0 0 35px rgba(245,197,66,0.15);
+
+            color: var(--gold);
+            font-size: 38px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 7px 14px;
+            margin-bottom: 18px;
+
+            border-radius: 30px;
+            border: 1px solid rgba(215,25,32,0.35);
+
+            background: rgba(215,25,32,0.10);
+            color: #ff777b;
+
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 6vw, 68px);
+            line-height: 1.05;
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--red);
+        }
+
+        .hero p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* =========================
+           STATS
+        ========================= */
+
+        .stats {
+            width: min(1000px, 92%);
+            margin: 0 auto 55px;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: linear-gradient(
+                145deg,
+                rgba(255,255,255,0.055),
+                rgba(255,255,255,0.02)
+            );
+
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .stat-icon {
+            color: var(--gold);
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        /* =========================
+           ACHIEVEMENTS
+        ========================= */
+
+        .section {
+            width: min(1150px, 92%);
+            margin: auto;
+            padding-bottom: 80px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .section-title small {
+            display: block;
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 5px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .achievement-card {
+            position: relative;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.055),
+                    rgba(255,255,255,0.018)
+                );
+
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 20px;
+
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(215,25,32,0.45);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.35);
+        }
+
+        .achievement-card::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(215,25,32,0.08);
+            filter: blur(45px);
+            top: -80px;
+            right: -50px;
+            pointer-events: none;
+        }
+
+        .achievement-image {
+            position: relative;
+            height: 270px;
+            background: var(--dark-2);
+            overflow: hidden;
+        }
+
+        .achievement-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .achievement-image-placeholder {
+            width: 100%;
+            height: 100%;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(215,25,32,0.18),
+                    transparent 65%
+                ),
+                var(--dark-2);
+        }
+
+        .achievement-image-placeholder i {
+            color: var(--gold);
+            font-size: 70px;
+            margin-bottom: 10px;
+        }
+
+        .achievement-image-placeholder span {
+            color: #aaa;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .achievement-number {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 12px;
+
+            border-radius: 20px;
+            background: rgba(0,0,0,0.78);
+            border: 1px solid rgba(245,197,66,0.30);
+
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .achievement-status {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+
+            padding: 7px 12px;
+
+            border-radius: 20px;
+            background: var(--red);
+
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .achievement-body {
+            padding: 22px;
+        }
+
+        .achievement-category {
+            color: var(--red);
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 8px;
+        }
+
+        .achievement-title {
+            font-size: 21px;
+            line-height: 1.35;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .achievement-result {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .achievement-description {
+            color: #b8b8b8;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .achievement-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+            padding-top: 15px;
+
+            border-top: 1px solid var(--border);
+        }
+
+        .meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+
+            color: #999;
+            font-size: 11px;
+        }
+
+        .meta-item i {
+            color: var(--red);
+        }
+
+        /* =========================
+           EMPTY / LOADING
+        ========================= */
+
+        .state-box {
+            grid-column: 1 / -1;
+
+            padding: 55px 20px;
+            text-align: center;
+
+            background: rgba(255,255,255,0.025);
+            border: 1px dashed rgba(255,255,255,0.12);
+            border-radius: 18px;
+        }
+
+        .state-box i {
+            font-size: 35px;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .state-box h3 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .state-box p {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        .spinner {
+            width: 35px;
+            height: 35px;
+            margin: 0 auto 14px;
+
+            border: 3px solid rgba(255,255,255,0.12);
+            border-top-color: var(--red);
+            border-radius: 50%;
+
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            border-top: 1px solid var(--border);
+            background: #030303;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .footer-brand span {
+            color: var(--red);
+        }
+
+        .footer-text {
+            color: #777;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .footer-line {
+            width: 50px;
+            height: 2px;
+            background: var(--red);
+            margin: 16px auto;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+
+                padding: 12px;
+
+                background: rgba(5,5,5,0.98);
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 13px 15px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+
+            .hero {
+                padding: 65px 18px 50px;
+            }
+
+            .hero-trophy {
+                width: 75px;
+                height: 75px;
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .section {
+                width: 94%;
+            }
+
+            .achievement-image {
+                height: 220px;
+            }
+
+            .achievement-body {
+                padding: 18px;
+            }
+
+            .achievement-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="../index.html" class="brand">
+
+                <img
+                    src="../assets/nightfall-logo.png"
+                    alt="Nightfall Devils"
+                    class="brand-logo"
+                    onerror="this.style.display='none'"
+                >
+
+                <div class="brand-text">
+                    NIGHTFALL <span>DEVILS</span>
+                </div>
+
+            </a>
+
+            <button
+                class="menu-btn"
+                id="menuBtn"
+                aria-label="Open menu"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+
+                <a href="../index.html">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                <a href="members.html">
+                    <i class="fa-solid fa-users"></i>
+                    Members
+                </a>
+
+                <a href="schedule.html">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    Schedule
+                </a>
+
+                <a href="announcements.html">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    Announcements
+                </a>
+
+                <a href="videos.html">
+                    <i class="fa-solid fa-video"></i>
+                    Videos
+                </a>
+
+                <a href="achievements.html" class="active">
+                    <i class="fa-solid fa-trophy"></i>
+                    Achievements
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-trophy">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <div class="hero-badge">
+                <i class="fa-solid fa-medal"></i>
+                NDF Hall of Fame
+            </div>
+
+            <h1>
+                OUR <span>ACHIEVEMENTS</span>
+            </h1>
+
+            <p>
+                Celebrating the victories, milestones, and unforgettable
+                moments that make NIGHTFALL DEVILS stronger as one community.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         STATS
+    ========================= -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <div
+                class="stat-value"
+                id="totalAchievements"
+            >
+                0
+            </div>
+
+            <div class="stat-label">
+                Total Achievements
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-medal"></i>
+            </div>
+
+            <div
+                class="stat-value"
+                id="totalVictories"
+            >
+                0
+            </div>
+
+            <div class="stat-label">
+                Victories
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+            <div
+                class="stat-value"
+                id="latestAchievement"
+            >
+                -
+            </div>
+
+            <div class="stat-label">
+                Latest Achievement
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ACHIEVEMENTS SECTION
+    ========================= -->
+
+    <main class="section">
+
+        <div class="section-heading">
+
+            <div class="section-title">
+
+                <small>
+                    NIGHTFALL DEVILS
+                </small>
+
+                <h2>
+                    Hall of Fame
+                </h2>
+
+                <p>
+                    Every achievement tells a story of teamwork and unity.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="achievement-grid"
+            id="achievementGrid"
+        >
+
+            <div class="state-box">
+
+                <div class="spinner"></div>
+
+                <h3>
+                    Loading achievements...
+                </h3>
+
+                <p>
+                    Please wait while we load the NDF achievements.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <div class="footer-brand">
+            NIGHTFALL <span>DEVILS</span>
+        </div>
+
+        <div class="footer-line"></div>
+
+        <div class="footer-text">
+            Building Community. Creating Memories. Celebrating Every Victory.
+        </div>
+
+        <div class="footer-text">
+            © <span id="currentYear"></span> NIGHTFALL DEVILS
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         FIREBASE
+    ========================= -->
+
+    <script type="module">
+
+        import { db } from "../firebase-config.js";
+
+        import {
+            collection,
+            getDocs,
+            query,
+            where,
+            orderBy
+        } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+
+        /* =========================
+           ELEMENTS
+        ========================= */
+
+        const achievementGrid =
+            document.getElementById("achievementGrid");
+
+        const totalAchievements =
+            document.getElementById("totalAchievements");
+
+        const totalVictories =
+            document.getElementById("totalVictories");
+
+        const latestAchievement =
+            document.getElementById("latestAchievement");
+
+
+        /* =========================
+           MOBILE MENU
+        ========================= */
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+
+            navLinks.classList.toggle("show");
+
+            const icon = menuBtn.querySelector("i");
+
+            if (navLinks.classList.contains("show")) {
+
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-xmark");
+
+            } else {
+
+                icon.classList.remove("fa-xmark");
+                icon.classList.add("fa-bars");
+
+            }
+
+        });
+
+
+        /* =========================
+           FALLBACK ACHIEVEMENT
+           ========================= */
+
+        const FIRST_ACHIEVEMENT = {
+
+            id: "achievement-001",
+
+            achievementNumber: 1,
+
+            title:
+                "Community vs Community — 2nd Box Battle",
+
+            category:
+                "Community Victory",
+
+            result:
+                "NIGHTFALL DEVILS — WINNER",
+
+            description:
+                "Our first official achievement as a community. " +
+                "NIGHTFALL DEVILS claimed victory in the Community vs Community " +
+                "2nd Box Battle through teamwork, unity, support, and the " +
+                "dedication of our members and streamers.",
+
+            date:
+                "",
+
+            winner:
+                "NIGHTFALL DEVILS",
+
+            imageUrl:
+                "",
+
+            status:
+                "published",
+
+            type:
+                "victory"
+
+        };
+
+
+        /* =========================
+           ESCAPE HTML
+        ========================= */
+
+        function escapeHTML(value) {
+
+            if (value === null || value === undefined) {
+                return "";
+            }
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        /* =========================
+           DATE FORMAT
+        ========================= */
+
+        function formatDate(dateValue) {
+
+            if (!dateValue) {
+                return "";
+            }
+
+            try {
+
+                let date;
+
+                if (
+                    typeof dateValue === "object" &&
+                    dateValue.toDate
+                ) {
+
+                    date = dateValue.toDate();
+
+                } else {
+
+                    date = new Date(dateValue);
+
+                }
+
+                if (isNaN(date.getTime())) {
+                    return "";
+                }
+
+                return date.toLocaleDateString(
+                    "en-US",
+                    {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric"
+                    }
+                );
+
+            } catch (error) {
+
+                return "";
+
+            }
+
+        }
+
+
+        /* =========================
+           CREATE CARD
+        ========================= */
+
+        function createAchievementCard(
+            achievement,
+            index
+        ) {
+
+            const number =
+                achievement.achievementNumber ||
+                index + 1;
+
+            const title =
+                achievement.title ||
+                "NDF Achievement";
+
+            const category =
+                achievement.category ||
+                "Achievement";
+
+            const result =
+                achievement.result ||
+                achievement.winner ||
+                "NIGHTFALL DEVILS";
+
+            const description =
+                achievement.description ||
+                "";
+
+            const date =
+                formatDate(
+                    achievement.date ||
+                    achievement.eventDate ||
+                    achievement.achievementDate
+                );
+
+            const winner =
+                achievement.winner ||
+                "NIGHTFALL DEVILS";
+
+            const imageUrl =
+                achievement.imageUrl ||
+                achievement.image ||
+                achievement.imageURL ||
+                "";
+
+
+            let imageHTML = "";
+
+            if (imageUrl) {
+
+                imageHTML = `
+                    <img
+                        src="${escapeHTML(imageUrl)}"
+                        alt="${escapeHTML(title)}"
+                        loading="lazy"
+                        onerror="this.parentElement.innerHTML =
+                        '<div class=&quot;achievement-image-placeholder&quot;>
+                        <i class=&quot;fa-solid fa-trophy&quot;></i>
+                        <span>NDF Achievement</span>
+                        </div>'"
+                    >
+                `;
+
+            } else {
+
+                imageHTML = `
+                    <div class="achievement-image-placeholder">
+
+                        <i class="fa-solid fa-trophy"></i>
+
+                        <span>
+                            NIGHTFALL DEVILS
+                        </span>
+
+                    </div>
+                `;
+
+            }
+
+
+            return `
+
+                <article class="achievement-card">
+
+                    <div class="achievement-image">
+
+                        ${imageHTML}
+
+                        <div class="achievement-number">
+
+                            <i class="fa-solid fa-medal"></i>
+
+                            ACHIEVEMENT #${escapeHTML(number)}
+
+                        </div>
+
+                        <div class="achievement-status">
+
+                            ${escapeHTML(
+                                achievement.status || "Published"
+                            )}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="achievement-body">
+
+                        <div class="achievement-category">
+
+                            ${escapeHTML(category)}
+
+                        </div>
+
+
+                        <h3 class="achievement-title">
+
+                            ${escapeHTML(title)}
+
+                        </h3>
+
+
+                        <div class="achievement-result">
+
+                            <i class="fa-solid fa-crown"></i>
+
+                            ${escapeHTML(result)}
+
+                        </div>
+
+
+                        <p class="achievement-description">
+
+                            ${escapeHTML(description)}
+
+                        </p>
+
+
+                        <div class="achievement-meta">
+
+                            <div class="meta-item">
+
+                                <i class="fa-solid fa-users"></i>
+
+                                ${escapeHTML(winner)}
+
+                            </div>
+
+
+                            ${
+                                date
+                                ? `
+                                    <div class="meta-item">
+
+                                        <i class="fa-regular fa-calendar"></i>
+
+                                        ${escapeHTML(date)}
+
+                                    </div>
+                                `
+                                : ""
+                            }
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }
+
+
+        /* =========================
+           LOAD ACHIEVEMENTS
+        ========================= */
+
+        async function loadAchievements() {
+
+            try {
+
+                const achievementsRef =
+                    collection(db, "achievements");
+
+
+                let achievements = [];
+
+
+                try {
+
+                    const q = query(
+                        achievementsRef,
+                        where("status", "==", "published"),
+                        orderBy("achievementNumber", "asc")
+                    );
+
+                    const snapshot =
+                        await getDocs(q);
+
+                    snapshot.forEach(doc => {
+
+                        achievements.push({
+                            id: doc.id,
+                            ...doc.data()
+                        });
+
+                    });
+
+                } catch (queryError) {
+
+                    console.warn(
+                        "Filtered query failed. Loading collection directly.",
+                        queryError
+                    );
+
+                    const snapshot =
+                        await getDocs(achievementsRef);
+
+                    snapshot.forEach(doc => {
+
+                        const data = doc.data();
+
+                        if (
+                            data.status === "published" ||
+                            data.published === true ||
+                            data.status === undefined
+                        ) {
+
+                            achievements.push({
+                                id: doc.id,
+                                ...data
+                            });
+
+                        }
+
+                    });
+
+                }
+
+
+                /*
+                 * If Firestore is empty,
+                 * display Achievement #01.
+                 */
+                if (achievements.length === 0) {
+
+                    achievements = [
+                        FIRST_ACHIEVEMENT
+                    ];
+
+                }
+
+
+                /*
+                 * Sort achievements.
+                 */
+                achievements.sort((a, b) => {
+
+                    const numberA =
+                        Number(
+                            a.achievementNumber || 999999
+                        );
+
+                    const numberB =
+                        Number(
+                            b.achievementNumber || 999999
+                        );
+
+                    return numberA - numberB;
+
+                });
+
+
+                renderAchievements(
+                    achievements
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Failed to load achievements:",
+                    error
+                );
+
+
+                /*
+                 * Show first achievement even
+                 * if Firebase has an error.
+                 */
+
+                renderAchievements([
+                    FIRST_ACHIEVEMENT
+                ]);
+
+            }
+
+        }
+
+
+        /* =========================
+           RENDER
+        ========================= */
+
+        function renderAchievements(
+            achievements
+        ) {
+
+            if (!achievements.length) {
+
+                achievementGrid.innerHTML = `
+
+                    <div class="state-box">
+
+                        <i class="fa-solid fa-trophy"></i>
+
+                        <h3>
+                            No achievements yet
+                        </h3>
+
+                        <p>
+                            Our next victory is waiting to be written.
+                        </p>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            achievementGrid.innerHTML =
+                achievements
+                    .map(
+                        (achievement, index) =>
+                            createAchievementCard(
+                                achievement,
+                                index
+                            )
+                    )
+                    .join("");
+
+
+            updateStats(
+                achievements
+            );
+
+        }
+
+
+        /* =========================
+           UPDATE STATS
+        ========================= */
+
+        function updateStats(
+            achievements
+        ) {
+
+            totalAchievements.textContent =
+                achievements.length;
+
+
+            const victories =
+                achievements.filter(
+                    achievement => {
+
+                        const type =
+                            String(
+                                achievement.type ||
+                                achievement.category ||
+                                ""
+                            ).toLowerCase();
+
+                        const result =
+                            String(
+                                achievement.result ||
+                                ""
+                            ).toLowerCase();
+
+                        return (
+                            type.includes("victor") ||
+                            result.includes("winner") ||
+                            result.includes("win")
+                        );
+
+                    }
+                ).length;
+
+
+            totalVictories.textContent =
+                victories;
+
+
+            if (achievements.length) {
+
+                const latest =
+                    achievements[
+                        achievements.length - 1
+                    ];
+
+                const latestNumber =
+                    latest.achievementNumber ||
+                    achievements.length;
+
+                latestAchievement.textContent =
+                    "#" + latestNumber;
+
+            }
+
+        }
+
+
+        /* =========================
+           YEAR
+        ========================= */
+
+        document.getElementById(
+            "currentYear"
+        ).textContent =
+            new Date().getFullYear();
+
+
+        /* =========================
+           START
+        ========================= */
+
+        loadAchievements();
+
+    </script>
+
+</body>
+</html>
