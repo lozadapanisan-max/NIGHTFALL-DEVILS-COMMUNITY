@@ -1,0 +1,4410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#090909"
+    >
+
+    <title>NIGHTFALL DEVILS | Video Gallery Admin</title>
+
+    <!-- =========================================================
+         FONT
+    ========================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- =========================================================
+         FONT AWESOME
+    ========================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(215, 25, 32, 0.08),
+                    transparent 35%
+                ),
+                #090909;
+
+            color: #fff;
+
+            min-height: 100vh;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* =========================================================
+           LAYOUT
+        ========================================================== */
+
+        .admin-layout {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* =========================================================
+           SIDEBAR
+        ========================================================== */
+
+        .sidebar {
+            position: fixed;
+
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            width: 260px;
+
+            background: #0d0d0d;
+
+            border-right:
+                1px solid rgba(255,255,255,0.07);
+
+            z-index: 1000;
+
+            overflow-y: auto;
+
+            transition:
+                transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            min-height: 75px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 15px 18px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.07);
+        }
+
+        .sidebar-logo {
+            width: 43px;
+            height: 43px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #d71920,
+                    #8b0000
+                );
+
+            border:
+                2px solid #f5c542;
+
+            font-size: 17px;
+            font-weight: 800;
+
+            flex-shrink: 0;
+        }
+
+        .sidebar-brand {
+            min-width: 0;
+        }
+
+        .sidebar-brand-title {
+            font-size: 14px;
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+        .sidebar-brand-subtitle {
+            color: #f5c542;
+
+            font-size: 8px;
+
+            letter-spacing: 1.2px;
+
+            text-transform: uppercase;
+        }
+
+        /* =========================================================
+           SIDEBAR NAV
+        ========================================================== */
+
+        .sidebar-nav {
+            padding: 15px 10px;
+        }
+
+        .sidebar-section-title {
+            padding:
+                12px
+                10px
+                7px;
+
+            color: #555;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        .sidebar-link {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            width: 100%;
+
+            padding:
+                12px
+                13px;
+
+            margin-bottom: 4px;
+
+            border-radius: 8px;
+
+            color: #999;
+
+            font-size: 13px;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .sidebar-link:hover {
+            color: #fff;
+
+            background:
+                rgba(255,255,255,0.05);
+        }
+
+        .sidebar-link.active {
+            color: #fff;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(215,25,32,0.22),
+                    rgba(215,25,32,0.08)
+                );
+
+            border-left:
+                3px solid #d71920;
+        }
+
+        .sidebar-icon {
+            width: 23px;
+
+            text-align: center;
+
+            color: #d71920;
+
+            font-size: 14px;
+
+            flex-shrink: 0;
+        }
+
+        .sidebar-link.active
+        .sidebar-icon {
+            color: #f5c542;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+
+            background:
+                rgba(255,255,255,0.06);
+
+            margin:
+                12px 10px;
+        }
+
+        /* =========================================================
+           MAIN
+        ========================================================== */
+
+        .main-content {
+            width: calc(100% - 260px);
+
+            margin-left: 260px;
+
+            min-height: 100vh;
+        }
+
+        /* =========================================================
+           TOP BAR
+        ========================================================== */
+
+        .topbar {
+            position: sticky;
+
+            top: 0;
+
+            z-index: 500;
+
+            min-height: 75px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding:
+                12px 25px;
+
+            background:
+                rgba(9,9,9,0.94);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.07);
+
+            backdrop-filter:
+                blur(14px);
+        }
+
+        .topbar-left {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .mobile-sidebar-btn {
+            display: none;
+
+            width: 40px;
+            height: 40px;
+
+            border: 0;
+
+            border-radius: 8px;
+
+            background: #151515;
+
+            color: #fff;
+
+            font-size: 17px;
+        }
+
+        .page-title h1 {
+            font-size: 20px;
+
+            font-weight: 700;
+        }
+
+        .page-title p {
+            color: #777;
+
+            font-size: 11px;
+
+            margin-top: 2px;
+        }
+
+        .admin-user {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .admin-avatar {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #d71920;
+
+            color: #fff;
+
+            font-weight: 700;
+        }
+
+        .admin-user-info {
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .admin-user-name {
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+        .admin-user-email {
+            color: #777;
+
+            font-size: 9px;
+        }
+
+        /* =========================================================
+           CONTENT
+        ========================================================== */
+
+        .content {
+            padding:
+                30px 25px
+                50px;
+        }
+
+        .content-container {
+            width: 100%;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        /* =========================================================
+           STATS
+        ========================================================== */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 16px;
+
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 20px;
+
+            min-height: 115px;
+
+            border-radius: 12px;
+
+            background: #111;
+
+            border:
+                1px solid rgba(255,255,255,0.07);
+        }
+
+        .stat-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 100px;
+            height: 100px;
+
+            right: -40px;
+            bottom: -50px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(215,25,32,0.08);
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 8px;
+
+            background:
+                rgba(215,25,32,0.12);
+
+            color: #d71920;
+
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-size: 25px;
+
+            font-weight: 800;
+        }
+
+        .stat-label {
+            color: #777;
+
+            font-size: 11px;
+        }
+
+        /* =========================================================
+           TOOLBAR
+        ========================================================== */
+
+        .toolbar {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 12px;
+
+            margin-bottom: 20px;
+
+            flex-wrap: wrap;
+        }
+
+        .toolbar-left {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            flex: 1;
+        }
+
+        .search-box {
+            position: relative;
+
+            width: min(400px, 100%);
+        }
+
+        .search-box i {
+            position: absolute;
+
+            left: 14px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: #666;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            height: 43px;
+
+            padding:
+                0 14px
+                0 40px;
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            border-radius: 8px;
+
+            background: #111;
+
+            color: #fff;
+
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #d71920;
+        }
+
+        .category-filter {
+            height: 43px;
+
+            min-width: 160px;
+
+            padding:
+                0 12px;
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            border-radius: 8px;
+
+            background: #111;
+
+            color: #fff;
+
+            outline: none;
+        }
+
+        .btn {
+            min-height: 43px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            padding:
+                0 15px;
+
+            border: 0;
+
+            border-radius: 8px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .btn:hover {
+            transform:
+                translateY(-1px);
+        }
+
+        .btn-primary {
+            background: #d71920;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #b9141a;
+        }
+
+        .btn-secondary {
+            background: #1a1a1a;
+            color: #ddd;
+
+            border:
+                1px solid rgba(255,255,255,0.08);
+        }
+
+        .btn-warning {
+            background:
+                rgba(245,197,66,0.12);
+
+            color: #f5c542;
+        }
+
+        .btn-danger {
+            background:
+                rgba(215,25,32,0.12);
+
+            color: #ff7075;
+        }
+
+        .btn-success {
+            background:
+                rgba(40,167,69,0.12);
+
+            color: #6dd487;
+        }
+
+        /* =========================================================
+           TABLE
+        ========================================================== */
+
+        .table-card {
+            overflow: hidden;
+
+            border:
+                1px solid rgba(255,255,255,0.07);
+
+            border-radius: 12px;
+
+            background: #111;
+        }
+
+        .table-header {
+            padding:
+                17px 20px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.07);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 10px;
+        }
+
+        .table-header h2 {
+            font-size: 15px;
+        }
+
+        .table-header span {
+            color: #777;
+
+            font-size: 11px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 950px;
+        }
+
+        th {
+            padding:
+                13px 15px;
+
+            text-align: left;
+
+            color: #777;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.4px;
+
+            background: #0d0d0d;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.06);
+        }
+
+        td {
+            padding:
+                13px 15px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.05);
+
+            color: #ddd;
+
+            font-size: 11px;
+
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: 0;
+        }
+
+        tr:hover td {
+            background:
+                rgba(255,255,255,0.015);
+        }
+
+        /* =========================================================
+           VIDEO PREVIEW
+        ========================================================== */
+
+        .video-preview {
+            width: 95px;
+            height: 58px;
+
+            border-radius: 7px;
+
+            overflow: hidden;
+
+            background: #181818;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            color: #555;
+
+            flex-shrink: 0;
+        }
+
+        .video-preview img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+        .video-info {
+            max-width: 250px;
+        }
+
+        .video-info-title {
+            color: #fff;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            display: -webkit-box;
+
+            -webkit-line-clamp: 2;
+
+            -webkit-box-orient: vertical;
+
+            overflow: hidden;
+        }
+
+        .video-info-url {
+            color: #666;
+
+            font-size: 9px;
+
+            margin-top: 3px;
+        }
+
+        /* =========================================================
+           BADGES
+        ========================================================== */
+
+        .status-badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding:
+                5px 8px;
+
+            border-radius: 20px;
+
+            font-size: 9px;
+
+            font-weight: 600;
+        }
+
+        .status-published {
+            background:
+                rgba(40,167,69,0.12);
+
+            color: #6dd487;
+        }
+
+        .status-hidden {
+            background:
+                rgba(255,193,7,0.12);
+
+            color: #f5c542;
+        }
+
+        .category-badge {
+            display: inline-block;
+
+            padding:
+                5px 8px;
+
+            border-radius: 5px;
+
+            background:
+                rgba(215,25,32,0.1);
+
+            color: #ff777b;
+
+            font-size: 9px;
+        }
+
+        /* =========================================================
+           ACTIONS
+        ========================================================== */
+
+        .actions {
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+        }
+
+        .action-btn {
+            width: 31px;
+            height: 31px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border: 0;
+
+            border-radius: 6px;
+
+            background: #1a1a1a;
+
+            color: #aaa;
+
+            font-size: 11px;
+
+            transition: 0.2s ease;
+        }
+
+        .action-btn:hover {
+            color: #fff;
+        }
+
+        .action-edit:hover {
+            background: #333;
+        }
+
+        .action-toggle:hover {
+            background:
+                rgba(40,167,69,0.15);
+
+            color: #6dd487;
+        }
+
+        .action-delete:hover {
+            background:
+                rgba(215,25,32,0.15);
+
+            color: #ff7075;
+        }
+
+        /* =========================================================
+           EMPTY
+        ========================================================== */
+
+        .empty-table {
+            padding:
+                60px 20px;
+
+            text-align: center;
+
+            color: #666;
+        }
+
+        .empty-table i {
+            font-size: 35px;
+
+            margin-bottom: 15px;
+        }
+
+        .empty-table h3 {
+            color: #aaa;
+
+            font-size: 15px;
+
+            margin-bottom: 5px;
+        }
+
+        .empty-table p {
+            font-size: 11px;
+        }
+
+        /* =========================================================
+           MODAL
+        ========================================================== */
+
+        .modal-overlay {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 2000;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                rgba(0,0,0,0.75);
+
+            backdrop-filter:
+                blur(5px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: min(720px, 100%);
+
+            max-height: 92vh;
+
+            overflow-y: auto;
+
+            border:
+                1px solid rgba(255,255,255,0.1);
+
+            border-radius: 14px;
+
+            background: #111;
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.5);
+        }
+
+        .modal-header {
+            padding:
+                18px 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.07);
+        }
+
+        .modal-header h2 {
+            font-size: 17px;
+        }
+
+        .modal-close {
+            width: 35px;
+            height: 35px;
+
+            border: 0;
+
+            border-radius: 7px;
+
+            background: #1a1a1a;
+
+            color: #aaa;
+
+            font-size: 15px;
+        }
+
+        .modal-close:hover {
+            color: #fff;
+
+            background: #252525;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        /* =========================================================
+           FORM
+        ========================================================== */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            color: #aaa;
+
+            font-size: 11px;
+
+            font-weight: 500;
+        }
+
+        .form-label span {
+            color: #d71920;
+        }
+
+        .form-control {
+            width: 100%;
+
+            min-height: 42px;
+
+            padding:
+                9px 12px;
+
+            border:
+                1px solid rgba(255,255,255,0.1);
+
+            border-radius: 7px;
+
+            background: #0d0d0d;
+
+            color: #fff;
+
+            outline: none;
+
+            font-size: 12px;
+        }
+
+        textarea.form-control {
+            min-height: 90px;
+
+            resize: vertical;
+        }
+
+        .form-control:focus {
+            border-color: #d71920;
+
+            box-shadow:
+                0 0 0 2px rgba(215,25,32,0.08);
+        }
+
+        .form-help {
+            color: #555;
+
+            font-size: 9px;
+
+            line-height: 1.5;
+        }
+
+        .thumbnail-preview {
+            display: none;
+
+            width: 180px;
+            height: 100px;
+
+            overflow: hidden;
+
+            margin-top: 4px;
+
+            border-radius: 7px;
+
+            background: #181818;
+        }
+
+        .thumbnail-preview img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+        /* =========================================================
+           MODAL FOOTER
+        ========================================================== */
+
+        .modal-footer {
+            padding:
+                15px 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: flex-end;
+
+            gap: 8px;
+
+            border-top:
+                1px solid rgba(255,255,255,0.07);
+        }
+
+        /* =========================================================
+           TOAST
+        ========================================================== */
+
+        .toast-container {
+            position: fixed;
+
+            right: 20px;
+            bottom: 20px;
+
+            z-index: 5000;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+        .toast {
+            min-width: 260px;
+
+            max-width: 380px;
+
+            padding:
+                13px 15px;
+
+            border-radius: 8px;
+
+            background: #181818;
+
+            border:
+                1px solid rgba(255,255,255,0.1);
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.35);
+
+            color: #ddd;
+
+            font-size: 11px;
+
+            animation:
+                toastIn 0.25s ease;
+        }
+
+        .toast.success {
+            border-left:
+                3px solid #4caf68;
+        }
+
+        .toast.error {
+            border-left:
+                3px solid #d71920;
+        }
+
+        .toast.warning {
+            border-left:
+                3px solid #f5c542;
+        }
+
+        @keyframes toastIn {
+
+            from {
+                opacity: 0;
+                transform:
+                    translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform:
+                    translateY(0);
+            }
+
+        }
+
+        /* =========================================================
+           LOADING
+        ========================================================== */
+
+        .loading-overlay {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 6000;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                rgba(0,0,0,0.75);
+        }
+
+        .loading-overlay.show {
+            display: flex;
+        }
+
+        .loading-box {
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #aaa;
+
+            font-size: 12px;
+        }
+
+        .spinner {
+            width: 42px;
+            height: 42px;
+
+            border:
+                4px solid rgba(255,255,255,0.08);
+
+            border-top-color: #d71920;
+
+            border-radius: 50%;
+
+            animation:
+                spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* =========================================================
+           MOBILE SIDEBAR OVERLAY
+        ========================================================== */
+
+        .sidebar-overlay {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 900;
+
+            background:
+                rgba(0,0,0,0.65);
+
+            display: none;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
+        /* =========================================================
+           TABLET
+        ========================================================== */
+
+        @media (max-width: 1000px) {
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        /* =========================================================
+           MOBILE
+        ========================================================== */
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                transform:
+                    translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform:
+                    translateX(0);
+            }
+
+            .main-content {
+                width: 100%;
+
+                margin-left: 0;
+            }
+
+            .mobile-sidebar-btn {
+                display: flex;
+
+                align-items: center;
+                justify-content: center;
+            }
+
+            .topbar {
+                padding:
+                    10px 15px;
+            }
+
+            .content {
+                padding:
+                    20px 15px
+                    40px;
+            }
+
+            .admin-user-info {
+                display: none;
+            }
+
+            .toolbar {
+                align-items: stretch;
+            }
+
+            .toolbar-left {
+                flex-direction: column;
+
+                align-items: stretch;
+
+                width: 100%;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .category-filter {
+                width: 100%;
+            }
+
+            .toolbar > .btn {
+                width: 100%;
+            }
+
+        }
+
+        /* =========================================================
+           SMALL MOBILE
+        ========================================================== */
+
+        @media (max-width: 550px) {
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+                gap: 10px;
+            }
+
+            .stat-card {
+                min-height: 105px;
+
+                padding: 14px;
+            }
+
+            .stat-value {
+                font-size: 21px;
+            }
+
+            .stat-label {
+                font-size: 9px;
+            }
+
+            .stat-icon {
+                width: 32px;
+                height: 32px;
+
+                font-size: 12px;
+
+                margin-bottom: 8px;
+            }
+
+            .page-title h1 {
+                font-size: 16px;
+            }
+
+            .page-title p {
+                display: none;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .modal-overlay {
+                padding: 10px;
+            }
+
+            .modal-body {
+                padding: 15px;
+            }
+
+            .modal-header {
+                padding:
+                    15px;
+            }
+
+            .modal-footer {
+                padding:
+                    12px 15px;
+            }
+
+            .modal-footer .btn {
+                flex: 1;
+            }
+
+            .toast-container {
+                left: 15px;
+                right: 15px;
+                bottom: 15px;
+            }
+
+            .toast {
+                min-width: 0;
+                width: 100%;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- =========================================================
+         SIDEBAR
+    ========================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <div class="sidebar-header">
+
+            <div class="sidebar-logo">
+                N
+            </div>
+
+            <div class="sidebar-brand">
+
+                <div class="sidebar-brand-title">
+                    NIGHTFALL DEVILS
+                </div>
+
+                <div class="sidebar-brand-subtitle">
+                    ADMIN PANEL
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <div class="sidebar-section-title">
+                Main
+            </div>
+
+            <a
+                href="dashboard.html"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-gauge-high"></i>
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="requests.html"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-user-clock"></i>
+                </span>
+
+                Join Requests
+
+            </a>
+
+
+            <a
+                href="members.html"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-users"></i>
+                </span>
+
+                Members
+
+            </a>
+
+
+            <a
+                href="organization.html"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-sitemap"></i>
+                </span>
+
+                Organization
+
+            </a>
+
+
+            <a
+                href="schedule.html"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </span>
+
+                Schedule
+
+            </a>
+
+
+            <a
+                href="announcements.html"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </span>
+
+                Announcements
+
+            </a>
+
+
+            <!-- =================================================
+                 VIDEO GALLERY
+            ================================================== -->
+
+            <a
+                href="videos.html"
+                class="sidebar-link active"
+            >
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-video"></i>
+                </span>
+
+                Video Gallery
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                id="adminChatLink"
+            >
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </span>
+
+                Admin Chat
+
+            </a>
+
+
+            <div class="sidebar-divider"></div>
+
+
+            <div class="sidebar-section-title">
+                Website
+            </div>
+
+
+            <a
+                href="../index.html"
+                class="sidebar-link"
+                target="_blank"
+            >
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-globe"></i>
+                </span>
+
+                View Website
+
+            </a>
+
+
+            <a
+                href="../pages/join.html"
+                class="sidebar-link"
+                target="_blank"
+            >
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                </span>
+
+                Join Page
+
+            </a>
+
+
+            <a
+                href="../pages/videos.html"
+                class="sidebar-link"
+                target="_blank"
+            >
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-play"></i>
+                </span>
+
+                Public Video Gallery
+
+            </a>
+
+
+            <div class="sidebar-divider"></div>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                id="logoutLink"
+            >
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </span>
+
+                Logout
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- SIDEBAR OVERLAY -->
+
+    <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+    ></div>
+
+
+    <!-- =========================================================
+         MAIN CONTENT
+    ========================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =====================================================
+             TOP BAR
+        ====================================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="mobile-sidebar-btn"
+                    id="mobileSidebarBtn"
+                >
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+
+                <div class="page-title">
+
+                    <h1>
+                        Video Gallery
+                    </h1>
+
+                    <p>
+                        Manage NIGHTFALL DEVILS TikTok event videos
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-user">
+
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div class="admin-user-info">
+
+                    <div
+                        class="admin-user-name"
+                        id="adminUserName"
+                    >
+                        Administrator
+                    </div>
+
+                    <div
+                        class="admin-user-email"
+                        id="adminUserEmail"
+                    >
+                        Loading...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             CONTENT
+        ====================================================== -->
+
+        <section class="content">
+
+            <div class="content-container">
+
+
+                <!-- =================================================
+                     STATS
+                ================================================== -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-video"></i>
+
+                        </div>
+
+                        <div
+                            class="stat-value"
+                            id="totalVideos"
+                        >
+                            0
+                        </div>
+
+                        <div class="stat-label">
+                            Total Videos
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </div>
+
+                        <div
+                            class="stat-value"
+                            id="publishedVideos"
+                        >
+                            0
+                        </div>
+
+                        <div class="stat-label">
+                            Published
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-eye-slash"></i>
+
+                        </div>
+
+                        <div
+                            class="stat-value"
+                            id="hiddenVideos"
+                        >
+                            0
+                        </div>
+
+                        <div class="stat-label">
+                            Hidden
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                        </div>
+
+                        <div
+                            class="stat-value"
+                            id="categoryCount"
+                        >
+                            0
+                        </div>
+
+                        <div class="stat-label">
+                            Categories
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     TOOLBAR
+                ================================================== -->
+
+                <div class="toolbar">
+
+                    <div class="toolbar-left">
+
+                        <div class="search-box">
+
+                            <i
+                                class="fa-solid fa-magnifying-glass"
+                            ></i>
+
+                            <input
+                                type="search"
+                                id="searchInput"
+                                placeholder="Search videos..."
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+
+                        <select
+                            class="category-filter"
+                            id="categoryFilter"
+                        >
+
+                            <option value="all">
+                                All Categories
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="addVideoBtn"
+                    >
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Add Video
+
+                    </button>
+
+                </div>
+
+
+                <!-- =================================================
+                     TABLE
+                ================================================== -->
+
+                <div class="table-card">
+
+                    <div class="table-header">
+
+                        <h2>
+                            Video Records
+                        </h2>
+
+                        <span>
+                            <strong id="visibleCount">
+                                0
+                            </strong>
+                            displayed
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Preview
+                                    </th>
+
+                                    <th>
+                                        Video
+                                    </th>
+
+                                    <th>
+                                        TikTok
+                                    </th>
+
+                                    <th>
+                                        Category
+                                    </th>
+
+                                    <th>
+                                        Event Date
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Actions
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                id="videosTableBody"
+                            >
+
+                            </tbody>
+
+                        </table>
+
+
+                        <div
+                            class="empty-table"
+                            id="emptyTable"
+                        >
+
+                            <i
+                                class="fa-solid fa-video-slash"
+                            ></i>
+
+                            <h3>
+                                No Video Records
+                            </h3>
+
+                            <p>
+                                Add your first NIGHTFALL DEVILS event video.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =============================================================
+     VIDEO MODAL
+============================================================== -->
+
+<div
+    class="modal-overlay"
+    id="videoModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                Add Video
+            </h2>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeModalBtn"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <form id="videoForm">
+
+            <div class="modal-body">
+
+                <div class="form-grid">
+
+
+                    <!-- TITLE -->
+
+                    <div class="form-group full">
+
+                        <label
+                            class="form-label"
+                            for="videoTitle"
+                        >
+                            Video Title
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="videoTitle"
+                            class="form-control"
+                            placeholder="Example: NIGHTFALL DEVILS vs XJFM Event"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- TIKTOK USERNAME -->
+
+                    <div class="form-group">
+
+                        <label
+                            class="form-label"
+                            for="tiktokUsername"
+                        >
+                            TikTok Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="tiktokUsername"
+                            class="form-control"
+                            placeholder="@username"
+                        >
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+
+                    <div class="form-group">
+
+                        <label
+                            class="form-label"
+                            for="videoCategory"
+                        >
+                            Category
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="videoCategory"
+                            class="form-control"
+                            list="categorySuggestions"
+                            placeholder="TikTok Event"
+                            required
+                        >
+
+                        <datalist id="categorySuggestions">
+
+                            <option value="TikTok Event"></option>
+                            <option value="Livestream"></option>
+                            <option value="Raid"></option>
+                            <option value="Challenge"></option>
+                            <option value="Community Event"></option>
+                            <option value="Announcement"></option>
+                            <option value="Special Event"></option>
+
+                        </datalist>
+
+                    </div>
+
+
+                    <!-- TIKTOK URL -->
+
+                    <div class="form-group full">
+
+                        <label
+                            class="form-label"
+                            for="tiktokUrl"
+                        >
+                            TikTok Video URL
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="url"
+                            id="tiktokUrl"
+                            class="form-control"
+                            placeholder="https://www.tiktok.com/@username/video/..."
+                            required
+                        >
+
+                        <div class="form-help">
+                            Paste the public TikTok video URL here.
+                        </div>
+
+                    </div>
+
+
+                    <!-- EVENT DATE -->
+
+                    <div class="form-group">
+
+                        <label
+                            class="form-label"
+                            for="eventDate"
+                        >
+                            Event Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="eventDate"
+                            class="form-control"
+                        >
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="form-group">
+
+                        <label
+                            class="form-label"
+                            for="videoStatus"
+                        >
+                            Status
+                        </label>
+
+                        <select
+                            id="videoStatus"
+                            class="form-control"
+                        >
+
+                            <option value="published">
+                                Published
+                            </option>
+
+                            <option value="hidden">
+                                Hidden
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- THUMBNAIL -->
+
+                    <div class="form-group full">
+
+                        <label
+                            class="form-label"
+                            for="thumbnailUrl"
+                        >
+                            Thumbnail URL
+                        </label>
+
+                        <input
+                            type="url"
+                            id="thumbnailUrl"
+                            class="form-control"
+                            placeholder="https://example.com/thumbnail.jpg"
+                        >
+
+                        <div class="form-help">
+                            Optional. Use a direct image URL for the video thumbnail.
+                        </div>
+
+
+                        <div
+                            class="thumbnail-preview"
+                            id="thumbnailPreview"
+                        >
+
+                            <img
+                                id="thumbnailPreviewImage"
+                                src=""
+                                alt="Thumbnail Preview"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="form-group full">
+
+                        <label
+                            class="form-label"
+                            for="videoDescription"
+                        >
+                            Description
+                        </label>
+
+                        <textarea
+                            id="videoDescription"
+                            class="form-control"
+                            placeholder="Write a short description of the event or video..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="cancelModalBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    id="saveVideoBtn"
+                >
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Video
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =============================================================
+     TOAST
+============================================================== -->
+
+<div
+    class="toast-container"
+    id="toastContainer"
+></div>
+
+
+<!-- =============================================================
+     LOADING
+============================================================== -->
+
+<div
+    class="loading-overlay"
+    id="loadingOverlay"
+>
+
+    <div class="loading-box">
+
+        <div class="spinner"></div>
+
+        <div id="loadingText">
+            Processing...
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =============================================================
+     FIREBASE
+============================================================== -->
+
+<script type="module">
+
+    /* =========================================================
+       FIREBASE IMPORT
+    ========================================================== */
+
+    import {
+        auth,
+        db
+    } from "../firebase-config.js";
+
+
+    import {
+        onAuthStateChanged,
+        signOut
+    }
+    from
+        "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+
+    import {
+        collection,
+        getDocs,
+        addDoc,
+        doc,
+        updateDoc,
+        deleteDoc,
+        serverTimestamp
+    }
+    from
+        "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+
+    /* =========================================================
+       ADMIN EMAILS
+    ========================================================== */
+
+    const ADMIN_EMAILS = [
+
+        "nightfalldevils@gmail.com",
+
+        "richmond009hari@gmail.com"
+
+    ];
+
+
+    /* =========================================================
+       DOM
+    ========================================================== */
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+    const sidebarOverlay =
+        document.getElementById("sidebarOverlay");
+
+    const mobileSidebarBtn =
+        document.getElementById("mobileSidebarBtn");
+
+    const videosTableBody =
+        document.getElementById("videosTableBody");
+
+    const emptyTable =
+        document.getElementById("emptyTable");
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    const categoryFilter =
+        document.getElementById("categoryFilter");
+
+    const visibleCount =
+        document.getElementById("visibleCount");
+
+    const totalVideos =
+        document.getElementById("totalVideos");
+
+    const publishedVideos =
+        document.getElementById("publishedVideos");
+
+    const hiddenVideos =
+        document.getElementById("hiddenVideos");
+
+    const categoryCount =
+        document.getElementById("categoryCount");
+
+    const addVideoBtn =
+        document.getElementById("addVideoBtn");
+
+    const videoModal =
+        document.getElementById("videoModal");
+
+    const closeModalBtn =
+        document.getElementById("closeModalBtn");
+
+    const cancelModalBtn =
+        document.getElementById("cancelModalBtn");
+
+    const videoForm =
+        document.getElementById("videoForm");
+
+    const modalTitle =
+        document.getElementById("modalTitle");
+
+    const saveVideoBtn =
+        document.getElementById("saveVideoBtn");
+
+    const videoTitle =
+        document.getElementById("videoTitle");
+
+    const tiktokUsername =
+        document.getElementById("tiktokUsername");
+
+    const tiktokUrl =
+        document.getElementById("tiktokUrl");
+
+    const videoCategory =
+        document.getElementById("videoCategory");
+
+    const eventDate =
+        document.getElementById("eventDate");
+
+    const videoStatus =
+        document.getElementById("videoStatus");
+
+    const thumbnailUrl =
+        document.getElementById("thumbnailUrl");
+
+    const thumbnailPreview =
+        document.getElementById("thumbnailPreview");
+
+    const thumbnailPreviewImage =
+        document.getElementById(
+            "thumbnailPreviewImage"
+        );
+
+    const videoDescription =
+        document.getElementById(
+            "videoDescription"
+        );
+
+    const toastContainer =
+        document.getElementById(
+            "toastContainer"
+        );
+
+    const loadingOverlay =
+        document.getElementById(
+            "loadingOverlay"
+        );
+
+    const loadingText =
+        document.getElementById(
+            "loadingText"
+        );
+
+    const logoutLink =
+        document.getElementById(
+            "logoutLink"
+        );
+
+
+    /* =========================================================
+       VARIABLES
+    ========================================================== */
+
+    let allVideos = [];
+
+    let filteredVideos = [];
+
+    let editingVideoId = null;
+
+
+    /* =========================================================
+       AUTH CHECK
+    ========================================================== */
+
+    onAuthStateChanged(
+        auth,
+        async user => {
+
+            if (!user) {
+
+                window.location.href =
+                    "login.html";
+
+                return;
+
+            }
+
+
+            const email =
+                String(
+                    user.email || ""
+                ).toLowerCase();
+
+
+            if (
+                !ADMIN_EMAILS.includes(
+                    email
+                )
+            ) {
+
+                showToast(
+                    "You are not authorized to access the admin panel.",
+                    "error"
+                );
+
+
+                await signOut(auth);
+
+
+                setTimeout(
+                    () => {
+
+                        window.location.href =
+                            "login.html";
+
+                    },
+                    1000
+                );
+
+
+                return;
+
+            }
+
+
+            document.getElementById(
+                "adminUserName"
+            ).textContent =
+                user.displayName ||
+                "Administrator";
+
+
+            document.getElementById(
+                "adminUserEmail"
+            ).textContent =
+                user.email;
+
+
+            await loadVideos();
+
+        }
+    );
+
+
+    /* =========================================================
+       ESCAPE HTML
+    ========================================================== */
+
+    function escapeHtml(value) {
+
+        if (
+            value === null ||
+            value === undefined
+        ) {
+            return "";
+        }
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+
+    }
+
+
+    /* =========================================================
+       DATE FORMAT
+    ========================================================== */
+
+    function formatDate(value) {
+
+        if (!value) {
+            return "—";
+        }
+
+
+        try {
+
+            let date;
+
+
+            if (
+                typeof value === "object" &&
+                typeof value.toDate === "function"
+            ) {
+
+                date =
+                    value.toDate();
+
+            } else {
+
+                date =
+                    new Date(value);
+
+            }
+
+
+            if (
+                Number.isNaN(
+                    date.getTime()
+                )
+            ) {
+
+                return "—";
+
+            }
+
+
+            return new Intl.DateTimeFormat(
+                "en-US",
+                {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric"
+                }
+            ).format(date);
+
+
+        } catch (error) {
+
+            return "—";
+
+        }
+
+    }
+
+
+    /* =========================================================
+       DATE VALUE
+    ========================================================== */
+
+    function getDateValue(value) {
+
+        if (!value) {
+            return 0;
+        }
+
+
+        try {
+
+            if (
+                typeof value === "object" &&
+                typeof value.toDate === "function"
+            ) {
+
+                return value
+                    .toDate()
+                    .getTime();
+
+            }
+
+
+            const timestamp =
+                new Date(value).getTime();
+
+
+            return Number.isNaN(timestamp)
+                ? 0
+                : timestamp;
+
+        } catch (error) {
+
+            return 0;
+
+        }
+
+    }
+
+
+    /* =========================================================
+       LOAD VIDEOS
+    ========================================================== */
+
+    async function loadVideos() {
+
+        try {
+
+            showLoading(
+                "Loading video records..."
+            );
+
+
+            const snapshot =
+                await getDocs(
+                    collection(
+                        db,
+                        "videos"
+                    )
+                );
+
+
+            allVideos = [];
+
+
+            snapshot.forEach(
+                snapshotDoc => {
+
+                    allVideos.push({
+
+                        id:
+                            snapshotDoc.id,
+
+                        ...snapshotDoc.data()
+
+                    });
+
+                }
+            );
+
+
+            allVideos.sort(
+                (a, b) => {
+
+                    return (
+                        getDateValue(
+                            b.eventDate
+                        ) -
+                        getDateValue(
+                            a.eventDate
+                        )
+                    );
+
+                }
+            );
+
+
+            updateStatistics();
+
+            buildCategoryFilter();
+
+            applyFilters();
+
+
+        } catch (error) {
+
+            console.error(
+                "Load videos error:",
+                error
+            );
+
+
+            showToast(
+                "Unable to load videos. Check your Firestore rules.",
+                "error"
+            );
+
+        } finally {
+
+            hideLoading();
+
+        }
+
+    }
+
+
+    /* =========================================================
+       UPDATE STATISTICS
+    ========================================================== */
+
+    function updateStatistics() {
+
+        const published =
+            allVideos.filter(
+                video =>
+                    String(
+                        video.status || ""
+                    ).toLowerCase() ===
+                    "published" ||
+                    video.published === true
+            ).length;
+
+
+        const hidden =
+            allVideos.length -
+            published;
+
+
+        const categories =
+            new Set();
+
+
+        allVideos.forEach(
+            video => {
+
+                const category =
+                    String(
+                        video.category || ""
+                    ).trim();
+
+
+                if (category) {
+
+                    categories.add(
+                        category
+                    );
+
+                }
+
+            }
+        );
+
+
+        totalVideos.textContent =
+            allVideos.length;
+
+        publishedVideos.textContent =
+            published;
+
+        hiddenVideos.textContent =
+            hidden;
+
+        categoryCount.textContent =
+            categories.size;
+
+    }
+
+
+    /* =========================================================
+       BUILD CATEGORY FILTER
+    ========================================================== */
+
+    function buildCategoryFilter() {
+
+        const currentValue =
+            categoryFilter.value;
+
+
+        const categories =
+            new Set();
+
+
+        allVideos.forEach(
+            video => {
+
+                const category =
+                    String(
+                        video.category || ""
+                    ).trim();
+
+
+                if (category) {
+
+                    categories.add(
+                        category
+                    );
+
+                }
+
+            }
+        );
+
+
+        categoryFilter.innerHTML = `
+
+            <option value="all">
+                All Categories
+            </option>
+
+        `;
+
+
+        Array
+            .from(categories)
+            .sort(
+                (a, b) =>
+                    a.localeCompare(b)
+            )
+            .forEach(
+                category => {
+
+                    const option =
+                        document.createElement(
+                            "option"
+                        );
+
+
+                    option.value =
+                        category;
+
+                    option.textContent =
+                        category;
+
+
+                    categoryFilter.appendChild(
+                        option
+                    );
+
+                }
+            );
+
+
+        if (
+            Array.from(categories)
+                .includes(currentValue)
+        ) {
+
+            categoryFilter.value =
+                currentValue;
+
+        }
+
+    }
+
+
+    /* =========================================================
+       FILTER
+    ========================================================== */
+
+    function applyFilters() {
+
+        const search =
+            searchInput.value
+                .trim()
+                .toLowerCase();
+
+
+        const category =
+            categoryFilter.value;
+
+
+        filteredVideos =
+            allVideos.filter(
+                video => {
+
+                    const title =
+                        String(
+                            video.title || ""
+                        ).toLowerCase();
+
+
+                    const username =
+                        String(
+                            video.tiktokUsername || ""
+                        ).toLowerCase();
+
+
+                    const description =
+                        String(
+                            video.description || ""
+                        ).toLowerCase();
+
+
+                    const videoCategory =
+                        String(
+                            video.category || ""
+                        );
+
+
+                    const matchesSearch =
+                        !search ||
+                        title.includes(search) ||
+                        username.includes(search) ||
+                        description.includes(search) ||
+                        videoCategory
+                            .toLowerCase()
+                            .includes(search);
+
+
+                    const matchesCategory =
+                        category === "all" ||
+                        videoCategory === category;
+
+
+                    return (
+                        matchesSearch &&
+                        matchesCategory
+                    );
+
+                }
+            );
+
+
+        renderTable();
+
+    }
+
+
+    /* =========================================================
+       RENDER TABLE
+    ========================================================== */
+
+    function renderTable() {
+
+        videosTableBody.innerHTML =
+            "";
+
+
+        visibleCount.textContent =
+            filteredVideos.length;
+
+
+        if (
+            filteredVideos.length === 0
+        ) {
+
+            emptyTable.style.display =
+                "block";
+
+            return;
+
+        }
+
+
+        emptyTable.style.display =
+            "none";
+
+
+        filteredVideos.forEach(
+            video => {
+
+                videosTableBody.appendChild(
+                    createTableRow(
+                        video
+                    )
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =========================================================
+       CREATE TABLE ROW
+    ========================================================== */
+
+    function createTableRow(video) {
+
+        const row =
+            document.createElement(
+                "tr"
+            );
+
+
+        const id =
+            video.id;
+
+
+        const title =
+            escapeHtml(
+                video.title ||
+                "Untitled Video"
+            );
+
+
+        const username =
+            escapeHtml(
+                video.tiktokUsername ||
+                "—"
+            );
+
+
+        const category =
+            escapeHtml(
+                video.category ||
+                "Uncategorized"
+            );
+
+
+        const thumbnail =
+            String(
+                video.thumbnailUrl ||
+                video.thumbnail ||
+                ""
+            ).trim();
+
+
+        const url =
+            String(
+                video.tiktokUrl ||
+                video.url ||
+                ""
+            ).trim();
+
+
+        const status =
+            (
+                String(
+                    video.status || ""
+                ).toLowerCase() ===
+                "published" ||
+                video.published === true
+            )
+                ? "published"
+                : "hidden";
+
+
+        const statusLabel =
+            status === "published"
+                ? "Published"
+                : "Hidden";
+
+
+        const statusClass =
+            status === "published"
+                ? "status-published"
+                : "status-hidden";
+
+
+        const statusIcon =
+            status === "published"
+                ? "fa-eye"
+                : "fa-eye-slash";
+
+
+        const thumbnailHtml =
+            thumbnail
+                ? `
+
+                    <img
+                        src="${escapeHtml(thumbnail)}"
+                        alt="${title}"
+                        loading="lazy"
+                        onerror="this.style.display='none';"
+                    >
+
+                `
+                : `
+
+                    <i
+                        class="fa-solid fa-video"
+                    ></i>
+
+                `;
+
+
+        row.innerHTML = `
+
+            <td>
+
+                <div class="video-preview">
+
+                    ${thumbnailHtml}
+
+                </div>
+
+            </td>
+
+
+            <td>
+
+                <div class="video-info">
+
+                    <div class="video-info-title">
+
+                        ${title}
+
+                    </div>
+
+                    ${
+                        url
+                            ? `
+                                <div class="video-info-url">
+
+                                    ${escapeHtml(url)}
+
+                                </div>
+                            `
+                            : ""
+                    }
+
+                </div>
+
+            </td>
+
+
+            <td>
+
+                <span>
+                    @${username.replace(/^@/, "")}
+                </span>
+
+            </td>
+
+
+            <td>
+
+                <span class="category-badge">
+
+                    ${category}
+
+                </span>
+
+            </td>
+
+
+            <td>
+
+                ${formatDate(video.eventDate)}
+
+            </td>
+
+
+            <td>
+
+                <span
+                    class="status-badge ${statusClass}"
+                >
+
+                    <i
+                        class="fa-solid ${statusIcon}"
+                    ></i>
+
+                    ${statusLabel}
+
+                </span>
+
+            </td>
+
+
+            <td>
+
+                <div class="actions">
+
+                    ${
+                        url
+                            ? `
+                                <button
+                                    type="button"
+                                    class="action-btn"
+                                    title="Open TikTok"
+                                    data-action="view"
+                                    data-id="${escapeHtml(id)}"
+                                >
+
+                                    <i
+                                        class="fa-solid fa-external-link"
+                                    ></i>
+
+                                </button>
+                            `
+                            : ""
+                    }
+
+
+                    <button
+                        type="button"
+                        class="action-btn action-edit"
+                        title="Edit"
+                        data-action="edit"
+                        data-id="${escapeHtml(id)}"
+                    >
+
+                        <i
+                            class="fa-solid fa-pen"
+                        ></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="action-btn action-toggle"
+                        title="${
+                            status === "published"
+                                ? "Hide"
+                                : "Publish"
+                        }"
+                        data-action="toggle"
+                        data-id="${escapeHtml(id)}"
+                    >
+
+                        <i
+                            class="fa-solid ${
+                                status === "published"
+                                    ? "fa-eye-slash"
+                                    : "fa-eye"
+                            }"
+                        ></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="action-btn action-delete"
+                        title="Delete"
+                        data-action="delete"
+                        data-id="${escapeHtml(id)}"
+                    >
+
+                        <i
+                            class="fa-solid fa-trash"
+                        ></i>
+
+                    </button>
+
+                </div>
+
+            </td>
+
+        `;
+
+
+        return row;
+
+    }
+
+
+    /* =========================================================
+       TABLE ACTIONS
+    ========================================================== */
+
+    videosTableBody.addEventListener(
+        "click",
+        async event => {
+
+            const button =
+                event.target.closest(
+                    "button[data-action]"
+                );
+
+
+            if (!button) {
+                return;
+            }
+
+
+            const action =
+                button.dataset.action;
+
+
+            const id =
+                button.dataset.id;
+
+
+            const video =
+                allVideos.find(
+                    item =>
+                        item.id === id
+                );
+
+
+            if (!video) {
+                return;
+            }
+
+
+            if (action === "view") {
+
+                const url =
+                    String(
+                        video.tiktokUrl ||
+                        video.url ||
+                        ""
+                    ).trim();
+
+
+                if (url) {
+
+                    window.open(
+                        url,
+                        "_blank",
+                        "noopener,noreferrer"
+                    );
+
+                }
+
+                return;
+
+            }
+
+
+            if (action === "edit") {
+
+                openEditModal(
+                    video
+                );
+
+                return;
+
+            }
+
+
+            if (action === "toggle") {
+
+                await toggleVideoStatus(
+                    video
+                );
+
+                return;
+
+            }
+
+
+            if (action === "delete") {
+
+                await deleteVideo(
+                    video
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =========================================================
+       OPEN ADD MODAL
+    ========================================================== */
+
+    addVideoBtn.addEventListener(
+        "click",
+        () => {
+
+            openAddModal();
+
+        }
+    );
+
+
+    function openAddModal() {
+
+        editingVideoId =
+            null;
+
+
+        modalTitle.textContent =
+            "Add Video";
+
+
+        saveVideoBtn.innerHTML = `
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Save Video
+
+        `;
+
+
+        videoForm.reset();
+
+
+        videoStatus.value =
+            "published";
+
+
+        hideThumbnailPreview();
+
+
+        videoModal.classList.add(
+            "show"
+        );
+
+
+        setTimeout(
+            () => {
+
+                videoTitle.focus();
+
+            },
+            100
+        );
+
+    }
+
+
+    /* =========================================================
+       OPEN EDIT MODAL
+    ========================================================== */
+
+    function openEditModal(video) {
+
+        editingVideoId =
+            video.id;
+
+
+        modalTitle.textContent =
+            "Edit Video";
+
+
+        saveVideoBtn.innerHTML = `
+
+            <i class="fa-solid fa-pen"></i>
+
+            Update Video
+
+        `;
+
+
+        videoTitle.value =
+            video.title || "";
+
+
+        tiktokUsername.value =
+            video.tiktokUsername || "";
+
+
+        tiktokUrl.value =
+            video.tiktokUrl ||
+            video.url ||
+            "";
+
+
+        videoCategory.value =
+            video.category || "";
+
+
+        videoDescription.value =
+            video.description || "";
+
+
+        thumbnailUrl.value =
+            video.thumbnailUrl ||
+            video.thumbnail ||
+            "";
+
+
+        const status =
+            String(
+                video.status || ""
+            ).toLowerCase();
+
+
+        videoStatus.value =
+            (
+                status === "published" ||
+                video.published === true
+            )
+                ? "published"
+                : "hidden";
+
+
+        if (
+            video.eventDate
+        ) {
+
+            if (
+                typeof video.eventDate === "string"
+            ) {
+
+                eventDate.value =
+                    video.eventDate
+                        .slice(0,10);
+
+            } else if (
+                typeof video.eventDate.toDate ===
+                "function"
+            ) {
+
+                const date =
+                    video.eventDate.toDate();
+
+
+                const year =
+                    date.getFullYear();
+
+
+                const month =
+                    String(
+                        date.getMonth() + 1
+                    ).padStart(2, "0");
+
+
+                const day =
+                    String(
+                        date.getDate()
+                    ).padStart(2, "0");
+
+
+                eventDate.value =
+                    `${year}-${month}-${day}`;
+
+            }
+
+        } else {
+
+            eventDate.value =
+                "";
+
+        }
+
+
+        updateThumbnailPreview();
+
+
+        videoModal.classList.add(
+            "show"
+        );
+
+    }
+
+
+    /* =========================================================
+       CLOSE MODAL
+    ========================================================== */
+
+    closeModalBtn.addEventListener(
+        "click",
+        closeModal
+    );
+
+
+    cancelModalBtn.addEventListener(
+        "click",
+        closeModal
+    );
+
+
+    videoModal.addEventListener(
+        "click",
+        event => {
+
+            if (
+                event.target ===
+                videoModal
+            ) {
+
+                closeModal();
+
+            }
+
+        }
+    );
+
+
+    function closeModal() {
+
+        videoModal.classList.remove(
+            "show"
+        );
+
+        editingVideoId =
+            null;
+
+    }
+
+
+    /* =========================================================
+       SAVE VIDEO
+    ========================================================== */
+
+    videoForm.addEventListener(
+        "submit",
+        async event => {
+
+            event.preventDefault();
+
+
+            const title =
+                videoTitle.value.trim();
+
+
+            const username =
+                tiktokUsername.value.trim();
+
+
+            const url =
+                tiktokUrl.value.trim();
+
+
+            const category =
+                videoCategory.value.trim();
+
+
+            const date =
+                eventDate.value;
+
+
+            const status =
+                videoStatus.value;
+
+
+            const thumbnail =
+                thumbnailUrl.value.trim();
+
+
+            const description =
+                videoDescription.value.trim();
+
+
+            if (!title) {
+
+                showToast(
+                    "Please enter a video title.",
+                    "warning"
+                );
+
+                videoTitle.focus();
+
+                return;
+
+            }
+
+
+            if (!url) {
+
+                showToast(
+                    "Please enter the TikTok video URL.",
+                    "warning"
+                );
+
+                tiktokUrl.focus();
+
+                return;
+
+            }
+
+
+            if (!category) {
+
+                showToast(
+                    "Please enter a category.",
+                    "warning"
+                );
+
+                videoCategory.focus();
+
+                return;
+
+            }
+
+
+            const data = {
+
+                title,
+
+                tiktokUsername:
+                    username,
+
+                tiktokUrl:
+                    url,
+
+                category,
+
+                eventDate:
+                    date || "",
+
+                thumbnailUrl:
+                    thumbnail,
+
+                description,
+
+                status,
+
+                published:
+                    status === "published",
+
+                updatedAt:
+                    serverTimestamp()
+
+            };
+
+
+            try {
+
+                showLoading(
+                    editingVideoId
+                        ? "Updating video..."
+                        : "Saving video..."
+                );
+
+
+                if (editingVideoId) {
+
+                    await updateDoc(
+                        doc(
+                            db,
+                            "videos",
+                            editingVideoId
+                        ),
+                        data
+                    );
+
+
+                    showToast(
+                        "Video updated successfully.",
+                        "success"
+                    );
+
+
+                } else {
+
+                    data.createdAt =
+                        serverTimestamp();
+
+
+                    await addDoc(
+                        collection(
+                            db,
+                            "videos"
+                        ),
+                        data
+                    );
+
+
+                    showToast(
+                        "Video added successfully.",
+                        "success"
+                    );
+
+                }
+
+
+                closeModal();
+
+                await loadVideos();
+
+
+            } catch (error) {
+
+                console.error(
+                    "Save video error:",
+                    error
+                );
+
+
+                showToast(
+                    getFirebaseErrorMessage(
+                        error
+                    ),
+                    "error"
+                );
+
+
+            } finally {
+
+                hideLoading();
+
+            }
+
+        }
+    );
+
+
+    /* =========================================================
+       TOGGLE STATUS
+    ========================================================== */
+
+    async function toggleVideoStatus(video) {
+
+        const currentlyPublished =
+            String(
+                video.status || ""
+            ).toLowerCase() ===
+            "published" ||
+            video.published === true;
+
+
+        const newStatus =
+            currentlyPublished
+                ? "hidden"
+                : "published";
+
+
+        try {
+
+            showLoading(
+                currentlyPublished
+                    ? "Hiding video..."
+                    : "Publishing video..."
+            );
+
+
+            await updateDoc(
+                doc(
+                    db,
+                    "videos",
+                    video.id
+                ),
+                {
+
+                    status:
+                        newStatus,
+
+                    published:
+                        newStatus === "published",
+
+                    updatedAt:
+                        serverTimestamp()
+
+                }
+            );
+
+
+            showToast(
+                newStatus === "published"
+                    ? "Video published."
+                    : "Video hidden.",
+                "success"
+            );
+
+
+            await loadVideos();
+
+
+        } catch (error) {
+
+            console.error(
+                "Toggle video error:",
+                error
+            );
+
+
+            showToast(
+                getFirebaseErrorMessage(
+                    error
+                ),
+                "error"
+            );
+
+
+        } finally {
+
+            hideLoading();
+
+        }
+
+    }
+
+
+    /* =========================================================
+       DELETE VIDEO
+    ========================================================== */
+
+    async function deleteVideo(video) {
+
+        const title =
+            video.title ||
+            "this video";
+
+
+        const confirmed =
+            window.confirm(
+                `Are you sure you want to permanently delete "${title}"?`
+            );
+
+
+        if (!confirmed) {
+            return;
+        }
+
+
+        try {
+
+            showLoading(
+                "Deleting video..."
+            );
+
+
+            await deleteDoc(
+                doc(
+                    db,
+                    "videos",
+                    video.id
+                )
+            );
+
+
+            showToast(
+                "Video deleted successfully.",
+                "success"
+            );
+
+
+            await loadVideos();
+
+
+        } catch (error) {
+
+            console.error(
+                "Delete video error:",
+                error
+            );
+
+
+            showToast(
+                getFirebaseErrorMessage(
+                    error
+                ),
+                "error"
+            );
+
+
+        } finally {
+
+            hideLoading();
+
+        }
+
+    }
+
+
+    /* =========================================================
+       THUMBNAIL PREVIEW
+    ========================================================== */
+
+    thumbnailUrl.addEventListener(
+        "input",
+        updateThumbnailPreview
+    );
+
+
+    function updateThumbnailPreview() {
+
+        const url =
+            thumbnailUrl.value.trim();
+
+
+        if (!url) {
+
+            hideThumbnailPreview();
+
+            return;
+
+        }
+
+
+        thumbnailPreviewImage.src =
+            url;
+
+
+        thumbnailPreview.style.display =
+            "block";
+
+
+        thumbnailPreviewImage.onerror =
+            () => {
+
+                hideThumbnailPreview();
+
+            };
+
+    }
+
+
+    function hideThumbnailPreview() {
+
+        thumbnailPreview.style.display =
+            "none";
+
+
+        thumbnailPreviewImage.src =
+            "";
+
+    }
+
+
+    /* =========================================================
+       SEARCH
+    ========================================================== */
+
+    searchInput.addEventListener(
+        "input",
+        applyFilters
+    );
+
+
+    categoryFilter.addEventListener(
+        "change",
+        applyFilters
+    );
+
+
+    /* =========================================================
+       MOBILE SIDEBAR
+    ========================================================== */
+
+    mobileSidebarBtn.addEventListener(
+        "click",
+        () => {
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+            sidebarOverlay.classList.toggle(
+                "show"
+            );
+
+        }
+    );
+
+
+    sidebarOverlay.addEventListener(
+        "click",
+        closeSidebar
+    );
+
+
+    function closeSidebar() {
+
+        sidebar.classList.remove(
+            "open"
+        );
+
+        sidebarOverlay.classList.remove(
+            "show"
+        );
+
+    }
+
+
+    /* =========================================================
+       LOGOUT
+    ========================================================== */
+
+    logoutLink.addEventListener(
+        "click",
+        async event => {
+
+            event.preventDefault();
+
+
+            const confirmed =
+                window.confirm(
+                    "Are you sure you want to logout?"
+                );
+
+
+            if (!confirmed) {
+                return;
+            }
+
+
+            try {
+
+                await signOut(
+                    auth
+                );
+
+
+                window.location.href =
+                    "login.html";
+
+
+            } catch (error) {
+
+                console.error(
+                    "Logout error:",
+                    error
+                );
+
+
+                showToast(
+                    "Unable to logout.",
+                    "error"
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =========================================================
+       TOAST
+    ========================================================== */
+
+    function showToast(
+        message,
+        type = "success"
+    ) {
+
+        const toast =
+            document.createElement(
+                "div"
+            );
+
+
+        toast.className =
+            `toast ${type}`;
+
+
+        toast.innerHTML = `
+
+            ${escapeHtml(message)}
+
+        `;
+
+
+        toastContainer.appendChild(
+            toast
+        );
+
+
+        setTimeout(
+            () => {
+
+                toast.style.opacity =
+                    "0";
+
+                toast.style.transform =
+                    "translateY(10px)";
+
+
+                setTimeout(
+                    () => {
+
+                        toast.remove();
+
+                    },
+                    250
+                );
+
+            },
+            3500
+        );
+
+    }
+
+
+    /* =========================================================
+       LOADING
+    ========================================================== */
+
+    function showLoading(message) {
+
+        loadingText.textContent =
+            message ||
+            "Processing...";
+
+
+        loadingOverlay.classList.add(
+            "show"
+        );
+
+    }
+
+
+    function hideLoading() {
+
+        loadingOverlay.classList.remove(
+            "show"
+        );
+
+    }
+
+
+    /* =========================================================
+       FIREBASE ERROR MESSAGE
+    ========================================================== */
+
+    function getFirebaseErrorMessage(
+        error
+    ) {
+
+        if (!error) {
+
+            return "An unexpected error occurred.";
+
+        }
+
+
+        if (
+            error.code ===
+            "permission-denied"
+        ) {
+
+            return "Permission denied. Please check your Firestore security rules.";
+
+        }
+
+
+        if (
+            error.code ===
+            "unauthenticated"
+        ) {
+
+            return "Your admin session has expired. Please login again.";
+
+        }
+
+
+        return (
+            error.message ||
+            "An unexpected error occurred."
+        );
+
+    }
+
+
+    /* =========================================================
+       ESC KEY
+    ========================================================== */
+
+    document.addEventListener(
+        "keydown",
+        event => {
+
+            if (
+                event.key === "Escape"
+            ) {
+
+                closeModal();
+
+                closeSidebar();
+
+            }
+
+        }
+    );
+
+</script>
+
+</body>
+</html>
