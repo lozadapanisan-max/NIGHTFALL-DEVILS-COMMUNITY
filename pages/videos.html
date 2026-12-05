@@ -977,6 +977,137 @@
             display: flex;
         }
 
+
+        /* =========================================================
+           TIKTOK PLAYER MODAL
+        ========================================================== */
+
+        .player-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0,0,0,0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .player-modal.show {
+            display: flex;
+        }
+
+        .player-modal-box {
+            position: relative;
+            width: min(440px, 94vw);
+            max-height: 94vh;
+            background: #0d0d0d;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.65);
+        }
+
+        .player-modal-header {
+            min-height: 54px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #111;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .player-modal-title {
+            min-width: 0;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .player-close {
+            flex: 0 0 auto;
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 8px;
+            background: #1a1a1a;
+            color: #fff;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .player-close:hover {
+            background: #d71920;
+            border-color: #d71920;
+        }
+
+        .player-frame-wrap {
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            background: #000;
+        }
+
+        .player-frame-wrap iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: 0;
+        }
+
+        .player-loading {
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .player-loading i {
+            color: #d71920;
+            font-size: 28px;
+        }
+
+        .player-error {
+            min-height: 320px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .player-error i {
+            color: #d71920;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 520px) {
+            .player-modal {
+                padding: 8px;
+            }
+
+            .player-modal-box {
+                width: 100%;
+                max-height: 96vh;
+                border-radius: 12px;
+            }
+        }
+
         /* =========================================================
            ANIMATIONS
         ========================================================== */
@@ -1540,6 +1671,55 @@
     </footer>
 
 
+
+    <!-- =========================================================
+         TIKTOK EMBED PLAYER MODAL
+    ========================================================== -->
+
+    <div
+        class="player-modal"
+        id="playerModal"
+        aria-hidden="true"
+    >
+
+        <div class="player-modal-box">
+
+            <div class="player-modal-header">
+
+                <div
+                    class="player-modal-title"
+                    id="playerModalTitle"
+                >
+                    TikTok Video
+                </div>
+
+                <button
+                    type="button"
+                    class="player-close"
+                    id="playerClose"
+                    aria-label="Close video"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+            <div
+                class="player-frame-wrap"
+                id="playerFrameWrap"
+            >
+
+                <div class="player-loading">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <span>Loading video...</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
     <!-- =========================================================
          BACK TO TOP
     ========================================================== -->
@@ -1838,6 +2018,28 @@
         /* =====================================================
            LOAD VIDEOS
         ====================================================== */
+
+
+
+        const playerModal =
+            document.getElementById(
+                "playerModal"
+            );
+
+        const playerModalTitle =
+            document.getElementById(
+                "playerModalTitle"
+            );
+
+        const playerFrameWrap =
+            document.getElementById(
+                "playerFrameWrap"
+            );
+
+        const playerClose =
+            document.getElementById(
+                "playerClose"
+            );
 
         async function loadVideos() {
 
@@ -2181,10 +2383,8 @@
                     "article"
                 );
 
-
             card.className =
                 "video-card";
-
 
             const title =
                 escapeHtml(
@@ -2192,13 +2392,11 @@
                     "NIGHTFALL DEVILS Event"
                 );
 
-
             const username =
                 escapeHtml(
                     video.tiktokUsername ||
                     "NIGHTFALL DEVILS"
                 );
-
 
             const category =
                 escapeHtml(
@@ -2206,19 +2404,16 @@
                     "Event"
                 );
 
-
             const description =
                 escapeHtml(
                     video.description ||
                     "NIGHTFALL DEVILS TikTok community event."
                 );
 
-
             const eventDate =
                 formatDate(
                     video.eventDate
                 );
-
 
             const thumbnail =
                 String(
@@ -2227,7 +2422,6 @@
                     ""
                 ).trim();
 
-
             const tiktokUrl =
                 String(
                     video.tiktokUrl ||
@@ -2235,9 +2429,7 @@
                     ""
                 ).trim();
 
-
             let thumbnailHtml = "";
-
 
             if (thumbnail) {
 
@@ -2265,7 +2457,7 @@
 
                     <div class="video-placeholder">
 
-                        <i class="fa-solid fa-video"></i>
+                        <i class="fa-brands fa-tiktok"></i>
 
                     </div>
 
@@ -2273,32 +2465,29 @@
 
             }
 
-
-            let watchButton = "";
-
+            let playButton = "";
 
             if (tiktokUrl) {
 
-                watchButton = `
+                playButton = `
 
-                    <a
-                        href="${escapeHtml(tiktokUrl)}"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    <button
+                        type="button"
                         class="watch-btn"
+                        data-play-video="true"
                     >
 
-                        <i class="fa-brands fa-tiktok"></i>
+                        <i class="fa-solid fa-play"></i>
 
-                        Watch on TikTok
+                        Play Video
 
-                    </a>
+                    </button>
 
                 `;
 
             } else {
 
-                watchButton = `
+                playButton = `
 
                     <span
                         class="watch-btn"
@@ -2310,7 +2499,7 @@
 
                         <i class="fa-solid fa-link-slash"></i>
 
-                        Link unavailable
+                        Video unavailable
 
                     </span>
 
@@ -2318,10 +2507,12 @@
 
             }
 
-
             card.innerHTML = `
 
-                <div class="video-thumbnail">
+                <div
+                    class="video-thumbnail"
+                    ${tiktokUrl ? 'style="cursor:pointer;"' : ""}
+                >
 
                     ${thumbnailHtml}
 
@@ -2335,7 +2526,6 @@
 
                     </div>
 
-
                     <div class="category-badge">
 
                         ${category}
@@ -2344,7 +2534,6 @@
 
                 </div>
 
-
                 <div class="video-content">
 
                     <h2 class="video-title">
@@ -2352,7 +2541,6 @@
                         ${title}
 
                     </h2>
-
 
                     <div class="video-meta">
 
@@ -2363,7 +2551,6 @@
                             @${username.replace(/^@/, "")}
 
                         </span>
-
 
                         ${
                             eventDate
@@ -2381,28 +2568,21 @@
 
                     </div>
 
-
                     <p class="video-description">
 
                         ${description}
 
                     </p>
 
-
                     <div class="video-actions">
 
-                        ${watchButton}
+                        ${playButton}
 
                     </div>
 
                 </div>
 
             `;
-
-
-            /*
-             * Clicking the thumbnail also opens TikTok.
-             */
 
             if (tiktokUrl) {
 
@@ -2411,30 +2591,363 @@
                         ".video-thumbnail"
                     );
 
-
-                thumbnailElement.style.cursor =
-                    "pointer";
-
+                const playButtonElement =
+                    card.querySelector(
+                        "[data-play-video]"
+                    );
 
                 thumbnailElement.addEventListener(
                     "click",
                     () => {
 
-                        window.open(
+                        openTikTokPlayer(
                             tiktokUrl,
-                            "_blank",
-                            "noopener,noreferrer"
+                            video.title ||
+                            "TikTok Video"
                         );
 
                     }
                 );
 
-            }
+                if (playButtonElement) {
 
+                    playButtonElement.addEventListener(
+                        "click",
+                        (event) => {
+
+                            event.stopPropagation();
+
+                            openTikTokPlayer(
+                                tiktokUrl,
+                                video.title ||
+                                "TikTok Video"
+                            );
+
+                        }
+                    );
+
+                }
+
+            }
 
             return card;
 
         }
+
+
+        /* =====================================================
+           TIKTOK EMBED PLAYER
+        ====================================================== */
+
+        function extractTikTokVideoId(url) {
+
+            const value =
+                String(url || "").trim();
+
+            if (!value) {
+                return "";
+            }
+
+            /*
+             * Standard TikTok video URL:
+             * https://www.tiktok.com/@user/video/123456789
+             */
+
+            let match =
+                value.match(
+                    /\/video\/(\d+)/i
+                );
+
+            if (match && match[1]) {
+                return match[1];
+            }
+
+            /*
+             * TikTok Embed Player URL:
+             * https://www.tiktok.com/player/v1/123456789
+             */
+
+            match =
+                value.match(
+                    /\/player\/v1\/(\d+)/i
+                );
+
+            if (match && match[1]) {
+                return match[1];
+            }
+
+            /*
+             * Sometimes a numeric ID is provided directly.
+             */
+
+            if (/^\d+$/.test(value)) {
+                return value;
+            }
+
+            return "";
+        }
+
+
+        async function resolveTikTokVideoId(url) {
+
+            const directId =
+                extractTikTokVideoId(url);
+
+            if (directId) {
+                return directId;
+            }
+
+            /*
+             * For short URLs such as:
+             * https://vt.tiktok.com/ZSsnP79VG/
+             *
+             * Ask TikTok's oEmbed endpoint to resolve
+             * the public URL to the video's product ID.
+             */
+
+            try {
+
+                const endpoint =
+                    "https://www.tiktok.com/oembed?url=" +
+                    encodeURIComponent(url);
+
+                const response =
+                    await fetch(endpoint);
+
+                if (!response.ok) {
+                    throw new Error(
+                        "TikTok could not resolve this video URL."
+                    );
+                }
+
+                const data =
+                    await response.json();
+
+                if (
+                    data &&
+                    data.embed_product_id
+                ) {
+
+                    return String(
+                        data.embed_product_id
+                    );
+
+                }
+
+                /*
+                 * Some oEmbed responses contain
+                 * the iframe HTML. Try extracting
+                 * the player ID as a fallback.
+                 */
+
+                if (data && data.html) {
+
+                    const match =
+                        data.html.match(
+                            /player\/v1\/(\d+)/i
+                        );
+
+                    if (
+                        match &&
+                        match[1]
+                    ) {
+
+                        return match[1];
+
+                    }
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "TikTok URL resolution failed:",
+                    error
+                );
+
+            }
+
+            return "";
+        }
+
+
+        async function openTikTokPlayer(
+            tiktokUrl,
+            videoTitle
+        ) {
+
+            if (!tiktokUrl) {
+                return;
+            }
+
+            playerModalTitle.textContent =
+                videoTitle ||
+                "TikTok Video";
+
+            playerFrameWrap.innerHTML = `
+
+                <div class="player-loading">
+
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                    <span>
+                        Loading TikTok video...
+                    </span>
+
+                </div>
+
+            `;
+
+            playerModal.classList.add(
+                "show"
+            );
+
+            playerModal.setAttribute(
+                "aria-hidden",
+                "false"
+            );
+
+            document.body.style.overflow =
+                "hidden";
+
+            const videoId =
+                await resolveTikTokVideoId(
+                    tiktokUrl
+                );
+
+            if (!videoId) {
+
+                playerFrameWrap.innerHTML = `
+
+                    <div class="player-error">
+
+                        <i class="fa-solid fa-circle-exclamation"></i>
+
+                        <strong>
+                            Video could not be embedded
+                        </strong>
+
+                        <span>
+                            This TikTok link could not be resolved to a video ID.
+                            Please use the full TikTok video URL if possible.
+                        </span>
+
+                    </div>
+
+                `;
+
+                return;
+            }
+
+            /*
+             * TikTok's official Embed Player.
+             * The video stays inside this website.
+             */
+
+            const iframe =
+                document.createElement(
+                    "iframe"
+                );
+
+            iframe.src =
+                "https://www.tiktok.com/player/v1/" +
+                encodeURIComponent(videoId) +
+                "?controls=1&description=1&music_info=1&rel=0";
+
+            iframe.title =
+                videoTitle ||
+                "TikTok Video";
+
+            iframe.allow =
+                "fullscreen; autoplay; encrypted-media";
+
+            iframe.allowFullscreen =
+                true;
+
+            iframe.loading =
+                "eager";
+
+            playerFrameWrap.innerHTML =
+                "";
+
+            playerFrameWrap.appendChild(
+                iframe
+            );
+
+        }
+
+
+        function closeTikTokPlayer() {
+
+            playerModal.classList.remove(
+                "show"
+            );
+
+            playerModal.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
+            playerFrameWrap.innerHTML = `
+
+                <div class="player-loading">
+
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                    <span>
+                        Loading video...
+                    </span>
+
+                </div>
+
+            `;
+
+            document.body.style.overflow =
+                "";
+
+        }
+
+
+        playerClose.addEventListener(
+            "click",
+            closeTikTokPlayer
+        );
+
+
+        playerModal.addEventListener(
+            "click",
+            (event) => {
+
+                if (
+                    event.target ===
+                    playerModal
+                ) {
+
+                    closeTikTokPlayer();
+
+                }
+
+            }
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            (event) => {
+
+                if (
+                    event.key === "Escape" &&
+                    playerModal.classList.contains(
+                        "show"
+                    )
+                ) {
+
+                    closeTikTokPlayer();
+
+                }
+
+            }
+        );
 
 
         /* =====================================================
