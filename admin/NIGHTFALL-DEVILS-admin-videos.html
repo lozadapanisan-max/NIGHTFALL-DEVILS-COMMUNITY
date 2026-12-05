@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIGHTFALL DEVILS — Admin Video Manager</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{
+    --red:#d71920;
+    --gold:#f5c542;
+    --black:#090909;
+    --dark:#111;
+    --card:#181818;
+    --border:#2b2b2b;
+    --muted:#a7a7a7;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--black);
+    color:#fff;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+.page{
+    min-height:100vh;
+    padding:28px 22px 55px;
+}
+.container{
+    width:100%;
+    max-width:1250px;
+    margin:auto;
+}
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+}
+.header-left{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+.logo{
+    width:58px;
+    height:58px;
+    object-fit:contain;
+}
+h1{
+    margin:0;
+    font-size:clamp(24px,4vw,36px);
+    font-weight:900;
+}
+h1 span{color:var(--red)}
+.subtitle{
+    margin:4px 0 0;
+    color:var(--muted);
+    font-size:13px;
+}
+.primary-btn,.secondary-btn,.danger-btn{
+    border:0;
+    border-radius:10px;
+    padding:11px 16px;
+    cursor:pointer;
+    font-weight:800;
+    color:#fff;
+}
+.primary-btn{background:var(--red)}
+.secondary-btn{background:#292929}
+.danger-btn{background:#8d1418}
+.primary-btn:hover,.danger-btn:hover{filter:brightness(1.1)}
+.secondary-btn:hover{background:#353535}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:14px;
+    margin-bottom:22px;
+}
+.stat{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:17px;
+}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-value{font-size:27px;font-weight:900;margin-top:5px}
+
+.panel{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:22px;
+}
+.panel-title{
+    margin:0 0 16px;
+    font-size:18px;
+    font-weight:900;
+}
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.search{
+    width:min(400px,100%);
+    background:#101010;
+    border:1px solid #333;
+    color:#fff;
+    padding:11px 13px;
+    border-radius:10px;
+    outline:none;
+}
+.search:focus{border-color:var(--red)}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:15px;
+}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{
+    font-size:12px;
+    color:#ddd;
+    font-weight:700;
+}
+.field input,.field select,.field textarea{
+    width:100%;
+    border:1px solid #333;
+    background:#101010;
+    color:#fff;
+    border-radius:10px;
+    padding:11px 12px;
+    outline:none;
+    font:inherit;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+    border-color:var(--red);
+}
+.field textarea{
+    min-height:95px;
+    resize:vertical;
+}
+.form-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:18px;
+    flex-wrap:wrap;
+}
+
+.table-wrap{
+    overflow-x:auto;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:850px;
+}
+th,td{
+    text-align:left;
+    padding:12px 10px;
+    border-bottom:1px solid #292929;
+    vertical-align:middle;
+}
+th{
+    color:#aaa;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+td{font-size:13px}
+.thumb{
+    width:55px;
+    height:75px;
+    border-radius:8px;
+    object-fit:cover;
+    background:#050505;
+}
+.status{
+    display:inline-flex;
+    border-radius:999px;
+    padding:5px 9px;
+    font-size:11px;
+    font-weight:800;
+}
+.status.published{
+    background:rgba(46,180,100,.15);
+    color:#70e09b;
+}
+.status.hidden{
+    background:rgba(245,197,66,.15);
+    color:var(--gold);
+}
+.actions{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+}
+.small-btn{
+    border:1px solid #383838;
+    background:#242424;
+    color:#fff;
+    border-radius:8px;
+    padding:7px 9px;
+    cursor:pointer;
+    font-size:11px;
+    font-weight:800;
+}
+.small-btn:hover{background:#333}
+.small-btn.delete{background:#531014;border-color:#6c171b}
+.empty{
+    padding:40px 20px;
+    text-align:center;
+    color:var(--muted);
+}
+.loading{text-align:center;color:var(--muted);padding:30px}
+.message{
+    display:none;
+    margin-bottom:18px;
+    padding:12px 14px;
+    border-radius:10px;
+    font-size:13px;
+}
+.message.success{
+    display:block;
+    background:rgba(46,180,100,.12);
+    color:#7be5a1;
+    border:1px solid rgba(46,180,100,.25);
+}
+.message.error{
+    display:block;
+    background:rgba(215,25,32,.12);
+    color:#ff8589;
+    border:1px solid rgba(215,25,32,.25);
+}
+.auth-screen{
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    padding:25px;
+}
+.auth-card{
+    width:min(440px,100%);
+    background:#151515;
+    border:1px solid #2b2b2b;
+    border-radius:18px;
+    padding:30px;
+    text-align:center;
+}
+.auth-card img{width:85px;height:85px;object-fit:contain}
+.auth-card h2{margin:14px 0 8px}
+.auth-card p{color:#aaa;font-size:13px;line-height:1.5}
+.auth-card button{margin-top:10px}
+
+@media(max-width:800px){
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .form-grid{grid-template-columns:1fr}
+    .field.full{grid-column:auto}
+}
+@media(max-width:520px){
+    .page{padding:20px 13px 45px}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .stat{padding:13px}
+    .stat-value{font-size:22px}
+    .panel{padding:15px}
+    .header{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+        <img src="../assets/logo/nightfall-devils-logo.png" alt="NIGHTFALL DEVILS"
+             onerror="this.style.display='none'">
+        <h2>Admin Video Manager</h2>
+        <p id="authMessage">Checking administrator access...</p>
+        <button id="loginBtn" class="primary-btn" style="display:none;">
+            Go to Admin Login
+        </button>
+    </div>
+</div>
+
+<div id="app" class="page" style="display:none;">
+<div class="container">
+
+<header class="header">
+    <div class="header-left">
+        <img class="logo" src="../assets/logo/nightfall-devils-logo.png"
+             alt="NIGHTFALL DEVILS"
+             onerror="this.style.display='none'">
+        <div>
+            <h1>Video <span>Manager</span></h1>
+            <p class="subtitle">Manage NIGHTFALL DEVILS TikTok event videos</p>
+        </div>
+    </div>
+    <button id="newVideoBtn" class="primary-btn">＋ Add Video</button>
+</header>
+
+<div id="message" class="message"></div>
+
+<section class="stats">
+    <div class="stat">
+        <div class="stat-label">TOTAL VIDEOS</div>
+        <div id="totalStat" class="stat-value">0</div>
+    </div>
+    <div class="stat">
+        <div class="stat-label">PUBLISHED</div>
+        <div id="publishedStat" class="stat-value">0</div>
+    </div>
+    <div class="stat">
+        <div class="stat-label">HIDDEN</div>
+        <div id="hiddenStat" class="stat-value">0</div>
+    </div>
+    <div class="stat">
+        <div class="stat-label">CATEGORIES</div>
+        <div id="categoryStat" class="stat-value">0</div>
+    </div>
+</section>
+
+<section class="panel" id="formPanel">
+    <h2 id="formTitle" class="panel-title">Add Video</h2>
+
+    <form id="videoForm">
+        <input type="hidden" id="editingId">
+
+        <div class="form-grid">
+            <div class="field">
+                <label for="title">Video Title *</label>
+                <input id="title" required placeholder="NDF Community Event">
+            </div>
+
+            <div class="field">
+                <label for="tiktokUsername">TikTok Username</label>
+                <input id="tiktokUsername" placeholder="@username">
+            </div>
+
+            <div class="field full">
+                <label for="tiktokUrl">TikTok Video URL *</label>
+                <input id="tiktokUrl" type="url" required
+                       placeholder="https://www.tiktok.com/@username/video/...">
+            </div>
+
+            <div class="field">
+                <label for="category">Category</label>
+                <select id="category">
+                    <option value="Community Event">Community Event</option>
+                    <option value="Raid / Support">Raid / Support</option>
+                    <option value="Challenge">Challenge</option>
+                    <option value="Livestream">Livestream</option>
+                    <option value="Announcement">Announcement</option>
+                    <option value="Highlights">Highlights</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="eventDate">Event Date</label>
+                <input id="eventDate" type="date">
+            </div>
+
+            <div class="field full">
+                <label for="thumbnailUrl">Thumbnail URL</label>
+                <input id="thumbnailUrl" type="url"
+                       placeholder="https://example.com/thumbnail.jpg">
+            </div>
+
+            <div class="field full">
+                <label for="description">Description</label>
+                <textarea id="description"
+                          placeholder="Short description about the event..."></textarea>
+            </div>
+
+            <div class="field">
+                <label for="status">Status</label>
+                <select id="status">
+                    <option value="published">Published</option>
+                    <option value="hidden">Hidden</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" id="cancelEditBtn" class="secondary-btn"
+                    style="display:none;">Cancel</button>
+            <button type="submit" class="primary-btn" id="saveBtn">
+                Save Video
+            </button>
+        </div>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="toolbar">
+        <h2 class="panel-title" style="margin:0;">Video Library</h2>
+        <input id="searchInput" class="search"
+               placeholder="Search title, username or category...">
+    </div>
+
+    <div class="table-wrap" style="margin-top:16px;">
+        <div id="loading" class="loading">Loading videos...</div>
+
+        <table id="videoTable" style="display:none;">
+            <thead>
+                <tr>
+                    <th>Preview</th>
+                    <th>Title</th>
+                    <th>Creator</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="videoRows"></tbody>
+        </table>
+
+        <div id="empty" class="empty" style="display:none;">
+            🎬 No videos found.
+        </div>
+    </div>
+</section>
+
+</div>
+</div>
+
+<script type="module">
+import {
+    collection,
+    addDoc,
+    getDocs,
+    updateDoc,
+    deleteDoc,
+    doc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+
+import { auth, db } from "../firebase-config.js";
+
+const ADMIN_EMAILS = [
+    "nightfalldevils@gmail.com",
+    "richmond009hari@gmail.com"
+];
+
+const authScreen = document.getElementById("authScreen");
+const authMessage = document.getElementById("authMessage");
+const loginBtn = document.getElementById("loginBtn");
+const app = document.getElementById("app");
+
+const message = document.getElementById("message");
+const form = document.getElementById("videoForm");
+const editingId = document.getElementById("editingId");
+const formTitle = document.getElementById("formTitle");
+const cancelEditBtn = document.getElementById("cancelEditBtn");
+const saveBtn = document.getElementById("saveBtn");
+const newVideoBtn = document.getElementById("newVideoBtn");
+
+const titleInput = document.getElementById("title");
+const usernameInput = document.getElementById("tiktokUsername");
+const urlInput = document.getElementById("tiktokUrl");
+const categoryInput = document.getElementById("category");
+const dateInput = document.getElementById("eventDate");
+const thumbnailInput = document.getElementById("thumbnailUrl");
+const descriptionInput = document.getElementById("description");
+const statusInput = document.getElementById("status");
+
+const rows = document.getElementById("videoRows");
+const table = document.getElementById("videoTable");
+const loading = document.getElementById("loading");
+const empty = document.getElementById("empty");
+const searchInput = document.getElementById("searchInput");
+
+const totalStat = document.getElementById("totalStat");
+const publishedStat = document.getElementById("publishedStat");
+const hiddenStat = document.getElementById("hiddenStat");
+const categoryStat = document.getElementById("categoryStat");
+
+let videos = [];
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+function showMessage(text, type = "success") {
+    message.textContent = text;
+    message.className = "message " + type;
+
+    setTimeout(() => {
+        message.className = "message";
+    }, 3500);
+}
+
+function formatDate(value) {
+    if (!value) return "—";
+
+    try {
+        const date = typeof value?.toDate === "function"
+            ? value.toDate()
+            : new Date(value);
+
+        if (Number.isNaN(date.getTime())) return String(value);
+
+        return date.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric"
+        });
+    } catch {
+        return String(value);
+    }
+}
+
+function normalizeDateForInput(value) {
+    if (!value) return "";
+
+    try {
+        const date = typeof value?.toDate === "function"
+            ? value.toDate()
+            : new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "";
+
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    } catch {
+        return "";
+    }
+}
+
+function updateStats() {
+    totalStat.textContent = videos.length;
+
+    publishedStat.textContent = videos.filter(v =>
+        String(v.status || "published").toLowerCase() === "published"
+    ).length;
+
+    hiddenStat.textContent = videos.filter(v =>
+        String(v.status || "published").toLowerCase() !== "published"
+    ).length;
+
+    categoryStat.textContent = new Set(
+        videos
+            .map(v => String(v.category || "").trim())
+            .filter(Boolean)
+    ).size;
+}
+
+function renderVideos() {
+    const search = searchInput.value.trim().toLowerCase();
+
+    const filtered = videos.filter(video => {
+        const text = [
+            video.title,
+            video.tiktokUsername,
+            video.category,
+            video.description
+        ].join(" ").toLowerCase();
+
+        return text.includes(search);
+    });
+
+    rows.innerHTML = "";
+
+    if (!filtered.length) {
+        table.style.display = "none";
+        empty.style.display = "block";
+        return;
+    }
+
+    table.style.display = "table";
+    empty.style.display = "none";
+
+    filtered.forEach(video => {
+        const status = String(video.status || "published").toLowerCase();
+        const thumbnail = video.thumbnailUrl ||
+            "../assets/logo/nightfall-devils-logo.png";
+
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+            <td>
+                <img class="thumb"
+                     src="${escapeHTML(thumbnail)}"
+                     alt=""
+                     onerror="this.src='../assets/logo/nightfall-devils-logo.png'">
+            </td>
+            <td>
+                <strong>${escapeHTML(video.title || "Untitled")}</strong>
+            </td>
+            <td>${escapeHTML(video.tiktokUsername || "—")}</td>
+            <td>${escapeHTML(video.category || "—")}</td>
+            <td>${escapeHTML(formatDate(video.eventDate))}</td>
+            <td>
+                <span class="status ${status === "published" ? "published" : "hidden"}">
+                    ${status === "published" ? "Published" : "Hidden"}
+                </span>
+            </td>
+            <td>
+                <div class="actions">
+                    <button class="small-btn" data-action="watch"
+                            data-id="${escapeHTML(video.id)}">
+                        View
+                    </button>
+                    <button class="small-btn" data-action="edit"
+                            data-id="${escapeHTML(video.id)}">
+                        Edit
+                    </button>
+                    <button class="small-btn" data-action="toggle"
+                            data-id="${escapeHTML(video.id)}">
+                        ${status === "published" ? "Hide" : "Publish"}
+                    </button>
+                    <button class="small-btn delete" data-action="delete"
+                            data-id="${escapeHTML(video.id)}">
+                        Delete
+                    </button>
+                </div>
+            </td>
+        `;
+
+        rows.appendChild(tr);
+    });
+}
+
+async function loadVideos() {
+    loading.style.display = "block";
+    table.style.display = "none";
+    empty.style.display = "none";
+
+    try {
+        const snapshot = await getDocs(collection(db, "videos"));
+
+        videos = [];
+
+        snapshot.forEach(docSnap => {
+            videos.push({
+                id: docSnap.id,
+                ...docSnap.data()
+            });
+        });
+
+        videos.sort((a, b) => {
+            const ad = a.eventDate?.toDate
+                ? a.eventDate.toDate().getTime()
+                : new Date(a.eventDate || 0).getTime();
+
+            const bd = b.eventDate?.toDate
+                ? b.eventDate.toDate().getTime()
+                : new Date(b.eventDate || 0).getTime();
+
+            return bd - ad;
+        });
+
+        loading.style.display = "none";
+        updateStats();
+        renderVideos();
+
+    } catch (error) {
+        console.error(error);
+        loading.style.display = "none";
+        showMessage("Unable to load videos: " + error.message, "error");
+    }
+}
+
+function resetForm() {
+    form.reset();
+    editingId.value = "";
+    formTitle.textContent = "Add Video";
+    saveBtn.textContent = "Save Video";
+    cancelEditBtn.style.display = "none";
+    statusInput.value = "published";
+}
+
+function editVideo(video) {
+    editingId.value = video.id;
+    titleInput.value = video.title || "";
+    usernameInput.value = video.tiktokUsername || "";
+    urlInput.value = video.tiktokUrl || "";
+    categoryInput.value = video.category || "Community Event";
+    dateInput.value = normalizeDateForInput(video.eventDate);
+    thumbnailInput.value = video.thumbnailUrl || "";
+    descriptionInput.value = video.description || "";
+    statusInput.value = video.status || "published";
+
+    formTitle.textContent = "Edit Video";
+    saveBtn.textContent = "Update Video";
+    cancelEditBtn.style.display = "inline-block";
+
+    document.getElementById("formPanel").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+async function saveVideo(event) {
+    event.preventDefault();
+
+    const payload = {
+        title: titleInput.value.trim(),
+        tiktokUsername: usernameInput.value.trim(),
+        tiktokUrl: urlInput.value.trim(),
+        category: categoryInput.value,
+        eventDate: dateInput.value || "",
+        thumbnailUrl: thumbnailInput.value.trim(),
+        description: descriptionInput.value.trim(),
+        status: statusInput.value,
+        updatedAt: serverTimestamp()
+    };
+
+    if (!payload.title || !payload.tiktokUrl) {
+        showMessage("Please enter the video title and TikTok URL.", "error");
+        return;
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = editingId.value ? "Updating..." : "Saving...";
+
+    try {
+        if (editingId.value) {
+            await updateDoc(
+                doc(db, "videos", editingId.value),
+                payload
+            );
+
+            showMessage("Video updated successfully.");
+        } else {
+            await addDoc(collection(db, "videos"), {
+                ...payload,
+                createdAt: serverTimestamp()
+            });
+
+            showMessage("Video added successfully.");
+        }
+
+        resetForm();
+        await loadVideos();
+
+    } catch (error) {
+        console.error(error);
+        showMessage("Save failed: " + error.message, "error");
+    } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = editingId.value
+            ? "Update Video"
+            : "Save Video";
+    }
+}
+
+async function toggleVideo(video) {
+    const current = String(video.status || "published").toLowerCase();
+    const next = current === "published" ? "hidden" : "published";
+
+    try {
+        await updateDoc(doc(db, "videos", video.id), {
+            status: next,
+            updatedAt: serverTimestamp()
+        });
+
+        showMessage(
+            next === "published"
+                ? "Video published."
+                : "Video hidden."
+        );
+
+        await loadVideos();
+
+    } catch (error) {
+        console.error(error);
+        showMessage("Status update failed: " + error.message, "error");
+    }
+}
+
+async function deleteVideo(video) {
+    const confirmed = confirm(
+        `Delete "${video.title || "this video"}"?\n\nThis action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    try {
+        await deleteDoc(doc(db, "videos", video.id));
+
+        showMessage("Video deleted.");
+        await loadVideos();
+
+    } catch (error) {
+        console.error(error);
+        showMessage("Delete failed: " + error.message, "error");
+    }
+}
+
+rows.addEventListener("click", async event => {
+    const button = event.target.closest("[data-action]");
+    if (!button) return;
+
+    const video = videos.find(v => v.id === button.dataset.id);
+    if (!video) return;
+
+    const action = button.dataset.action;
+
+    if (action === "edit") {
+        editVideo(video);
+    }
+
+    if (action === "watch") {
+        if (video.tiktokUrl) {
+            window.open(video.tiktokUrl, "_blank", "noopener,noreferrer");
+        }
+    }
+
+    if (action === "toggle") {
+        await toggleVideo(video);
+    }
+
+    if (action === "delete") {
+        await deleteVideo(video);
+    }
+});
+
+form.addEventListener("submit", saveVideo);
+cancelEditBtn.addEventListener("click", resetForm);
+newVideoBtn.addEventListener("click", () => {
+    resetForm();
+    document.getElementById("formPanel").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+searchInput.addEventListener("input", renderVideos);
+
+loginBtn.addEventListener("click", () => {
+    window.location.href = "login.html";
+});
+
+onAuthStateChanged(auth, async user => {
+    if (!user) {
+        authMessage.textContent = "Please login as an NDF administrator.";
+        loginBtn.style.display = "inline-block";
+        return;
+    }
+
+    const email = String(user.email || "").toLowerCase().trim();
+
+    if (!ADMIN_EMAILS.map(e => e.toLowerCase()).includes(email)) {
+        authMessage.textContent =
+            "Your account is not authorized to manage videos.";
+        loginBtn.style.display = "inline-block";
+
+        try {
+            await signOut(auth);
+        } catch {}
+
+        return;
+    }
+
+    authScreen.style.display = "none";
+    app.style.display = "block";
+
+    await loadVideos();
+});
+</script>
+
+</body>
+</html>
