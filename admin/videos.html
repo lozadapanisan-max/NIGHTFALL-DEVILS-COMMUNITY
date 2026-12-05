@@ -8,16 +8,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <meta
-        name="theme-color"
-        content="#090909"
-    >
-
-    <title>NIGHTFALL DEVILS | Video Gallery Admin</title>
-
-    <!-- =========================================================
-         FONT
-    ========================================================== -->
+    <title>NIGHTFALL DEVILS - Video Gallery</title>
 
     <link
         rel="preconnect"
@@ -31,13 +22,9 @@
     >
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet"
     >
-
-    <!-- =========================================================
-         FONT AWESOME
-    ========================================================== -->
 
     <link
         rel="stylesheet"
@@ -46,14 +33,26 @@
 
     <style>
 
-        /* =========================================================
-           RESET
-        ========================================================== */
-
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+        }
+
+        :root {
+            --red: #d71920;
+            --red-dark: #a90f15;
+            --gold: #f5c542;
+            --white: #ffffff;
+            --black: #090909;
+            --dark: #101010;
+            --dark-2: #151515;
+            --dark-3: #1c1c1c;
+            --border: #2c2c2c;
+            --text: #eeeeee;
+            --muted: #999999;
+            --green: #22c55e;
+            --orange: #f59e0b;
         }
 
         html {
@@ -62,17 +61,8 @@
 
         body {
             font-family: "Poppins", sans-serif;
-
-            background:
-                radial-gradient(
-                    circle at top right,
-                    rgba(215, 25, 32, 0.08),
-                    transparent 35%
-                ),
-                #090909;
-
-            color: #fff;
-
+            background: var(--black);
+            color: var(--text);
             min-height: 100vh;
         }
 
@@ -83,916 +73,623 @@
             font-family: inherit;
         }
 
-        button {
-            cursor: pointer;
-        }
-
         a {
             text-decoration: none;
+            color: inherit;
         }
 
-        /* =========================================================
-           LAYOUT
-        ========================================================== */
-
-        .admin-layout {
-            min-height: 100vh;
-            display: flex;
-        }
-
-        /* =========================================================
+        /* =====================================================
            SIDEBAR
-        ========================================================== */
+        ===================================================== */
 
         .sidebar {
             position: fixed;
-
-            left: 0;
             top: 0;
-            bottom: 0;
-
-            width: 260px;
-
-            background: #0d0d0d;
-
-            border-right:
-                1px solid rgba(255,255,255,0.07);
-
+            left: 0;
+            width: 270px;
+            height: 100vh;
+            background: #0c0c0c;
+            border-right: 1px solid var(--border);
             z-index: 1000;
-
             overflow-y: auto;
-
-            transition:
-                transform 0.3s ease;
-        }
-
-        .sidebar-header {
-            min-height: 75px;
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 12px;
-
-            padding: 15px 18px;
-
-            border-bottom:
-                1px solid rgba(255,255,255,0.07);
+            transition: transform 0.3s ease;
         }
 
         .sidebar-logo {
-            width: 43px;
-            height: 43px;
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+        }
 
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 45px;
+            height: 45px;
             border-radius: 50%;
-
+            background: linear-gradient(
+                135deg,
+                var(--red),
+                #700000
+            );
             display: flex;
             align-items: center;
             justify-content: center;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #d71920,
-                    #8b0000
-                );
-
-            border:
-                2px solid #f5c542;
-
-            font-size: 17px;
-            font-weight: 800;
-
-            flex-shrink: 0;
-        }
-
-        .sidebar-brand {
-            min-width: 0;
-        }
-
-        .sidebar-brand-title {
-            font-size: 14px;
-            font-weight: 800;
-
-            white-space: nowrap;
-        }
-
-        .sidebar-brand-subtitle {
-            color: #f5c542;
-
-            font-size: 8px;
-
-            letter-spacing: 1.2px;
-
-            text-transform: uppercase;
-        }
-
-        /* =========================================================
-           SIDEBAR NAV
-        ========================================================== */
-
-        .sidebar-nav {
-            padding: 15px 10px;
-        }
-
-        .sidebar-section-title {
-            padding:
-                12px
-                10px
-                7px;
-
-            color: #555;
-
-            font-size: 10px;
-
+            color: white;
+            font-size: 20px;
             font-weight: 700;
+            box-shadow: 0 0 18px rgba(215, 25, 32, 0.35);
+        }
 
+        .brand-text h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-text span {
+            display: block;
+            color: var(--gold);
+            font-size: 10px;
+            margin-top: 2px;
+        }
+
+        .sidebar-menu {
+            padding: 18px 12px;
+        }
+
+        .menu-title {
+            color: #666;
+            font-size: 10px;
             text-transform: uppercase;
-
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
+            padding: 8px 14px;
+            margin-bottom: 5px;
         }
 
         .sidebar-link {
             display: flex;
-
             align-items: center;
-
             gap: 12px;
-
             width: 100%;
-
-            padding:
-                12px
-                13px;
-
-            margin-bottom: 4px;
-
-            border-radius: 8px;
-
-            color: #999;
-
+            padding: 12px 14px;
+            margin-bottom: 5px;
+            border-radius: 9px;
+            color: #aaa;
             font-size: 13px;
-
-            transition:
-                background 0.2s ease,
-                color 0.2s ease;
+            transition: all 0.2s ease;
         }
 
         .sidebar-link:hover {
-            color: #fff;
-
-            background:
-                rgba(255,255,255,0.05);
+            background: #1b1b1b;
+            color: white;
         }
 
         .sidebar-link.active {
-            color: #fff;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    rgba(215,25,32,0.22),
-                    rgba(215,25,32,0.08)
-                );
-
-            border-left:
-                3px solid #d71920;
+            background: linear-gradient(
+                90deg,
+                rgba(215, 25, 32, 0.20),
+                rgba(215, 25, 32, 0.05)
+            );
+            color: white;
+            border-left: 3px solid var(--red);
         }
 
         .sidebar-icon {
-            width: 23px;
-
+            width: 22px;
             text-align: center;
-
-            color: #d71920;
-
-            font-size: 14px;
-
-            flex-shrink: 0;
+            font-size: 15px;
         }
 
-        .sidebar-link.active
-        .sidebar-icon {
-            color: #f5c542;
+        .sidebar-badge {
+            margin-left: auto;
+            background: var(--red);
+            color: white;
+            font-size: 10px;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
         }
 
         .sidebar-divider {
             height: 1px;
-
-            background:
-                rgba(255,255,255,0.06);
-
-            margin:
-                12px 10px;
+            background: var(--border);
+            margin: 15px 10px;
         }
 
-        /* =========================================================
+        /* =====================================================
            MAIN
-        ========================================================== */
+        ===================================================== */
 
-        .main-content {
-            width: calc(100% - 260px);
-
-            margin-left: 260px;
-
+        .main {
+            margin-left: 270px;
             min-height: 100vh;
         }
 
-        /* =========================================================
-           TOP BAR
-        ========================================================== */
-
         .topbar {
-            position: sticky;
-
-            top: 0;
-
-            z-index: 500;
-
-            min-height: 75px;
-
+            height: 70px;
+            background: #0c0c0c;
+            border-bottom: 1px solid var(--border);
             display: flex;
-
             align-items: center;
-
             justify-content: space-between;
-
-            gap: 15px;
-
-            padding:
-                12px 25px;
-
-            background:
-                rgba(9,9,9,0.94);
-
-            border-bottom:
-                1px solid rgba(255,255,255,0.07);
-
-            backdrop-filter:
-                blur(14px);
+            padding: 0 30px;
+            position: sticky;
+            top: 0;
+            z-index: 900;
         }
 
         .topbar-left {
             display: flex;
-
             align-items: center;
-
             gap: 15px;
         }
 
-        .mobile-sidebar-btn {
+        .mobile-menu {
             display: none;
-
             width: 40px;
             height: 40px;
-
-            border: 0;
-
+            border: 1px solid var(--border);
+            background: var(--dark-2);
+            color: white;
             border-radius: 8px;
-
-            background: #151515;
-
-            color: #fff;
-
+            cursor: pointer;
             font-size: 17px;
         }
 
         .page-title h1 {
             font-size: 20px;
-
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .page-title p {
-            color: #777;
-
+            color: var(--muted);
             font-size: 11px;
-
             margin-top: 2px;
         }
 
-        .admin-user {
+        .admin-info {
             display: flex;
-
             align-items: center;
-
             gap: 10px;
         }
 
         .admin-avatar {
             width: 38px;
             height: 38px;
-
             border-radius: 50%;
-
+            background: linear-gradient(
+                135deg,
+                var(--red),
+                #650000
+            );
             display: flex;
-
             align-items: center;
             justify-content: center;
-
-            background: #d71920;
-
-            color: #fff;
-
-            font-weight: 700;
+            color: white;
         }
 
-        .admin-user-info {
-            display: flex;
-
-            flex-direction: column;
-        }
-
-        .admin-user-name {
+        .admin-email {
+            max-width: 230px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
             font-size: 12px;
+            color: #bbb;
+        }
 
+        /* =====================================================
+           CONTENT
+        ===================================================== */
+
+        .content {
+            padding: 30px;
+        }
+
+        .content-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .content-header h2 {
+            font-size: 22px;
             font-weight: 600;
         }
 
-        .admin-user-email {
-            color: #777;
-
-            font-size: 9px;
+        .content-header p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px;
         }
 
-        /* =========================================================
-           CONTENT
-        ========================================================== */
-
-        .content {
-            padding:
-                30px 25px
-                50px;
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
         }
 
-        .content-container {
-            width: 100%;
-            max-width: 1500px;
-            margin: auto;
+        .btn-primary {
+            background: var(--red);
+            color: white;
         }
 
-        /* =========================================================
+        .btn-primary:hover {
+            background: var(--red-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #252525;
+            color: white;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: #303030;
+        }
+
+        .btn-danger {
+            background: rgba(215, 25, 32, 0.12);
+            color: #ff5b61;
+            border: 1px solid rgba(215, 25, 32, 0.25);
+        }
+
+        .btn-success {
+            background: rgba(34, 197, 94, 0.12);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.25);
+        }
+
+        /* =====================================================
            STATS
-        ========================================================== */
+        ===================================================== */
 
         .stats-grid {
             display: grid;
-
-            grid-template-columns:
-                repeat(4, minmax(0, 1fr));
-
-            gap: 16px;
-
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
             margin-bottom: 25px;
         }
 
         .stat-card {
-            position: relative;
-
-            overflow: hidden;
-
-            padding: 20px;
-
-            min-height: 115px;
-
+            background: var(--dark-2);
+            border: 1px solid var(--border);
             border-radius: 12px;
-
-            background: #111;
-
-            border:
-                1px solid rgba(255,255,255,0.07);
-        }
-
-        .stat-card::after {
-            content: "";
-
-            position: absolute;
-
-            width: 100px;
-            height: 100px;
-
-            right: -40px;
-            bottom: -50px;
-
-            border-radius: 50%;
-
-            background:
-                rgba(215,25,32,0.08);
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
 
         .stat-icon {
-            width: 38px;
-            height: 38px;
-
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
             display: flex;
-
             align-items: center;
             justify-content: center;
-
-            border-radius: 8px;
-
-            background:
-                rgba(215,25,32,0.12);
-
-            color: #d71920;
-
-            margin-bottom: 12px;
+            background: rgba(215, 25, 32, 0.12);
+            color: var(--red);
+            font-size: 18px;
         }
 
-        .stat-value {
-            font-size: 25px;
-
-            font-weight: 800;
-        }
-
-        .stat-label {
-            color: #777;
-
+        .stat-info span {
+            display: block;
+            color: var(--muted);
             font-size: 11px;
         }
 
-        /* =========================================================
-           TOOLBAR
-        ========================================================== */
-
-        .toolbar {
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            gap: 12px;
-
-            margin-bottom: 20px;
-
-            flex-wrap: wrap;
+        .stat-info strong {
+            display: block;
+            font-size: 22px;
+            margin-top: 2px;
         }
 
-        .toolbar-left {
+        /* =====================================================
+           FILTERS
+        ===================================================== */
+
+        .filter-box {
+            background: var(--dark-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
             display: flex;
-
             align-items: center;
-
-            gap: 10px;
-
-            flex: 1;
+            gap: 12px;
+            margin-bottom: 18px;
         }
 
         .search-box {
+            flex: 1;
             position: relative;
-
-            width: min(400px, 100%);
         }
 
         .search-box i {
             position: absolute;
-
-            left: 14px;
+            left: 13px;
             top: 50%;
-
-            transform:
-                translateY(-50%);
-
+            transform: translateY(-50%);
             color: #666;
+            font-size: 13px;
         }
 
         .search-box input {
             width: 100%;
-
-            height: 43px;
-
-            padding:
-                0 14px
-                0 40px;
-
-            border:
-                1px solid rgba(255,255,255,0.09);
-
+            height: 42px;
+            padding: 0 14px 0 38px;
+            background: #101010;
+            border: 1px solid var(--border);
             border-radius: 8px;
-
-            background: #111;
-
-            color: #fff;
-
+            color: white;
             outline: none;
+            font-size: 12px;
         }
 
         .search-box input:focus {
-            border-color: #d71920;
+            border-color: var(--red);
         }
 
-        .category-filter {
-            height: 43px;
-
-            min-width: 160px;
-
-            padding:
-                0 12px;
-
-            border:
-                1px solid rgba(255,255,255,0.09);
-
+        .filter-select {
+            height: 42px;
+            min-width: 170px;
+            background: #101010;
+            border: 1px solid var(--border);
             border-radius: 8px;
-
-            background: #111;
-
-            color: #fff;
-
+            color: white;
+            padding: 0 12px;
             outline: none;
-        }
-
-        .btn {
-            min-height: 43px;
-
-            display: inline-flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            gap: 8px;
-
-            padding:
-                0 15px;
-
-            border: 0;
-
-            border-radius: 8px;
-
             font-size: 12px;
-
-            font-weight: 600;
-
-            transition:
-                transform 0.2s ease,
-                background 0.2s ease;
         }
 
-        .btn:hover {
-            transform:
-                translateY(-1px);
+        .filter-select:focus {
+            border-color: var(--red);
         }
 
-        .btn-primary {
-            background: #d71920;
-            color: #fff;
-        }
-
-        .btn-primary:hover {
-            background: #b9141a;
-        }
-
-        .btn-secondary {
-            background: #1a1a1a;
-            color: #ddd;
-
-            border:
-                1px solid rgba(255,255,255,0.08);
-        }
-
-        .btn-warning {
-            background:
-                rgba(245,197,66,0.12);
-
-            color: #f5c542;
-        }
-
-        .btn-danger {
-            background:
-                rgba(215,25,32,0.12);
-
-            color: #ff7075;
-        }
-
-        .btn-success {
-            background:
-                rgba(40,167,69,0.12);
-
-            color: #6dd487;
-        }
-
-        /* =========================================================
+        /* =====================================================
            TABLE
-        ========================================================== */
+        ===================================================== */
 
         .table-card {
-            overflow: hidden;
-
-            border:
-                1px solid rgba(255,255,255,0.07);
-
+            background: var(--dark-2);
+            border: 1px solid var(--border);
             border-radius: 12px;
-
-            background: #111;
-        }
-
-        .table-header {
-            padding:
-                17px 20px;
-
-            border-bottom:
-                1px solid rgba(255,255,255,0.07);
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            gap: 10px;
-        }
-
-        .table-header h2 {
-            font-size: 15px;
-        }
-
-        .table-header span {
-            color: #777;
-
-            font-size: 11px;
+            overflow: hidden;
         }
 
         .table-wrapper {
-            width: 100%;
-
             overflow-x: auto;
         }
 
         table {
             width: 100%;
-
+            min-width: 1000px;
             border-collapse: collapse;
-
-            min-width: 950px;
         }
 
         th {
-            padding:
-                13px 15px;
-
             text-align: left;
-
+            padding: 14px 16px;
             color: #777;
-
             font-size: 10px;
-
-            font-weight: 600;
-
             text-transform: uppercase;
-
-            letter-spacing: 0.4px;
-
-            background: #0d0d0d;
-
-            border-bottom:
-                1px solid rgba(255,255,255,0.06);
+            letter-spacing: 0.7px;
+            border-bottom: 1px solid var(--border);
+            background: #111;
         }
 
         td {
-            padding:
-                13px 15px;
-
-            border-bottom:
-                1px solid rgba(255,255,255,0.05);
-
-            color: #ddd;
-
-            font-size: 11px;
-
+            padding: 14px 16px;
+            border-bottom: 1px solid #232323;
+            font-size: 12px;
             vertical-align: middle;
         }
 
         tr:last-child td {
-            border-bottom: 0;
+            border-bottom: none;
         }
 
         tr:hover td {
-            background:
-                rgba(255,255,255,0.015);
-        }
-
-        /* =========================================================
-           VIDEO PREVIEW
-        ========================================================== */
-
-        .video-preview {
-            width: 95px;
-            height: 58px;
-
-            border-radius: 7px;
-
-            overflow: hidden;
-
-            background: #181818;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            color: #555;
-
-            flex-shrink: 0;
-        }
-
-        .video-preview img {
-            width: 100%;
-            height: 100%;
-
-            object-fit: cover;
+            background: rgba(255,255,255,0.015);
         }
 
         .video-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 220px;
+        }
+
+        .thumbnail {
+            width: 70px;
+            height: 48px;
+            border-radius: 7px;
+            background: #222;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnail-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                linear-gradient(
+                    135deg,
+                    #1a1a1a,
+                    #2b2b2b
+                );
+            color: var(--red);
+            font-size: 18px;
+        }
+
+        .video-title {
             max-width: 250px;
         }
 
-        .video-info-title {
-            color: #fff;
-
+        .video-title strong {
+            display: block;
+            color: white;
             font-size: 12px;
-
             font-weight: 600;
-
-            display: -webkit-box;
-
-            -webkit-line-clamp: 2;
-
-            -webkit-box-orient: vertical;
-
             overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        .video-info-url {
-            color: #666;
-
-            font-size: 9px;
-
+        .video-title span {
+            display: block;
+            color: #777;
+            font-size: 10px;
             margin-top: 3px;
         }
 
-        /* =========================================================
-           BADGES
-        ========================================================== */
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 8px;
+            border-radius: 20px;
+            background: rgba(245, 197, 66, 0.10);
+            color: var(--gold);
+            font-size: 10px;
+        }
 
         .status-badge {
             display: inline-flex;
-
             align-items: center;
-
             gap: 5px;
-
-            padding:
-                5px 8px;
-
+            padding: 5px 8px;
             border-radius: 20px;
-
-            font-size: 9px;
-
-            font-weight: 600;
+            font-size: 10px;
         }
 
         .status-published {
-            background:
-                rgba(40,167,69,0.12);
-
-            color: #6dd487;
+            background: rgba(34, 197, 94, 0.10);
+            color: #4ade80;
         }
 
         .status-hidden {
-            background:
-                rgba(255,193,7,0.12);
-
-            color: #f5c542;
+            background: rgba(245, 158, 11, 0.10);
+            color: #fbbf24;
         }
-
-        .category-badge {
-            display: inline-block;
-
-            padding:
-                5px 8px;
-
-            border-radius: 5px;
-
-            background:
-                rgba(215,25,32,0.1);
-
-            color: #ff777b;
-
-            font-size: 9px;
-        }
-
-        /* =========================================================
-           ACTIONS
-        ========================================================== */
 
         .actions {
             display: flex;
-
-            align-items: center;
-
-            gap: 5px;
+            gap: 6px;
         }
 
         .action-btn {
-            width: 31px;
-            height: 31px;
-
+            width: 32px;
+            height: 32px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: #181818;
+            color: #aaa;
+            cursor: pointer;
             display: flex;
-
             align-items: center;
             justify-content: center;
-
-            border: 0;
-
-            border-radius: 6px;
-
-            background: #1a1a1a;
-
-            color: #aaa;
-
             font-size: 11px;
-
-            transition: 0.2s ease;
         }
 
         .action-btn:hover {
-            color: #fff;
+            color: white;
+            background: #252525;
         }
 
-        .action-edit:hover {
-            background: #333;
+        .action-btn.edit:hover {
+            border-color: var(--gold);
+            color: var(--gold);
         }
 
-        .action-toggle:hover {
-            background:
-                rgba(40,167,69,0.15);
-
-            color: #6dd487;
+        .action-btn.delete:hover {
+            border-color: var(--red);
+            color: #ff555b;
         }
 
-        .action-delete:hover {
-            background:
-                rgba(215,25,32,0.15);
-
-            color: #ff7075;
+        .action-btn.open:hover {
+            border-color: #4ade80;
+            color: #4ade80;
         }
 
-        /* =========================================================
-           EMPTY
-        ========================================================== */
+        /* =====================================================
+           EMPTY / LOADING
+        ===================================================== */
 
-        .empty-table {
-            padding:
-                60px 20px;
-
+        .loading-box,
+        .empty-box {
+            padding: 60px 20px;
             text-align: center;
-
-            color: #666;
+            color: #777;
         }
 
-        .empty-table i {
+        .loading-box i {
+            color: var(--red);
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .empty-box i {
             font-size: 35px;
-
-            margin-bottom: 15px;
+            color: #444;
+            margin-bottom: 12px;
         }
 
-        .empty-table h3 {
+        .empty-box h3 {
             color: #aaa;
-
-            font-size: 15px;
-
+            font-size: 14px;
             margin-bottom: 5px;
         }
 
-        .empty-table p {
+        .empty-box p {
             font-size: 11px;
         }
 
-        /* =========================================================
+        /* =====================================================
            MODAL
-        ========================================================== */
+        ===================================================== */
 
         .modal-overlay {
             position: fixed;
-
             inset: 0;
-
-            z-index: 2000;
-
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(4px);
             display: none;
-
             align-items: center;
             justify-content: center;
-
+            z-index: 2000;
             padding: 20px;
-
-            background:
-                rgba(0,0,0,0.75);
-
-            backdrop-filter:
-                blur(5px);
         }
 
         .modal-overlay.show {
@@ -1000,509 +697,308 @@
         }
 
         .modal {
-            width: min(720px, 100%);
-
+            width: 100%;
+            max-width: 650px;
             max-height: 92vh;
-
             overflow-y: auto;
-
-            border:
-                1px solid rgba(255,255,255,0.1);
-
-            border-radius: 14px;
-
-            background: #111;
-
-            box-shadow:
-                0 30px 80px rgba(0,0,0,0.5);
+            background: #121212;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
         }
 
         .modal-header {
-            padding:
-                18px 20px;
-
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
             display: flex;
-
             align-items: center;
-
             justify-content: space-between;
-
-            border-bottom:
-                1px solid rgba(255,255,255,0.07);
+            position: sticky;
+            top: 0;
+            background: #121212;
+            z-index: 2;
         }
 
-        .modal-header h2 {
-            font-size: 17px;
+        .modal-header h3 {
+            font-size: 16px;
         }
 
         .modal-close {
-            width: 35px;
-            height: 35px;
-
-            border: 0;
-
+            width: 34px;
+            height: 34px;
             border-radius: 7px;
-
-            background: #1a1a1a;
-
+            border: 1px solid var(--border);
+            background: #1b1b1b;
             color: #aaa;
-
-            font-size: 15px;
+            cursor: pointer;
         }
 
         .modal-close:hover {
-            color: #fff;
-
-            background: #252525;
+            color: white;
+            border-color: var(--red);
         }
 
         .modal-body {
             padding: 20px;
         }
 
-        /* =========================================================
-           FORM
-        ========================================================== */
-
-        .form-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(2, minmax(0, 1fr));
-
-            gap: 15px;
-        }
-
         .form-group {
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 7px;
+            margin-bottom: 17px;
         }
 
-        .form-group.full {
-            grid-column: 1 / -1;
-        }
-
-        .form-label {
-            color: #aaa;
-
+        .form-group label {
+            display: block;
+            color: #bbb;
             font-size: 11px;
-
-            font-weight: 500;
+            margin-bottom: 7px;
         }
 
-        .form-label span {
-            color: #d71920;
+        .required {
+            color: var(--red);
         }
 
         .form-control {
             width: 100%;
-
             min-height: 42px;
-
-            padding:
-                9px 12px;
-
-            border:
-                1px solid rgba(255,255,255,0.1);
-
-            border-radius: 7px;
-
-            background: #0d0d0d;
-
-            color: #fff;
-
+            background: #0c0c0c;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
             outline: none;
-
+            padding: 10px 12px;
             font-size: 12px;
         }
 
         textarea.form-control {
-            min-height: 90px;
-
+            min-height: 100px;
             resize: vertical;
         }
 
         .form-control:focus {
-            border-color: #d71920;
-
-            box-shadow:
-                0 0 0 2px rgba(215,25,32,0.08);
+            border-color: var(--red);
+            box-shadow: 0 0 0 2px rgba(215,25,32,0.08);
         }
 
         .form-help {
-            color: #555;
-
-            font-size: 9px;
-
-            line-height: 1.5;
+            color: #666;
+            font-size: 10px;
+            margin-top: 6px;
         }
 
-        .thumbnail-preview {
-            display: none;
-
-            width: 180px;
-            height: 100px;
-
-            overflow: hidden;
-
-            margin-top: 4px;
-
-            border-radius: 7px;
-
-            background: #181818;
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
         }
-
-        .thumbnail-preview img {
-            width: 100%;
-            height: 100%;
-
-            object-fit: cover;
-        }
-
-        /* =========================================================
-           MODAL FOOTER
-        ========================================================== */
 
         .modal-footer {
-            padding:
-                15px 20px;
-
+            padding: 15px 20px;
+            border-top: 1px solid var(--border);
             display: flex;
-
-            align-items: center;
-
             justify-content: flex-end;
-
             gap: 8px;
-
-            border-top:
-                1px solid rgba(255,255,255,0.07);
         }
 
-        /* =========================================================
+        /* =====================================================
            TOAST
-        ========================================================== */
+        ===================================================== */
 
         .toast-container {
             position: fixed;
-
             right: 20px;
             bottom: 20px;
-
             z-index: 5000;
-
             display: flex;
-
             flex-direction: column;
-
-            gap: 8px;
+            gap: 10px;
         }
 
         .toast {
-            min-width: 260px;
-
-            max-width: 380px;
-
-            padding:
-                13px 15px;
-
-            border-radius: 8px;
-
-            background: #181818;
-
-            border:
-                1px solid rgba(255,255,255,0.1);
-
-            box-shadow:
-                0 10px 30px rgba(0,0,0,0.35);
-
-            color: #ddd;
-
-            font-size: 11px;
-
-            animation:
-                toastIn 0.25s ease;
+            min-width: 280px;
+            max-width: 420px;
+            padding: 13px 15px;
+            border-radius: 9px;
+            background: #191919;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 12px;
+            animation: toastIn 0.25s ease;
         }
 
         .toast.success {
-            border-left:
-                3px solid #4caf68;
+            border-left: 3px solid var(--green);
         }
 
         .toast.error {
-            border-left:
-                3px solid #d71920;
+            border-left: 3px solid var(--red);
         }
 
-        .toast.warning {
-            border-left:
-                3px solid #f5c542;
+        .toast i {
+            margin-top: 2px;
+        }
+
+        .toast.success i {
+            color: var(--green);
+        }
+
+        .toast.error i {
+            color: var(--red);
         }
 
         @keyframes toastIn {
-
             from {
                 opacity: 0;
-                transform:
-                    translateY(10px);
+                transform: translateY(10px);
             }
 
             to {
                 opacity: 1;
-                transform:
-                    translateY(0);
+                transform: translateY(0);
             }
-
         }
 
-        /* =========================================================
-           LOADING
-        ========================================================== */
+        /* =====================================================
+           FULLSCREEN LOADING
+        ===================================================== */
 
-        .loading-overlay {
+        .page-loader {
             position: fixed;
-
             inset: 0;
-
-            z-index: 6000;
-
+            background: rgba(0,0,0,0.82);
             display: none;
-
             align-items: center;
             justify-content: center;
-
-            background:
-                rgba(0,0,0,0.75);
+            z-index: 6000;
         }
 
-        .loading-overlay.show {
+        .page-loader.show {
             display: flex;
         }
 
-        .loading-box {
-            display: flex;
+        .loader-inner {
+            text-align: center;
+        }
 
-            flex-direction: column;
+        .loader-inner i {
+            color: var(--red);
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
 
-            align-items: center;
-
-            gap: 12px;
-
+        .loader-inner p {
             color: #aaa;
-
             font-size: 12px;
         }
 
-        .spinner {
-            width: 42px;
-            height: 42px;
+        /* =====================================================
+           MOBILE
+        ===================================================== */
 
-            border:
-                4px solid rgba(255,255,255,0.08);
-
-            border-top-color: #d71920;
-
-            border-radius: 50%;
-
-            animation:
-                spin 0.8s linear infinite;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* =========================================================
-           MOBILE SIDEBAR OVERLAY
-        ========================================================== */
-
-        .sidebar-overlay {
-            position: fixed;
-
-            inset: 0;
-
-            z-index: 900;
-
-            background:
-                rgba(0,0,0,0.65);
-
-            display: none;
-        }
-
-        .sidebar-overlay.show {
-            display: block;
-        }
-
-        /* =========================================================
-           TABLET
-        ========================================================== */
-
-        @media (max-width: 1000px) {
+        @media (max-width: 1100px) {
 
             .stats-grid {
-                grid-template-columns:
-                    repeat(2, minmax(0, 1fr));
+                grid-template-columns: repeat(2, 1fr);
             }
 
         }
-
-        /* =========================================================
-           MOBILE
-        ========================================================== */
 
         @media (max-width: 800px) {
 
             .sidebar {
-                transform:
-                    translateX(-100%);
+                transform: translateX(-100%);
             }
 
             .sidebar.open {
-                transform:
-                    translateX(0);
+                transform: translateX(0);
+                box-shadow: 10px 0 40px rgba(0,0,0,0.5);
             }
 
-            .main-content {
-                width: 100%;
-
+            .main {
                 margin-left: 0;
             }
 
-            .mobile-sidebar-btn {
-                display: flex;
-
-                align-items: center;
-                justify-content: center;
+            .mobile-menu {
+                display: block;
             }
 
             .topbar {
-                padding:
-                    10px 15px;
+                padding: 0 15px;
             }
 
             .content {
-                padding:
-                    20px 15px
-                    40px;
+                padding: 18px 14px;
             }
 
-            .admin-user-info {
+            .admin-email {
                 display: none;
             }
 
-            .toolbar {
-                align-items: stretch;
-            }
-
-            .toolbar-left {
+            .content-header {
+                align-items: flex-start;
                 flex-direction: column;
+            }
 
+            .filter-box {
+                flex-direction: column;
                 align-items: stretch;
-
-                width: 100%;
             }
 
-            .search-box {
-                width: 100%;
-            }
-
-            .category-filter {
-                width: 100%;
-            }
-
-            .toolbar > .btn {
+            .filter-select {
                 width: 100%;
             }
 
         }
 
-        /* =========================================================
-           SMALL MOBILE
-        ========================================================== */
-
-        @media (max-width: 550px) {
+        @media (max-width: 520px) {
 
             .stats-grid {
-                grid-template-columns:
-                    repeat(2, minmax(0, 1fr));
-
-                gap: 10px;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
             }
 
             .stat-card {
-                min-height: 105px;
-
-                padding: 14px;
-            }
-
-            .stat-value {
-                font-size: 21px;
-            }
-
-            .stat-label {
-                font-size: 9px;
+                padding: 12px;
+                gap: 9px;
             }
 
             .stat-icon {
-                width: 32px;
-                height: 32px;
-
-                font-size: 12px;
-
-                margin-bottom: 8px;
+                width: 37px;
+                height: 37px;
+                font-size: 14px;
             }
 
-            .page-title h1 {
-                font-size: 16px;
+            .stat-info strong {
+                font-size: 18px;
             }
 
-            .page-title p {
-                display: none;
+            .stat-info span {
+                font-size: 9px;
             }
 
-            .form-grid {
+            .form-row {
                 grid-template-columns: 1fr;
             }
 
-            .form-group.full {
-                grid-column: auto;
-            }
-
             .modal-overlay {
-                padding: 10px;
+                padding: 8px;
             }
 
             .modal-body {
                 padding: 15px;
             }
 
-            .modal-header {
-                padding:
-                    15px;
-            }
-
             .modal-footer {
-                padding:
-                    12px 15px;
+                padding: 12px 15px;
             }
 
-            .modal-footer .btn {
-                flex: 1;
+            .btn {
+                width: 100%;
             }
 
-            .toast-container {
-                left: 15px;
-                right: 15px;
-                bottom: 15px;
-            }
-
-            .toast {
-                min-width: 0;
+            .content-header .btn {
                 width: 100%;
             }
 
@@ -1513,31 +1009,23 @@
 
 <body>
 
-<div class="admin-layout">
-
-    <!-- =========================================================
+    <!-- =====================================================
          SIDEBAR
-    ========================================================== -->
+    ===================================================== -->
 
-    <aside
-        class="sidebar"
-        id="sidebar"
-    >
+    <aside class="sidebar" id="sidebar">
 
-        <div class="sidebar-header">
+        <div class="sidebar-logo">
 
-            <div class="sidebar-logo">
-                N
-            </div>
+            <div class="brand">
 
-            <div class="sidebar-brand">
-
-                <div class="sidebar-brand-title">
-                    NIGHTFALL DEVILS
+                <div class="brand-logo">
+                    <i class="fa-solid fa-moon"></i>
                 </div>
 
-                <div class="sidebar-brand-subtitle">
-                    ADMIN PANEL
+                <div class="brand-text">
+                    <h2>NIGHTFALL DEVILS</h2>
+                    <span>ADMIN PANEL</span>
                 </div>
 
             </div>
@@ -1545,23 +1033,21 @@
         </div>
 
 
-        <nav class="sidebar-nav">
+        <div class="sidebar-menu">
 
-            <div class="sidebar-section-title">
+            <div class="menu-title">
                 Main
             </div>
+
 
             <a
                 href="dashboard.html"
                 class="sidebar-link"
             >
-
                 <span class="sidebar-icon">
-                    <i class="fa-solid fa-gauge-high"></i>
+                    <i class="fa-solid fa-gauge"></i>
                 </span>
-
                 Dashboard
-
             </a>
 
 
@@ -1569,13 +1055,16 @@
                 href="requests.html"
                 class="sidebar-link"
             >
-
                 <span class="sidebar-icon">
-                    <i class="fa-solid fa-user-clock"></i>
+                    <i class="fa-solid fa-user-plus"></i>
                 </span>
-
                 Join Requests
-
+                <span
+                    class="sidebar-badge"
+                    id="requestBadge"
+                >
+                    0
+                </span>
             </a>
 
 
@@ -1583,13 +1072,10 @@
                 href="members.html"
                 class="sidebar-link"
             >
-
                 <span class="sidebar-icon">
                     <i class="fa-solid fa-users"></i>
                 </span>
-
                 Members
-
             </a>
 
 
@@ -1597,13 +1083,10 @@
                 href="organization.html"
                 class="sidebar-link"
             >
-
                 <span class="sidebar-icon">
                     <i class="fa-solid fa-sitemap"></i>
                 </span>
-
                 Organization
-
             </a>
 
 
@@ -1611,13 +1094,10 @@
                 href="schedule.html"
                 class="sidebar-link"
             >
-
                 <span class="sidebar-icon">
                     <i class="fa-solid fa-calendar-days"></i>
                 </span>
-
                 Schedule
-
             </a>
 
 
@@ -1625,31 +1105,21 @@
                 href="announcements.html"
                 class="sidebar-link"
             >
-
                 <span class="sidebar-icon">
                     <i class="fa-solid fa-bullhorn"></i>
                 </span>
-
                 Announcements
-
             </a>
 
-
-            <!-- =================================================
-                 VIDEO GALLERY
-            ================================================== -->
 
             <a
                 href="videos.html"
                 class="sidebar-link active"
             >
-
                 <span class="sidebar-icon">
                     <i class="fa-solid fa-video"></i>
                 </span>
-
                 Video Gallery
-
             </a>
 
 
@@ -1658,20 +1128,17 @@
                 class="sidebar-link"
                 id="adminChatLink"
             >
-
                 <span class="sidebar-icon">
                     <i class="fa-solid fa-comments"></i>
                 </span>
-
                 Admin Chat
-
             </a>
 
 
             <div class="sidebar-divider"></div>
 
 
-            <div class="sidebar-section-title">
+            <div class="menu-title">
                 Website
             </div>
 
@@ -1681,13 +1148,10 @@
                 class="sidebar-link"
                 target="_blank"
             >
-
                 <span class="sidebar-icon">
                     <i class="fa-solid fa-globe"></i>
                 </span>
-
                 View Website
-
             </a>
 
 
@@ -1696,13 +1160,10 @@
                 class="sidebar-link"
                 target="_blank"
             >
-
                 <span class="sidebar-icon">
                     <i class="fa-solid fa-user-plus"></i>
                 </span>
-
                 Join Page
-
             </a>
 
 
@@ -1711,13 +1172,10 @@
                 class="sidebar-link"
                 target="_blank"
             >
-
                 <span class="sidebar-icon">
                     <i class="fa-solid fa-play"></i>
                 </span>
-
                 Public Video Gallery
-
             </a>
 
 
@@ -1729,51 +1187,33 @@
                 class="sidebar-link"
                 id="logoutLink"
             >
-
                 <span class="sidebar-icon">
                     <i class="fa-solid fa-right-from-bracket"></i>
                 </span>
-
                 Logout
-
             </a>
 
-        </nav>
+        </div>
 
     </aside>
 
 
-    <!-- SIDEBAR OVERLAY -->
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
 
-    <div
-        class="sidebar-overlay"
-        id="sidebarOverlay"
-    ></div>
-
-
-    <!-- =========================================================
-         MAIN CONTENT
-    ========================================================== -->
-
-    <main class="main-content">
-
-
-        <!-- =====================================================
-             TOP BAR
-        ====================================================== -->
+    <main class="main">
 
         <header class="topbar">
 
             <div class="topbar-left">
 
                 <button
+                    class="mobile-menu"
+                    id="mobileMenu"
                     type="button"
-                    class="mobile-sidebar-btn"
-                    id="mobileSidebarBtn"
                 >
-
                     <i class="fa-solid fa-bars"></i>
-
                 </button>
 
 
@@ -1784,7 +1224,7 @@
                     </h1>
 
                     <p>
-                        Manage NIGHTFALL DEVILS TikTok event videos
+                        Manage NIGHTFALL DEVILS TikTok videos
                     </p>
 
                 </div>
@@ -1792,28 +1232,17 @@
             </div>
 
 
-            <div class="admin-user">
+            <div class="admin-info">
+
+                <div
+                    class="admin-email"
+                    id="adminEmail"
+                >
+                    Checking account...
+                </div>
 
                 <div class="admin-avatar">
                     <i class="fa-solid fa-user-shield"></i>
-                </div>
-
-                <div class="admin-user-info">
-
-                    <div
-                        class="admin-user-name"
-                        id="adminUserName"
-                    >
-                        Administrator
-                    </div>
-
-                    <div
-                        class="admin-user-email"
-                        id="adminUserEmail"
-                    >
-                        Loading...
-                    </div>
-
                 </div>
 
             </div>
@@ -1821,256 +1250,221 @@
         </header>
 
 
-        <!-- =====================================================
-             CONTENT
-        ====================================================== -->
-
         <section class="content">
 
-            <div class="content-container">
+
+            <!-- =================================================
+                 HEADER
+            ================================================= -->
+
+            <div class="content-header">
+
+                <div>
+
+                    <h2>
+                        Manage Videos
+                    </h2>
+
+                    <p>
+                        Add, edit, publish, hide or delete TikTok videos.
+                    </p>
+
+                </div>
 
 
-                <!-- =================================================
-                     STATS
-                ================================================== -->
+                <button
+                    class="btn btn-primary"
+                    id="addVideoBtn"
+                    type="button"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Add Video
+                </button>
 
-                <div class="stats-grid">
+            </div>
 
-                    <div class="stat-card">
 
-                        <div class="stat-icon">
+            <!-- =================================================
+                 STATS
+            ================================================= -->
 
-                            <i class="fa-solid fa-video"></i>
+            <div class="stats-grid">
 
-                        </div>
+                <div class="stat-card">
 
-                        <div
-                            class="stat-value"
-                            id="totalVideos"
-                        >
-                            0
-                        </div>
-
-                        <div class="stat-label">
-                            Total Videos
-                        </div>
-
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-video"></i>
                     </div>
 
-
-                    <div class="stat-card">
-
-                        <div class="stat-icon">
-
-                            <i class="fa-solid fa-eye"></i>
-
-                        </div>
-
-                        <div
-                            class="stat-value"
-                            id="publishedVideos"
-                        >
-                            0
-                        </div>
-
-                        <div class="stat-label">
-                            Published
-                        </div>
-
-                    </div>
-
-
-                    <div class="stat-card">
-
-                        <div class="stat-icon">
-
-                            <i class="fa-solid fa-eye-slash"></i>
-
-                        </div>
-
-                        <div
-                            class="stat-value"
-                            id="hiddenVideos"
-                        >
-                            0
-                        </div>
-
-                        <div class="stat-label">
-                            Hidden
-                        </div>
-
-                    </div>
-
-
-                    <div class="stat-card">
-
-                        <div class="stat-icon">
-
-                            <i class="fa-solid fa-layer-group"></i>
-
-                        </div>
-
-                        <div
-                            class="stat-value"
-                            id="categoryCount"
-                        >
-                            0
-                        </div>
-
-                        <div class="stat-label">
-                            Categories
-                        </div>
-
+                    <div class="stat-info">
+                        <span>Total Videos</span>
+                        <strong id="totalVideosStat">0</strong>
                     </div>
 
                 </div>
 
 
-                <!-- =================================================
-                     TOOLBAR
-                ================================================== -->
+                <div class="stat-card">
 
-                <div class="toolbar">
-
-                    <div class="toolbar-left">
-
-                        <div class="search-box">
-
-                            <i
-                                class="fa-solid fa-magnifying-glass"
-                            ></i>
-
-                            <input
-                                type="search"
-                                id="searchInput"
-                                placeholder="Search videos..."
-                                autocomplete="off"
-                            >
-
-                        </div>
-
-
-                        <select
-                            class="category-filter"
-                            id="categoryFilter"
-                        >
-
-                            <option value="all">
-                                All Categories
-                            </option>
-
-                        </select>
-
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-eye"></i>
                     </div>
 
+                    <div class="stat-info">
+                        <span>Published</span>
+                        <strong id="publishedStat">0</strong>
+                    </div>
 
-                    <button
-                        type="button"
-                        class="btn btn-primary"
-                        id="addVideoBtn"
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-eye-slash"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <span>Hidden</span>
+                        <strong id="hiddenStat">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <span>Categories</span>
+                        <strong id="categoriesStat">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 FILTER
+            ================================================= -->
+
+            <div class="filter-box">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search title, username or category..."
                     >
 
-                        <i class="fa-solid fa-plus"></i>
+                </div>
 
-                        Add Video
 
-                    </button>
+                <select
+                    id="categoryFilter"
+                    class="filter-select"
+                >
+
+                    <option value="all">
+                        All Categories
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- =================================================
+                 TABLE
+            ================================================= -->
+
+            <div class="table-card">
+
+                <div
+                    class="loading-box"
+                    id="loadingBox"
+                >
+
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                    <p>
+                        Loading videos...
+                    </p>
 
                 </div>
 
 
-                <!-- =================================================
-                     TABLE
-                ================================================== -->
+                <div
+                    class="empty-box"
+                    id="emptyBox"
+                    style="display:none;"
+                >
 
-                <div class="table-card">
+                    <i class="fa-solid fa-video-slash"></i>
 
-                    <div class="table-header">
+                    <h3>
+                        No videos found
+                    </h3>
 
-                        <h2>
-                            Video Records
-                        </h2>
+                    <p>
+                        Add your first TikTok video.
+                    </p>
 
-                        <span>
-                            <strong id="visibleCount">
-                                0
-                            </strong>
-                            displayed
-                        </span>
-
-                    </div>
+                </div>
 
 
-                    <div class="table-wrapper">
+                <div
+                    class="table-wrapper"
+                    id="tableWrapper"
+                    style="display:none;"
+                >
 
-                        <table>
+                    <table>
 
-                            <thead>
+                        <thead>
 
-                                <tr>
+                            <tr>
 
-                                    <th>
-                                        Preview
-                                    </th>
+                                <th>
+                                    Video
+                                </th>
 
-                                    <th>
-                                        Video
-                                    </th>
+                                <th>
+                                    TikTok Username
+                                </th>
 
-                                    <th>
-                                        TikTok
-                                    </th>
+                                <th>
+                                    Category
+                                </th>
 
-                                    <th>
-                                        Category
-                                    </th>
+                                <th>
+                                    Event Date
+                                </th>
 
-                                    <th>
-                                        Event Date
-                                    </th>
+                                <th>
+                                    Status
+                                </th>
 
-                                    <th>
-                                        Status
-                                    </th>
+                                <th>
+                                    Actions
+                                </th>
 
-                                    <th>
-                                        Actions
-                                    </th>
+                            </tr>
 
-                                </tr>
-
-                            </thead>
-
-
-                            <tbody
-                                id="videosTableBody"
-                            >
-
-                            </tbody>
-
-                        </table>
+                        </thead>
 
 
-                        <div
-                            class="empty-table"
-                            id="emptyTable"
-                        >
+                        <tbody id="videoTableBody">
+                        </tbody>
 
-                            <i
-                                class="fa-solid fa-video-slash"
-                            ></i>
-
-                            <h3>
-                                No Video Records
-                            </h3>
-
-                            <p>
-                                Add your first NIGHTFALL DEVILS event video.
-                            </p>
-
-                        </div>
-
-                    </div>
+                    </table>
 
                 </div>
 
@@ -2080,77 +1474,70 @@
 
     </main>
 
-</div>
+
+    <!-- =====================================================
+         ADD / EDIT MODAL
+    ===================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="modalOverlay"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <h3 id="modalTitle">
+                    Add Video
+                </h3>
+
+                <button
+                    class="modal-close"
+                    id="modalClose"
+                    type="button"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
 
 
-<!-- =============================================================
-     VIDEO MODAL
-============================================================== -->
+            <form id="videoForm">
 
-<div
-    class="modal-overlay"
-    id="videoModal"
->
+                <div class="modal-body">
 
-    <div class="modal">
-
-        <div class="modal-header">
-
-            <h2 id="modalTitle">
-                Add Video
-            </h2>
-
-            <button
-                type="button"
-                class="modal-close"
-                id="closeModalBtn"
-            >
-
-                <i class="fa-solid fa-xmark"></i>
-
-            </button>
-
-        </div>
-
-
-        <form id="videoForm">
-
-            <div class="modal-body">
-
-                <div class="form-grid">
+                    <input
+                        type="hidden"
+                        id="editingId"
+                    >
 
 
                     <!-- TITLE -->
 
-                    <div class="form-group full">
+                    <div class="form-group">
 
-                        <label
-                            class="form-label"
-                            for="videoTitle"
-                        >
+                        <label for="title">
                             Video Title
-                            <span>*</span>
+                            <span class="required">*</span>
                         </label>
 
                         <input
                             type="text"
-                            id="videoTitle"
+                            id="title"
                             class="form-control"
-                            placeholder="Example: NIGHTFALL DEVILS vs XJFM Event"
+                            placeholder="Example: XJFM vs NIGHTFALL DEVILS"
                             required
                         >
 
                     </div>
 
 
-                    <!-- TIKTOK USERNAME -->
+                    <!-- USERNAME -->
 
                     <div class="form-group">
 
-                        <label
-                            class="form-label"
-                            for="tiktokUsername"
-                        >
+                        <label for="tiktokUsername">
                             TikTok Username
                         </label>
 
@@ -2168,48 +1555,57 @@
 
                     <div class="form-group">
 
-                        <label
-                            class="form-label"
-                            for="videoCategory"
-                        >
+                        <label for="category">
                             Category
-                            <span>*</span>
+                            <span class="required">*</span>
                         </label>
 
-                        <input
-                            type="text"
-                            id="videoCategory"
+                        <select
+                            id="category"
                             class="form-control"
-                            list="categorySuggestions"
-                            placeholder="TikTok Event"
                             required
                         >
 
-                        <datalist id="categorySuggestions">
+                            <option value="TikTok Event">
+                                TikTok Event
+                            </option>
 
-                            <option value="TikTok Event"></option>
-                            <option value="Livestream"></option>
-                            <option value="Raid"></option>
-                            <option value="Challenge"></option>
-                            <option value="Community Event"></option>
-                            <option value="Announcement"></option>
-                            <option value="Special Event"></option>
+                            <option value="Raid">
+                                Raid
+                            </option>
 
-                        </datalist>
+                            <option value="Battle">
+                                Battle
+                            </option>
+
+                            <option value="Community Event">
+                                Community Event
+                            </option>
+
+                            <option value="Announcement">
+                                Announcement
+                            </option>
+
+                            <option value="Highlights">
+                                Highlights
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
 
                     </div>
 
 
-                    <!-- TIKTOK URL -->
+                    <!-- URL -->
 
-                    <div class="form-group full">
+                    <div class="form-group">
 
-                        <label
-                            class="form-label"
-                            for="tiktokUrl"
-                        >
+                        <label for="tiktokUrl">
                             TikTok Video URL
-                            <span>*</span>
+                            <span class="required">*</span>
                         </label>
 
                         <input
@@ -2227,63 +1623,58 @@
                     </div>
 
 
-                    <!-- EVENT DATE -->
+                    <div class="form-row">
 
-                    <div class="form-group">
+                        <!-- DATE -->
 
-                        <label
-                            class="form-label"
-                            for="eventDate"
-                        >
-                            Event Date
-                        </label>
+                        <div class="form-group">
 
-                        <input
-                            type="date"
-                            id="eventDate"
-                            class="form-control"
-                        >
+                            <label for="eventDate">
+                                Event Date
+                            </label>
 
-                    </div>
+                            <input
+                                type="date"
+                                id="eventDate"
+                                class="form-control"
+                            >
+
+                        </div>
 
 
-                    <!-- STATUS -->
+                        <!-- STATUS -->
 
-                    <div class="form-group">
+                        <div class="form-group">
 
-                        <label
-                            class="form-label"
-                            for="videoStatus"
-                        >
-                            Status
-                        </label>
+                            <label for="status">
+                                Status
+                            </label>
 
-                        <select
-                            id="videoStatus"
-                            class="form-control"
-                        >
+                            <select
+                                id="status"
+                                class="form-control"
+                            >
 
-                            <option value="published">
-                                Published
-                            </option>
+                                <option value="published">
+                                    Published
+                                </option>
 
-                            <option value="hidden">
-                                Hidden
-                            </option>
+                                <option value="hidden">
+                                    Hidden
+                                </option>
 
-                        </select>
+                            </select>
+
+                        </div>
 
                     </div>
 
 
                     <!-- THUMBNAIL -->
 
-                    <div class="form-group full">
+                    <div class="form-group">
 
-                        <label
-                            class="form-label"
-                            for="thumbnailUrl"
-                        >
+                        <label for="thumbnailUrl">
                             Thumbnail URL
                         </label>
 
@@ -2291,25 +1682,11 @@
                             type="url"
                             id="thumbnailUrl"
                             class="form-control"
-                            placeholder="https://example.com/thumbnail.jpg"
+                            placeholder="https://example.com/image.jpg"
                         >
 
                         <div class="form-help">
-                            Optional. Use a direct image URL for the video thumbnail.
-                        </div>
-
-
-                        <div
-                            class="thumbnail-preview"
-                            id="thumbnailPreview"
-                        >
-
-                            <img
-                                id="thumbnailPreviewImage"
-                                src=""
-                                alt="Thumbnail Preview"
-                            >
-
+                            Optional. Use a direct image URL. TikTok share URLs are not image URLs.
                         </div>
 
                     </div>
@@ -2317,17 +1694,14 @@
 
                     <!-- DESCRIPTION -->
 
-                    <div class="form-group full">
+                    <div class="form-group">
 
-                        <label
-                            class="form-label"
-                            for="videoDescription"
-                        >
+                        <label for="description">
                             Description
                         </label>
 
                         <textarea
-                            id="videoDescription"
+                            id="description"
                             class="form-control"
                             placeholder="Write a short description of the event or video..."
                         ></textarea>
@@ -2336,704 +1710,423 @@
 
                 </div>
 
-            </div>
 
+                <div class="modal-footer">
 
-            <div class="modal-footer">
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        id="cancelBtn"
+                    >
+                        Cancel
+                    </button>
 
-                <button
-                    type="button"
-                    class="btn btn-secondary"
-                    id="cancelModalBtn"
-                >
-                    Cancel
-                </button>
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="saveBtn"
+                    >
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Video
+                    </button>
 
-                <button
-                    type="submit"
-                    class="btn btn-primary"
-                    id="saveVideoBtn"
-                >
+                </div>
 
-                    <i class="fa-solid fa-floppy-disk"></i>
+            </form>
 
-                    Save Video
-
-                </button>
-
-            </div>
-
-        </form>
-
-    </div>
-
-</div>
-
-
-<!-- =============================================================
-     TOAST
-============================================================== -->
-
-<div
-    class="toast-container"
-    id="toastContainer"
-></div>
-
-
-<!-- =============================================================
-     LOADING
-============================================================== -->
-
-<div
-    class="loading-overlay"
-    id="loadingOverlay"
->
-
-    <div class="loading-box">
-
-        <div class="spinner"></div>
-
-        <div id="loadingText">
-            Processing...
         </div>
 
     </div>
 
-</div>
+
+    <!-- =====================================================
+         TOAST
+    ===================================================== -->
+
+    <div
+        class="toast-container"
+        id="toastContainer"
+    ></div>
 
 
-<!-- =============================================================
-     FIREBASE
-============================================================== -->
+    <!-- =====================================================
+         PAGE LOADER
+    ===================================================== -->
 
-<script type="module">
+    <div
+        class="page-loader"
+        id="pageLoader"
+    >
 
-    /* =========================================================
-       FIREBASE IMPORT
-    ========================================================== */
+        <div class="loader-inner">
 
-    import {
-        auth,
-        db
-    } from "../firebase-config.js";
+            <i class="fa-solid fa-spinner fa-spin"></i>
 
+            <p id="loaderText">
+                Please wait...
+            </p>
 
-    import {
-        onAuthStateChanged,
-        signOut
-    }
-    from
-        "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+        </div>
+
+    </div>
 
 
-    import {
-        collection,
-        getDocs,
-        addDoc,
-        doc,
-        updateDoc,
-        deleteDoc,
-        serverTimestamp
-    }
-    from
-        "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script type="module">
+
+        /* =====================================================
+           FIREBASE IMPORTS
+
+           IMPORTANT:
+           We import APP and AUTH from firebase-config.js.
+
+           Firestore is initialized locally using the same
+           Firebase app. This prevents the previous collection()
+           error.
+        ===================================================== */
+
+        import {
+            app,
+            auth
+        } from "../firebase-config.js";
 
 
-    /* =========================================================
-       ADMIN EMAILS
-    ========================================================== */
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            doc,
+            serverTimestamp
+        } from
+        "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
-    const ADMIN_EMAILS = [
 
-        "nightfalldevils@gmail.com",
+        import {
+            onAuthStateChanged,
+            signOut
+        } from
+        "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 
-        "richmond009hari@gmail.com"
 
-    ];
+        /* =====================================================
+           FIRESTORE
+        ===================================================== */
+
+        const db = getFirestore(app);
 
 
-    /* =========================================================
-       DOM
-    ========================================================== */
-
-    const sidebar =
-        document.getElementById("sidebar");
-
-    const sidebarOverlay =
-        document.getElementById("sidebarOverlay");
-
-    const mobileSidebarBtn =
-        document.getElementById("mobileSidebarBtn");
-
-    const videosTableBody =
-        document.getElementById("videosTableBody");
-
-    const emptyTable =
-        document.getElementById("emptyTable");
-
-    const searchInput =
-        document.getElementById("searchInput");
-
-    const categoryFilter =
-        document.getElementById("categoryFilter");
-
-    const visibleCount =
-        document.getElementById("visibleCount");
-
-    const totalVideos =
-        document.getElementById("totalVideos");
-
-    const publishedVideos =
-        document.getElementById("publishedVideos");
-
-    const hiddenVideos =
-        document.getElementById("hiddenVideos");
-
-    const categoryCount =
-        document.getElementById("categoryCount");
-
-    const addVideoBtn =
-        document.getElementById("addVideoBtn");
-
-    const videoModal =
-        document.getElementById("videoModal");
-
-    const closeModalBtn =
-        document.getElementById("closeModalBtn");
-
-    const cancelModalBtn =
-        document.getElementById("cancelModalBtn");
-
-    const videoForm =
-        document.getElementById("videoForm");
-
-    const modalTitle =
-        document.getElementById("modalTitle");
-
-    const saveVideoBtn =
-        document.getElementById("saveVideoBtn");
-
-    const videoTitle =
-        document.getElementById("videoTitle");
-
-    const tiktokUsername =
-        document.getElementById("tiktokUsername");
-
-    const tiktokUrl =
-        document.getElementById("tiktokUrl");
-
-    const videoCategory =
-        document.getElementById("videoCategory");
-
-    const eventDate =
-        document.getElementById("eventDate");
-
-    const videoStatus =
-        document.getElementById("videoStatus");
-
-    const thumbnailUrl =
-        document.getElementById("thumbnailUrl");
-
-    const thumbnailPreview =
-        document.getElementById("thumbnailPreview");
-
-    const thumbnailPreviewImage =
-        document.getElementById(
-            "thumbnailPreviewImage"
-        );
-
-    const videoDescription =
-        document.getElementById(
-            "videoDescription"
-        );
-
-    const toastContainer =
-        document.getElementById(
-            "toastContainer"
-        );
-
-    const loadingOverlay =
-        document.getElementById(
-            "loadingOverlay"
-        );
-
-    const loadingText =
-        document.getElementById(
-            "loadingText"
-        );
-
-    const logoutLink =
-        document.getElementById(
-            "logoutLink"
+        console.log(
+            "NIGHTFALL DEVILS Firestore initialized:",
+            db
         );
 
 
-    /* =========================================================
-       VARIABLES
-    ========================================================== */
+        /* =====================================================
+           ADMIN EMAILS
+        ===================================================== */
 
-    let allVideos = [];
+        const ADMIN_EMAILS = [
+            "nightfalldevils@gmail.com",
+            "richmond009hari@gmail.com"
+        ];
 
-    let filteredVideos = [];
 
-    let editingVideoId = null;
+        /* =====================================================
+           DOM
+        ===================================================== */
+
+        const sidebar =
+            document.getElementById("sidebar");
+
+        const mobileMenu =
+            document.getElementById("mobileMenu");
+
+        const adminEmail =
+            document.getElementById("adminEmail");
+
+        const logoutLink =
+            document.getElementById("logoutLink");
+
+        const addVideoBtn =
+            document.getElementById("addVideoBtn");
+
+        const modalOverlay =
+            document.getElementById("modalOverlay");
+
+        const modalClose =
+            document.getElementById("modalClose");
+
+        const cancelBtn =
+            document.getElementById("cancelBtn");
+
+        const modalTitle =
+            document.getElementById("modalTitle");
+
+        const videoForm =
+            document.getElementById("videoForm");
+
+        const editingId =
+            document.getElementById("editingId");
+
+        const titleInput =
+            document.getElementById("title");
+
+        const usernameInput =
+            document.getElementById("tiktokUsername");
+
+        const categoryInput =
+            document.getElementById("category");
+
+        const tiktokUrlInput =
+            document.getElementById("tiktokUrl");
+
+        const eventDateInput =
+            document.getElementById("eventDate");
+
+        const statusInput =
+            document.getElementById("status");
+
+        const thumbnailInput =
+            document.getElementById("thumbnailUrl");
+
+        const descriptionInput =
+            document.getElementById("description");
+
+        const saveBtn =
+            document.getElementById("saveBtn");
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const categoryFilter =
+            document.getElementById("categoryFilter");
+
+        const loadingBox =
+            document.getElementById("loadingBox");
+
+        const emptyBox =
+            document.getElementById("emptyBox");
+
+        const tableWrapper =
+            document.getElementById("tableWrapper");
+
+        const videoTableBody =
+            document.getElementById("videoTableBody");
+
+        const pageLoader =
+            document.getElementById("pageLoader");
+
+        const loaderText =
+            document.getElementById("loaderText");
+
+        const toastContainer =
+            document.getElementById("toastContainer");
 
 
-    /* =========================================================
-       AUTH CHECK
-    ========================================================== */
+        /* =====================================================
+           DATA
+        ===================================================== */
 
-    onAuthStateChanged(
-        auth,
-        async user => {
+        let videos = [];
+
+        let currentUser = null;
+
+
+        /* =====================================================
+           AUTH CHECK
+        ===================================================== */
+
+        onAuthStateChanged(auth, async (user) => {
 
             if (!user) {
 
-                window.location.href =
-                    "login.html";
+                window.location.href = "login.html";
 
                 return;
-
             }
 
 
             const email =
-                String(
-                    user.email || ""
-                ).toLowerCase();
+                (user.email || "")
+                .toLowerCase()
+                .trim();
 
 
-            if (
-                !ADMIN_EMAILS.includes(
-                    email
-                )
-            ) {
+            if (!ADMIN_EMAILS.includes(email)) {
 
-                showToast(
-                    "You are not authorized to access the admin panel.",
-                    "error"
+                alert(
+                    "You are not authorized to access the admin panel."
                 );
-
 
                 await signOut(auth);
 
-
-                setTimeout(
-                    () => {
-
-                        window.location.href =
-                            "login.html";
-
-                    },
-                    1000
-                );
-
+                window.location.href = "login.html";
 
                 return;
-
             }
 
 
-            document.getElementById(
-                "adminUserName"
-            ).textContent =
-                user.displayName ||
-                "Administrator";
+            currentUser = user;
+
+            adminEmail.textContent =
+                user.email || "Administrator";
 
 
-            document.getElementById(
-                "adminUserEmail"
-            ).textContent =
-                user.email;
+            console.log(
+                "Authorized admin:",
+                user.email
+            );
 
 
             await loadVideos();
 
-        }
-    );
+        });
 
 
-    /* =========================================================
-       ESCAPE HTML
-    ========================================================== */
+        /* =====================================================
+           LOAD VIDEOS
+        ===================================================== */
 
-    function escapeHtml(value) {
+        async function loadVideos() {
 
-        if (
-            value === null ||
-            value === undefined
-        ) {
-            return "";
-        }
+            loadingBox.style.display = "block";
 
-        return String(value)
-            .replaceAll("&", "&amp;")
-            .replaceAll("<", "&lt;")
-            .replaceAll(">", "&gt;")
-            .replaceAll('"', "&quot;")
-            .replaceAll("'", "&#039;");
+            tableWrapper.style.display = "none";
 
-    }
+            emptyBox.style.display = "none";
 
 
-    /* =========================================================
-       DATE FORMAT
-    ========================================================== */
+            try {
 
-    function formatDate(value) {
+                /*
+                 * IMPORTANT:
+                 * This is now using the locally initialized
+                 * Firestore database.
+                 */
 
-        if (!value) {
-            return "—";
-        }
-
-
-        try {
-
-            let date;
-
-
-            if (
-                typeof value === "object" &&
-                typeof value.toDate === "function"
-            ) {
-
-                date =
-                    value.toDate();
-
-            } else {
-
-                date =
-                    new Date(value);
-
-            }
-
-
-            if (
-                Number.isNaN(
-                    date.getTime()
-                )
-            ) {
-
-                return "—";
-
-            }
-
-
-            return new Intl.DateTimeFormat(
-                "en-US",
-                {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric"
-                }
-            ).format(date);
-
-
-        } catch (error) {
-
-            return "—";
-
-        }
-
-    }
-
-
-    /* =========================================================
-       DATE VALUE
-    ========================================================== */
-
-    function getDateValue(value) {
-
-        if (!value) {
-            return 0;
-        }
-
-
-        try {
-
-            if (
-                typeof value === "object" &&
-                typeof value.toDate === "function"
-            ) {
-
-                return value
-                    .toDate()
-                    .getTime();
-
-            }
-
-
-            const timestamp =
-                new Date(value).getTime();
-
-
-            return Number.isNaN(timestamp)
-                ? 0
-                : timestamp;
-
-        } catch (error) {
-
-            return 0;
-
-        }
-
-    }
-
-
-    /* =========================================================
-       LOAD VIDEOS
-    ========================================================== */
-
-    async function loadVideos() {
-
-        try {
-
-            showLoading(
-                "Loading video records..."
-            );
-
-
-            const snapshot =
-                await getDocs(
+                const videosCollection =
                     collection(
                         db,
                         "videos"
-                    )
+                    );
+
+
+                console.log(
+                    "Loading collection:",
+                    videosCollection
                 );
 
 
-            allVideos = [];
+                const snapshot =
+                    await getDocs(
+                        videosCollection
+                    );
 
 
-            snapshot.forEach(
-                snapshotDoc => {
+                videos = [];
 
-                    allVideos.push({
 
-                        id:
-                            snapshotDoc.id,
+                snapshot.forEach((docSnap) => {
 
-                        ...snapshotDoc.data()
-
+                    videos.push({
+                        id: docSnap.id,
+                        ...docSnap.data()
                     });
 
-                }
-            );
+                });
 
 
-            allVideos.sort(
-                (a, b) => {
+                videos.sort((a, b) => {
 
-                    return (
-                        getDateValue(
-                            b.eventDate
-                        ) -
-                        getDateValue(
-                            a.eventDate
-                        )
+                    const dateA =
+                        a.eventDate || "";
+
+                    const dateB =
+                        b.eventDate || "";
+
+
+                    return dateB.localeCompare(
+                        dateA
                     );
 
-                }
-            );
+                });
 
 
-            updateStatistics();
+                populateCategoryFilter();
 
-            buildCategoryFilter();
+                updateStats();
 
-            applyFilters();
-
-
-        } catch (error) {
-
-            console.error(
-                "Load videos error:",
-                error
-            );
+                renderVideos();
 
 
-            showToast(
-                "Unable to load videos. Check your Firestore rules.",
-                "error"
-            );
+            } catch (error) {
 
-        } finally {
+                console.error(
+                    "LOAD VIDEOS ERROR:",
+                    error
+                );
 
-            hideLoading();
+
+                emptyBox.style.display =
+                    "block";
+
+                emptyBox.innerHTML = `
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    <h3>
+                        Unable to load videos
+                    </h3>
+
+                    <p>
+                        ${escapeHtml(
+                            error.message
+                        )}
+                    </p>
+
+                `;
+
+
+                showToast(
+                    "Unable to load videos: " +
+                    error.message,
+                    "error"
+                );
+
+            } finally {
+
+                loadingBox.style.display =
+                    "none";
+
+            }
 
         }
 
-    }
+
+        /* =====================================================
+           RENDER VIDEOS
+        ===================================================== */
+
+        function renderVideos() {
+
+            const search =
+                searchInput.value
+                .toLowerCase()
+                .trim();
 
 
-    /* =========================================================
-       UPDATE STATISTICS
-    ========================================================== */
-
-    function updateStatistics() {
-
-        const published =
-            allVideos.filter(
-                video =>
-                    String(
-                        video.status || ""
-                    ).toLowerCase() ===
-                    "published" ||
-                    video.published === true
-            ).length;
+            const selectedCategory =
+                categoryFilter.value;
 
 
-        const hidden =
-            allVideos.length -
-            published;
-
-
-        const categories =
-            new Set();
-
-
-        allVideos.forEach(
-            video => {
-
-                const category =
-                    String(
-                        video.category || ""
-                    ).trim();
-
-
-                if (category) {
-
-                    categories.add(
-                        category
-                    );
-
-                }
-
-            }
-        );
-
-
-        totalVideos.textContent =
-            allVideos.length;
-
-        publishedVideos.textContent =
-            published;
-
-        hiddenVideos.textContent =
-            hidden;
-
-        categoryCount.textContent =
-            categories.size;
-
-    }
-
-
-    /* =========================================================
-       BUILD CATEGORY FILTER
-    ========================================================== */
-
-    function buildCategoryFilter() {
-
-        const currentValue =
-            categoryFilter.value;
-
-
-        const categories =
-            new Set();
-
-
-        allVideos.forEach(
-            video => {
-
-                const category =
-                    String(
-                        video.category || ""
-                    ).trim();
-
-
-                if (category) {
-
-                    categories.add(
-                        category
-                    );
-
-                }
-
-            }
-        );
-
-
-        categoryFilter.innerHTML = `
-
-            <option value="all">
-                All Categories
-            </option>
-
-        `;
-
-
-        Array
-            .from(categories)
-            .sort(
-                (a, b) =>
-                    a.localeCompare(b)
-            )
-            .forEach(
-                category => {
-
-                    const option =
-                        document.createElement(
-                            "option"
-                        );
-
-
-                    option.value =
-                        category;
-
-                    option.textContent =
-                        category;
-
-
-                    categoryFilter.appendChild(
-                        option
-                    );
-
-                }
-            );
-
-
-        if (
-            Array.from(categories)
-                .includes(currentValue)
-        ) {
-
-            categoryFilter.value =
-                currentValue;
-
-        }
-
-    }
-
-
-    /* =========================================================
-       FILTER
-    ========================================================== */
-
-    function applyFilters() {
-
-        const search =
-            searchInput.value
-                .trim()
-                .toLowerCase();
-
-
-        const category =
-            categoryFilter.value;
-
-
-        filteredVideos =
-            allVideos.filter(
-                video => {
+            const filtered =
+                videos.filter((video) => {
 
                     const title =
                         String(
@@ -3047,31 +2140,22 @@
                         ).toLowerCase();
 
 
-                    const description =
-                        String(
-                            video.description || ""
-                        ).toLowerCase();
-
-
-                    const videoCategory =
+                    const category =
                         String(
                             video.category || ""
-                        );
+                        ).toLowerCase();
 
 
                     const matchesSearch =
                         !search ||
                         title.includes(search) ||
                         username.includes(search) ||
-                        description.includes(search) ||
-                        videoCategory
-                            .toLowerCase()
-                            .includes(search);
+                        category.includes(search);
 
 
                     const matchesCategory =
-                        category === "all" ||
-                        videoCategory === category;
+                        selectedCategory === "all" ||
+                        video.category === selectedCategory;
 
 
                     return (
@@ -3079,1332 +2163,1419 @@
                         matchesCategory
                     );
 
-                }
-            );
+                });
 
 
-        renderTable();
-
-    }
+            videoTableBody.innerHTML = "";
 
 
-    /* =========================================================
-       RENDER TABLE
-    ========================================================== */
+            if (!filtered.length) {
 
-    function renderTable() {
+                tableWrapper.style.display =
+                    "none";
 
-        videosTableBody.innerHTML =
-            "";
+                emptyBox.style.display =
+                    "block";
 
-
-        visibleCount.textContent =
-            filteredVideos.length;
-
-
-        if (
-            filteredVideos.length === 0
-        ) {
-
-            emptyTable.style.display =
-                "block";
-
-            return;
-
-        }
-
-
-        emptyTable.style.display =
-            "none";
-
-
-        filteredVideos.forEach(
-            video => {
-
-                videosTableBody.appendChild(
-                    createTableRow(
-                        video
-                    )
-                );
+                return;
 
             }
-        );
-
-    }
 
 
-    /* =========================================================
-       CREATE TABLE ROW
-    ========================================================== */
+            emptyBox.style.display =
+                "none";
 
-    function createTableRow(video) {
-
-        const row =
-            document.createElement(
-                "tr"
-            );
+            tableWrapper.style.display =
+                "block";
 
 
-        const id =
-            video.id;
+            filtered.forEach((video) => {
+
+                const row =
+                    document.createElement("tr");
 
 
-        const title =
-            escapeHtml(
-                video.title ||
-                "Untitled Video"
-            );
+                const status =
+                    video.status === "hidden"
+                        ? "hidden"
+                        : "published";
 
 
-        const username =
-            escapeHtml(
-                video.tiktokUsername ||
-                "—"
-            );
+                const statusText =
+                    status === "published"
+                        ? "Published"
+                        : "Hidden";
 
 
-        const category =
-            escapeHtml(
-                video.category ||
-                "Uncategorized"
-            );
+                const thumbnail =
+                    getThumbnailHtml(video);
 
 
-        const thumbnail =
-            String(
-                video.thumbnailUrl ||
-                video.thumbnail ||
-                ""
-            ).trim();
+                row.innerHTML = `
+
+                    <td>
+
+                        <div class="video-info">
+
+                            <div class="thumbnail">
+
+                                ${thumbnail}
+
+                            </div>
 
 
-        const url =
-            String(
-                video.tiktokUrl ||
-                video.url ||
-                ""
-            ).trim();
+                            <div class="video-title">
+
+                                <strong
+                                    title="${escapeAttribute(
+                                        video.title || "Untitled"
+                                    )}"
+                                >
+                                    ${escapeHtml(
+                                        video.title ||
+                                        "Untitled"
+                                    )}
+                                </strong>
+
+                                <span>
+                                    ${escapeHtml(
+                                        video.description ||
+                                        "No description"
+                                    )}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
 
 
-        const status =
-            (
-                String(
-                    video.status || ""
-                ).toLowerCase() ===
-                "published" ||
-                video.published === true
-            )
-                ? "published"
-                : "hidden";
+                    <td>
+                        ${escapeHtml(
+                            video.tiktokUsername ||
+                            "-"
+                        )}
+                    </td>
 
 
-        const statusLabel =
-            status === "published"
-                ? "Published"
-                : "Hidden";
+                    <td>
+
+                        <span class="category-badge">
+
+                            ${escapeHtml(
+                                video.category ||
+                                "Other"
+                            )}
+
+                        </span>
+
+                    </td>
 
 
-        const statusClass =
-            status === "published"
-                ? "status-published"
-                : "status-hidden";
+                    <td>
+                        ${formatDate(
+                            video.eventDate
+                        )}
+                    </td>
 
 
-        const statusIcon =
-            status === "published"
-                ? "fa-eye"
-                : "fa-eye-slash";
+                    <td>
+
+                        <span
+                            class="status-badge ${
+                                status === "published"
+                                    ? "status-published"
+                                    : "status-hidden"
+                            }"
+                        >
+
+                            <i class="fa-solid ${
+                                status === "published"
+                                    ? "fa-eye"
+                                    : "fa-eye-slash"
+                            }"></i>
+
+                            ${statusText}
+
+                        </span>
+
+                    </td>
 
 
-        const thumbnailHtml =
-            thumbnail
-                ? `
+                    <td>
 
-                    <img
-                        src="${escapeHtml(thumbnail)}"
-                        alt="${title}"
-                        loading="lazy"
-                        onerror="this.style.display='none';"
-                    >
+                        <div class="actions">
 
-                `
-                : `
+                            <button
+                                type="button"
+                                class="action-btn edit"
+                                data-action="edit"
+                                data-id="${escapeAttribute(
+                                    video.id
+                                )}"
+                                title="Edit"
+                            >
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
 
-                    <i
-                        class="fa-solid fa-video"
-                    ></i>
+
+                            <button
+                                type="button"
+                                class="action-btn"
+                                data-action="toggle"
+                                data-id="${escapeAttribute(
+                                    video.id
+                                )}"
+                                title="${
+                                    status === "published"
+                                        ? "Hide"
+                                        : "Publish"
+                                }"
+                            >
+                                <i class="fa-solid ${
+                                    status === "published"
+                                        ? "fa-eye-slash"
+                                        : "fa-eye"
+                                }"></i>
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="action-btn open"
+                                data-action="open"
+                                data-id="${escapeAttribute(
+                                    video.id
+                                )}"
+                                title="Open TikTok"
+                            >
+                                <i class="fa-brands fa-tiktok"></i>
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="action-btn delete"
+                                data-action="delete"
+                                data-id="${escapeAttribute(
+                                    video.id
+                                )}"
+                                title="Delete"
+                            >
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+
+                        </div>
+
+                    </td>
 
                 `;
 
 
-        row.innerHTML = `
+                videoTableBody.appendChild(row);
 
-            <td>
-
-                <div class="video-preview">
-
-                    ${thumbnailHtml}
-
-                </div>
-
-            </td>
-
-
-            <td>
-
-                <div class="video-info">
-
-                    <div class="video-info-title">
-
-                        ${title}
-
-                    </div>
-
-                    ${
-                        url
-                            ? `
-                                <div class="video-info-url">
-
-                                    ${escapeHtml(url)}
-
-                                </div>
-                            `
-                            : ""
-                    }
-
-                </div>
-
-            </td>
-
-
-            <td>
-
-                <span>
-                    @${username.replace(/^@/, "")}
-                </span>
-
-            </td>
-
-
-            <td>
-
-                <span class="category-badge">
-
-                    ${category}
-
-                </span>
-
-            </td>
-
-
-            <td>
-
-                ${formatDate(video.eventDate)}
-
-            </td>
-
-
-            <td>
-
-                <span
-                    class="status-badge ${statusClass}"
-                >
-
-                    <i
-                        class="fa-solid ${statusIcon}"
-                    ></i>
-
-                    ${statusLabel}
-
-                </span>
-
-            </td>
-
-
-            <td>
-
-                <div class="actions">
-
-                    ${
-                        url
-                            ? `
-                                <button
-                                    type="button"
-                                    class="action-btn"
-                                    title="Open TikTok"
-                                    data-action="view"
-                                    data-id="${escapeHtml(id)}"
-                                >
-
-                                    <i
-                                        class="fa-solid fa-external-link"
-                                    ></i>
-
-                                </button>
-                            `
-                            : ""
-                    }
-
-
-                    <button
-                        type="button"
-                        class="action-btn action-edit"
-                        title="Edit"
-                        data-action="edit"
-                        data-id="${escapeHtml(id)}"
-                    >
-
-                        <i
-                            class="fa-solid fa-pen"
-                        ></i>
-
-                    </button>
-
-
-                    <button
-                        type="button"
-                        class="action-btn action-toggle"
-                        title="${
-                            status === "published"
-                                ? "Hide"
-                                : "Publish"
-                        }"
-                        data-action="toggle"
-                        data-id="${escapeHtml(id)}"
-                    >
-
-                        <i
-                            class="fa-solid ${
-                                status === "published"
-                                    ? "fa-eye-slash"
-                                    : "fa-eye"
-                            }"
-                        ></i>
-
-                    </button>
-
-
-                    <button
-                        type="button"
-                        class="action-btn action-delete"
-                        title="Delete"
-                        data-action="delete"
-                        data-id="${escapeHtml(id)}"
-                    >
-
-                        <i
-                            class="fa-solid fa-trash"
-                        ></i>
-
-                    </button>
-
-                </div>
-
-            </td>
-
-        `;
-
-
-        return row;
-
-    }
-
-
-    /* =========================================================
-       TABLE ACTIONS
-    ========================================================== */
-
-    videosTableBody.addEventListener(
-        "click",
-        async event => {
-
-            const button =
-                event.target.closest(
-                    "button[data-action]"
-                );
-
-
-            if (!button) {
-                return;
-            }
-
-
-            const action =
-                button.dataset.action;
-
-
-            const id =
-                button.dataset.id;
-
-
-            const video =
-                allVideos.find(
-                    item =>
-                        item.id === id
-                );
-
-
-            if (!video) {
-                return;
-            }
-
-
-            if (action === "view") {
-
-                const url =
-                    String(
-                        video.tiktokUrl ||
-                        video.url ||
-                        ""
-                    ).trim();
-
-
-                if (url) {
-
-                    window.open(
-                        url,
-                        "_blank",
-                        "noopener,noreferrer"
-                    );
-
-                }
-
-                return;
-
-            }
-
-
-            if (action === "edit") {
-
-                openEditModal(
-                    video
-                );
-
-                return;
-
-            }
-
-
-            if (action === "toggle") {
-
-                await toggleVideoStatus(
-                    video
-                );
-
-                return;
-
-            }
-
-
-            if (action === "delete") {
-
-                await deleteVideo(
-                    video
-                );
-
-            }
-
-        }
-    );
-
-
-    /* =========================================================
-       OPEN ADD MODAL
-    ========================================================== */
-
-    addVideoBtn.addEventListener(
-        "click",
-        () => {
-
-            openAddModal();
-
-        }
-    );
-
-
-    function openAddModal() {
-
-        editingVideoId =
-            null;
-
-
-        modalTitle.textContent =
-            "Add Video";
-
-
-        saveVideoBtn.innerHTML = `
-
-            <i class="fa-solid fa-floppy-disk"></i>
-
-            Save Video
-
-        `;
-
-
-        videoForm.reset();
-
-
-        videoStatus.value =
-            "published";
-
-
-        hideThumbnailPreview();
-
-
-        videoModal.classList.add(
-            "show"
-        );
-
-
-        setTimeout(
-            () => {
-
-                videoTitle.focus();
-
-            },
-            100
-        );
-
-    }
-
-
-    /* =========================================================
-       OPEN EDIT MODAL
-    ========================================================== */
-
-    function openEditModal(video) {
-
-        editingVideoId =
-            video.id;
-
-
-        modalTitle.textContent =
-            "Edit Video";
-
-
-        saveVideoBtn.innerHTML = `
-
-            <i class="fa-solid fa-pen"></i>
-
-            Update Video
-
-        `;
-
-
-        videoTitle.value =
-            video.title || "";
-
-
-        tiktokUsername.value =
-            video.tiktokUsername || "";
-
-
-        tiktokUrl.value =
-            video.tiktokUrl ||
-            video.url ||
-            "";
-
-
-        videoCategory.value =
-            video.category || "";
-
-
-        videoDescription.value =
-            video.description || "";
-
-
-        thumbnailUrl.value =
-            video.thumbnailUrl ||
-            video.thumbnail ||
-            "";
-
-
-        const status =
-            String(
-                video.status || ""
-            ).toLowerCase();
-
-
-        videoStatus.value =
-            (
-                status === "published" ||
-                video.published === true
-            )
-                ? "published"
-                : "hidden";
-
-
-        if (
-            video.eventDate
-        ) {
-
-            if (
-                typeof video.eventDate === "string"
-            ) {
-
-                eventDate.value =
-                    video.eventDate
-                        .slice(0,10);
-
-            } else if (
-                typeof video.eventDate.toDate ===
-                "function"
-            ) {
-
-                const date =
-                    video.eventDate.toDate();
-
-
-                const year =
-                    date.getFullYear();
-
-
-                const month =
-                    String(
-                        date.getMonth() + 1
-                    ).padStart(2, "0");
-
-
-                const day =
-                    String(
-                        date.getDate()
-                    ).padStart(2, "0");
-
-
-                eventDate.value =
-                    `${year}-${month}-${day}`;
-
-            }
-
-        } else {
-
-            eventDate.value =
-                "";
+            });
 
         }
 
 
-        updateThumbnailPreview();
+        /* =====================================================
+           THUMBNAIL
+        ===================================================== */
 
-
-        videoModal.classList.add(
-            "show"
-        );
-
-    }
-
-
-    /* =========================================================
-       CLOSE MODAL
-    ========================================================== */
-
-    closeModalBtn.addEventListener(
-        "click",
-        closeModal
-    );
-
-
-    cancelModalBtn.addEventListener(
-        "click",
-        closeModal
-    );
-
-
-    videoModal.addEventListener(
-        "click",
-        event => {
-
-            if (
-                event.target ===
-                videoModal
-            ) {
-
-                closeModal();
-
-            }
-
-        }
-    );
-
-
-    function closeModal() {
-
-        videoModal.classList.remove(
-            "show"
-        );
-
-        editingVideoId =
-            null;
-
-    }
-
-
-    /* =========================================================
-       SAVE VIDEO
-    ========================================================== */
-
-    videoForm.addEventListener(
-        "submit",
-        async event => {
-
-            event.preventDefault();
-
-
-            const title =
-                videoTitle.value.trim();
-
-
-            const username =
-                tiktokUsername.value.trim();
-
+        function getThumbnailHtml(video) {
 
             const url =
-                tiktokUrl.value.trim();
-
-
-            const category =
-                videoCategory.value.trim();
-
-
-            const date =
-                eventDate.value;
-
-
-            const status =
-                videoStatus.value;
-
-
-            const thumbnail =
-                thumbnailUrl.value.trim();
-
-
-            const description =
-                videoDescription.value.trim();
-
-
-            if (!title) {
-
-                showToast(
-                    "Please enter a video title.",
-                    "warning"
-                );
-
-                videoTitle.focus();
-
-                return;
-
-            }
+                String(
+                    video.thumbnailUrl || ""
+                ).trim();
 
 
             if (!url) {
 
-                showToast(
-                    "Please enter the TikTok video URL.",
-                    "warning"
+                return `
+                    <div class="thumbnail-fallback">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                `;
+
+            }
+
+
+            /*
+             * TikTok share URLs are NOT image URLs.
+             * Detect them and show fallback instead.
+             */
+
+            if (
+                url.includes("tiktok.com") ||
+                url.includes("vt.tiktok.com")
+            ) {
+
+                return `
+                    <div class="thumbnail-fallback">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                `;
+
+            }
+
+
+            return `
+
+                <img
+                    src="${escapeAttribute(url)}"
+                    alt="Video thumbnail"
+                    loading="lazy"
+                    onerror="this.outerHTML='<div class=&quot;thumbnail-fallback&quot;><i class=&quot;fa-brands fa-tiktok&quot;></i></div>'"
+                >
+
+            `;
+
+        }
+
+
+        /* =====================================================
+           STATS
+        ===================================================== */
+
+        function updateStats() {
+
+            const total =
+                videos.length;
+
+
+            const published =
+                videos.filter(
+                    video =>
+                        video.status !== "hidden"
+                ).length;
+
+
+            const hidden =
+                videos.filter(
+                    video =>
+                        video.status === "hidden"
+                ).length;
+
+
+            const categories =
+                new Set(
+                    videos
+                        .map(
+                            video =>
+                                video.category
+                        )
+                        .filter(Boolean)
+                ).size;
+
+
+            document.getElementById(
+                "totalVideosStat"
+            ).textContent = total;
+
+
+            document.getElementById(
+                "publishedStat"
+            ).textContent = published;
+
+
+            document.getElementById(
+                "hiddenStat"
+            ).textContent = hidden;
+
+
+            document.getElementById(
+                "categoriesStat"
+            ).textContent = categories;
+
+        }
+
+
+        /* =====================================================
+           CATEGORY FILTER
+        ===================================================== */
+
+        function populateCategoryFilter() {
+
+            const current =
+                categoryFilter.value;
+
+
+            const categories =
+                [
+                    ...new Set(
+                        videos
+                            .map(
+                                video =>
+                                    video.category
+                            )
+                            .filter(Boolean)
+                    )
+                ]
+                .sort();
+
+
+            categoryFilter.innerHTML = `
+
+                <option value="all">
+                    All Categories
+                </option>
+
+            `;
+
+
+            categories.forEach((category) => {
+
+                const option =
+                    document.createElement(
+                        "option"
+                    );
+
+
+                option.value =
+                    category;
+
+
+                option.textContent =
+                    category;
+
+
+                categoryFilter.appendChild(
+                    option
                 );
 
-                tiktokUrl.focus();
+            });
+
+
+            if (
+                categories.includes(current)
+            ) {
+
+                categoryFilter.value =
+                    current;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           OPEN ADD MODAL
+        ===================================================== */
+
+        function openAddModal() {
+
+            modalTitle.textContent =
+                "Add Video";
+
+
+            videoForm.reset();
+
+
+            editingId.value = "";
+
+
+            statusInput.value =
+                "published";
+
+
+            categoryInput.value =
+                "TikTok Event";
+
+
+            modalOverlay.classList.add(
+                "show"
+            );
+
+
+            setTimeout(() => {
+
+                titleInput.focus();
+
+            }, 100);
+
+        }
+
+
+        /* =====================================================
+           OPEN EDIT MODAL
+        ===================================================== */
+
+        function openEditModal(videoId) {
+
+            const video =
+                videos.find(
+                    item =>
+                        item.id === videoId
+                );
+
+
+            if (!video) {
+
+                showToast(
+                    "Video not found.",
+                    "error"
+                );
 
                 return;
 
             }
 
 
-            if (!category) {
+            modalTitle.textContent =
+                "Edit Video";
 
-                showToast(
-                    "Please enter a category.",
-                    "warning"
+
+            editingId.value =
+                video.id;
+
+
+            titleInput.value =
+                video.title || "";
+
+
+            usernameInput.value =
+                video.tiktokUsername || "";
+
+
+            categoryInput.value =
+                video.category ||
+                "TikTok Event";
+
+
+            tiktokUrlInput.value =
+                video.tiktokUrl || "";
+
+
+            eventDateInput.value =
+                normalizeDateInput(
+                    video.eventDate
                 );
 
-                videoCategory.focus();
 
-                return;
-
-            }
-
-
-            const data = {
-
-                title,
-
-                tiktokUsername:
-                    username,
-
-                tiktokUrl:
-                    url,
-
-                category,
-
-                eventDate:
-                    date || "",
-
-                thumbnailUrl:
-                    thumbnail,
-
-                description,
-
-                status,
-
-                published:
-                    status === "published",
-
-                updatedAt:
-                    serverTimestamp()
-
-            };
+            statusInput.value =
+                video.status === "hidden"
+                    ? "hidden"
+                    : "published";
 
 
-            try {
+            thumbnailInput.value =
+                video.thumbnailUrl || "";
 
-                showLoading(
-                    editingVideoId
+
+            descriptionInput.value =
+                video.description || "";
+
+
+            modalOverlay.classList.add(
+                "show"
+            );
+
+        }
+
+
+        /* =====================================================
+           CLOSE MODAL
+        ===================================================== */
+
+        function closeModal() {
+
+            modalOverlay.classList.remove(
+                "show"
+            );
+
+            editingId.value = "";
+
+        }
+
+
+        /* =====================================================
+           SAVE VIDEO
+        ===================================================== */
+
+        videoForm.addEventListener(
+            "submit",
+            async (event) => {
+
+                event.preventDefault();
+
+
+                const title =
+                    titleInput.value.trim();
+
+
+                const username =
+                    usernameInput.value.trim();
+
+
+                const category =
+                    categoryInput.value.trim();
+
+
+                const tiktokUrl =
+                    tiktokUrlInput.value.trim();
+
+
+                const eventDate =
+                    eventDateInput.value;
+
+
+                const status =
+                    statusInput.value;
+
+
+                const thumbnailUrl =
+                    thumbnailInput.value.trim();
+
+
+                const description =
+                    descriptionInput.value.trim();
+
+
+                if (!title) {
+
+                    showToast(
+                        "Please enter a video title.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                if (!tiktokUrl) {
+
+                    showToast(
+                        "Please enter the TikTok video URL.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                const payload = {
+
+                    title,
+
+                    tiktokUsername:
+                        username,
+
+                    tiktokUrl,
+
+                    category,
+
+                    eventDate:
+                        eventDate || "",
+
+                    thumbnailUrl,
+
+                    description,
+
+                    status,
+
+                    published:
+                        status === "published"
+
+                };
+
+
+                setPageLoader(
+                    true,
+                    editingId.value
                         ? "Updating video..."
                         : "Saving video..."
                 );
 
 
-                if (editingVideoId) {
+                saveBtn.disabled =
+                    true;
 
-                    await updateDoc(
-                        doc(
-                            db,
-                            "videos",
-                            editingVideoId
-                        ),
-                        data
+
+                try {
+
+                    /*
+                     * ADD
+                     */
+
+                    if (!editingId.value) {
+
+                        const videosCollection =
+                            collection(
+                                db,
+                                "videos"
+                            );
+
+
+                        const newDoc =
+                            await addDoc(
+                                videosCollection,
+                                {
+                                    ...payload,
+                                    createdAt:
+                                        serverTimestamp(),
+                                    updatedAt:
+                                        serverTimestamp()
+                                }
+                            );
+
+
+                        console.log(
+                            "Video created:",
+                            newDoc.id
+                        );
+
+
+                        showToast(
+                            "Video added successfully.",
+                            "success"
+                        );
+
+                    }
+
+
+                    /*
+                     * UPDATE
+                     */
+
+                    else {
+
+                        const videoRef =
+                            doc(
+                                db,
+                                "videos",
+                                editingId.value
+                            );
+
+
+                        await updateDoc(
+                            videoRef,
+                            {
+                                ...payload,
+                                updatedAt:
+                                    serverTimestamp()
+                            }
+                        );
+
+
+                        showToast(
+                            "Video updated successfully.",
+                            "success"
+                        );
+
+                    }
+
+
+                    closeModal();
+
+                    await loadVideos();
+
+
+                } catch (error) {
+
+                    console.error(
+                        "SAVE VIDEO ERROR:",
+                        error
                     );
 
 
                     showToast(
-                        "Video updated successfully.",
-                        "success"
+                        "Unable to save video: " +
+                        error.message,
+                        "error"
                     );
 
+                } finally {
 
-                } else {
-
-                    data.createdAt =
-                        serverTimestamp();
-
-
-                    await addDoc(
-                        collection(
-                            db,
-                            "videos"
-                        ),
-                        data
-                    );
+                    saveBtn.disabled =
+                        false;
 
 
-                    showToast(
-                        "Video added successfully.",
-                        "success"
+                    setPageLoader(
+                        false
                     );
 
                 }
-
-
-                closeModal();
-
-                await loadVideos();
-
-
-            } catch (error) {
-
-                console.error(
-                    "Save video error:",
-                    error
-                );
-
-
-                showToast(
-                    getFirebaseErrorMessage(
-                        error
-                    ),
-                    "error"
-                );
-
-
-            } finally {
-
-                hideLoading();
 
             }
-
-        }
-    );
+        );
 
 
-    /* =========================================================
-       TOGGLE STATUS
-    ========================================================== */
+        /* =====================================================
+           EDIT / DELETE / TOGGLE / OPEN
+        ===================================================== */
 
-    async function toggleVideoStatus(video) {
+        videoTableBody.addEventListener(
+            "click",
+            async (event) => {
 
-        const currentlyPublished =
-            String(
-                video.status || ""
-            ).toLowerCase() ===
-            "published" ||
-            video.published === true;
-
-
-        const newStatus =
-            currentlyPublished
-                ? "hidden"
-                : "published";
+                const button =
+                    event.target.closest(
+                        "[data-action]"
+                    );
 
 
-        try {
-
-            showLoading(
-                currentlyPublished
-                    ? "Hiding video..."
-                    : "Publishing video..."
-            );
+                if (!button) {
+                    return;
+                }
 
 
-            await updateDoc(
-                doc(
-                    db,
-                    "videos",
-                    video.id
-                ),
-                {
+                const action =
+                    button.dataset.action;
 
-                    status:
-                        newStatus,
 
-                    published:
-                        newStatus === "published",
+                const videoId =
+                    button.dataset.id;
 
-                    updatedAt:
-                        serverTimestamp()
+
+                const video =
+                    videos.find(
+                        item =>
+                            item.id === videoId
+                    );
+
+
+                if (!video) {
+
+                    showToast(
+                        "Video not found.",
+                        "error"
+                    );
+
+                    return;
 
                 }
-            );
 
 
-            showToast(
-                newStatus === "published"
-                    ? "Video published."
-                    : "Video hidden.",
-                "success"
-            );
+                /* EDIT */
+
+                if (action === "edit") {
+
+                    openEditModal(
+                        videoId
+                    );
+
+                    return;
+
+                }
 
 
-            await loadVideos();
+                /* OPEN */
+
+                if (action === "open") {
+
+                    if (!video.tiktokUrl) {
+
+                        showToast(
+                            "This video has no TikTok URL.",
+                            "error"
+                        );
+
+                        return;
+
+                    }
 
 
-        } catch (error) {
-
-            console.error(
-                "Toggle video error:",
-                error
-            );
-
-
-            showToast(
-                getFirebaseErrorMessage(
-                    error
-                ),
-                "error"
-            );
+                    window.open(
+                        video.tiktokUrl,
+                        "_blank",
+                        "noopener,noreferrer"
+                    );
 
 
-        } finally {
+                    return;
 
-            hideLoading();
-
-        }
-
-    }
+                }
 
 
-    /* =========================================================
-       DELETE VIDEO
-    ========================================================== */
+                /* TOGGLE */
 
-    async function deleteVideo(video) {
+                if (action === "toggle") {
 
-        const title =
-            video.title ||
-            "this video";
-
-
-        const confirmed =
-            window.confirm(
-                `Are you sure you want to permanently delete "${title}"?`
-            );
+                    const newStatus =
+                        video.status === "hidden"
+                            ? "published"
+                            : "hidden";
 
 
-        if (!confirmed) {
-            return;
-        }
+                    const actionText =
+                        newStatus === "published"
+                            ? "publish"
+                            : "hide";
 
 
-        try {
-
-            showLoading(
-                "Deleting video..."
-            );
-
-
-            await deleteDoc(
-                doc(
-                    db,
-                    "videos",
-                    video.id
-                )
-            );
+                    const confirmed =
+                        confirm(
+                            `Are you sure you want to ${actionText} this video?`
+                        );
 
 
-            showToast(
-                "Video deleted successfully.",
-                "success"
-            );
+                    if (!confirmed) {
+                        return;
+                    }
 
 
-            await loadVideos();
+                    setPageLoader(
+                        true,
+                        newStatus === "published"
+                            ? "Publishing video..."
+                            : "Hiding video..."
+                    );
 
 
-        } catch (error) {
+                    try {
 
-            console.error(
-                "Delete video error:",
-                error
-            );
-
-
-            showToast(
-                getFirebaseErrorMessage(
-                    error
-                ),
-                "error"
-            );
+                        const videoRef =
+                            doc(
+                                db,
+                                "videos",
+                                videoId
+                            );
 
 
-        } finally {
+                        await updateDoc(
+                            videoRef,
+                            {
+                                status:
+                                    newStatus,
 
-            hideLoading();
+                                published:
+                                    newStatus ===
+                                    "published",
 
-        }
-
-    }
-
-
-    /* =========================================================
-       THUMBNAIL PREVIEW
-    ========================================================== */
-
-    thumbnailUrl.addEventListener(
-        "input",
-        updateThumbnailPreview
-    );
+                                updatedAt:
+                                    serverTimestamp()
+                            }
+                        );
 
 
-    function updateThumbnailPreview() {
-
-        const url =
-            thumbnailUrl.value.trim();
-
-
-        if (!url) {
-
-            hideThumbnailPreview();
-
-            return;
-
-        }
+                        showToast(
+                            newStatus === "published"
+                                ? "Video published."
+                                : "Video hidden.",
+                            "success"
+                        );
 
 
-        thumbnailPreviewImage.src =
-            url;
+                        await loadVideos();
 
 
-        thumbnailPreview.style.display =
-            "block";
+                    } catch (error) {
+
+                        console.error(
+                            "TOGGLE ERROR:",
+                            error
+                        );
 
 
-        thumbnailPreviewImage.onerror =
+                        showToast(
+                            error.message,
+                            "error"
+                        );
+
+                    } finally {
+
+                        setPageLoader(
+                            false
+                        );
+
+                    }
+
+
+                    return;
+
+                }
+
+
+                /* DELETE */
+
+                if (action === "delete") {
+
+                    const confirmed =
+                        confirm(
+                            "Are you sure you want to permanently delete this video?"
+                        );
+
+
+                    if (!confirmed) {
+                        return;
+                    }
+
+
+                    setPageLoader(
+                        true,
+                        "Deleting video..."
+                    );
+
+
+                    try {
+
+                        const videoRef =
+                            doc(
+                                db,
+                                "videos",
+                                videoId
+                            );
+
+
+                        await deleteDoc(
+                            videoRef
+                        );
+
+
+                        showToast(
+                            "Video deleted successfully.",
+                            "success"
+                        );
+
+
+                        await loadVideos();
+
+
+                    } catch (error) {
+
+                        console.error(
+                            "DELETE ERROR:",
+                            error
+                        );
+
+
+                        showToast(
+                            "Unable to delete video: " +
+                            error.message,
+                            "error"
+                        );
+
+                    } finally {
+
+                        setPageLoader(
+                            false
+                        );
+
+                    }
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           SEARCH
+        ===================================================== */
+
+        searchInput.addEventListener(
+            "input",
+            renderVideos
+        );
+
+
+        categoryFilter.addEventListener(
+            "change",
+            renderVideos
+        );
+
+
+        /* =====================================================
+           MODAL EVENTS
+        ===================================================== */
+
+        addVideoBtn.addEventListener(
+            "click",
+            openAddModal
+        );
+
+
+        modalClose.addEventListener(
+            "click",
+            closeModal
+        );
+
+
+        cancelBtn.addEventListener(
+            "click",
+            closeModal
+        );
+
+
+        modalOverlay.addEventListener(
+            "click",
+            (event) => {
+
+                if (
+                    event.target ===
+                    modalOverlay
+                ) {
+
+                    closeModal();
+
+                }
+
+            }
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            (event) => {
+
+                if (
+                    event.key === "Escape" &&
+                    modalOverlay.classList.contains(
+                        "show"
+                    )
+                ) {
+
+                    closeModal();
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           LOGOUT
+        ===================================================== */
+
+        logoutLink.addEventListener(
+            "click",
+            async (event) => {
+
+                event.preventDefault();
+
+
+                const confirmed =
+                    confirm(
+                        "Are you sure you want to logout?"
+                    );
+
+
+                if (!confirmed) {
+                    return;
+                }
+
+
+                try {
+
+                    await signOut(auth);
+
+                    window.location.href =
+                        "login.html";
+
+                } catch (error) {
+
+                    console.error(
+                        "LOGOUT ERROR:",
+                        error
+                    );
+
+
+                    showToast(
+                        error.message,
+                        "error"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           MOBILE SIDEBAR
+        ===================================================== */
+
+        mobileMenu.addEventListener(
+            "click",
             () => {
 
-                hideThumbnailPreview();
-
-            };
-
-    }
-
-
-    function hideThumbnailPreview() {
-
-        thumbnailPreview.style.display =
-            "none";
-
-
-        thumbnailPreviewImage.src =
-            "";
-
-    }
-
-
-    /* =========================================================
-       SEARCH
-    ========================================================== */
-
-    searchInput.addEventListener(
-        "input",
-        applyFilters
-    );
-
-
-    categoryFilter.addEventListener(
-        "change",
-        applyFilters
-    );
-
-
-    /* =========================================================
-       MOBILE SIDEBAR
-    ========================================================== */
-
-    mobileSidebarBtn.addEventListener(
-        "click",
-        () => {
-
-            sidebar.classList.toggle(
-                "open"
-            );
-
-            sidebarOverlay.classList.toggle(
-                "show"
-            );
-
-        }
-    );
-
-
-    sidebarOverlay.addEventListener(
-        "click",
-        closeSidebar
-    );
-
-
-    function closeSidebar() {
-
-        sidebar.classList.remove(
-            "open"
-        );
-
-        sidebarOverlay.classList.remove(
-            "show"
-        );
-
-    }
-
-
-    /* =========================================================
-       LOGOUT
-    ========================================================== */
-
-    logoutLink.addEventListener(
-        "click",
-        async event => {
-
-            event.preventDefault();
-
-
-            const confirmed =
-                window.confirm(
-                    "Are you sure you want to logout?"
+                sidebar.classList.toggle(
+                    "open"
                 );
 
+            }
+        );
 
-            if (!confirmed) {
-                return;
+
+        document.addEventListener(
+            "click",
+            (event) => {
+
+                if (
+                    window.innerWidth <= 800 &&
+                    sidebar.classList.contains(
+                        "open"
+                    ) &&
+                    !sidebar.contains(
+                        event.target
+                    ) &&
+                    !mobileMenu.contains(
+                        event.target
+                    )
+                ) {
+
+                    sidebar.classList.remove(
+                        "open"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           HELPERS
+        ===================================================== */
+
+        function formatDate(value) {
+
+            if (!value) {
+                return "-";
+            }
+
+
+            /*
+             * YYYY-MM-DD
+             */
+
+            if (
+                typeof value === "string" &&
+                /^\d{4}-\d{2}-\d{2}$/.test(
+                    value
+                )
+            ) {
+
+                const [
+                    year,
+                    month,
+                    day
+                ] = value.split("-");
+
+
+                return `${month}/${day}/${year}`;
+
             }
 
 
             try {
 
-                await signOut(
-                    auth
+                const date =
+                    new Date(value);
+
+
+                if (
+                    Number.isNaN(
+                        date.getTime()
+                    )
+                ) {
+
+                    return value;
+
+                }
+
+
+                return date.toLocaleDateString(
+                    "en-US",
+                    {
+                        month: "2-digit",
+                        day: "2-digit",
+                        year: "numeric"
+                    }
                 );
 
+            } catch {
 
-                window.location.href =
-                    "login.html";
-
-
-            } catch (error) {
-
-                console.error(
-                    "Logout error:",
-                    error
-                );
-
-
-                showToast(
-                    "Unable to logout.",
-                    "error"
-                );
+                return value;
 
             }
 
         }
-    );
 
 
-    /* =========================================================
-       TOAST
-    ========================================================== */
+        function normalizeDateInput(value) {
 
-    function showToast(
-        message,
-        type = "success"
-    ) {
+            if (!value) {
+                return "";
+            }
 
-        const toast =
-            document.createElement(
-                "div"
+
+            if (
+                typeof value === "string" &&
+                /^\d{4}-\d{2}-\d{2}$/.test(
+                    value
+                )
+            ) {
+
+                return value;
+
+            }
+
+
+            const date =
+                new Date(value);
+
+
+            if (
+                Number.isNaN(
+                    date.getTime()
+                )
+            ) {
+
+                return "";
+
+            }
+
+
+            const year =
+                date.getFullYear();
+
+
+            const month =
+                String(
+                    date.getMonth() + 1
+                ).padStart(2, "0");
+
+
+            const day =
+                String(
+                    date.getDate()
+                ).padStart(2, "0");
+
+
+            return `${year}-${month}-${day}`;
+
+        }
+
+
+        function escapeHtml(value) {
+
+            return String(value)
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+
+        }
+
+
+        function escapeAttribute(value) {
+
+            return escapeHtml(value);
+
+        }
+
+
+        function showToast(
+            message,
+            type = "success"
+        ) {
+
+            const toast =
+                document.createElement(
+                    "div"
+                );
+
+
+            toast.className =
+                `toast ${type}`;
+
+
+            const icon =
+                type === "success"
+                    ? "fa-circle-check"
+                    : "fa-circle-exclamation";
+
+
+            toast.innerHTML = `
+
+                <i class="fa-solid ${icon}"></i>
+
+                <div>
+                    ${escapeHtml(message)}
+                </div>
+
+            `;
+
+
+            toastContainer.appendChild(
+                toast
             );
 
 
-        toast.className =
-            `toast ${type}`;
+            setTimeout(() => {
+
+                toast.remove();
+
+            }, 4000);
+
+        }
 
 
-        toast.innerHTML = `
+        function setPageLoader(
+            show,
+            message = "Please wait..."
+        ) {
 
-            ${escapeHtml(message)}
-
-        `;
-
-
-        toastContainer.appendChild(
-            toast
-        );
+            loaderText.textContent =
+                message;
 
 
-        setTimeout(
-            () => {
+            if (show) {
 
-                toast.style.opacity =
-                    "0";
-
-                toast.style.transform =
-                    "translateY(10px)";
-
-
-                setTimeout(
-                    () => {
-
-                        toast.remove();
-
-                    },
-                    250
+                pageLoader.classList.add(
+                    "show"
                 );
 
-            },
-            3500
-        );
+            } else {
 
-    }
-
-
-    /* =========================================================
-       LOADING
-    ========================================================== */
-
-    function showLoading(message) {
-
-        loadingText.textContent =
-            message ||
-            "Processing...";
-
-
-        loadingOverlay.classList.add(
-            "show"
-        );
-
-    }
-
-
-    function hideLoading() {
-
-        loadingOverlay.classList.remove(
-            "show"
-        );
-
-    }
-
-
-    /* =========================================================
-       FIREBASE ERROR MESSAGE
-    ========================================================== */
-
-    function getFirebaseErrorMessage(
-        error
-    ) {
-
-        if (!error) {
-
-            return "An unexpected error occurred.";
-
-        }
-
-
-        if (
-            error.code ===
-            "permission-denied"
-        ) {
-
-            return "Permission denied. Please check your Firestore security rules.";
-
-        }
-
-
-        if (
-            error.code ===
-            "unauthenticated"
-        ) {
-
-            return "Your admin session has expired. Please login again.";
-
-        }
-
-
-        return (
-            error.message ||
-            "An unexpected error occurred."
-        );
-
-    }
-
-
-    /* =========================================================
-       ESC KEY
-    ========================================================== */
-
-    document.addEventListener(
-        "keydown",
-        event => {
-
-            if (
-                event.key === "Escape"
-            ) {
-
-                closeModal();
-
-                closeSidebar();
+                pageLoader.classList.remove(
+                    "show"
+                );
 
             }
 
         }
-    );
 
-</script>
+
+        /* =====================================================
+           CONSOLE INFORMATION
+        ===================================================== */
+
+        console.log(
+            "======================================"
+        );
+
+        console.log(
+            "NIGHTFALL DEVILS VIDEO ADMIN"
+        );
+
+        console.log(
+            "Firebase project:",
+            "nightfall-devils-b0d77"
+        );
+
+        console.log(
+            "Firestore collection:",
+            "videos"
+        );
+
+        console.log(
+            "Authorized admins:",
+            ADMIN_EMAILS
+        );
+
+        console.log(
+            "======================================"
+        );
+
+    </script>
 
 </body>
 </html>
