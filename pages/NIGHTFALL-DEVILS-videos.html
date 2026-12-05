@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIGHTFALL DEVILS — Video Gallery</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{--red:#d71920;--gold:#f5c542;--black:#090909;--card:#171717;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:#fff;font-family:"Segoe UI",Arial,sans-serif}
+.video-gallery-page{min-height:100vh;padding:35px 24px 60px}
+.gallery-header{max-width:1200px;margin:0 auto 30px;text-align:center}
+.gallery-logo{width:95px;height:95px;object-fit:contain;margin:0 auto 14px;display:block}
+.gallery-title{margin:0;font-size:clamp(28px,5vw,46px);font-weight:900;text-transform:uppercase}
+.gallery-title span{color:var(--red)}
+.gallery-subtitle{margin:10px auto 0;max-width:700px;color:var(--muted);line-height:1.6}
+.gallery-toolbar{max-width:1200px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.gallery-filter{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{border:1px solid #303030;background:#151515;color:#ddd;border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:700}
+.filter-btn.active,.filter-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.video-count{color:var(--muted);font-size:13px}
+.videos-grid{width:100%;max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.video-card{min-width:0;overflow:hidden;background:var(--card);border:1px solid #292929;border-radius:18px;transition:.2s}
+.video-card:hover{transform:translateY(-4px);border-color:var(--red)}
+.video-thumb{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;background:#050505}
+.video-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.08) 55%,rgba(0,0,0,.18))}
+.play-button{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--red);font-size:24px;padding-left:4px}
+.video-body{padding:15px}
+.video-title{margin:0 0 8px;font-size:16px;font-weight:800;line-height:1.35}
+.video-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.video-tag{border-radius:999px;padding:5px 9px;background:#242424;color:#ddd;font-size:11px;font-weight:700}
+.video-tag.category{background:rgba(215,25,32,.16);color:#ff7277}
+.video-description{margin:0 0 14px;color:#aaa;font-size:13px;line-height:1.5}
+.watch-btn{width:100%;display:flex;justify-content:center;gap:8px;padding:11px 14px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font-size:13px;font-weight:800}
+.empty-state,.loading-state,.error-state{max-width:600px;margin:50px auto;padding:35px 25px;text-align:center;border:1px solid #292929;border-radius:18px;background:#151515;color:var(--muted)}
+.error-state{color:#ff8b8f}
+@media(max-width:1050px){.videos-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.video-gallery-page{padding:25px 14px 45px}.gallery-toolbar{flex-direction:column;align-items:flex-start}.videos-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.video-card{border-radius:14px}.video-body{padding:11px}.video-title{font-size:14px}.video-description{font-size:12px}.watch-btn{padding:9px 8px;font-size:12px}.play-button{width:48px;height:48px;font-size:20px}}
+@media(max-width:380px){.videos-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="video-gallery-page">
+<header class="gallery-header">
+<img class="gallery-logo" src="../assets/logo/nightfall-devils-logo.png" alt="NIGHTFALL DEVILS" onerror="this.style.display='none'">
+<h1 class="gallery-title">NIGHTFALL <span>DEVILS</span></h1>
+<p class="gallery-subtitle">Mga highlights, ganap, livestream moments at community events ng NIGHTFALL DEVILS.</p>
+</header>
+
+<div class="gallery-toolbar">
+<div class="gallery-filter" id="categoryFilters"><button class="filter-btn active" data-category="all">All</button></div>
+<div class="video-count" id="videoCount">Loading videos...</div>
+</div>
+
+<main>
+<div class="videos-grid" id="videosGrid"></div>
+<div class="loading-state" id="loadingState">🎬<br><strong>Loading video gallery...</strong></div>
+<div class="empty-state" id="emptyState" style="display:none">🎥<br><strong>No videos available yet.</strong><p>Abangan ang mga bagong ganap ng NIGHTFALL DEVILS.</p></div>
+<div class="error-state" id="errorState" style="display:none">Hindi ma-load ang video gallery. Pakicheck ang Firebase connection.</div>
+</main>
+</div>
+
+<script type="module">
+import {collection,getDocs,query,orderBy} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+import {db} from "../firebase-config.js";
+
+const grid=document.getElementById("videosGrid");
+const loading=document.getElementById("loadingState");
+const empty=document.getElementById("emptyState");
+const errorBox=document.getElementById("errorState");
+const count=document.getElementById("videoCount");
+const filters=document.getElementById("categoryFilters");
+let allVideos=[],selectedCategory="all";
+
+function escapeHTML(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
+function formatDate(v){
+ if(!v)return "";
+ try{let d=typeof v?.toDate==="function"?v.toDate():new Date(v);return Number.isNaN(d.getTime())?String(v):d.toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"})}catch{return String(v)}
+}
+function renderFilters(){
+ const cats=[...new Set(allVideos.map(v=>String(v.category||"").trim()).filter(Boolean))].sort();
+ filters.innerHTML='<button class="filter-btn active" data-category="all">All</button>'+
+ cats.map(c=>`<button class="filter-btn" data-category="${escapeHTML(c)}">${escapeHTML(c)}</button>`).join("");
+ filters.querySelectorAll(".filter-btn").forEach(btn=>btn.addEventListener("click",()=>{
+  selectedCategory=btn.dataset.category||"all";
+  filters.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");renderVideos();
+ }));
+}
+function renderVideos(){
+ const list=selectedCategory==="all"?allVideos:allVideos.filter(v=>String(v.category||"").trim()===selectedCategory);
+ grid.innerHTML="";
+ count.textContent=`${list.length} ${list.length===1?"video":"videos"}`;
+ if(!list.length){empty.style.display="block";return}
+ empty.style.display="none";
+ list.forEach(v=>{
+  const url=String(v.tiktokUrl||v.videoUrl||v.url||"").trim();
+  if(!url)return;
+  const title=v.title||"NIGHTFALL DEVILS Event";
+  const creator=v.tiktokUsername||v.creator||"";
+  const category=v.category||"Community";
+  const date=formatDate(v.eventDate||v.date);
+  const thumb=String(v.thumbnailUrl||v.thumbnail||"../assets/logo/nightfall-devils-logo.png");
+  const card=document.createElement("article");
+  card.className="video-card";
+  card.innerHTML=`
+   <div class="video-thumb">
+    <img src="${escapeHTML(thumb)}" alt="${escapeHTML(title)}" loading="lazy" onerror="this.src='../assets/logo/nightfall-devils-logo.png'">
+    <div class="play-overlay"><div class="play-button">▶</div></div>
+   </div>
+   <div class="video-body">
+    <h2 class="video-title">${escapeHTML(title)}</h2>
+    <div class="video-meta">
+     <span class="video-tag category">${escapeHTML(category)}</span>
+     ${creator?`<span class="video-tag">@${escapeHTML(String(creator).replace(/^@/,""))}</span>`:""}
+     ${date?`<span class="video-tag">${escapeHTML(date)}</span>`:""}
+    </div>
+    ${v.description?`<p class="video-description">${escapeHTML(v.description)}</p>`:""}
+    <a class="watch-btn" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">🎵 Watch on TikTok</a>
+   </div>`;
+  grid.appendChild(card);
+ });
+}
+async function loadVideos(){
+ try{
+  let snap;
+  try{snap=await getDocs(query(collection(db,"videos"),orderBy("eventDate","desc")))}
+  catch{snap=await getDocs(collection(db,"videos"))}
+  allVideos=[];
+  snap.forEach(d=>{
+   const v=d.data()||{};
+   const status=String(v.status||"published").trim().toLowerCase();
+   if(status==="hidden"||status==="draft"||v.published===false)return;
+   allVideos.push({id:d.id,...v});
+  });
+  allVideos.sort((a,b)=>{
+   const ad=a.eventDate?.toDate?a.eventDate.toDate().getTime():new Date(a.eventDate||a.date||0).getTime();
+   const bd=b.eventDate?.toDate?b.eventDate.toDate().getTime():new Date(b.eventDate||b.date||0).getTime();
+   return bd-ad;
+  });
+  renderFilters();renderVideos();loading.style.display="none";
+  if(!allVideos.length)empty.style.display="block";
+ }catch(e){
+  console.error(e);loading.style.display="none";errorBox.style.display="block";count.textContent="Unable to load";
+ }
+}
+loadVideos();
+</script>
+</body>
+</html>
