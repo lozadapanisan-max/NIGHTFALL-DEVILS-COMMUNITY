@@ -1,3541 +1,2453 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>NIGHTFALL DEVILS | Achievements</title>
 
-
-    <!-- =====================================================
-         GOOGLE FONT
-    ====================================================== -->
-
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
         rel="stylesheet"
     >
 
-
-    <!-- =====================================================
-         FONT AWESOME
-    ====================================================== -->
-
+    <!-- FONT AWESOME -->
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     >
 
-
-    <!-- =====================================================
-         CSS
-    ====================================================== -->
-
     <style>
 
-        :root {
-
-            --navy: #062f31;
-
-            --navy2: #073b3d;
-
-            --teal: #35b7b7;
-
-            --teal-dark: #188f91;
-
-            --cream: #edfafa;
-
-            --yellow: #e9f000;
-
-            --white: #ffffff;
-
-            --text: #10292a;
-
-            --muted: #789092;
-
-            --line: rgba(255,255,255,.13);
-
-            --shadow:
-                0 18px 45px
-                rgba(0,0,0,.18);
-
-        }
-
-
-        /* =================================================
+        /* =====================================================
            RESET
-        ================================================= */
+        ===================================================== */
 
         * {
-
-            box-sizing: border-box;
-
             margin: 0;
-
             padding: 0;
-
+            box-sizing: border-box;
         }
-
 
         html {
-
             scroll-behavior: smooth;
-
         }
-
 
         body {
-
-            font-family:
-                Poppins,
-                Arial,
-                sans-serif;
-
-            background:
-                var(--cream);
-
-            color:
-                var(--text);
-
-            min-height:
-                100vh;
-
+            font-family: "DM Sans", Arial, sans-serif;
+            background: #f0f7f6;
+            color: #092b2c;
+            min-height: 100vh;
         }
 
+        img {
+            max-width: 100%;
+            display: block;
+        }
 
         a {
-
-            text-decoration:
-                none;
-
-            color:
-                inherit;
-
+            text-decoration: none;
         }
-
 
         button,
         input {
-
-            font:
-                inherit;
-
+            font-family: inherit;
         }
 
+        /* =====================================================
+           COLORS
+        ===================================================== */
 
-        .container {
+        :root {
+            --teal-dark: #072d2e;
+            --teal: #0b3c3d;
+            --teal-light: #174f50;
 
-            width:
-                min(
-                    1080px,
-                    90%
-                );
+            --cyan: #25b8b9;
+            --cyan-dark: #1ca4a5;
 
-            margin:
-                auto;
+            --mint: #edf8f7;
 
+            --lime: #dbe83b;
+            --yellow: #e4ec3c;
+
+            --white: #ffffff;
+            --black: #061d1e;
+
+            --text: #092b2c;
+            --muted: #5f7777;
+
+            --border: rgba(255,255,255,.16);
         }
 
-
-        /* =================================================
+        /* =====================================================
            HEADER
-        ================================================= */
+        ===================================================== */
 
-        .header {
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
 
-            position:
-                sticky;
+            background: rgba(7,45,46,.97);
 
-            top:
-                0;
+            backdrop-filter: blur(12px);
 
-            z-index:
-                1000;
-
-            background:
-                rgba(
-                    4,
-                    43,
-                    45,
-                    .97
-                );
-
-            border-bottom:
-                1px solid
-                var(--line);
-
-            backdrop-filter:
-                blur(12px);
-
+            border-bottom: 1px solid rgba(255,255,255,.1);
         }
 
+        .header-container {
+            width: min(1400px, 94%);
+            min-height: 72px;
 
-        .header-inner {
+            margin: auto;
 
-            min-height:
-                82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
 
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                space-between;
-
-            gap:
-                20px;
-
+            gap: 20px;
         }
 
-
-        /* =================================================
+        /* =====================================================
            BRAND
-        ================================================= */
+        ===================================================== */
 
         .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
 
-            display:
-                flex;
+            color: #fff;
 
-            align-items:
-                center;
-
-            gap:
-                13px;
-
-            color:
-                #fff;
-
+            flex-shrink: 0;
         }
 
+        .brand-logo {
+            width: 45px;
+            height: 45px;
 
-        .logo {
+            border-radius: 50%;
+            overflow: hidden;
 
-            width:
-                52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-            height:
-                52px;
+            background: #0e4546;
 
-            border-radius:
-                50%;
-
-            overflow:
-                hidden;
-
-            border:
-                2px solid
-                var(--yellow);
-
-            background:
-                #06282a;
-
-            display:
-                grid;
-
-            place-items:
-                center;
-
-            flex:
-                none;
-
+            border: 2px solid var(--lime);
         }
 
-
-        .logo img {
-
-            width:
-                100%;
-
-            height:
-                100%;
-
-            object-fit:
-                cover;
-
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
-
-        .logo span {
-
-            font-weight:
-                900;
-
-            color:
-                #fff;
-
+        .brand-fallback {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 800;
         }
 
-
-        .brand-name {
-
-            font-size:
-                20px;
-
-            font-weight:
-                800;
-
-            letter-spacing:
-                .4px;
-
+        .brand-text {
+            display: flex;
+            flex-direction: column;
         }
 
-
-        .brand-sub {
-
-            font-size:
-                9px;
-
-            color:
-                #b7d1d1;
-
-            letter-spacing:
-                2px;
-
-            text-transform:
-                uppercase;
-
+        .brand-title {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .5px;
         }
 
+        .brand-subtitle {
+            color: var(--lime);
+            font-size: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.7px;
+        }
 
-        /* =================================================
+        /* =====================================================
            NAVIGATION
-        ================================================= */
+        ===================================================== */
 
-        .nav {
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            gap:
-                5px;
-
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 3px;
         }
 
+        .main-nav a {
+            display: flex;
+            align-items: center;
+            gap: 7px;
 
-        .nav a {
+            padding: 9px 11px;
 
-            color:
-                #d6e4e4;
+            border-radius: 5px;
 
-            padding:
-                10px 12px;
+            color: rgba(255,255,255,.78);
 
-            border-radius:
-                6px;
+            font-size: 11px;
+            font-weight: 600;
 
-            font-size:
-                12px;
-
-            font-weight:
-                600;
-
-            transition:
-                .2s;
-
+            transition: .25s ease;
         }
 
-
-        .nav a:hover,
-        .nav a.active {
-
-            background:
-                var(--teal);
-
-            color:
-                #fff;
-
+        .main-nav a:hover {
+            color: #fff;
+            background: rgba(255,255,255,.08);
         }
 
-
-        /* =================================================
-           MOBILE MENU
-        ================================================= */
-
-        .menu {
-
-            display:
-                none;
-
-            width:
-                44px;
-
-            height:
-                44px;
-
-            border:
-                1px solid
-                rgba(
-                    255,
-                    255,
-                    255,
-                    .18
-                );
-
-            background:
-                transparent;
-
-            color:
-                #fff;
-
-            border-radius:
-                8px;
-
-            cursor:
-                pointer;
-
-            font-size:
-                20px;
-
+        .main-nav a.active {
+            color: #071e1f;
+            background: var(--lime);
         }
 
+        .main-nav i {
+            font-size: 11px;
+        }
 
-        /* =================================================
+        /* =====================================================
+           MOBILE BUTTON
+        ===================================================== */
+
+        .mobile-menu-btn {
+            display: none;
+
+            width: 42px;
+            height: 42px;
+
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 6px;
+
+            background: rgba(255,255,255,.06);
+
+            color: #fff;
+
+            cursor: pointer;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+        }
+
+        /* =====================================================
            HERO
-        ================================================= */
+        ===================================================== */
 
         .hero {
+            position: relative;
 
-            position:
-                relative;
+            min-height: 360px;
 
-            overflow:
-                hidden;
+            overflow: hidden;
 
-            min-height:
-                330px;
-
-            display:
-                flex;
-
-            align-items:
-                center;
+            display: flex;
+            align-items: center;
 
             background:
-
                 linear-gradient(
                     90deg,
-                    rgba(
-                        4,
-                        36,
-                        38,
-                        .92
-                    ),
-                    rgba(
-                        4,
-                        48,
-                        50,
-                        .76
-                    )
+                    rgba(4,30,31,.96),
+                    rgba(7,45,46,.88),
+                    rgba(7,45,46,.92)
                 ),
 
                 radial-gradient(
-                    circle at 80% 20%,
-                    rgba(
-                        53,
-                        183,
-                        183,
-                        .35
-                    ),
-                    transparent 35%
-                ),
-
-                #082f31;
-
+                    circle at 75% 35%,
+                    rgba(51,180,180,.25),
+                    transparent 45%
+                );
         }
-
 
         .hero::before {
+            content: "";
 
-            content:
-                "";
+            position: absolute;
+            inset: 0;
 
-            position:
-                absolute;
-
-            inset:
-                0;
+            opacity: .08;
 
             background:
-
-                linear-gradient(
-                    120deg,
-                    transparent 0 55%,
-                    rgba(
-                        255,
-                        255,
-                        255,
-                        .035
-                    )
-                    55% 56%,
-                    transparent 56% 100%
-                ),
-
-                radial-gradient(
-                    circle at 20% 70%,
-                    rgba(
-                        0,
-                        0,
-                        0,
-                        .35
-                    ),
-                    transparent 35%
+                repeating-linear-gradient(
+                    135deg,
+                    transparent 0,
+                    transparent 18px,
+                    rgba(255,255,255,.3) 19px,
+                    transparent 20px
                 );
-
         }
 
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 420px;
+            height: 420px;
+
+            right: -150px;
+            top: -130px;
+
+            border-radius: 50%;
+
+            background: rgba(32,184,185,.12);
+
+            filter: blur(30px);
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+
+            width: min(1250px, 90%);
+
+            margin: auto;
+
+            padding: 70px 0;
+        }
 
         .hero-content {
-
-            position:
-                relative;
-
-            z-index:
-                1;
-
-            padding:
-                65px 0;
-
+            max-width: 850px;
         }
 
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            margin-bottom: 18px;
+
+            color: var(--lime);
+
+            font-size: 12px;
+            font-weight: 800;
+
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-label::before {
+            content: "";
+
+            width: 35px;
+            height: 2px;
+
+            background: var(--lime);
+        }
 
         .hero h1 {
+            color: #fff;
 
-            max-width:
-                760px;
+            font-family: "Playfair Display", Georgia, serif;
 
-            color:
-                #fff;
+            font-size: clamp(38px, 6vw, 72px);
 
-            font-size:
-                clamp(
-                    32px,
-                    5vw,
-                    58px
-                );
+            line-height: 1.04;
 
-            line-height:
-                1.05;
+            font-weight: 800;
 
-            font-weight:
-                900;
-
-            margin-bottom:
-                16px;
-
+            margin-bottom: 20px;
         }
-
 
         .hero h1 span {
-
-            color:
-                var(--yellow);
-
+            color: var(--lime);
         }
-
 
         .hero p {
+            max-width: 730px;
 
-            max-width:
-                780px;
+            color: rgba(255,255,255,.82);
 
-            color:
-                #c6d9d9;
+            font-size: 16px;
 
-            font-size:
-                14px;
+            line-height: 1.8;
 
-            line-height:
-                1.9;
-
-            margin-bottom:
-                25px;
-
+            margin-bottom: 28px;
         }
-
 
         .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
 
-            display:
-                inline-flex;
+            padding: 13px 22px;
 
-            align-items:
-                center;
+            border: 1px solid var(--lime);
 
-            gap:
-                18px;
+            color: var(--lime);
 
-            background:
-                #0a3335;
+            background: rgba(228,236,60,.03);
 
-            color:
-                #fff;
+            font-size: 12px;
+            font-weight: 800;
 
-            border:
-                1px solid
-                var(--yellow);
+            text-transform: uppercase;
 
-            padding:
-                15px 20px;
-
-            font-size:
-                12px;
-
-            font-weight:
-                800;
-
-            transition:
-                .2s;
-
+            transition: .25s ease;
         }
-
 
         .hero-btn:hover {
-
-            background:
-                var(--yellow);
-
-            color:
-                #082f31;
-
+            color: var(--teal-dark);
+            background: var(--lime);
         }
 
-
-        .hero-btn i {
-
-            font-size:
-                17px;
-
-        }
-
-
-        /* =================================================
+        /* =====================================================
            STATISTICS
-        ================================================= */
+        ===================================================== */
 
-        .stats {
-
+        .stats-section {
             background:
-                var(--teal);
-
-            color:
-                #fff;
-
-        }
-
-
-        .stats-grid {
-
-            display:
-                grid;
-
-            grid-template-columns:
-                repeat(
-                    3,
-                    1fr
+                linear-gradient(
+                    90deg,
+                    #25b8b9,
+                    #24b4b5
                 );
 
+            color: #fff;
         }
 
+        .stats-container {
+            width: min(1250px, 92%);
 
-        .stat {
+            margin: auto;
 
-            min-height:
-                180px;
+            display: grid;
 
-            padding:
-                30px 18px;
+            grid-template-columns: repeat(5, 1fr);
+        }
 
-            text-align:
-                center;
+        .stat-card {
+            min-height: 185px;
 
-            display:
-                flex;
+            padding: 30px 18px;
 
-            flex-direction:
-                column;
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-            align-items:
-                center;
+            flex-direction: column;
 
-            justify-content:
-                center;
+            text-align: center;
 
             border-right:
-                1px solid
-                rgba(
-                    255,
-                    255,
-                    255,
-                    .13
-                );
-
+                1px solid rgba(255,255,255,.35);
         }
 
-
-        .stat:last-child {
-
-            border-right:
-                0;
-
+        .stat-card:last-child {
+            border-right: none;
         }
 
+        .stat-icon {
+            font-size: 29px;
+            margin-bottom: 10px;
 
-        .stat i {
-
-            font-size:
-                31px;
-
-            margin-bottom:
-                13px;
-
+            color: #fff;
         }
-
 
         .stat-number {
+            font-family: "Playfair Display", Georgia, serif;
 
-            font-size:
-                29px;
+            font-size: 31px;
 
-            font-weight:
-                800;
+            line-height: 1;
 
-            line-height:
-                1.1;
+            font-weight: 800;
 
+            color: #fff;
         }
-
 
         .stat-label {
+            max-width: 150px;
 
-            font-size:
-                12px;
+            margin-top: 8px;
 
-            line-height:
-                1.5;
+            color: #fff;
 
-            color:
-                #e2ffff;
+            font-size: 12px;
 
-            margin-top:
-                8px;
+            line-height: 1.45;
 
-            max-width:
-                170px;
-
+            font-weight: 700;
         }
 
+        /* =====================================================
+           INTRO
+        ===================================================== */
 
-        /* =================================================
-           FEATURED SECTION
-        ================================================= */
+        .intro-section {
+            background: var(--mint);
 
-        .featured {
-
-            background:
-                #f0fbfb;
-
-            padding:
-                55px 0;
-
+            padding: 60px 0;
         }
 
+        .intro-container {
+            width: min(1100px, 90%);
 
-        .featured-grid {
+            margin: auto;
 
-            display:
-                grid;
+            display: grid;
 
-            grid-template-columns:
-                1fr 1fr;
+            grid-template-columns: 1fr 1fr;
 
-            gap:
-                70px;
+            gap: 65px;
 
-            align-items:
-                center;
-
+            align-items: center;
         }
 
+        .testimonial {
+            padding-right: 55px;
 
-        .featured-copy h2,
-        .featured-side h2 {
-
-            font-size:
-                clamp(
-                    28px,
-                    4vw,
-                    43px
-                );
-
-            line-height:
-                1.15;
-
-            color:
-                #082d2f;
-
-            font-weight:
-                800;
-
+            border-right:
+                1px solid rgba(24,113,114,.25);
         }
-
-
-        .featured-copy h2 span {
-
-            color:
-                var(--teal-dark);
-
-        }
-
 
         .stars {
+            color: var(--yellow);
 
-            color:
-                #c8d900;
+            font-size: 19px;
 
-            letter-spacing:
-                3px;
+            letter-spacing: 3px;
 
-            margin-bottom:
-                14px;
-
-            font-size:
-                17px;
-
+            margin-bottom: 15px;
         }
 
+        .testimonial p {
+            color: #123536;
 
-        .featured-copy p {
+            font-size: 17px;
 
-            color:
-                #40595a;
+            font-weight: 600;
 
-            font-size:
-                13px;
+            font-style: italic;
 
-            line-height:
-                1.85;
+            line-height: 1.75;
 
-            max-width:
-                500px;
-
-            margin-bottom:
-                18px;
-
+            margin-bottom: 22px;
         }
 
+        .testimonial-author {
+            color: #234848;
 
-        .featured-meta {
+            font-size: 13px;
 
-            color:
-                #35a4a5;
-
-            font-size:
-                11px;
-
-            font-weight:
-                700;
-
+            font-weight: 800;
         }
 
+        .intro-content h2 {
+            color: var(--teal-dark);
 
-        .featured-side p {
+            font-family:
+                "Playfair Display",
+                Georgia,
+                serif;
 
-            color:
-                #607576;
+            font-size: clamp(32px, 4vw, 49px);
 
-            font-size:
-                13px;
+            line-height: 1.08;
 
-            line-height:
-                1.8;
-
-            margin:
-                15px 0 20px;
-
+            margin-bottom: 18px;
         }
 
+        .intro-content p {
+            color: #3f5d5d;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+            margin-bottom: 24px;
+        }
 
         .outline-btn {
+            display: inline-flex;
 
-            display:
-                inline-flex;
+            align-items: center;
 
-            align-items:
-                center;
+            gap: 8px;
 
-            gap:
-                10px;
+            padding: 13px 20px;
 
-            border:
-                1px solid
-                #557172;
+            border: 2px solid var(--teal-dark);
 
-            background:
-                #fff;
+            color: var(--teal-dark);
 
-            padding:
-                12px 17px;
+            background: transparent;
 
-            color:
-                #163839;
+            font-size: 12px;
 
-            font-size:
-                11px;
+            font-weight: 800;
 
-            font-weight:
-                800;
-
-            cursor:
-                pointer;
-
+            transition: .25s ease;
         }
-
 
         .outline-btn:hover {
-
-            border-color:
-                var(--teal);
-
-            color:
-                var(--teal-dark);
-
+            color: #fff;
+            background: var(--teal-dark);
         }
 
+        /* =====================================================
+           ACHIEVEMENTS
+        ===================================================== */
 
-        /* =================================================
-           ACHIEVEMENT WALL
-        ================================================= */
+        .achievements-section {
+            position: relative;
 
-        .wall {
+            background: var(--teal-dark);
 
-            background:
+            padding: 70px 0 80px;
 
-                radial-gradient(
-                    circle at 10% 20%,
-                    rgba(
-                        53,
-                        183,
-                        183,
-                        .12
-                    ),
-                    transparent 25%
-                ),
-
-                #062f31;
-
-            padding:
-                60px 0 75px;
-
-            color:
-                #fff;
-
+            overflow: hidden;
         }
 
+        .achievements-section::before {
+            content: "";
 
-        .wall-head {
+            position: absolute;
 
-            display:
-                flex;
+            width: 450px;
+            height: 450px;
 
-            justify-content:
-                space-between;
+            right: -250px;
+            top: 80px;
 
-            align-items:
-                end;
+            border-radius: 50%;
 
-            gap:
-                25px;
+            background: rgba(35,184,185,.08);
 
-            margin-bottom:
-                28px;
-
+            filter: blur(40px);
         }
 
+        .achievements-container {
+            position: relative;
 
-        .wall-head h2 {
+            z-index: 2;
 
-            font-size:
-                28px;
+            width: min(1250px, 90%);
 
-            color:
-                var(--yellow);
-
-            font-weight:
-                800;
-
-            text-transform:
-                uppercase;
-
+            margin: auto;
         }
 
-
-        .wall-head p {
-
-            font-size:
-                12px;
-
-            color:
-                #a9c2c2;
-
-            margin-top:
-                7px;
-
+        .section-heading {
+            margin-bottom: 32px;
         }
 
+        .section-heading h2 {
+            color: var(--lime);
 
-        /* =================================================
+            font-size: 21px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+
+            letter-spacing: .7px;
+
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            max-width: 650px;
+
+            color: rgba(255,255,255,.7);
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+        /* =====================================================
            SEARCH
-        ================================================= */
+        ===================================================== */
 
-        .search {
+        .search-wrapper {
+            display: flex;
+            justify-content: flex-end;
 
-            width:
-                min(
-                    330px,
-                    100%
-                );
-
-            position:
-                relative;
-
+            margin-bottom: 25px;
         }
 
+        .search-box {
+            position: relative;
 
-        .search i {
-
-            position:
-                absolute;
-
-            left:
-                14px;
-
-            top:
-                50%;
-
-            transform:
-                translateY(-50%);
-
-            color:
-                #9ab9b9;
-
+            width: min(400px, 100%);
         }
 
+        .search-box i {
+            position: absolute;
 
-        .search input {
+            left: 14px;
+            top: 50%;
 
-            width:
-                100%;
+            transform: translateY(-50%);
 
-            height:
-                44px;
+            color: rgba(255,255,255,.5);
+        }
+
+        .search-box input {
+            width: 100%;
+
+            height: 44px;
 
             padding:
-                0 14px 0 40px;
+                0
+                15px
+                0
+                42px;
 
             border:
-                1px solid
-                rgba(
-                    255,
-                    255,
-                    255,
-                    .22
-                );
+                1px solid rgba(255,255,255,.2);
 
-            background:
-                rgba(
-                    255,
-                    255,
-                    255,
-                    .04
-                );
+            outline: none;
 
-            color:
-                #fff;
+            border-radius: 3px;
 
-            outline:
-                0;
+            color: #fff;
 
-            border-radius:
-                4px;
+            background: rgba(255,255,255,.07);
 
+            font-size: 12px;
         }
 
-
-        .search input::placeholder {
-
-            color:
-                #8ca8a8;
-
+        .search-box input::placeholder {
+            color: rgba(255,255,255,.5);
         }
 
-
-        .search input:focus {
-
-            border-color:
-                var(--teal);
-
+        .search-box input:focus {
+            border-color: var(--lime);
         }
 
+        /* =====================================================
+           GRID
+        ===================================================== */
 
-        /* =================================================
-           CARDS
-        ================================================= */
-
-        .cards {
-
-            display:
-                grid;
+        .achievements-grid {
+            display: grid;
 
             grid-template-columns:
-                repeat(
-                    3,
-                    1fr
-                );
+                repeat(4, minmax(0, 1fr));
 
-            gap:
-                14px;
-
+            gap: 14px;
         }
 
+        /* =====================================================
+           CARD
+        ===================================================== */
 
-        .card {
+        .achievement-card {
+            position: relative;
 
-            background:
-                #103c3e;
+            min-height: 190px;
+
+            padding: 24px 18px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            text-align: center;
+
+            background: rgba(31,83,84,.62);
 
             border:
-                1px solid
-                rgba(
-                    255,
-                    255,
-                    255,
-                    .08
-                );
+                1px solid rgba(87,181,181,.18);
 
-            min-height:
-                245px;
-
-            padding:
-                24px;
-
-            position:
-                relative;
-
-            overflow:
-                hidden;
+            border-radius: 3px;
 
             transition:
-                .25s;
+                transform .25s ease,
+                border-color .25s ease,
+                background .25s ease;
 
+            overflow: hidden;
         }
 
+        .achievement-card:hover {
+            transform: translateY(-5px);
 
-        .card::before {
+            border-color: var(--lime);
 
-            content:
-                "";
+            background: rgba(31,83,84,.9);
+        }
 
-            position:
-                absolute;
+        .achievement-card::after {
+            content: "";
 
-            left:
-                0;
+            position: absolute;
 
-            top:
-                0;
+            inset: 0;
 
-            right:
-                0;
-
-            height:
-                4px;
+            pointer-events: none;
 
             background:
-                var(--teal);
-
+                linear-gradient(
+                    135deg,
+                    rgba(255,255,255,.035),
+                    transparent 55%
+                );
         }
 
+        .achievement-top {
+            position: relative;
 
-        .card:hover {
+            z-index: 2;
 
-            transform:
-                translateY(-4px);
+            display: flex;
 
-            background:
-                #124446;
+            align-items: center;
 
+            justify-content: center;
+
+            gap: 9px;
+
+            margin-bottom: 14px;
         }
 
+        .achievement-number {
+            color: #fff;
 
-        .card-top {
+            font-size: 17px;
 
-            display:
-                flex;
-
-            justify-content:
-                space-between;
-
-            gap:
-                10px;
-
-            margin-bottom:
-                17px;
-
+            font-weight: 900;
         }
 
+        .achievement-number i {
+            color: var(--lime);
 
-        .number {
-
-            color:
-                var(--yellow);
-
-            font-size:
-                12px;
-
-            font-weight:
-                900;
-
-            letter-spacing:
-                1px;
-
+            margin-right: 5px;
         }
 
+        .achievement-type {
+            position: absolute;
 
-        .type {
+            top: -2px;
+            right: 0;
 
-            color:
-                #b5d0d0;
+            color: rgba(255,255,255,.45);
 
-            font-size:
-                9px;
+            font-size: 8px;
 
-            text-transform:
-                uppercase;
+            font-weight: 700;
 
-            font-weight:
-                700;
+            text-transform: uppercase;
 
-            text-align:
-                right;
+            letter-spacing: .8px;
 
+            max-width: 100px;
+
+            overflow: hidden;
+
+            white-space: nowrap;
+
+            text-overflow: ellipsis;
         }
 
+        .achievement-icon {
+            position: relative;
 
-        .card-icon {
+            z-index: 2;
 
-            width:
-                45px;
+            width: 45px;
+            height: 45px;
 
-            height:
-                45px;
+            margin: 0 auto 14px;
 
-            background:
-                var(--teal);
+            display: flex;
 
-            display:
-                grid;
+            align-items: center;
+            justify-content: center;
 
-            place-items:
-                center;
+            border:
+                1px solid rgba(228,236,60,.45);
 
-            color:
-                #fff;
+            border-radius: 50%;
 
-            margin-bottom:
-                15px;
+            color: var(--lime);
 
-            font-size:
-                19px;
-
+            font-size: 20px;
         }
 
+        .achievement-card h2 {
+            position: relative;
 
-        .card h3 {
+            z-index: 2;
 
-            font-size:
-                18px;
+            color: #fff;
 
-            line-height:
-                1.35;
+            font-size: 14px;
 
-            color:
-                #fff;
+            line-height: 1.45;
 
-            margin-bottom:
-                9px;
+            font-weight: 700;
 
+            margin-bottom: 8px;
         }
 
+        .achievement-result {
+            position: relative;
 
-        .result {
+            z-index: 2;
 
-            color:
-                var(--yellow);
+            color: var(--lime);
 
-            font-size:
-                11px;
+            font-size: 10px;
 
-            font-weight:
-                800;
+            line-height: 1.45;
 
-            margin-bottom:
-                10px;
-
+            font-weight: 700;
         }
 
-
-        .desc {
-
-            color:
-                #a9c0c0;
-
-            font-size:
-                11px;
-
-            line-height:
-                1.7;
-
+        .achievement-result i {
+            margin-right: 3px;
         }
 
+        .achievement-meta {
+            position: relative;
 
-        .meta {
+            z-index: 2;
 
-            margin-top:
-                16px;
+            margin-top: 12px;
 
-            padding-top:
-                12px;
+            padding-top: 10px;
 
             border-top:
-                1px solid
-                rgba(
-                    255,
-                    255,
-                    255,
-                    .1
-                );
+                1px solid rgba(255,255,255,.1);
 
-            display:
-                flex;
+            color: rgba(255,255,255,.55);
 
-            gap:
-                14px;
-
-            flex-wrap:
-                wrap;
-
-            color:
-                #8eabab;
-
-            font-size:
-                9px;
-
-            font-weight:
-                600;
-
+            font-size: 9px;
         }
 
+        .meta-row {
+            display: flex;
 
-        .meta i {
+            justify-content: center;
+            align-items: center;
 
-            color:
-                var(--teal);
+            gap: 5px;
 
-            margin-right:
-                4px;
-
+            margin-top: 4px;
         }
 
+        .meta-row i {
+            color: var(--lime);
+        }
 
-        .image {
+        /* =====================================================
+           IMAGE
+        ===================================================== */
 
-            width:
-                100%;
+        .achievement-image {
+            position: relative;
 
-            max-height:
-                190px;
+            z-index: 3;
 
-            object-fit:
-                cover;
+            width: 100%;
 
-            margin-bottom:
-                15px;
+            max-height: 170px;
+
+            object-fit: cover;
+
+            margin-bottom: 14px;
 
             border:
-                1px solid
-                rgba(
-                    255,
-                    255,
-                    255,
-                    .12
-                );
+                1px solid rgba(228,236,60,.4);
 
+            border-radius: 3px;
         }
 
+        /* =====================================================
+           LOADING
+        ===================================================== */
 
-        /* =================================================
-           LOADING / EMPTY / ERROR
-        ================================================= */
+        .loading-state {
+            min-height: 250px;
 
-        .loading,
-        .empty,
-        .error {
+            display: flex;
 
-            min-height:
-                240px;
+            flex-direction: column;
 
-            display:
-                flex;
+            align-items: center;
 
-            align-items:
-                center;
+            justify-content: center;
 
-            justify-content:
-                center;
+            gap: 15px;
 
-            flex-direction:
-                column;
+            color: rgba(255,255,255,.7);
 
-            text-align:
-                center;
+            font-size: 13px;
 
-            color:
-                #a9c0c0;
-
-            gap:
-                13px;
-
+            font-weight: 600;
         }
-
 
         .spinner {
-
-            width:
-                42px;
-
-            height:
-                42px;
-
-            border-radius:
-                50%;
+            width: 42px;
+            height: 42px;
 
             border:
-                4px solid
-                rgba(
-                    255,
-                    255,
-                    255,
-                    .15
-                );
+                3px solid rgba(255,255,255,.15);
 
-            border-top-color:
-                var(--yellow);
+            border-top-color: var(--lime);
+
+            border-radius: 50%;
 
             animation:
                 spin .8s linear infinite;
-
         }
-
 
         @keyframes spin {
-
             to {
-
-                transform:
-                    rotate(360deg);
-
+                transform: rotate(360deg);
             }
-
         }
 
+        /* =====================================================
+           EMPTY
+        ===================================================== */
 
-        .empty {
+        .empty-state {
+            display: none;
 
-            display:
-                none;
+            min-height: 220px;
 
-        }
+            padding: 30px;
 
+            align-items: center;
+            justify-content: center;
 
-        .error {
+            text-align: center;
 
-            display:
-                none;
-
-            color:
-                #fff;
+            color: #fff;
 
             background:
-                rgba(
-                    215,
-                    25,
-                    32,
-                    .18
-                );
+                rgba(255,255,255,.05);
 
             border:
-                1px solid
-                rgba(
-                    215,
-                    25,
-                    32,
-                    .5
-                );
-
-            padding:
-                20px;
-
+                1px solid rgba(255,255,255,.1);
         }
 
+        .empty-state i {
+            color: var(--lime);
 
-        /* =================================================
+            font-size: 40px;
+
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .empty-state p {
+            color: rgba(255,255,255,.6);
+            font-size: 12px;
+        }
+
+        /* =====================================================
+           ERROR
+        ===================================================== */
+
+        .error-state {
+            display: none;
+
+            margin-bottom: 20px;
+
+            padding: 14px 18px;
+
+            color: #fff;
+
+            background:
+                rgba(190,45,45,.25);
+
+            border:
+                1px solid rgba(255,100,100,.4);
+
+            font-size: 12px;
+
+            text-align: center;
+        }
+
+        /* =====================================================
            FOOTER
-        ================================================= */
+        ===================================================== */
 
-        .footer {
+        footer {
+            padding: 28px 20px;
 
-            background:
-                #042527;
+            text-align: center;
 
-            color:
-                #789091;
+            background: #041d1e;
 
-            padding:
-                28px 0;
+            color: rgba(255,255,255,.5);
 
-            text-align:
-                center;
+            border-top:
+                1px solid rgba(255,255,255,.08);
 
-            font-size:
-                11px;
-
+            font-size: 11px;
         }
 
-
-        .footer strong {
-
-            color:
-                var(--yellow);
-
+        footer strong {
+            color: var(--lime);
         }
 
-
-        /* =================================================
+        /* =====================================================
            BACK TO TOP
-        ================================================= */
+        ===================================================== */
 
-        .top {
+        .back-top {
+            position: fixed;
 
-            position:
-                fixed;
+            right: 22px;
+            bottom: 22px;
 
-            right:
-                18px;
+            width: 44px;
+            height: 44px;
 
-            bottom:
-                18px;
+            border: none;
 
-            width:
-                43px;
+            border-radius: 50%;
 
-            height:
-                43px;
+            display: none;
 
-            border:
-                0;
+            align-items: center;
+            justify-content: center;
 
-            border-radius:
-                50%;
+            background: var(--lime);
 
-            background:
-                var(--yellow);
+            color: var(--teal-dark);
 
-            color:
-                #082f31;
+            cursor: pointer;
 
-            display:
-                none;
+            z-index: 900;
 
-            place-items:
-                center;
-
-            cursor:
-                pointer;
-
-            z-index:
-                900;
-
+            box-shadow:
+                0 8px 25px rgba(0,0,0,.3);
         }
 
-
-        .top.show {
-
-            display:
-                grid;
-
+        .back-top.show {
+            display: flex;
         }
 
-
-        /* =================================================
+        /* =====================================================
            TABLET
-        ================================================= */
+        ===================================================== */
 
-        @media (max-width: 950px) {
+        @media (max-width: 1100px) {
 
-            .nav a {
-
-                padding:
-                    9px 8px;
-
-                font-size:
-                    10px;
-
+            .main-nav a {
+                padding: 8px 7px;
+                font-size: 10px;
             }
 
+            .stat-card {
+                padding: 25px 10px;
+            }
 
-            .cards {
-
+            .achievements-grid {
                 grid-template-columns:
-                    repeat(
-                        2,
-                        1fr
-                    );
-
+                    repeat(3, minmax(0,1fr));
             }
-
-
-            .featured-grid {
-
-                gap:
-                    40px;
-
-            }
-
         }
 
+        /* =====================================================
+           MOBILE NAV
+        ===================================================== */
 
-        /* =================================================
-           MOBILE
-        ================================================= */
+        @media (max-width: 850px) {
 
-        @media (max-width: 760px) {
-
-            .header-inner {
-
-                min-height:
-                    72px;
-
+            .mobile-menu-btn {
+                display: flex;
             }
 
+            .main-nav {
+                position: absolute;
 
-            .menu {
+                top: 72px;
+                left: 0;
+                right: 0;
 
-                display:
-                    grid;
+                display: none;
 
-                place-items:
-                    center;
+                flex-direction: column;
 
-            }
+                align-items: stretch;
 
+                padding: 10px;
 
-            .nav {
+                background: #072d2e;
 
-                display:
-                    none;
-
-                position:
-                    absolute;
-
-                left:
-                    0;
-
-                right:
-                    0;
-
-                top:
-                    72px;
-
-                flex-direction:
-                    column;
-
-                align-items:
-                    stretch;
-
-                background:
-                    #062f31;
-
-                padding:
-                    10px;
-
-                border-top:
-                    1px solid
-                    var(--line);
+                border-bottom:
+                    1px solid rgba(255,255,255,.12);
 
                 box-shadow:
-                    0 18px 30px
-                    rgba(
-                        0,
-                        0,
-                        0,
-                        .25
-                    );
-
+                    0 15px 30px rgba(0,0,0,.35);
             }
 
-
-            .nav.open {
-
-                display:
-                    flex;
-
+            .main-nav.open {
+                display: flex;
             }
 
+            .main-nav a {
+                width: 100%;
 
-            .nav a {
+                padding: 13px 15px;
 
-                padding:
-                    13px 15px;
-
-                font-size:
-                    12px;
-
+                font-size: 12px;
             }
 
-
-            .brand-name {
-
-                font-size:
-                    16px;
-
+            .hero-container {
+                padding: 60px 0;
             }
 
-
-            .brand-sub {
-
-                display:
-                    none;
-
-            }
-
-
-            .logo {
-
-                width:
-                    45px;
-
-                height:
-                    45px;
-
-            }
-
-
-            .hero {
-
-                min-height:
-                    auto;
-
-            }
-
-
-            .hero-content {
-
-                padding:
-                    55px 0;
-
-            }
-
-
-            .hero h1 {
-
-                font-size:
-                    36px;
-
-            }
-
-
-            .hero p {
-
-                font-size:
-                    12px;
-
-            }
-
-
-            .stats-grid {
-
+            .stats-container {
                 grid-template-columns:
-                    1fr;
-
+                    repeat(3, 1fr);
             }
 
+            .stat-card:nth-child(3) {
+                border-right: none;
+            }
 
-            .stat {
+            .stat-card:nth-child(4),
+            .stat-card:nth-child(5) {
+                border-top:
+                    1px solid rgba(255,255,255,.3);
+            }
 
-                min-height:
-                    125px;
+            .stat-card:nth-child(4) {
+                border-left:
+                    1px solid rgba(255,255,255,.3);
+            }
 
-                border-right:
-                    0;
+            .intro-container {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .testimonial {
+                padding-right: 0;
+                padding-bottom: 30px;
+
+                border-right: none;
 
                 border-bottom:
-                    1px solid
-                    rgba(
-                        255,
-                        255,
-                        255,
-                        .13
-                    );
-
+                    1px solid rgba(24,113,114,.25);
             }
 
-
-            .stat:last-child {
-
-                border-bottom:
-                    0;
-
-            }
-
-
-            .featured {
-
-                padding:
-                    42px 0;
-
-            }
-
-
-            .featured-grid {
-
+            .achievements-grid {
                 grid-template-columns:
-                    1fr;
-
-                gap:
-                    32px;
-
+                    repeat(2, minmax(0,1fr));
             }
-
-
-            .wall {
-
-                padding:
-                    45px 0 55px;
-
-            }
-
-
-            .wall-head {
-
-                display:
-                    block;
-
-            }
-
-
-            .search {
-
-                margin-top:
-                    20px;
-
-                width:
-                    100%;
-
-            }
-
-
-            .cards {
-
-                grid-template-columns:
-                    1fr;
-
-            }
-
-
-            .card {
-
-                min-height:
-                    220px;
-
-            }
-
         }
 
+        /* =====================================================
+           PHONE
+        ===================================================== */
 
-        /* =================================================
-           SMALL PHONE
-        ================================================= */
+        @media (max-width: 600px) {
 
-        @media (max-width: 420px) {
-
-            .container {
-
-                width:
-                    92%;
-
+            .header-container {
+                min-height: 68px;
             }
 
-
-            .brand-name {
-
-                font-size:
-                    14px;
-
+            .main-nav {
+                top: 68px;
             }
 
+            .brand-title {
+                font-size: 13px;
+            }
+
+            .brand-subtitle {
+                display: none;
+            }
+
+            .brand-logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-container {
+                width: 90%;
+
+                padding:
+                    55px 0 60px;
+            }
 
             .hero h1 {
-
                 font-size:
-                    30px;
-
+                    clamp(35px, 10vw, 48px);
             }
 
+            .hero p {
+                font-size: 13px;
+            }
 
             .hero-btn {
-
-                width:
-                    100%;
-
-                justify-content:
-                    space-between;
-
+                width: 100%;
+                justify-content: center;
             }
 
-
-            .featured-copy h2,
-            .featured-side h2 {
-
-                font-size:
-                    27px;
-
+            .stats-container {
+                grid-template-columns:
+                    repeat(2, 1fr);
             }
 
+            .stat-card {
+                min-height: 145px;
+                padding: 22px 10px;
+            }
+
+            .stat-card:nth-child(2) {
+                border-right: none;
+            }
+
+            .stat-card:nth-child(3) {
+                border-right:
+                    1px solid rgba(255,255,255,.3);
+            }
+
+            .stat-card:nth-child(4) {
+                border-left: none;
+            }
+
+            .stat-card:nth-child(5) {
+                grid-column: 1 / -1;
+
+                border-left: none;
+                border-right: none;
+            }
+
+            .stat-number {
+                font-size: 25px;
+            }
+
+            .stat-icon {
+                font-size: 23px;
+            }
+
+            .intro-section {
+                padding: 45px 0;
+            }
+
+            .intro-container {
+                width: 88%;
+            }
+
+            .testimonial p {
+                font-size: 15px;
+            }
+
+            .achievements-section {
+                padding:
+                    50px 0 60px;
+            }
+
+            .achievements-container {
+                width: 90%;
+            }
+
+            .section-heading h2 {
+                font-size: 19px;
+            }
+
+            .search-wrapper {
+                justify-content: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .achievement-card {
+                min-height: 175px;
+            }
+        }
+
+        /* =====================================================
+           SMALL PHONE
+        ===================================================== */
+
+        @media (max-width: 380px) {
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .stat-card {
+                min-height: 135px;
+            }
+
+            .stat-number {
+                font-size: 22px;
+            }
+
+            .stat-label {
+                font-size: 10px;
+            }
         }
 
     </style>
-
 </head>
-
 
 <body>
 
+<!-- =====================================================
+     HEADER
+===================================================== -->
 
-    <!-- =====================================================
-         HEADER
-    ====================================================== -->
+<header class="site-header">
 
-    <header class="header">
+    <div class="header-container">
 
-        <div class="container header-inner">
+        <a href="../index.html" class="brand">
 
+            <div class="brand-logo">
 
-            <a
-                href="../index.html"
-                class="brand"
-            >
-
-                <div class="logo">
-
-                    <img
-                        src="../assets/logo/nightfall-devils-logo.png"
-                        alt="NIGHTFALL DEVILS"
-                        onerror="
-                            this.style.display='none';
-                            this.nextElementSibling.style.display='block';
-                        "
-                    >
-
-                    <span
-                        style="display:none"
-                    >
-                        N
-                    </span>
-
-                </div>
-
-
-                <div>
-
-                    <div class="brand-name">
-                        NIGHTFALL DEVILS
-                    </div>
-
-                    <div class="brand-sub">
-                        TikTok Community
-                    </div>
-
-                </div>
-
-            </a>
-
-
-            <!-- MOBILE MENU -->
-
-            <button
-                class="menu"
-                id="menuBtn"
-                type="button"
-                aria-label="Open menu"
-            >
-
-                <i class="fa-solid fa-bars"></i>
-
-            </button>
-
-
-            <!-- NAVIGATION -->
-
-            <nav
-                class="nav"
-                id="nav"
-            >
-
-                <a href="../index.html">
-
-                    <i class="fa-solid fa-house"></i>
-
-                    Home
-
-                </a>
-
-
-                <a href="rules.html">
-
-                    <i class="fa-solid fa-shield-halved"></i>
-
-                    Rules
-
-                </a>
-
-
-                <a href="join.html">
-
-                    <i class="fa-solid fa-user-plus"></i>
-
-                    Join
-
-                </a>
-
-
-                <a href="schedule.html">
-
-                    <i class="fa-solid fa-calendar-days"></i>
-
-                    Schedule
-
-                </a>
-
-
-                <a href="members.html">
-
-                    <i class="fa-solid fa-users"></i>
-
-                    Members
-
-                </a>
-
-
-                <a href="videos.html">
-
-                    <i class="fa-solid fa-video"></i>
-
-                    Videos
-
-                </a>
-
-
-                <a
-                    href="achievements.html"
-                    class="active"
+                <img
+                    src="../assets/logo/nightfall-devils-logo.png"
+                    alt="NIGHTFALL DEVILS"
+                    onerror="
+                        this.style.display='none';
+                        this.nextElementSibling.style.display='block';
+                    "
                 >
 
-                    <i class="fa-solid fa-trophy"></i>
-
-                    Achievements
-
-                </a>
-
-
-                <a href="member-login.html">
-
-                    <i class="fa-solid fa-right-to-bracket"></i>
-
-                    Member Login
-
-                </a>
-
-
-                <a href="../admin/login.html">
-
-                    <i class="fa-solid fa-lock"></i>
-
-                    Admin
-
-                </a>
-
-            </nav>
-
-        </div>
-
-    </header>
-
-
-
-    <!-- =====================================================
-         HERO
-    ====================================================== -->
-
-    <section class="hero">
-
-        <div class="container hero-content">
-
-            <h1>
-
-                Celebrating what makes
-
-                <span>
-                    NIGHTFALL DEVILS
+                <span
+                    class="brand-fallback"
+                    style="display:none;"
+                >
+                    N
                 </span>
 
-                stronger.
+            </div>
 
-            </h1>
+            <div class="brand-text">
 
+                <div class="brand-title">
+                    NIGHTFALL DEVILS
+                </div>
 
-            <p>
+                <div class="brand-subtitle">
+                    TikTok Community
+                </div>
 
-                A collection of our community victories,
-                milestones, awards, box battles, and
-                memorable moments built through teamwork
-                and support.
+            </div>
 
-            </p>
+        </a>
 
+        <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Open menu"
+        >
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+
+            <a href="../index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="rules.html">
+                <i class="fa-solid fa-shield-halved"></i>
+                Rules
+            </a>
+
+            <a href="join.html">
+                <i class="fa-solid fa-user-plus"></i>
+                Join
+            </a>
+
+            <a href="schedule.html">
+                <i class="fa-solid fa-calendar-days"></i>
+                Schedule
+            </a>
+
+            <a href="members.html">
+                <i class="fa-solid fa-users"></i>
+                Members
+            </a>
+
+            <a href="videos.html">
+                <i class="fa-solid fa-video"></i>
+                Videos
+            </a>
 
             <a
-                href="#achievements"
+                href="achievements.html"
+                class="active"
+            >
+                <i class="fa-solid fa-trophy"></i>
+                Achievements
+            </a>
+
+            <a href="member-login.html">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Member Login
+            </a>
+
+            <a href="../admin/login.html">
+                <i class="fa-solid fa-lock"></i>
+                Admin
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-container">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                NIGHTFALL DEVILS
+            </div>
+
+            <h1>
+                Our
+                <span>Achievements</span>
+                &amp;
+                Milestones
+            </h1>
+
+            <p>
+                Celebrating the victories,
+                milestones, teamwork, and
+                memorable moments of the
+                NIGHTFALL DEVILS community.
+            </p>
+
+            <a
+                href="#achievementHighlights"
                 class="hero-btn"
             >
-
-                Browse Achievements
-
-                <i class="fa-solid fa-arrow-right"></i>
-
+                View Achievements
+                <i class="fa-solid fa-arrow-down"></i>
             </a>
 
         </div>
 
-    </section>
+    </div>
+
+</section>
 
 
+<!-- =====================================================
+     STATISTICS
+===================================================== -->
 
-    <!-- =====================================================
-         STATISTICS
-    ====================================================== -->
+<section class="stats-section">
 
-    <section class="stats">
+    <div class="stats-container">
 
-        <div class="container stats-grid">
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <div
+                class="stat-number"
+                id="totalAchievements"
+            >
+                0
+            </div>
+
+            <div class="stat-label">
+                Total Achievements
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-medal"></i>
+            </div>
+
+            <div
+                class="stat-number"
+                id="totalVictories"
+            >
+                0
+            </div>
+
+            <div class="stat-label">
+                Victories
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div
+                class="stat-number"
+                id="publishedCount"
+            >
+                0
+            </div>
+
+            <div class="stat-label">
+                Published Milestones
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+
+            <div
+                class="stat-number"
+                id="categoryCount"
+            >
+                0
+            </div>
+
+            <div class="stat-label">
+                Achievement Categories
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+
+            <div
+                class="stat-number"
+                id="latestAchievement"
+            >
+                —
+            </div>
+
+            <div class="stat-label">
+                Latest Achievement
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
 
-            <div class="stat">
+<!-- =====================================================
+     INTRO
+===================================================== -->
+
+<section class="intro-section">
+
+    <div class="intro-container">
+
+        <div class="testimonial">
+
+            <div class="stars">
+                ★ ★ ★ ★ ★
+            </div>
+
+            <p>
+                “A testament to our unity,
+                dedication, and relentless
+                support. NIGHTFALL DEVILS
+                continues to achieve more
+                together.”
+            </p>
+
+            <div class="testimonial-author">
+                — NIGHTFALL DEVILS
+            </div>
+
+        </div>
+
+        <div class="intro-content">
+
+            <h2>
+                Our Victories
+                <br>
+                and Milestones
+            </h2>
+
+            <p>
+                From community battles to
+                special events, explore the
+                achievements that define
+                NIGHTFALL DEVILS.
+            </p>
+
+            <a
+                href="#achievementHighlights"
+                class="outline-btn"
+            >
+                Browse Achievements
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ACHIEVEMENTS
+===================================================== -->
+
+<section
+    class="achievements-section"
+    id="achievementHighlights"
+>
+
+    <div class="achievements-container">
+
+        <div class="section-heading">
+
+            <h2>
+                Achievement Highlights
+            </h2>
+
+            <p>
+                A collection of our major
+                victories, awards, and
+                memorable events as a
+                community.
+            </p>
+
+        </div>
+
+
+        <div class="search-wrapper">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search achievements..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="error-state"
+            id="errorState"
+        >
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            <span id="errorMessage">
+                Unable to load achievements.
+            </span>
+        </div>
+
+
+        <div
+            class="loading-state"
+            id="loadingState"
+        >
+
+            <div class="spinner"></div>
+
+            <div>
+                Loading achievements...
+            </div>
+
+        </div>
+
+
+        <section
+            class="achievements-grid"
+            id="achievementsGrid"
+        ></section>
+
+
+        <div
+            class="empty-state"
+            id="emptyState"
+        >
+
+            <div>
 
                 <i class="fa-solid fa-trophy"></i>
 
-                <div
-                    class="stat-number"
-                    id="totalAchievements"
-                >
-                    0
-                </div>
-
-                <div class="stat-label">
-                    official achievements
-                </div>
-
-            </div>
-
-
-            <div class="stat">
-
-                <i class="fa-solid fa-medal"></i>
-
-                <div
-                    class="stat-number"
-                    id="totalVictories"
-                >
-                    0
-                </div>
-
-                <div class="stat-label">
-                    community victories
-                </div>
-
-            </div>
-
-
-            <div class="stat">
-
-                <i class="fa-solid fa-crown"></i>
-
-                <div
-                    class="stat-number"
-                    id="latestAchievement"
-                >
-                    —
-                </div>
-
-                <div class="stat-label">
-                    latest achievement
-                </div>
-
-            </div>
-
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =====================================================
-         FEATURED
-    ====================================================== -->
-
-    <section class="featured">
-
-        <div class="container featured-grid">
-
-
-            <div class="featured-copy">
-
-                <div class="stars">
-                    ★★★★★
-                </div>
-
-
-                <h2 id="featuredTitle">
-
-                    Our community keeps
-                    getting stronger.
-
-                </h2>
-
-
-                <p id="featuredDescription">
-
-                    Every achievement represents
-                    teamwork, unity, support, and
-                    dedication from NIGHTFALL DEVILS
-                    members and streamers.
-
-                </p>
-
-
-                <div
-                    class="featured-meta"
-                    id="featuredMeta"
-                >
-
-                    NIGHTFALL DEVILS
-                    • OFFICIAL ACHIEVEMENT
-
-                </div>
-
-            </div>
-
-
-
-            <div class="featured-side">
-
-                <h2>
-
-                    We
-                    <span>
-                        stand together.
-                    </span>
-
-                </h2>
-
+                <h3>
+                    No Achievements Found
+                </h3>
 
                 <p>
-
-                    From community battles to important
-                    milestones, this page keeps our
-                    official achievements in one place.
-
+                    No published achievements
+                    match your search.
                 </p>
 
-
-                <button
-                    class="outline-btn"
-                    id="viewLatest"
-                    type="button"
-                >
-
-                    View latest achievement
-
-                    <i class="fa-solid fa-arrow-right"></i>
-
-                </button>
-
             </div>
-
 
         </div>
 
-    </section>
+    </div>
 
+</section>
 
 
-    <!-- =====================================================
-         ACHIEVEMENT WALL
-    ====================================================== -->
+<!-- =====================================================
+     FOOTER
+===================================================== -->
 
-    <section
-        class="wall"
-        id="achievements"
-    >
+<footer>
 
-        <div class="container">
+    ©
+    <span id="currentYear"></span>
 
+    <strong>
+        NIGHTFALL DEVILS
+    </strong>
 
-            <div class="wall-head">
+    — Official Community
 
+</footer>
 
-                <div>
 
-                    <h2>
-                        Achievement Highlights
-                    </h2>
+<!-- =====================================================
+     BACK TO TOP
+===================================================== -->
 
-                    <p>
+<button
+    class="back-top"
+    id="backTop"
+    type="button"
+    aria-label="Back to top"
+>
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
 
-                        A collection of our major victories,
-                        awards, and memorable events.
 
-                    </p>
+<!-- =====================================================
+     FIREBASE + JAVASCRIPT
+===================================================== -->
 
-                </div>
+<script type="module">
 
+    /* =====================================================
+       FIREBASE
+       DIRECT INITIALIZATION
+    ===================================================== */
 
-                <div class="search">
+    import {
+        initializeApp
+    } from
+    "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 
-                    <i
-                        class="fa-solid fa-magnifying-glass"
-                    ></i>
+    import {
+        getFirestore,
+        collection,
+        getDocs
+    } from
+    "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
 
-                    <input
-                        id="searchInput"
-                        type="search"
-                        placeholder="Search achievements..."
-                        autocomplete="off"
-                    >
+    const firebaseConfig = {
 
-                </div>
+        apiKey:
+            "AIzaSyBLmbuGWd9aUPCFBrkPFqGDKwZYvRkHqxQ",
 
+        authDomain:
+            "nightfall-devils-b0d77.firebaseapp.com",
 
-            </div>
+        projectId:
+            "nightfall-devils-b0d77",
 
+        storageBucket:
+            "nightfall-devils-b0d77.firebasestorage.app",
 
+        messagingSenderId:
+            "758952684668",
 
-            <!-- LOADING -->
+        appId:
+            "1:758952684668:web:5be641ca90c9d5134f2df9",
 
-            <div
-                class="loading"
-                id="loading"
-            >
+        measurementId:
+            "G-R6MZ05M4DR"
 
-                <div class="spinner"></div>
+    };
 
-                <div>
-                    Loading achievements...
-                </div>
 
-            </div>
+    const app =
+        initializeApp(
+            firebaseConfig
+        );
 
 
+    const db =
+        getFirestore(app);
 
-            <!-- ERROR -->
 
-            <div
-                class="error"
-                id="error"
-            >
+    /* =====================================================
+       DOM
+    ===================================================== */
 
-                <i
-                    class="fa-solid fa-triangle-exclamation"
-                ></i>
+    const achievementsGrid =
+        document.getElementById(
+            "achievementsGrid"
+        );
+
+    const loadingState =
+        document.getElementById(
+            "loadingState"
+        );
+
+    const emptyState =
+        document.getElementById(
+            "emptyState"
+        );
+
+    const errorState =
+        document.getElementById(
+            "errorState"
+        );
 
-                <span id="errorText">
+    const errorMessage =
+        document.getElementById(
+            "errorMessage"
+        );
 
-                    Unable to load achievements.
+    const searchInput =
+        document.getElementById(
+            "searchInput"
+        );
 
-                </span>
+    const totalAchievements =
+        document.getElementById(
+            "totalAchievements"
+        );
 
-            </div>
+    const totalVictories =
+        document.getElementById(
+            "totalVictories"
+        );
 
+    const publishedCount =
+        document.getElementById(
+            "publishedCount"
+        );
 
+    const categoryCount =
+        document.getElementById(
+            "categoryCount"
+        );
 
-            <!-- CARDS -->
+    const latestAchievement =
+        document.getElementById(
+            "latestAchievement"
+        );
 
-            <div
-                class="cards"
-                id="cards"
-            ></div>
+    const mobileMenuBtn =
+        document.getElementById(
+            "mobileMenuBtn"
+        );
 
+    const mainNav =
+        document.getElementById(
+            "mainNav"
+        );
 
+    const backTop =
+        document.getElementById(
+            "backTop"
+        );
 
-            <!-- EMPTY -->
+    const currentYear =
+        document.getElementById(
+            "currentYear"
+        );
 
-            <div
-                class="empty"
-                id="empty"
-            >
 
-                <i
-                    class="fa-solid fa-trophy"
-                    style="font-size:38px"
-                ></i>
+    /* =====================================================
+       FALLBACK FIRST ACHIEVEMENT
+    ===================================================== */
 
+    const FIRST_ACHIEVEMENT = {
 
-                <strong>
-                    No achievements found.
-                </strong>
+        id:
+            "achievement-001",
 
+        achievementNumber:
+            1,
 
-                <span>
-                    Try another search.
-                </span>
+        title:
+            "Community vs Community — 2nd Box Battle",
 
-            </div>
+        category:
+            "Community Victory",
 
+        result:
+            "NIGHTFALL DEVILS — WINNER",
 
-        </div>
+        description:
+            "Our first official achievement as a community. " +
+            "NIGHTFALL DEVILS claimed victory in the " +
+            "Community vs Community 2nd Box Battle " +
+            "through teamwork, unity, support, and the " +
+            "dedication of our members and streamers.",
 
-    </section>
+        date:
+            "",
 
+        winner:
+            "NIGHTFALL DEVILS",
 
+        imageUrl:
+            "",
 
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
+        status:
+            "published",
 
-    <footer class="footer">
+        published:
+            true,
 
-        ©
+        type:
+            "victory"
 
-        <span id="year"></span>
+    };
 
-        <strong>
-            NIGHTFALL DEVILS
-        </strong>
 
-        — Official Community
+    /* =====================================================
+       STATE
+    ===================================================== */
 
-    </footer>
+    let allAchievements = [];
 
+    let filteredAchievements = [];
 
 
-    <!-- =====================================================
-         BACK TO TOP
-    ====================================================== -->
+    /* =====================================================
+       YEAR
+    ===================================================== */
 
-    <button
-        class="top"
-        id="topBtn"
-        type="button"
-        aria-label="Back to top"
-    >
+    currentYear.textContent =
+        new Date().getFullYear();
 
-        <i class="fa-solid fa-arrow-up"></i>
 
-    </button>
+    /* =====================================================
+       MOBILE MENU
+    ===================================================== */
 
+    mobileMenuBtn.addEventListener(
+        "click",
+        () => {
 
+            mainNav.classList.toggle(
+                "open"
+            );
 
-    <!-- =====================================================
-         FIREBASE + JAVASCRIPT
-    ====================================================== -->
-
-    <script type="module">
-
-
-        /* =================================================
-           FIREBASE
-        ================================================= */
-
-        import {
-            db
-        }
-        from "../firebase-config.js";
-
-
-        import {
-            collection,
-            getDocs
-        }
-        from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
-
-
-
-        /* =================================================
-           HELPER
-        ================================================= */
-
-        const $ = id =>
-            document.getElementById(id);
-
-
-
-        /* =================================================
-           DOM
-        ================================================= */
-
-        const cards =
-            $("cards");
-
-
-        const loading =
-            $("loading");
-
-
-        const empty =
-            $("empty");
-
-
-        const error =
-            $("error");
-
-
-        const errorText =
-            $("errorText");
-
-
-        const searchInput =
-            $("searchInput");
-
-
-
-        /* =================================================
-           FIRST OFFICIAL ACHIEVEMENT
-        ================================================= */
-
-        const FIRST_ACHIEVEMENT = {
-
-            id:
-                "achievement-001",
-
-            achievementNumber:
-                1,
-
-            title:
-                "Community vs Community — 2nd Box Battle",
-
-            category:
-                "Community Victory",
-
-            result:
-                "NIGHTFALL DEVILS — WINNER",
-
-            description:
-                "Our first official achievement as a community. " +
-                "NIGHTFALL DEVILS claimed victory in the " +
-                "Community vs Community 2nd Box Battle " +
-                "through teamwork, unity, support, and dedication.",
-
-            date:
-                "",
-
-            winner:
-                "NIGHTFALL DEVILS",
-
-            imageUrl:
-                "",
-
-            status:
-                "published",
-
-            type:
-                "victory"
-
-        };
-
-
-
-        /* =================================================
-           STATE
-        ================================================= */
-
-        let achievements = [];
-
-        let filtered = [];
-
-
-
-        /* =================================================
-           YEAR
-        ================================================= */
-
-        $("year").textContent =
-            new Date().getFullYear();
-
-
-
-        /* =================================================
-           ESCAPE HTML
-        ================================================= */
-
-        function escapeHtml(value) {
-
-            return String(
-                value ?? ""
-            )
-
-                .replaceAll(
-                    "&",
-                    "&amp;"
-                )
-
-                .replaceAll(
-                    "<",
-                    "&lt;"
-                )
-
-                .replaceAll(
-                    ">",
-                    "&gt;"
-                )
-
-                .replaceAll(
-                    '"',
-                    "&quot;"
-                )
-
-                .replaceAll(
-                    "'",
-                    "&#039;"
+            const icon =
+                mobileMenuBtn.querySelector(
+                    "i"
                 );
 
-        }
+            if (
+                mainNav.classList.contains(
+                    "open"
+                )
+            ) {
 
-
-
-        /* =================================================
-           ACHIEVEMENT NUMBER
-        ================================================= */
-
-        function numberOf(
-            achievement
-        ) {
-
-            const number =
-                Number(
-                    achievement.achievementNumber
+                icon.classList.remove(
+                    "fa-bars"
                 );
 
+                icon.classList.add(
+                    "fa-xmark"
+                );
 
-            return Number.isFinite(
-                number
-            )
+            } else {
 
-                ? number
+                icon.classList.remove(
+                    "fa-xmark"
+                );
 
-                : 999999;
-
-        }
-
-
-
-        /* =================================================
-           FORMAT DATE
-        ================================================= */
-
-        function formatDate(
-            value
-        ) {
-
-            if (!value) {
-
-                return "";
+                icon.classList.add(
+                    "fa-bars"
+                );
 
             }
 
-
-            try {
-
-                const date =
-
-                    typeof value?.toDate ===
-                    "function"
-
-                        ? value.toDate()
-
-                        : new Date(value);
+        }
+    );
 
 
-                if (
-                    Number.isNaN(
-                        date.getTime()
-                    )
-                ) {
+    /* =====================================================
+       CLOSE MOBILE NAV
+    ===================================================== */
 
-                    return String(value);
+    document
+        .querySelectorAll(
+            ".main-nav a"
+        )
+        .forEach(
+            link => {
 
-                }
+                link.addEventListener(
+                    "click",
+                    () => {
 
+                        mainNav.classList.remove(
+                            "open"
+                        );
 
-                return date.toLocaleDateString(
-                    "en-US",
-                    {
-                        year:
-                            "numeric",
+                        const icon =
+                            mobileMenuBtn.querySelector(
+                                "i"
+                            );
 
-                        month:
-                            "short",
+                        icon.classList.remove(
+                            "fa-xmark"
+                        );
 
-                        day:
-                            "numeric"
+                        icon.classList.add(
+                            "fa-bars"
+                        );
+
                     }
                 );
 
             }
+        );
 
-            catch {
+
+    /* =====================================================
+       ESCAPE HTML
+    ===================================================== */
+
+    function escapeHtml(value) {
+
+        if (
+            value === null ||
+            value === undefined
+        ) {
+            return "";
+        }
+
+        return String(value)
+
+            .replaceAll(
+                "&",
+                "&amp;"
+            )
+
+            .replaceAll(
+                "<",
+                "&lt;"
+            )
+
+            .replaceAll(
+                ">",
+                "&gt;"
+            )
+
+            .replaceAll(
+                '"',
+                "&quot;"
+            )
+
+            .replaceAll(
+                "'",
+                "&#039;"
+            );
+
+    }
+
+
+    /* =====================================================
+       FORMAT DATE
+    ===================================================== */
+
+    function formatDate(value) {
+
+        if (!value) {
+            return "";
+        }
+
+        try {
+
+            let date;
+
+            if (
+                value &&
+                typeof value.toDate === "function"
+            ) {
+
+                date =
+                    value.toDate();
+
+            } else if (
+                typeof value === "string" &&
+                value.includes("-")
+            ) {
+
+                const parts =
+                    value.split("-");
+
+                if (
+                    parts.length === 3 &&
+                    parts[0].length === 4
+                ) {
+
+                    date =
+                        new Date(
+                            Number(parts[0]),
+                            Number(parts[1]) - 1,
+                            Number(parts[2])
+                        );
+
+                } else {
+
+                    date =
+                        new Date(value);
+
+                }
+
+            } else {
+
+                date =
+                    new Date(value);
+
+            }
+
+            if (
+                !date ||
+                Number.isNaN(
+                    date.getTime()
+                )
+            ) {
 
                 return String(value);
 
             }
 
+            return date.toLocaleDateString(
+                "en-US",
+                {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric"
+                }
+            );
+
+        } catch {
+
+            return String(value);
+
         }
 
+    }
 
 
-        /* =================================================
-           ICON
-        ================================================= */
+    /* =====================================================
+       ACHIEVEMENT NUMBER
+    ===================================================== */
 
-        function iconFor(
-            type
+    function getAchievementNumber(
+        achievement
+    ) {
+
+        const number =
+            Number(
+                achievement.achievementNumber
+            );
+
+        if (
+            Number.isFinite(number)
         ) {
 
-            type =
-                String(
-                    type || ""
-                )
-                .toLowerCase();
-
-
-            if (
-                type ===
-                "milestone"
-            ) {
-
-                return "fa-flag-checkered";
-
-            }
-
-
-            if (
-                type === "recognition" ||
-                type === "award"
-            ) {
-
-                return "fa-medal";
-
-            }
-
-
-            return "fa-trophy";
+            return number;
 
         }
 
+        return 999999;
 
+    }
 
-        /* =================================================
-           VICTORY CHECK
-        ================================================= */
 
-        function isVictory(
-            achievement
-        ) {
+    /* =====================================================
+       CHECK PUBLISHED
+    ===================================================== */
 
-            const type =
-                String(
-                    achievement.type ||
-                    ""
-                )
-                .toLowerCase();
+    function isAchievementPublished(
+        data
+    ) {
 
-
-            const category =
-                String(
-                    achievement.category ||
-                    ""
-                )
-                .toLowerCase();
-
-
-            const result =
-                String(
-                    achievement.result ||
-                    ""
-                )
-                .toLowerCase();
-
-
-            return (
-
-                type === "victory" ||
-
-                type === "win" ||
-
-                category.includes(
-                    "victory"
-                ) ||
-
-                category.includes(
-                    "win"
-                ) ||
-
-                result.includes(
-                    "winner"
-                )
-
-            );
-
-        }
-
-
-
-        /* =================================================
-           RENDER
-        ================================================= */
-
-        function render() {
-
-            cards.innerHTML =
-                "";
-
-
-            const query =
-                searchInput.value
-                    .trim()
-                    .toLowerCase();
-
-
-            filtered =
-                achievements.filter(
-                    achievement => {
-
-                        const haystack = [
-
-                            achievement.title,
-
-                            achievement.category,
-
-                            achievement.result,
-
-                            achievement.winner,
-
-                            achievement.description
-
-                        ]
-
-                        .join(" ")
-
-                        .toLowerCase();
-
-
-                        return (
-
-                            !query ||
-
-                            haystack.includes(
-                                query
-                            )
-
-                        );
-
-                    }
-                );
-
-
-
-            /* =============================================
-               STATISTICS
-            ============================================= */
-
-            $("totalAchievements")
-                .textContent =
-                achievements.length;
-
-
-            $("totalVictories")
-                .textContent =
-                achievements.filter(
-                    isVictory
-                ).length;
-
-
-
-            /* =============================================
-               LATEST
-            ============================================= */
-
-            if (
-                achievements.length
-            ) {
-
-                const latest =
-                    achievements[
-                        achievements.length - 1
-                    ];
-
-
-                $("latestAchievement")
-                    .textContent =
-
-                    "#" +
-
-                    String(
-                        numberOf(
-                            latest
-                        )
-                    )
-
-                    .padStart(
-                        2,
-                        "0"
-                    );
-
-
-                $("featuredTitle")
-                    .textContent =
-
-                    latest.title ||
-
-                    "NIGHTFALL DEVILS Achievement";
-
-
-                $("featuredDescription")
-                    .textContent =
-
-                    latest.description ||
-
-                    latest.result ||
-
-                    "Official NIGHTFALL DEVILS achievement.";
-
-
-                $("featuredMeta")
-                    .textContent =
-
-                    `${latest.winner || "NIGHTFALL DEVILS"} • ${latest.category || "OFFICIAL ACHIEVEMENT"}`;
-
-            }
-
-
-
-            /* =============================================
-               EMPTY
-            ============================================= */
-
-            if (
-                !filtered.length
-            ) {
-
-                empty.style.display =
-                    "flex";
-
-                return;
-
-            }
-
-
-            empty.style.display =
-                "none";
-
-
-
-            /* =============================================
-               CREATE CARDS
-            ============================================= */
-
-            filtered.forEach(
-                achievement => {
-
-
-                    const article =
-                        document.createElement(
-                            "article"
-                        );
-
-
-                    article.className =
-                        "card";
-
-
-                    const image =
-                        String(
-                            achievement.imageUrl ||
-                            ""
-                        )
-                        .trim();
-
-
-                    const result =
-                        escapeHtml(
-                            achievement.result ||
-                            ""
-                        );
-
-
-                    const winner =
-                        escapeHtml(
-                            achievement.winner ||
-                            "NIGHTFALL DEVILS"
-                        );
-
-
-                    const date =
-                        formatDate(
-                            achievement.date
-                        );
-
-
-                    const title =
-                        escapeHtml(
-                            achievement.title ||
-                            "NIGHTFALL DEVILS Achievement"
-                        );
-
-
-                    const description =
-                        escapeHtml(
-                            achievement.description ||
-                            "Official NIGHTFALL DEVILS achievement."
-                        );
-
-
-                    article.innerHTML = `
-
-                        <div
-                            class="card-top"
-                        >
-
-                            <span
-                                class="number"
-                            >
-
-                                #${String(
-                                    numberOf(
-                                        achievement
-                                    )
-                                ).padStart(
-                                    2,
-                                    "0"
-                                )}
-
-                            </span>
-
-
-                            <span
-                                class="type"
-                            >
-
-                                ${escapeHtml(
-                                    achievement.category ||
-                                    "Achievement"
-                                )}
-
-                            </span>
-
-                        </div>
-
-
-                        <div
-                            class="card-icon"
-                        >
-
-                            <i
-                                class="fa-solid ${iconFor(
-                                    achievement.type
-                                )}"
-                            ></i>
-
-                        </div>
-
-
-                        ${
-                            image
-
-                            ?
-
-                            `
-                                <img
-                                    class="image"
-                                    src="${escapeHtml(image)}"
-                                    alt="${title}"
-                                    loading="lazy"
-                                    onerror="this.style.display='none'"
-                                >
-                            `
-
-                            :
-
-                            ""
-                        }
-
-
-                        <h3>
-
-                            ${title}
-
-                        </h3>
-
-
-                        ${
-                            result
-
-                            ?
-
-                            `
-                                <div
-                                    class="result"
-                                >
-
-                                    <i
-                                        class="fa-solid fa-ranking-star"
-                                    ></i>
-
-                                    ${result}
-
-                                </div>
-                            `
-
-                            :
-
-                            ""
-                        }
-
-
-                        <div
-                            class="desc"
-                        >
-
-                            ${description}
-
-                        </div>
-
-
-                        <div
-                            class="meta"
-                        >
-
-                            <span>
-
-                                <i
-                                    class="fa-solid fa-crown"
-                                ></i>
-
-                                ${winner}
-
-                            </span>
-
-
-                            ${
-                                date
-
-                                ?
-
-                                `
-                                    <span>
-
-                                        <i
-                                            class="fa-regular fa-calendar"
-                                        ></i>
-
-                                        ${escapeHtml(
-                                            date
-                                        )}
-
-                                    </span>
-                                `
-
-                                :
-
-                                ""
-                            }
-
-                        </div>
-
-                    `;
-
-
-                    cards.appendChild(
-                        article
-                    );
-
-                }
-            );
-
-        }
-
-
-
-        /* =================================================
-           LOAD FIREBASE
-        ================================================= */
-
-        async function loadAchievements() {
-
-            loading.style.display =
-                "flex";
-
-
-            error.style.display =
-                "none";
-
-
-            cards.innerHTML =
-                "";
-
-
-            try {
-
-
-                const snapshot =
-                    await getDocs(
-                        collection(
-                            db,
-                            "achievements"
-                        )
-                    );
-
-
-                achievements = [];
-
-
-                snapshot.forEach(
-                    docSnapshot => {
-
-
-                        const data =
-                            docSnapshot.data();
-
-
-                        const status =
-                            String(
-                                data.status ||
-                                ""
-                            )
-                            .toLowerCase();
-
-
-                        const published =
-
-                            status ===
-                            "published"
-
-                            ||
-
-                            data.published ===
-                            true;
-
-
-                        if (
-                            published
-                        ) {
-
-                            achievements.push({
-
-                                id:
-                                    docSnapshot.id,
-
-                                ...data
-
-                            });
-
-                        }
-
-                    }
-                );
-
-
-
-                /* =========================================
-                   FALLBACK
-                ========================================= */
-
-                if (
-                    !achievements.length
-                ) {
-
-                    achievements = [
-
-                        FIRST_ACHIEVEMENT
-
-                    ];
-
-                }
-
-
-
-                /* =========================================
-                   SORT
-                ========================================= */
-
-                achievements.sort(
-                    (
-                        a,
-                        b
-                    ) =>
-
-                        numberOf(a)
-                        -
-                        numberOf(b)
-
-                );
-
-
-
-                render();
-
-            }
-
-
-            catch (
-                err
-            ) {
-
-
-                console.error(
-                    "Achievements error:",
-                    err
-                );
-
-
-                achievements = [
-
-                    FIRST_ACHIEVEMENT
-
-                ];
-
-
-                render();
-
-
-                error.style.display =
-                    "flex";
-
-
-                errorText.textContent =
-
-                    "Firebase could not be loaded. " +
-                    "Showing the official first achievement.";
-
-            }
-
-
-            finally {
-
-                loading.style.display =
-                    "none";
-
-            }
-
-        }
-
-
-
-        /* =================================================
-           SEARCH
-        ================================================= */
-
-        searchInput.addEventListener(
-            "input",
-            render
-        );
-
-
-
-        /* =================================================
-           VIEW LATEST
-        ================================================= */
-
-        $("viewLatest")
-            .addEventListener(
-                "click",
-                () => {
-
-                    document
-                        .querySelector(
-                            "#achievements"
-                        )
-                        .scrollIntoView({
-                            behavior:
-                                "smooth"
-                        });
-
-                }
-            );
-
-
-
-        /* =================================================
-           MOBILE MENU
-        ================================================= */
-
-        $("menuBtn")
-            .addEventListener(
-                "click",
-                () => {
-
-
-                    $("nav")
-                        .classList
-                        .toggle(
-                            "open"
-                        );
-
-
-                    const icon =
-                        $("menuBtn")
-                            .querySelector(
-                                "i"
-                            );
-
-
-                    const isOpen =
-                        $("nav")
-                            .classList
-                            .contains(
-                                "open"
-                            );
-
-
-                    icon.classList.toggle(
-                        "fa-bars",
-                        !isOpen
-                    );
-
-
-                    icon.classList.toggle(
-                        "fa-xmark",
-                        isOpen
-                    );
-
-                }
-            );
-
-
-
-        /* =================================================
-           CLOSE MOBILE MENU
-        ================================================= */
-
-        document
-            .querySelectorAll(
-                ".nav a"
+        const status =
+            String(
+                data.status || ""
             )
-            .forEach(
-                link => {
+            .trim()
+            .toLowerCase();
 
-                    link.addEventListener(
-                        "click",
-                        () => {
+        /*
+         * Admin page normally saves:
+         *
+         * status: "published"
+         * published: true
+         */
+
+        if (
+            status === "published"
+        ) {
+
+            return true;
+
+        }
+
+        if (
+            data.published === true
+        ) {
+
+            return true;
+
+        }
+
+        /*
+         * If status is missing but published
+         * is not explicitly false, allow it.
+         */
+
+        if (
+            !status &&
+            data.published !== false
+        ) {
+
+            return true;
+
+        }
+
+        return false;
+
+    }
 
 
-                            $("nav")
-                                .classList
-                                .remove(
-                                    "open"
-                                );
+    /* =====================================================
+       LOAD ACHIEVEMENTS
+    ===================================================== */
+
+    async function loadAchievements() {
+
+        loadingState.style.display =
+            "flex";
+
+        achievementsGrid.innerHTML =
+            "";
+
+        emptyState.style.display =
+            "none";
+
+        errorState.style.display =
+            "none";
 
 
-                            const icon =
-                                $("menuBtn")
-                                    .querySelector(
-                                        "i"
-                                    );
+        try {
 
-
-                            icon.classList.add(
-                                "fa-bars"
-                            );
-
-
-                            icon.classList.remove(
-                                "fa-xmark"
-                            );
-
-                        }
-                    );
-
-                }
+            console.log(
+                "Loading achievements from Firestore..."
             );
 
 
+            const snapshot =
+                await getDocs(
+                    collection(
+                        db,
+                        "achievements"
+                    )
+                );
 
-        /* =================================================
-           BACK TO TOP
-        ================================================= */
 
-        window.addEventListener(
-            "scroll",
-            () => {
+            console.log(
+                "Achievements documents:",
+                snapshot.size
+            );
 
 
-                $("topBtn")
-                    .classList
-                    .toggle(
-                        "show",
-                        window.scrollY >
-                        400
+            allAchievements = [];
+
+
+            snapshot.forEach(
+                documentSnapshot => {
+
+                    const data =
+                        documentSnapshot.data();
+
+
+                    console.log(
+                        "Achievement:",
+                        documentSnapshot.id,
+                        data
                     );
 
-            }
-        );
+
+                    if (
+                        !isAchievementPublished(
+                            data
+                        )
+                    ) {
+
+                        return;
+
+                    }
 
 
-        $("topBtn")
-            .addEventListener(
-                "click",
-                () => {
+                    allAchievements.push({
 
-                    window.scrollTo({
+                        id:
+                            documentSnapshot.id,
 
-                        top:
-                            0,
-
-                        behavior:
-                            "smooth"
+                        ...data
 
                     });
 
@@ -3543,14 +2455,644 @@
             );
 
 
+            /*
+             * If Firestore has no published records,
+             * show the official first achievement.
+             */
 
-        /* =================================================
-           START
-        ================================================= */
+            if (
+                allAchievements.length === 0
+            ) {
 
-        loadAchievements();
+                allAchievements = [
+                    FIRST_ACHIEVEMENT
+                ];
 
-    </script>
+            }
+
+
+            sortAchievements();
+
+
+            applyFilters();
+
+
+        } catch (error) {
+
+            console.error(
+                "FIREBASE ACHIEVEMENTS ERROR:",
+                error
+            );
+
+
+            /*
+             * IMPORTANT:
+             * Never leave the page permanently
+             * stuck on Loading.
+             */
+
+            allAchievements = [
+                FIRST_ACHIEVEMENT
+            ];
+
+
+            sortAchievements();
+
+            applyFilters();
+
+
+            errorState.style.display =
+                "block";
+
+
+            let message =
+                "Firebase connection failed. " +
+                "Showing the official first achievement.";
+
+
+            if (
+                error?.code ===
+                "permission-denied"
+            ) {
+
+                message =
+                    "Firestore permission denied. " +
+                    "Please check the Firebase Rules for the achievements collection.";
+
+            }
+
+
+            errorMessage.textContent =
+                message;
+
+        } finally {
+
+            /*
+             * ALWAYS hide loading.
+             */
+
+            loadingState.style.display =
+                "none";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       SORT
+    ===================================================== */
+
+    function sortAchievements() {
+
+        allAchievements.sort(
+            (
+                a,
+                b
+            ) => {
+
+                return (
+                    getAchievementNumber(a)
+                    -
+                    getAchievementNumber(b)
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       FILTER
+    ===================================================== */
+
+    function applyFilters() {
+
+        const search =
+            searchInput.value
+                .trim()
+                .toLowerCase();
+
+
+        filteredAchievements =
+            allAchievements.filter(
+                achievement => {
+
+                    const title =
+                        String(
+                            achievement.title || ""
+                        )
+                        .toLowerCase();
+
+                    const category =
+                        String(
+                            achievement.category || ""
+                        )
+                        .toLowerCase();
+
+                    const result =
+                        String(
+                            achievement.result || ""
+                        )
+                        .toLowerCase();
+
+                    const winner =
+                        String(
+                            achievement.winner || ""
+                        )
+                        .toLowerCase();
+
+                    const description =
+                        String(
+                            achievement.description || ""
+                        )
+                        .toLowerCase();
+
+                    const number =
+                        String(
+                            achievement.achievementNumber || ""
+                        )
+                        .toLowerCase();
+
+
+                    return (
+
+                        !search ||
+
+                        title.includes(search) ||
+
+                        category.includes(search) ||
+
+                        result.includes(search) ||
+
+                        winner.includes(search) ||
+
+                        description.includes(search) ||
+
+                        number.includes(search)
+
+                    );
+
+                }
+            );
+
+
+        renderAchievements();
+
+    }
+
+
+    /* =====================================================
+       RENDER
+    ===================================================== */
+
+    function renderAchievements() {
+
+        achievementsGrid.innerHTML =
+            "";
+
+        updateStatistics();
+
+
+        if (
+            filteredAchievements.length === 0
+        ) {
+
+            emptyState.style.display =
+                "flex";
+
+            return;
+
+        }
+
+
+        emptyState.style.display =
+            "none";
+
+
+        filteredAchievements.forEach(
+            achievement => {
+
+                achievementsGrid.appendChild(
+                    createAchievementCard(
+                        achievement
+                    )
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       CREATE CARD
+    ===================================================== */
+
+    function createAchievementCard(
+        achievement
+    ) {
+
+        const card =
+            document.createElement(
+                "article"
+            );
+
+
+        card.className =
+            "achievement-card";
+
+
+        const number =
+            getAchievementNumber(
+                achievement
+            );
+
+
+        const title =
+            escapeHtml(
+                achievement.title ||
+                "NIGHTFALL DEVILS Achievement"
+            );
+
+
+        const category =
+            escapeHtml(
+                achievement.category ||
+                "Community Achievement"
+            );
+
+
+        const result =
+            escapeHtml(
+                achievement.result ||
+                ""
+            );
+
+
+        const winner =
+            escapeHtml(
+                achievement.winner ||
+                "NIGHTFALL DEVILS"
+            );
+
+
+        const date =
+            formatDate(
+                achievement.date
+            );
+
+
+        const imageUrl =
+            String(
+                achievement.imageUrl ||
+                ""
+            )
+            .trim();
+
+
+        const type =
+            String(
+                achievement.type ||
+                "achievement"
+            )
+            .trim()
+            .toLowerCase();
+
+
+        let icon =
+            "fa-trophy";
+
+
+        if (
+            type === "milestone"
+        ) {
+
+            icon =
+                "fa-flag-checkered";
+
+        } else if (
+            type === "recognition" ||
+            type === "award"
+        ) {
+
+            icon =
+                "fa-medal";
+
+        } else if (
+            type === "special"
+        ) {
+
+            icon =
+                "fa-star";
+
+        } else {
+
+            icon =
+                "fa-trophy";
+
+        }
+
+
+        let imageHtml =
+            "";
+
+
+        if (imageUrl) {
+
+            imageHtml = `
+
+                <img
+                    class="achievement-image"
+                    src="${escapeHtml(imageUrl)}"
+                    alt="${title}"
+                    loading="lazy"
+                    onerror="this.remove();"
+                >
+
+            `;
+
+        }
+
+
+        card.innerHTML = `
+
+            <div class="achievement-top">
+
+                <div class="achievement-number">
+
+                    <i class="fa-solid ${icon}"></i>
+
+                    #${String(number).padStart(2, "0")}
+
+                </div>
+
+                <div class="achievement-type">
+                    ${category}
+                </div>
+
+            </div>
+
+
+            ${imageHtml}
+
+
+            <div class="achievement-icon">
+
+                <i class="fa-solid ${icon}"></i>
+
+            </div>
+
+
+            <h2>
+                ${title}
+            </h2>
+
+
+            ${
+                result
+                    ? `
+
+                        <div class="achievement-result">
+
+                            <i class="fa-solid fa-ranking-star"></i>
+
+                            ${result}
+
+                        </div>
+
+                    `
+                    : ""
+            }
+
+
+            <div class="achievement-meta">
+
+                <div class="meta-row">
+
+                    <i class="fa-solid fa-crown"></i>
+
+                    <span>
+                        ${winner}
+                    </span>
+
+                </div>
+
+
+                ${
+                    date
+                        ? `
+
+                            <div class="meta-row">
+
+                                <i class="fa-regular fa-calendar"></i>
+
+                                <span>
+                                    ${date}
+                                </span>
+
+                            </div>
+
+                        `
+                        : ""
+                }
+
+            </div>
+
+        `;
+
+
+        return card;
+
+    }
+
+
+    /* =====================================================
+       STATISTICS
+    ===================================================== */
+
+    function updateStatistics() {
+
+        const total =
+            allAchievements.length;
+
+
+        const victories =
+            allAchievements.filter(
+                achievement => {
+
+                    const type =
+                        String(
+                            achievement.type || ""
+                        )
+                        .toLowerCase();
+
+                    const category =
+                        String(
+                            achievement.category || ""
+                        )
+                        .toLowerCase();
+
+                    const result =
+                        String(
+                            achievement.result || ""
+                        )
+                        .toLowerCase();
+
+
+                    return (
+
+                        type === "victory" ||
+
+                        type === "win" ||
+
+                        category.includes(
+                            "victory"
+                        ) ||
+
+                        category.includes(
+                            "win"
+                        ) ||
+
+                        result.includes(
+                            "winner"
+                        )
+
+                    );
+
+                }
+            ).length;
+
+
+        const published =
+            allAchievements.length;
+
+
+        const categories =
+            new Set(
+                allAchievements
+                    .map(
+                        achievement =>
+                            String(
+                                achievement.category ||
+                                ""
+                            )
+                            .trim()
+                    )
+                    .filter(Boolean)
+            );
+
+
+        totalAchievements.textContent =
+            total;
+
+
+        totalVictories.textContent =
+            victories;
+
+
+        publishedCount.textContent =
+            published;
+
+
+        categoryCount.textContent =
+            categories.size;
+
+
+        if (
+            allAchievements.length > 0
+        ) {
+
+            const latest =
+                allAchievements[
+                    allAchievements.length - 1
+                ];
+
+
+            latestAchievement.textContent =
+                "#" +
+                String(
+                    getAchievementNumber(
+                        latest
+                    )
+                )
+                .padStart(
+                    2,
+                    "0"
+                );
+
+        } else {
+
+            latestAchievement.textContent =
+                "—";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       SEARCH
+    ===================================================== */
+
+    searchInput.addEventListener(
+        "input",
+        applyFilters
+    );
+
+
+    /* =====================================================
+       BACK TO TOP
+    ===================================================== */
+
+    window.addEventListener(
+        "scroll",
+        () => {
+
+            if (
+                window.scrollY > 400
+            ) {
+
+                backTop.classList.add(
+                    "show"
+                );
+
+            } else {
+
+                backTop.classList.remove(
+                    "show"
+                );
+
+            }
+
+        }
+    );
+
+
+    backTop.addEventListener(
+        "click",
+        () => {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
+            });
+
+        }
+    );
+
+
+    /* =====================================================
+       START APPLICATION
+    ===================================================== */
+
+    loadAchievements();
+
+</script>
 
 </body>
 </html>
