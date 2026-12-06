@@ -24,10 +24,6 @@
 
     <style>
 
-        /* =====================================================
-           RESET
-        ===================================================== */
-
         * {
             margin: 0;
             padding: 0;
@@ -36,6 +32,35 @@
 
         html {
             scroll-behavior: smooth;
+        }
+
+        :root {
+            --teal-dark: #072d2e;
+            --teal: #0b3c3d;
+            --teal-light: #174f50;
+
+            --cyan: #25b8b9;
+            --cyan-dark: #1ca4a5;
+
+            --mint: #edf8f7;
+
+            --lime: #dbe83b;
+            --yellow: #e4ec3c;
+
+            /* NDF RED ACCENT */
+            --red: #d71920;
+            --red-dark: #8f0f14;
+            --red-deep: #570b0e;
+            --red-soft: rgba(215,25,32,.22);
+            --red-border: rgba(215,25,32,.75);
+
+            --white: #ffffff;
+            --black: #061d1e;
+
+            --text: #092b2c;
+            --muted: #5f7777;
+
+            --border: rgba(255,255,255,.16);
         }
 
         body {
@@ -60,32 +85,6 @@
         }
 
         /* =====================================================
-           COLORS
-        ===================================================== */
-
-        :root {
-            --teal-dark: #072d2e;
-            --teal: #0b3c3d;
-            --teal-light: #174f50;
-
-            --cyan: #25b8b9;
-            --cyan-dark: #1ca4a5;
-
-            --mint: #edf8f7;
-
-            --lime: #dbe83b;
-            --yellow: #e4ec3c;
-
-            --white: #ffffff;
-            --black: #061d1e;
-
-            --text: #092b2c;
-            --muted: #5f7777;
-
-            --border: rgba(255,255,255,.16);
-        }
-
-        /* =====================================================
            HEADER
         ===================================================== */
 
@@ -94,55 +93,40 @@
             top: 0;
             z-index: 1000;
             width: 100%;
-
             background: rgba(7,45,46,.97);
-
             backdrop-filter: blur(12px);
-
-            border-bottom: 1px solid rgba(255,255,255,.1);
+            border-bottom: 2px solid rgba(215,25,32,.55);
         }
 
         .header-container {
             width: min(1400px, 94%);
             min-height: 72px;
-
             margin: auto;
-
             display: flex;
             align-items: center;
             justify-content: space-between;
-
             gap: 20px;
         }
-
-        /* =====================================================
-           BRAND
-        ===================================================== */
 
         .brand {
             display: flex;
             align-items: center;
             gap: 12px;
-
             color: #fff;
-
             flex-shrink: 0;
         }
 
         .brand-logo {
             width: 45px;
             height: 45px;
-
             border-radius: 50%;
             overflow: hidden;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             background: #0e4546;
-
-            border: 2px solid var(--lime);
+            border: 2px solid var(--red);
+            box-shadow: 0 0 16px rgba(215,25,32,.35);
         }
 
         .brand-logo img {
@@ -190,55 +174,40 @@
             display: flex;
             align-items: center;
             gap: 7px;
-
             padding: 9px 11px;
-
             border-radius: 5px;
-
             color: rgba(255,255,255,.78);
-
             font-size: 11px;
             font-weight: 600;
-
             transition: .25s ease;
         }
 
         .main-nav a:hover {
             color: #fff;
-            background: rgba(255,255,255,.08);
+            background: rgba(215,25,32,.18);
         }
 
         .main-nav a.active {
-            color: #071e1f;
-            background: var(--lime);
+            color: #fff;
+            background: var(--red);
+            box-shadow: 0 5px 18px rgba(215,25,32,.28);
         }
 
         .main-nav i {
             font-size: 11px;
         }
 
-        /* =====================================================
-           MOBILE BUTTON
-        ===================================================== */
-
         .mobile-menu-btn {
             display: none;
-
             width: 42px;
             height: 42px;
-
-            border: 1px solid rgba(255,255,255,.15);
+            border: 1px solid rgba(215,25,32,.5);
             border-radius: 6px;
-
             background: rgba(255,255,255,.06);
-
             color: #fff;
-
             cursor: pointer;
-
             align-items: center;
             justify-content: center;
-
             font-size: 18px;
         }
 
@@ -248,22 +217,17 @@
 
         .hero {
             position: relative;
-
             min-height: 360px;
-
             overflow: hidden;
-
             display: flex;
             align-items: center;
-
             background:
                 linear-gradient(
                     90deg,
-                    rgba(4,30,31,.96),
-                    rgba(7,45,46,.88),
-                    rgba(7,45,46,.92)
+                    rgba(4,30,31,.97),
+                    rgba(7,45,46,.92),
+                    rgba(7,45,46,.95)
                 ),
-
                 radial-gradient(
                     circle at 75% 35%,
                     rgba(51,180,180,.25),
@@ -273,12 +237,9 @@
 
         .hero::before {
             content: "";
-
             position: absolute;
             inset: 0;
-
             opacity: .08;
-
             background:
                 repeating-linear-gradient(
                     135deg,
@@ -291,30 +252,21 @@
 
         .hero::after {
             content: "";
-
             position: absolute;
-
-            width: 420px;
-            height: 420px;
-
-            right: -150px;
-            top: -130px;
-
+            width: 500px;
+            height: 500px;
+            right: -180px;
+            top: -150px;
             border-radius: 50%;
-
-            background: rgba(32,184,185,.12);
-
-            filter: blur(30px);
+            background: rgba(215,25,32,.14);
+            filter: blur(35px);
         }
 
         .hero-container {
             position: relative;
             z-index: 2;
-
             width: min(1250px, 90%);
-
             margin: auto;
-
             padding: 70px 0;
         }
 
@@ -326,54 +278,40 @@
             display: inline-flex;
             align-items: center;
             gap: 9px;
-
             margin-bottom: 18px;
-
             color: var(--lime);
-
             font-size: 12px;
             font-weight: 800;
-
             letter-spacing: 2px;
             text-transform: uppercase;
         }
 
         .hero-label::before {
             content: "";
-
             width: 35px;
             height: 2px;
-
-            background: var(--lime);
+            background: var(--red);
         }
 
         .hero h1 {
             color: #fff;
-
             font-family: "Playfair Display", Georgia, serif;
-
             font-size: clamp(38px, 6vw, 72px);
-
             line-height: 1.04;
-
             font-weight: 800;
-
             margin-bottom: 20px;
         }
 
         .hero h1 span {
-            color: var(--lime);
+            color: var(--red);
+            text-shadow: 0 0 24px rgba(215,25,32,.22);
         }
 
         .hero p {
             max-width: 730px;
-
             color: rgba(255,255,255,.82);
-
             font-size: 16px;
-
             line-height: 1.8;
-
             margin-bottom: 28px;
         }
 
@@ -381,26 +319,20 @@
             display: inline-flex;
             align-items: center;
             gap: 9px;
-
             padding: 13px 22px;
-
-            border: 1px solid var(--lime);
-
-            color: var(--lime);
-
-            background: rgba(228,236,60,.03);
-
+            border: 1px solid var(--red);
+            color: #fff;
+            background: rgba(215,25,32,.08);
             font-size: 12px;
             font-weight: 800;
-
             text-transform: uppercase;
-
             transition: .25s ease;
         }
 
         .hero-btn:hover {
-            color: var(--teal-dark);
-            background: var(--lime);
+            color: #fff;
+            background: var(--red);
+            box-shadow: 0 8px 25px rgba(215,25,32,.3);
         }
 
         /* =====================================================
@@ -414,35 +346,25 @@
                     #25b8b9,
                     #24b4b5
                 );
-
             color: #fff;
         }
 
         .stats-container {
             width: min(1250px, 92%);
-
             margin: auto;
-
             display: grid;
-
             grid-template-columns: repeat(5, 1fr);
         }
 
         .stat-card {
             min-height: 185px;
-
             padding: 30px 18px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             flex-direction: column;
-
             text-align: center;
-
-            border-right:
-                1px solid rgba(255,255,255,.35);
+            border-right: 1px solid rgba(255,255,255,.35);
         }
 
         .stat-card:last-child {
@@ -452,33 +374,24 @@
         .stat-icon {
             font-size: 29px;
             margin-bottom: 10px;
-
-            color: #fff;
+            color: var(--red);
+            filter: drop-shadow(0 3px 8px rgba(215,25,32,.25));
         }
 
         .stat-number {
             font-family: "Playfair Display", Georgia, serif;
-
             font-size: 31px;
-
             line-height: 1;
-
             font-weight: 800;
-
             color: #fff;
         }
 
         .stat-label {
             max-width: 150px;
-
             margin-top: 8px;
-
             color: #fff;
-
             font-size: 12px;
-
             line-height: 1.45;
-
             font-weight: 700;
         }
 
@@ -488,154 +401,127 @@
 
         .intro-section {
             background: var(--mint);
-
             padding: 60px 0;
         }
 
         .intro-container {
             width: min(1100px, 90%);
-
             margin: auto;
-
             display: grid;
-
             grid-template-columns: 1fr 1fr;
-
             gap: 65px;
-
             align-items: center;
         }
 
         .testimonial {
             padding-right: 55px;
-
-            border-right:
-                1px solid rgba(24,113,114,.25);
+            border-right: 1px solid rgba(24,113,114,.25);
         }
 
         .stars {
-            color: var(--yellow);
-
+            color: var(--red);
             font-size: 19px;
-
             letter-spacing: 3px;
-
             margin-bottom: 15px;
         }
 
         .testimonial p {
             color: #123536;
-
             font-size: 17px;
-
             font-weight: 600;
-
             font-style: italic;
-
             line-height: 1.75;
-
             margin-bottom: 22px;
         }
 
         .testimonial-author {
             color: #234848;
-
             font-size: 13px;
-
             font-weight: 800;
         }
 
         .intro-content h2 {
             color: var(--teal-dark);
-
-            font-family:
-                "Playfair Display",
-                Georgia,
-                serif;
-
+            font-family: "Playfair Display", Georgia, serif;
             font-size: clamp(32px, 4vw, 49px);
-
             line-height: 1.08;
-
             margin-bottom: 18px;
         }
 
         .intro-content p {
             color: #3f5d5d;
-
             font-size: 14px;
-
             line-height: 1.8;
-
             margin-bottom: 24px;
         }
 
         .outline-btn {
             display: inline-flex;
-
             align-items: center;
-
             gap: 8px;
-
             padding: 13px 20px;
-
-            border: 2px solid var(--teal-dark);
-
-            color: var(--teal-dark);
-
+            border: 2px solid var(--red);
+            color: var(--red-dark);
             background: transparent;
-
             font-size: 12px;
-
             font-weight: 800;
-
             transition: .25s ease;
         }
 
         .outline-btn:hover {
             color: #fff;
-            background: var(--teal-dark);
+            background: var(--red);
         }
 
         /* =====================================================
-           ACHIEVEMENTS
+           ACHIEVEMENTS SECTION
         ===================================================== */
 
         .achievements-section {
             position: relative;
-
-            background: var(--teal-dark);
-
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    rgba(215,25,32,.12),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    180deg,
+                    #072d2e 0%,
+                    #051f20 100%
+                );
             padding: 70px 0 80px;
-
             overflow: hidden;
         }
 
         .achievements-section::before {
             content: "";
-
             position: absolute;
+            width: 550px;
+            height: 550px;
+            left: -300px;
+            top: 80px;
+            border-radius: 50%;
+            background: rgba(215,25,32,.09);
+            filter: blur(45px);
+        }
 
+        .achievements-section::after {
+            content: "";
+            position: absolute;
             width: 450px;
             height: 450px;
-
             right: -250px;
-            top: 80px;
-
+            top: 180px;
             border-radius: 50%;
-
             background: rgba(35,184,185,.08);
-
             filter: blur(40px);
         }
 
         .achievements-container {
             position: relative;
-
             z-index: 2;
-
             width: min(1250px, 90%);
-
             margin: auto;
         }
 
@@ -644,26 +530,28 @@
         }
 
         .section-heading h2 {
-            color: var(--lime);
-
+            color: #fff;
             font-size: 21px;
-
             font-weight: 900;
-
             text-transform: uppercase;
-
             letter-spacing: .7px;
-
             margin-bottom: 8px;
+        }
+
+        .section-heading h2::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 3px;
+            margin-top: 10px;
+            background: var(--red);
+            box-shadow: 0 0 14px rgba(215,25,32,.5);
         }
 
         .section-heading p {
             max-width: 650px;
-
             color: rgba(255,255,255,.7);
-
             font-size: 14px;
-
             line-height: 1.7;
         }
 
@@ -674,50 +562,33 @@
         .search-wrapper {
             display: flex;
             justify-content: flex-end;
-
             margin-bottom: 25px;
         }
 
         .search-box {
             position: relative;
-
             width: min(400px, 100%);
         }
 
         .search-box i {
             position: absolute;
-
             left: 14px;
             top: 50%;
-
             transform: translateY(-50%);
-
-            color: rgba(255,255,255,.5);
+            color: var(--red);
         }
 
         .search-box input {
             width: 100%;
-
             height: 44px;
-
-            padding:
-                0
-                15px
-                0
-                42px;
-
-            border:
-                1px solid rgba(255,255,255,.2);
-
+            padding: 0 15px 0 42px;
+            border: 1px solid rgba(215,25,32,.45);
             outline: none;
-
-            border-radius: 3px;
-
+            border-radius: 5px;
             color: #fff;
-
-            background: rgba(255,255,255,.07);
-
+            background: rgba(215,25,32,.07);
             font-size: 12px;
+            transition: .25s ease;
         }
 
         .search-box input::placeholder {
@@ -725,7 +596,8 @@
         }
 
         .search-box input:focus {
-            border-color: var(--lime);
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px rgba(215,25,32,.1);
         }
 
         /* =====================================================
@@ -734,216 +606,213 @@
 
         .achievements-grid {
             display: grid;
-
-            grid-template-columns:
-                repeat(4, minmax(0, 1fr));
-
-            gap: 14px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
         }
 
         /* =====================================================
-           CARD
+           ACHIEVEMENT CARD — RED / TEAL / GOLD DESIGN
         ===================================================== */
 
         .achievement-card {
             position: relative;
-
-            min-height: 190px;
-
-            padding: 24px 18px;
-
+            min-height: 330px;
+            padding: 24px 20px 20px;
             display: flex;
-
             flex-direction: column;
-
-            justify-content: center;
-
+            justify-content: flex-start;
             text-align: center;
 
-            background: rgba(31,83,84,.62);
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(126,13,19,.96) 0%,
+                    rgba(72,12,17,.98) 38%,
+                    rgba(16,48,49,.98) 100%
+                );
 
-            border:
-                1px solid rgba(87,181,181,.18);
+            border: 1px solid rgba(215,25,32,.75);
+            border-top: 3px solid var(--red);
+            border-radius: 14px;
 
-            border-radius: 3px;
+            box-shadow:
+                0 16px 35px rgba(0,0,0,.32),
+                inset 0 1px 0 rgba(255,255,255,.08);
 
             transition:
-                transform .25s ease,
-                border-color .25s ease,
-                background .25s ease;
+                transform .28s ease,
+                border-color .28s ease,
+                box-shadow .28s ease,
+                background .28s ease;
 
             overflow: hidden;
         }
 
-        .achievement-card:hover {
-            transform: translateY(-5px);
-
-            border-color: var(--lime);
-
-            background: rgba(31,83,84,.9);
+        .achievement-card::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            top: -90px;
+            right: -70px;
+            border-radius: 50%;
+            background: rgba(215,25,32,.22);
+            filter: blur(10px);
+            pointer-events: none;
         }
 
         .achievement-card::after {
             content: "";
-
             position: absolute;
-
             inset: 0;
-
             pointer-events: none;
-
             background:
                 linear-gradient(
                     135deg,
-                    rgba(255,255,255,.035),
-                    transparent 55%
+                    rgba(255,255,255,.07),
+                    transparent 35%,
+                    transparent 70%,
+                    rgba(0,0,0,.12)
+                );
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--lime);
+            box-shadow:
+                0 22px 45px rgba(0,0,0,.42),
+                0 0 28px rgba(215,25,32,.18);
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(153,14,21,.98) 0%,
+                    rgba(82,10,16,.99) 40%,
+                    rgba(14,56,57,.99) 100%
                 );
         }
 
         .achievement-top {
             position: relative;
-
             z-index: 2;
-
+            min-height: 32px;
             display: flex;
-
             align-items: center;
-
             justify-content: center;
-
             gap: 9px;
-
-            margin-bottom: 14px;
+            margin-bottom: 18px;
         }
 
         .achievement-number {
             color: #fff;
-
-            font-size: 17px;
-
+            font-size: 22px;
             font-weight: 900;
+            letter-spacing: .5px;
         }
 
         .achievement-number i {
             color: var(--lime);
-
             margin-right: 5px;
+            filter: drop-shadow(0 0 8px rgba(228,236,60,.35));
         }
 
         .achievement-type {
             position: absolute;
-
             top: -2px;
             right: 0;
-
-            color: rgba(255,255,255,.45);
-
+            padding: 5px 8px;
+            color: var(--lime);
+            background: rgba(215,25,32,.2);
+            border: 1px solid rgba(215,25,32,.55);
+            border-radius: 20px;
             font-size: 8px;
-
-            font-weight: 700;
-
+            font-weight: 800;
             text-transform: uppercase;
-
             letter-spacing: .8px;
-
-            max-width: 100px;
-
+            max-width: 125px;
             overflow: hidden;
-
             white-space: nowrap;
-
             text-overflow: ellipsis;
         }
 
         .achievement-icon {
             position: relative;
-
             z-index: 2;
-
-            width: 45px;
-            height: 45px;
-
-            margin: 0 auto 14px;
-
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 18px;
             display: flex;
-
             align-items: center;
             justify-content: center;
-
-            border:
-                1px solid rgba(228,236,60,.45);
-
+            border: 2px solid rgba(215,25,32,.9);
             border-radius: 50%;
-
             color: var(--lime);
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(215,25,32,.25),
+                    rgba(7,45,46,.65)
+                );
+            font-size: 32px;
+            box-shadow:
+                0 0 0 5px rgba(215,25,32,.08),
+                0 0 24px rgba(215,25,32,.2);
+            transition: .28s ease;
+        }
 
-            font-size: 20px;
+        .achievement-card:hover .achievement-icon {
+            transform: scale(1.06);
+            border-color: var(--lime);
+            box-shadow:
+                0 0 0 5px rgba(228,236,60,.08),
+                0 0 30px rgba(228,236,60,.16);
         }
 
         .achievement-card h2 {
             position: relative;
-
             z-index: 2;
-
             color: #fff;
-
-            font-size: 14px;
-
+            font-size: 17px;
             line-height: 1.45;
-
-            font-weight: 700;
-
-            margin-bottom: 8px;
+            font-weight: 800;
+            margin-bottom: 10px;
         }
 
         .achievement-result {
             position: relative;
-
             z-index: 2;
-
             color: var(--lime);
-
-            font-size: 10px;
-
+            font-size: 11px;
             line-height: 1.45;
-
-            font-weight: 700;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .3px;
         }
 
         .achievement-result i {
-            margin-right: 3px;
+            margin-right: 4px;
+            color: var(--red);
         }
 
         .achievement-meta {
             position: relative;
-
             z-index: 2;
-
-            margin-top: 12px;
-
-            padding-top: 10px;
-
-            border-top:
-                1px solid rgba(255,255,255,.1);
-
-            color: rgba(255,255,255,.55);
-
-            font-size: 9px;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,.12);
+            color: rgba(255,255,255,.65);
+            font-size: 10px;
         }
 
         .meta-row {
             display: flex;
-
             justify-content: center;
             align-items: center;
-
-            gap: 5px;
-
-            margin-top: 4px;
+            gap: 7px;
+            margin-top: 5px;
         }
 
         .meta-row i {
-            color: var(--lime);
+            color: var(--red);
         }
 
         /* =====================================================
@@ -952,21 +821,14 @@
 
         .achievement-image {
             position: relative;
-
             z-index: 3;
-
             width: 100%;
-
             max-height: 170px;
-
             object-fit: cover;
-
             margin-bottom: 14px;
-
-            border:
-                1px solid rgba(228,236,60,.4);
-
-            border-radius: 3px;
+            border: 1px solid rgba(215,25,32,.65);
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,.25);
         }
 
         /* =====================================================
@@ -975,37 +837,24 @@
 
         .loading-state {
             min-height: 250px;
-
             display: flex;
-
             flex-direction: column;
-
             align-items: center;
-
             justify-content: center;
-
             gap: 15px;
-
             color: rgba(255,255,255,.7);
-
             font-size: 13px;
-
             font-weight: 600;
         }
 
         .spinner {
             width: 42px;
             height: 42px;
-
-            border:
-                3px solid rgba(255,255,255,.15);
-
-            border-top-color: var(--lime);
-
+            border: 3px solid rgba(255,255,255,.15);
+            border-top-color: var(--red);
+            border-right-color: var(--lime);
             border-radius: 50%;
-
-            animation:
-                spin .8s linear infinite;
+            animation: spin .8s linear infinite;
         }
 
         @keyframes spin {
@@ -1020,30 +869,20 @@
 
         .empty-state {
             display: none;
-
             min-height: 220px;
-
             padding: 30px;
-
             align-items: center;
             justify-content: center;
-
             text-align: center;
-
             color: #fff;
-
-            background:
-                rgba(255,255,255,.05);
-
-            border:
-                1px solid rgba(255,255,255,.1);
+            background: rgba(215,25,32,.08);
+            border: 1px solid rgba(215,25,32,.3);
+            border-radius: 12px;
         }
 
         .empty-state i {
             color: var(--lime);
-
             font-size: 40px;
-
             margin-bottom: 12px;
         }
 
@@ -1063,22 +902,14 @@
 
         .error-state {
             display: none;
-
             margin-bottom: 20px;
-
             padding: 14px 18px;
-
             color: #fff;
-
-            background:
-                rgba(190,45,45,.25);
-
-            border:
-                1px solid rgba(255,100,100,.4);
-
+            background: rgba(190,45,45,.25);
+            border: 1px solid rgba(255,100,100,.4);
             font-size: 12px;
-
             text-align: center;
+            border-radius: 8px;
         }
 
         /* =====================================================
@@ -1087,21 +918,15 @@
 
         footer {
             padding: 28px 20px;
-
             text-align: center;
-
             background: #041d1e;
-
             color: rgba(255,255,255,.5);
-
-            border-top:
-                1px solid rgba(255,255,255,.08);
-
+            border-top: 2px solid rgba(215,25,32,.45);
             font-size: 11px;
         }
 
         footer strong {
-            color: var(--lime);
+            color: var(--red);
         }
 
         /* =====================================================
@@ -1110,32 +935,20 @@
 
         .back-top {
             position: fixed;
-
             right: 22px;
             bottom: 22px;
-
             width: 44px;
             height: 44px;
-
-            border: none;
-
+            border: 2px solid rgba(255,255,255,.15);
             border-radius: 50%;
-
             display: none;
-
             align-items: center;
             justify-content: center;
-
-            background: var(--lime);
-
-            color: var(--teal-dark);
-
+            background: var(--red);
+            color: #fff;
             cursor: pointer;
-
             z-index: 900;
-
-            box-shadow:
-                0 8px 25px rgba(0,0,0,.3);
+            box-shadow: 0 8px 25px rgba(0,0,0,.3);
         }
 
         .back-top.show {
@@ -1158,8 +971,7 @@
             }
 
             .achievements-grid {
-                grid-template-columns:
-                    repeat(3, minmax(0,1fr));
+                grid-template-columns: repeat(3, minmax(0,1fr));
             }
         }
 
@@ -1175,26 +987,16 @@
 
             .main-nav {
                 position: absolute;
-
                 top: 72px;
                 left: 0;
                 right: 0;
-
                 display: none;
-
                 flex-direction: column;
-
                 align-items: stretch;
-
                 padding: 10px;
-
                 background: #072d2e;
-
-                border-bottom:
-                    1px solid rgba(255,255,255,.12);
-
-                box-shadow:
-                    0 15px 30px rgba(0,0,0,.35);
+                border-bottom: 2px solid var(--red);
+                box-shadow: 0 15px 30px rgba(0,0,0,.35);
             }
 
             .main-nav.open {
@@ -1203,9 +1005,7 @@
 
             .main-nav a {
                 width: 100%;
-
                 padding: 13px 15px;
-
                 font-size: 12px;
             }
 
@@ -1214,8 +1014,7 @@
             }
 
             .stats-container {
-                grid-template-columns:
-                    repeat(3, 1fr);
+                grid-template-columns: repeat(3, 1fr);
             }
 
             .stat-card:nth-child(3) {
@@ -1224,13 +1023,11 @@
 
             .stat-card:nth-child(4),
             .stat-card:nth-child(5) {
-                border-top:
-                    1px solid rgba(255,255,255,.3);
+                border-top: 1px solid rgba(255,255,255,.3);
             }
 
             .stat-card:nth-child(4) {
-                border-left:
-                    1px solid rgba(255,255,255,.3);
+                border-left: 1px solid rgba(255,255,255,.3);
             }
 
             .intro-container {
@@ -1241,16 +1038,12 @@
             .testimonial {
                 padding-right: 0;
                 padding-bottom: 30px;
-
                 border-right: none;
-
-                border-bottom:
-                    1px solid rgba(24,113,114,.25);
+                border-bottom: 1px solid rgba(24,113,114,.25);
             }
 
             .achievements-grid {
-                grid-template-columns:
-                    repeat(2, minmax(0,1fr));
+                grid-template-columns: repeat(2, minmax(0,1fr));
             }
         }
 
@@ -1287,14 +1080,11 @@
 
             .hero-container {
                 width: 90%;
-
-                padding:
-                    55px 0 60px;
+                padding: 55px 0 60px;
             }
 
             .hero h1 {
-                font-size:
-                    clamp(35px, 10vw, 48px);
+                font-size: clamp(35px, 10vw, 48px);
             }
 
             .hero p {
@@ -1307,8 +1097,7 @@
             }
 
             .stats-container {
-                grid-template-columns:
-                    repeat(2, 1fr);
+                grid-template-columns: repeat(2, 1fr);
             }
 
             .stat-card {
@@ -1321,8 +1110,7 @@
             }
 
             .stat-card:nth-child(3) {
-                border-right:
-                    1px solid rgba(255,255,255,.3);
+                border-right: 1px solid rgba(255,255,255,.3);
             }
 
             .stat-card:nth-child(4) {
@@ -1331,7 +1119,6 @@
 
             .stat-card:nth-child(5) {
                 grid-column: 1 / -1;
-
                 border-left: none;
                 border-right: none;
             }
@@ -1357,8 +1144,7 @@
             }
 
             .achievements-section {
-                padding:
-                    50px 0 60px;
+                padding: 50px 0 60px;
             }
 
             .achievements-container {
@@ -1379,11 +1165,15 @@
 
             .achievements-grid {
                 grid-template-columns: 1fr;
-                gap: 12px;
+                gap: 14px;
             }
 
             .achievement-card {
-                min-height: 175px;
+                min-height: 310px;
+            }
+
+            .achievement-type {
+                max-width: 115px;
             }
         }
 
@@ -1408,16 +1198,22 @@
             .stat-label {
                 font-size: 10px;
             }
+
+            .achievement-card {
+                min-height: 300px;
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .achievement-number {
+                font-size: 19px;
+            }
         }
 
     </style>
 </head>
 
 <body>
-
-<!-- =====================================================
-     HEADER
-===================================================== -->
 
 <header class="site-header">
 
@@ -1436,10 +1232,7 @@
                     "
                 >
 
-                <span
-                    class="brand-fallback"
-                    style="display:none;"
-                >
+                <span class="brand-fallback" style="display:none;">
                     N
                 </span>
 
@@ -1500,10 +1293,7 @@
                 Videos
             </a>
 
-            <a
-                href="achievements.html"
-                class="active"
-            >
+            <a href="achievements.html" class="active">
                 <i class="fa-solid fa-trophy"></i>
                 Achievements
             </a>
@@ -1523,11 +1313,6 @@
     </div>
 
 </header>
-
-
-<!-- =====================================================
-     HERO
-===================================================== -->
 
 <section class="hero">
 
@@ -1553,10 +1338,7 @@
                 NIGHTFALL DEVILS community.
             </p>
 
-            <a
-                href="#achievementHighlights"
-                class="hero-btn"
-            >
+            <a href="#achievementHighlights" class="hero-btn">
                 View Achievements
                 <i class="fa-solid fa-arrow-down"></i>
             </a>
@@ -1567,118 +1349,53 @@
 
 </section>
 
-
-<!-- =====================================================
-     STATISTICS
-===================================================== -->
-
 <section class="stats-section">
 
     <div class="stats-container">
 
         <div class="stat-card">
-
             <div class="stat-icon">
                 <i class="fa-solid fa-trophy"></i>
             </div>
-
-            <div
-                class="stat-number"
-                id="totalAchievements"
-            >
-                0
-            </div>
-
-            <div class="stat-label">
-                Total Achievements
-            </div>
-
+            <div class="stat-number" id="totalAchievements">0</div>
+            <div class="stat-label">Total Achievements</div>
         </div>
 
         <div class="stat-card">
-
             <div class="stat-icon">
                 <i class="fa-solid fa-medal"></i>
             </div>
-
-            <div
-                class="stat-number"
-                id="totalVictories"
-            >
-                0
-            </div>
-
-            <div class="stat-label">
-                Victories
-            </div>
-
+            <div class="stat-number" id="totalVictories">0</div>
+            <div class="stat-label">Victories</div>
         </div>
 
         <div class="stat-card">
-
             <div class="stat-icon">
                 <i class="fa-solid fa-users"></i>
             </div>
-
-            <div
-                class="stat-number"
-                id="publishedCount"
-            >
-                0
-            </div>
-
-            <div class="stat-label">
-                Published Milestones
-            </div>
-
+            <div class="stat-number" id="publishedCount">0</div>
+            <div class="stat-label">Published Milestones</div>
         </div>
 
         <div class="stat-card">
-
             <div class="stat-icon">
                 <i class="fa-solid fa-layer-group"></i>
             </div>
-
-            <div
-                class="stat-number"
-                id="categoryCount"
-            >
-                0
-            </div>
-
-            <div class="stat-label">
-                Achievement Categories
-            </div>
-
+            <div class="stat-number" id="categoryCount">0</div>
+            <div class="stat-label">Achievement Categories</div>
         </div>
 
         <div class="stat-card">
-
             <div class="stat-icon">
                 <i class="fa-solid fa-crown"></i>
             </div>
-
-            <div
-                class="stat-number"
-                id="latestAchievement"
-            >
-                —
-            </div>
-
-            <div class="stat-label">
-                Latest Achievement
-            </div>
-
+            <div class="stat-number" id="latestAchievement">—</div>
+            <div class="stat-label">Latest Achievement</div>
         </div>
 
     </div>
 
 </section>
-
-
-<!-- =====================================================
-     INTRO
-===================================================== -->
 
 <section class="intro-section">
 
@@ -1719,10 +1436,7 @@
                 NIGHTFALL DEVILS.
             </p>
 
-            <a
-                href="#achievementHighlights"
-                class="outline-btn"
-            >
+            <a href="#achievementHighlights" class="outline-btn">
                 Browse Achievements
                 <i class="fa-solid fa-arrow-right"></i>
             </a>
@@ -1733,15 +1447,7 @@
 
 </section>
 
-
-<!-- =====================================================
-     ACHIEVEMENTS
-===================================================== -->
-
-<section
-    class="achievements-section"
-    id="achievementHighlights"
->
+<section class="achievements-section" id="achievementHighlights">
 
     <div class="achievements-container">
 
@@ -1760,7 +1466,6 @@
 
         </div>
 
-
         <div class="search-wrapper">
 
             <div class="search-box">
@@ -1778,23 +1483,17 @@
 
         </div>
 
+        <div class="error-state" id="errorState">
 
-        <div
-            class="error-state"
-            id="errorState"
-        >
             <i class="fa-solid fa-triangle-exclamation"></i>
 
             <span id="errorMessage">
                 Unable to load achievements.
             </span>
+
         </div>
 
-
-        <div
-            class="loading-state"
-            id="loadingState"
-        >
+        <div class="loading-state" id="loadingState">
 
             <div class="spinner"></div>
 
@@ -1804,17 +1503,9 @@
 
         </div>
 
+        <section class="achievements-grid" id="achievementsGrid"></section>
 
-        <section
-            class="achievements-grid"
-            id="achievementsGrid"
-        ></section>
-
-
-        <div
-            class="empty-state"
-            id="emptyState"
-        >
+        <div class="empty-state" id="emptyState">
 
             <div>
 
@@ -1837,11 +1528,6 @@
 
 </section>
 
-
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-
 <footer>
 
     ©
@@ -1855,11 +1541,6 @@
 
 </footer>
 
-
-<!-- =====================================================
-     BACK TO TOP
-===================================================== -->
-
 <button
     class="back-top"
     id="backTop"
@@ -1869,17 +1550,7 @@
     <i class="fa-solid fa-arrow-up"></i>
 </button>
 
-
-<!-- =====================================================
-     FIREBASE + JAVASCRIPT
-===================================================== -->
-
 <script type="module">
-
-    /* =====================================================
-       FIREBASE
-       DIRECT INITIALIZATION
-    ===================================================== */
 
     import {
         initializeApp
@@ -1892,7 +1563,6 @@
         getDocs
     } from
     "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
-
 
     const firebaseConfig = {
 
@@ -1919,100 +1589,56 @@
 
     };
 
-
     const app =
-        initializeApp(
-            firebaseConfig
-        );
-
+        initializeApp(firebaseConfig);
 
     const db =
         getFirestore(app);
 
-
-    /* =====================================================
-       DOM
-    ===================================================== */
-
     const achievementsGrid =
-        document.getElementById(
-            "achievementsGrid"
-        );
+        document.getElementById("achievementsGrid");
 
     const loadingState =
-        document.getElementById(
-            "loadingState"
-        );
+        document.getElementById("loadingState");
 
     const emptyState =
-        document.getElementById(
-            "emptyState"
-        );
+        document.getElementById("emptyState");
 
     const errorState =
-        document.getElementById(
-            "errorState"
-        );
+        document.getElementById("errorState");
 
     const errorMessage =
-        document.getElementById(
-            "errorMessage"
-        );
+        document.getElementById("errorMessage");
 
     const searchInput =
-        document.getElementById(
-            "searchInput"
-        );
+        document.getElementById("searchInput");
 
     const totalAchievements =
-        document.getElementById(
-            "totalAchievements"
-        );
+        document.getElementById("totalAchievements");
 
     const totalVictories =
-        document.getElementById(
-            "totalVictories"
-        );
+        document.getElementById("totalVictories");
 
     const publishedCount =
-        document.getElementById(
-            "publishedCount"
-        );
+        document.getElementById("publishedCount");
 
     const categoryCount =
-        document.getElementById(
-            "categoryCount"
-        );
+        document.getElementById("categoryCount");
 
     const latestAchievement =
-        document.getElementById(
-            "latestAchievement"
-        );
+        document.getElementById("latestAchievement");
 
     const mobileMenuBtn =
-        document.getElementById(
-            "mobileMenuBtn"
-        );
+        document.getElementById("mobileMenuBtn");
 
     const mainNav =
-        document.getElementById(
-            "mainNav"
-        );
+        document.getElementById("mainNav");
 
     const backTop =
-        document.getElementById(
-            "backTop"
-        );
+        document.getElementById("backTop");
 
     const currentYear =
-        document.getElementById(
-            "currentYear"
-        );
-
-
-    /* =====================================================
-       FALLBACK FIRST ACHIEVEMENT
-    ===================================================== */
+        document.getElementById("currentYear");
 
     const FIRST_ACHIEVEMENT = {
 
@@ -2058,79 +1684,40 @@
 
     };
 
-
-    /* =====================================================
-       STATE
-    ===================================================== */
-
     let allAchievements = [];
-
     let filteredAchievements = [];
-
-
-    /* =====================================================
-       YEAR
-    ===================================================== */
 
     currentYear.textContent =
         new Date().getFullYear();
-
-
-    /* =====================================================
-       MOBILE MENU
-    ===================================================== */
 
     mobileMenuBtn.addEventListener(
         "click",
         () => {
 
-            mainNav.classList.toggle(
-                "open"
-            );
+            mainNav.classList.toggle("open");
 
             const icon =
-                mobileMenuBtn.querySelector(
-                    "i"
-                );
+                mobileMenuBtn.querySelector("i");
 
             if (
-                mainNav.classList.contains(
-                    "open"
-                )
+                mainNav.classList.contains("open")
             ) {
 
-                icon.classList.remove(
-                    "fa-bars"
-                );
-
-                icon.classList.add(
-                    "fa-xmark"
-                );
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-xmark");
 
             } else {
 
-                icon.classList.remove(
-                    "fa-xmark"
-                );
-
-                icon.classList.add(
-                    "fa-bars"
-                );
+                icon.classList.remove("fa-xmark");
+                icon.classList.add("fa-bars");
 
             }
 
         }
     );
 
-
-    /* =====================================================
-       CLOSE MOBILE NAV
-    ===================================================== */
-
     document
-        .querySelectorAll(
-            ".main-nav a"
-        )
+        .querySelectorAll(".main-nav a")
         .forEach(
             link => {
 
@@ -2138,33 +1725,19 @@
                     "click",
                     () => {
 
-                        mainNav.classList.remove(
-                            "open"
-                        );
+                        mainNav.classList.remove("open");
 
                         const icon =
-                            mobileMenuBtn.querySelector(
-                                "i"
-                            );
+                            mobileMenuBtn.querySelector("i");
 
-                        icon.classList.remove(
-                            "fa-xmark"
-                        );
-
-                        icon.classList.add(
-                            "fa-bars"
-                        );
+                        icon.classList.remove("fa-xmark");
+                        icon.classList.add("fa-bars");
 
                     }
                 );
 
             }
         );
-
-
-    /* =====================================================
-       ESCAPE HTML
-    ===================================================== */
 
     function escapeHtml(value) {
 
@@ -2176,38 +1749,13 @@
         }
 
         return String(value)
-
-            .replaceAll(
-                "&",
-                "&amp;"
-            )
-
-            .replaceAll(
-                "<",
-                "&lt;"
-            )
-
-            .replaceAll(
-                ">",
-                "&gt;"
-            )
-
-            .replaceAll(
-                '"',
-                "&quot;"
-            )
-
-            .replaceAll(
-                "'",
-                "&#039;"
-            );
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
 
     }
-
-
-    /* =====================================================
-       FORMAT DATE
-    ===================================================== */
 
     function formatDate(value) {
 
@@ -2263,9 +1811,7 @@
 
             if (
                 !date ||
-                Number.isNaN(
-                    date.getTime()
-                )
+                Number.isNaN(date.getTime())
             ) {
 
                 return String(value);
@@ -2289,14 +1835,7 @@
 
     }
 
-
-    /* =====================================================
-       ACHIEVEMENT NUMBER
-    ===================================================== */
-
-    function getAchievementNumber(
-        achievement
-    ) {
+    function getAchievementNumber(achievement) {
 
         const number =
             Number(
@@ -2315,28 +1854,12 @@
 
     }
 
-
-    /* =====================================================
-       CHECK PUBLISHED
-    ===================================================== */
-
-    function isAchievementPublished(
-        data
-    ) {
+    function isAchievementPublished(data) {
 
         const status =
-            String(
-                data.status || ""
-            )
-            .trim()
-            .toLowerCase();
-
-        /*
-         * Admin page normally saves:
-         *
-         * status: "published"
-         * published: true
-         */
+            String(data.status || "")
+                .trim()
+                .toLowerCase();
 
         if (
             status === "published"
@@ -2354,11 +1877,6 @@
 
         }
 
-        /*
-         * If status is missing but published
-         * is not explicitly false, allow it.
-         */
-
         if (
             !status &&
             data.published !== false
@@ -2371,11 +1889,6 @@
         return false;
 
     }
-
-
-    /* =====================================================
-       LOAD ACHIEVEMENTS
-    ===================================================== */
 
     async function loadAchievements() {
 
@@ -2391,13 +1904,11 @@
         errorState.style.display =
             "none";
 
-
         try {
 
             console.log(
                 "Loading achievements from Firestore..."
             );
-
 
             const snapshot =
                 await getDocs(
@@ -2407,15 +1918,12 @@
                     )
                 );
 
-
             console.log(
                 "Achievements documents:",
                 snapshot.size
             );
 
-
             allAchievements = [];
-
 
             snapshot.forEach(
                 documentSnapshot => {
@@ -2423,24 +1931,19 @@
                     const data =
                         documentSnapshot.data();
 
-
                     console.log(
                         "Achievement:",
                         documentSnapshot.id,
                         data
                     );
 
-
                     if (
-                        !isAchievementPublished(
-                            data
-                        )
+                        !isAchievementPublished(data)
                     ) {
 
                         return;
 
                     }
-
 
                     allAchievements.push({
 
@@ -2454,12 +1957,6 @@
                 }
             );
 
-
-            /*
-             * If Firestore has no published records,
-             * show the official first achievement.
-             */
-
             if (
                 allAchievements.length === 0
             ) {
@@ -2470,12 +1967,8 @@
 
             }
 
-
             sortAchievements();
-
-
             applyFilters();
-
 
         } catch (error) {
 
@@ -2484,31 +1977,19 @@
                 error
             );
 
-
-            /*
-             * IMPORTANT:
-             * Never leave the page permanently
-             * stuck on Loading.
-             */
-
             allAchievements = [
                 FIRST_ACHIEVEMENT
             ];
 
-
             sortAchievements();
-
             applyFilters();
-
 
             errorState.style.display =
                 "block";
 
-
             let message =
                 "Firebase connection failed. " +
                 "Showing the official first achievement.";
-
 
             if (
                 error?.code ===
@@ -2521,15 +2002,10 @@
 
             }
 
-
             errorMessage.textContent =
                 message;
 
         } finally {
-
-            /*
-             * ALWAYS hide loading.
-             */
 
             loadingState.style.display =
                 "none";
@@ -2538,18 +2014,10 @@
 
     }
 
-
-    /* =====================================================
-       SORT
-    ===================================================== */
-
     function sortAchievements() {
 
         allAchievements.sort(
-            (
-                a,
-                b
-            ) => {
+            (a, b) => {
 
                 return (
                     getAchievementNumber(a)
@@ -2562,18 +2030,12 @@
 
     }
 
-
-    /* =====================================================
-       FILTER
-    ===================================================== */
-
     function applyFilters() {
 
         const search =
             searchInput.value
                 .trim()
                 .toLowerCase();
-
 
         filteredAchievements =
             allAchievements.filter(
@@ -2582,70 +2044,49 @@
                     const title =
                         String(
                             achievement.title || ""
-                        )
-                        .toLowerCase();
+                        ).toLowerCase();
 
                     const category =
                         String(
                             achievement.category || ""
-                        )
-                        .toLowerCase();
+                        ).toLowerCase();
 
                     const result =
                         String(
                             achievement.result || ""
-                        )
-                        .toLowerCase();
+                        ).toLowerCase();
 
                     const winner =
                         String(
                             achievement.winner || ""
-                        )
-                        .toLowerCase();
+                        ).toLowerCase();
 
                     const description =
                         String(
                             achievement.description || ""
-                        )
-                        .toLowerCase();
+                        ).toLowerCase();
 
                     const number =
                         String(
                             achievement.achievementNumber || ""
-                        )
-                        .toLowerCase();
-
+                        ).toLowerCase();
 
                     return (
-
                         !search ||
-
                         title.includes(search) ||
-
                         category.includes(search) ||
-
                         result.includes(search) ||
-
                         winner.includes(search) ||
-
                         description.includes(search) ||
-
                         number.includes(search)
-
                     );
 
                 }
             );
 
-
         renderAchievements();
 
     }
-
-
-    /* =====================================================
-       RENDER
-    ===================================================== */
 
     function renderAchievements() {
 
@@ -2653,7 +2094,6 @@
             "";
 
         updateStatistics();
-
 
         if (
             filteredAchievements.length === 0
@@ -2666,10 +2106,8 @@
 
         }
 
-
         emptyState.style.display =
             "none";
-
 
         filteredAchievements.forEach(
             achievement => {
@@ -2685,30 +2123,16 @@
 
     }
 
-
-    /* =====================================================
-       CREATE CARD
-    ===================================================== */
-
-    function createAchievementCard(
-        achievement
-    ) {
+    function createAchievementCard(achievement) {
 
         const card =
-            document.createElement(
-                "article"
-            );
-
+            document.createElement("article");
 
         card.className =
             "achievement-card";
 
-
         const number =
-            getAchievementNumber(
-                achievement
-            );
-
+            getAchievementNumber(achievement);
 
         const title =
             escapeHtml(
@@ -2716,13 +2140,11 @@
                 "NIGHTFALL DEVILS Achievement"
             );
 
-
         const category =
             escapeHtml(
                 achievement.category ||
                 "Community Achievement"
             );
-
 
         const result =
             escapeHtml(
@@ -2730,27 +2152,22 @@
                 ""
             );
 
-
         const winner =
             escapeHtml(
                 achievement.winner ||
                 "NIGHTFALL DEVILS"
             );
 
-
         const date =
             formatDate(
                 achievement.date
             );
 
-
         const imageUrl =
             String(
                 achievement.imageUrl ||
                 ""
-            )
-            .trim();
-
+            ).trim();
 
         const type =
             String(
@@ -2760,10 +2177,8 @@
             .trim()
             .toLowerCase();
 
-
         let icon =
             "fa-trophy";
-
 
         if (
             type === "milestone"
@@ -2787,17 +2202,10 @@
             icon =
                 "fa-star";
 
-        } else {
-
-            icon =
-                "fa-trophy";
-
         }
-
 
         let imageHtml =
             "";
-
 
         if (imageUrl) {
 
@@ -2814,7 +2222,6 @@
             `;
 
         }
-
 
         card.innerHTML = `
 
@@ -2834,9 +2241,7 @@
 
             </div>
 
-
             ${imageHtml}
-
 
             <div class="achievement-icon">
 
@@ -2844,11 +2249,9 @@
 
             </div>
 
-
             <h2>
                 ${title}
             </h2>
-
 
             ${
                 result
@@ -2866,7 +2269,6 @@
                     : ""
             }
 
-
             <div class="achievement-meta">
 
                 <div class="meta-row">
@@ -2878,7 +2280,6 @@
                     </span>
 
                 </div>
-
 
                 ${
                     date
@@ -2902,21 +2303,14 @@
 
         `;
 
-
         return card;
 
     }
-
-
-    /* =====================================================
-       STATISTICS
-    ===================================================== */
 
     function updateStatistics() {
 
         const total =
             allAchievements.length;
-
 
         const victories =
             allAchievements.filter(
@@ -2925,49 +2319,31 @@
                     const type =
                         String(
                             achievement.type || ""
-                        )
-                        .toLowerCase();
+                        ).toLowerCase();
 
                     const category =
                         String(
                             achievement.category || ""
-                        )
-                        .toLowerCase();
+                        ).toLowerCase();
 
                     const result =
                         String(
                             achievement.result || ""
-                        )
-                        .toLowerCase();
-
+                        ).toLowerCase();
 
                     return (
-
                         type === "victory" ||
-
                         type === "win" ||
-
-                        category.includes(
-                            "victory"
-                        ) ||
-
-                        category.includes(
-                            "win"
-                        ) ||
-
-                        result.includes(
-                            "winner"
-                        )
-
+                        category.includes("victory") ||
+                        category.includes("win") ||
+                        result.includes("winner")
                     );
 
                 }
             ).length;
 
-
         const published =
             allAchievements.length;
-
 
         const categories =
             new Set(
@@ -2977,28 +2353,22 @@
                             String(
                                 achievement.category ||
                                 ""
-                            )
-                            .trim()
+                            ).trim()
                     )
                     .filter(Boolean)
             );
 
-
         totalAchievements.textContent =
             total;
-
 
         totalVictories.textContent =
             victories;
 
-
         publishedCount.textContent =
             published;
 
-
         categoryCount.textContent =
             categories.size;
-
 
         if (
             allAchievements.length > 0
@@ -3009,13 +2379,10 @@
                     allAchievements.length - 1
                 ];
 
-
             latestAchievement.textContent =
                 "#" +
                 String(
-                    getAchievementNumber(
-                        latest
-                    )
+                    getAchievementNumber(latest)
                 )
                 .padStart(
                     2,
@@ -3031,20 +2398,10 @@
 
     }
 
-
-    /* =====================================================
-       SEARCH
-    ===================================================== */
-
     searchInput.addEventListener(
         "input",
         applyFilters
     );
-
-
-    /* =====================================================
-       BACK TO TOP
-    ===================================================== */
 
     window.addEventListener(
         "scroll",
@@ -3054,21 +2411,16 @@
                 window.scrollY > 400
             ) {
 
-                backTop.classList.add(
-                    "show"
-                );
+                backTop.classList.add("show");
 
             } else {
 
-                backTop.classList.remove(
-                    "show"
-                );
+                backTop.classList.remove("show");
 
             }
 
         }
     );
-
 
     backTop.addEventListener(
         "click",
@@ -3084,11 +2436,6 @@
 
         }
     );
-
-
-    /* =====================================================
-       START APPLICATION
-    ===================================================== */
 
     loadAchievements();
 
