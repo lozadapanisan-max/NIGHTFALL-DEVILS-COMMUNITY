@@ -42,7 +42,13 @@
 
         body {
             font-family: "Poppins", sans-serif;
-            background: #808080;
+            background:
+                radial-gradient(
+                    circle at top,
+                    #2a0909 0%,
+                    #090909 45%,
+                    #030303 100%
+                );
             color: var(--white);
             min-height: 100vh;
         }
@@ -219,7 +225,13 @@
         .main {
             margin-left: 250px;
             min-height: 100vh;
-            background: #808080;
+            background:
+                radial-gradient(
+                    circle at top,
+                    #2a0909 0%,
+                    #090909 45%,
+                    #030303 100%
+                );
         }
 
         .topbar {
@@ -294,8 +306,8 @@
             background:
                 linear-gradient(
                     145deg,
-                    rgba(255,255,255,0.055),
-                    rgba(255,255,255,0.018)
+                    rgba(215,25,32,0.10),
+                    rgba(255,255,255,0.035)
                 );
 
             border: 1px solid var(--border);
@@ -306,6 +318,17 @@
             display: flex;
             align-items: center;
             gap: 13px;
+        }
+
+        .stat-card {
+            transition:
+                transform 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245,197,66,0.75);
         }
 
         .stat-icon {
@@ -439,9 +462,15 @@
         .table-container {
             overflow-x: auto;
 
-            background: var(--dark2);
-            border: 1px solid var(--border);
-            border-radius: 14px;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(215,25,32,0.10),
+                    rgba(255,255,255,0.035)
+                );
+            border: 1px solid rgba(215,25,32,0.35);
+            border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
         }
 
         table {
@@ -668,9 +697,10 @@
             max-height: 92vh;
             overflow-y: auto;
 
-            background: #111;
+            background:
+                linear-gradient(145deg, #160505, #111111);
 
-            border: 1px solid var(--border);
+            border: 1px solid rgba(215,25,32,0.35);
             border-radius: 16px;
 
             box-shadow:
