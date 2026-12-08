@@ -183,6 +183,21 @@ tbody tr:hover{background:rgba(215,25,32,.035)}
 .toast.error{border-color:rgba(215,25,32,.65)}
 .toast strong{display:block;margin-bottom:2px}
 
+
+/* SUPPORTERS */
+.supporter-section{
+  margin-top:22px;background:linear-gradient(145deg,#121212,#0b0b0b);
+  border:1px solid var(--border);border-radius:14px;padding:20px;
+}
+.supporter-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.supporter-head h2{font-size:17px}.supporter-head p{color:#777;font-size:11px;margin-top:3px}
+.supporter-tabs{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+.supporter-tab{border:1px solid #333;background:#171717;color:#aaa;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:700}
+.supporter-tab.active{background:rgba(215,25,32,.15);color:#fff;border-color:rgba(215,25,32,.45)}
+.supporter-table{overflow:auto;border:1px solid var(--border);border-radius:10px}
+.supporter-table table{min-width:760px}
+.supporter-logo{width:40px;height:40px;border-radius:8px;object-fit:cover;background:#181818;border:1px solid #292929}
+
 /* MOBILE */
 @media(max-width:1000px){
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -310,7 +325,47 @@ tbody tr:hover{background:rgba(215,25,32,.035)}
           <tr><td colspan="7"><div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><h3>Loading charity events...</h3></div></td></tr>
         </tbody>
       </table>
+
     </div>
+
+    <section class="supporter-section">
+
+      <div class="supporter-head">
+        <div>
+          <h2><i class="fa-solid fa-handshake" style="color:var(--gold)"></i> Sponsors & Donators</h2>
+          <p>Manage the supporters displayed on the public charity page.</p>
+        </div>
+        <button class="btn btn-primary" id="addSupporterBtn">
+          <i class="fa-solid fa-plus"></i>Add Supporter
+        </button>
+      </div>
+
+      <div class="supporter-tabs">
+        <button class="supporter-tab active" data-supporter-tab="all">All</button>
+        <button class="supporter-tab" data-supporter-tab="sponsor">Sponsors</button>
+        <button class="supporter-tab" data-supporter-tab="donator">Donators</button>
+      </div>
+
+      <div class="supporter-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Supporter</th>
+              <th>Type</th>
+              <th>Tier</th>
+              <th>Event</th>
+              <th>Amount</th>
+              <th>Visibility</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="supporterTable">
+            <tr><td colspan="7"><div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><h3>Loading supporters...</h3></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
   </section>
 </main>
 
@@ -423,6 +478,106 @@ tbody tr:hover{background:rgba(215,25,32,.035)}
   </div>
 </div>
 
+
+<div class="modal" id="supporterModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="supporterModalTitle">Add Supporter</h2>
+      <button class="close-btn" id="closeSupporterModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <form id="supporterForm">
+      <div class="modal-body">
+        <div class="required-note"><span style="color:#ff555c">*</span> Required fields</div>
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Type <span>*</span></label>
+            <select id="supporterType" required>
+              <option value="sponsor">Sponsor</option>
+              <option value="donator">Donator</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Display Name <span>*</span></label>
+            <input id="supporterName" required placeholder="Company or supporter name">
+          </div>
+
+          <div class="form-group">
+            <label>Sponsor Tier</label>
+            <select id="supporterTier">
+              <option value="">— Not applicable —</option>
+              <option>Gold Sponsor</option>
+              <option>Silver Sponsor</option>
+              <option>Community Partner</option>
+              <option>Event Sponsor</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Supported Event</label>
+            <input id="supporterEvent" placeholder="Optional event title">
+          </div>
+
+          <div class="form-group">
+            <label>Donation / Support Amount</label>
+            <input id="supporterAmount" type="number" min="0" step="0.01" placeholder="Optional">
+          </div>
+
+          <div class="form-group">
+            <label>Logo / Profile Image URL</label>
+            <input id="supporterLogo" type="url" placeholder="https://...">
+          </div>
+
+          <div class="form-group">
+            <label>Website / Social Link</label>
+            <input id="supporterWebsite" type="url" placeholder="https://...">
+          </div>
+
+          <div class="form-group">
+            <label>Visibility</label>
+            <select id="supporterVisible">
+              <option value="true">Public</option>
+              <option value="false">Hidden</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="anonymousGroup">
+            <label>Donator Display</label>
+            <select id="supporterAnonymous">
+              <option value="false">Show display name</option>
+              <option value="true">Anonymous Supporter</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="showAmountGroup">
+            <label>Show Amount</label>
+            <select id="supporterShowAmount">
+              <option value="false">Hide amount publicly</option>
+              <option value="true">Show amount publicly</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label>Message / Note</label>
+            <textarea id="supporterMessage" placeholder="Optional thank-you message or supporter note"></textarea>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancelSupporterBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveSupporterBtn">
+          <i class="fa-solid fa-floppy-disk"></i>Save Supporter
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div class="toast-container" id="toastContainer"></div>
 
 <script type="module">
@@ -450,6 +605,9 @@ const ADMIN_EMAILS = [
 
 let currentUser = null;
 let charityEvents = [];
+let supporters = [];
+let supporterFilter = "all";
+let editingSupporterId = null;
 let editingId = null;
 
 const $ = id => document.getElementById(id);
@@ -614,6 +772,227 @@ function renderTable() {
   });
 }
 
+
+async function loadSupporters() {
+  try {
+    const snapshot = await getDocs(collection(db, "charitySupporters"));
+    supporters = snapshot.docs.map(d => ({id:d.id, ...d.data()}));
+    supporters.sort((a,b) => String(a.name || "").localeCompare(String(b.name || "")));
+    renderSupporters();
+  } catch (error) {
+    console.error("Load supporters error:", error);
+    $("supporterTable").innerHTML = `<tr><td colspan="7"><div class="empty-state">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <h3>Failed to load supporters</h3>
+      <p>Check Firestore rules and the charitySupporters collection.</p>
+    </div></td></tr>`;
+    showToast("Load failed", error.message || "Unable to load supporters.", "error");
+  }
+}
+
+function supporterBadge(type) {
+  const isSponsor = String(type || "").toLowerCase() === "sponsor";
+  return `<span class="badge ${isSponsor ? "badge-ongoing" : "badge-completed"}">
+    <i class="fa-solid ${isSponsor ? "fa-handshake" : "fa-heart"}"></i>${isSponsor ? "sponsor" : "donator"}
+  </span>`;
+}
+
+function renderSupporters() {
+  const filtered = supporters.filter(item =>
+    supporterFilter === "all" ||
+    String(item.type || "").toLowerCase() === supporterFilter
+  );
+
+  if (!filtered.length) {
+    $("supporterTable").innerHTML = `<tr><td colspan="7"><div class="empty-state">
+      <i class="fa-solid fa-hand-holding-heart"></i>
+      <h3>No supporters found</h3>
+      <p>Add a sponsor or donator to publish supporter recognition.</p>
+    </div></td></tr>`;
+    return;
+  }
+
+  $("supporterTable").innerHTML = filtered.map(item => {
+    const name = item.name || item.displayName || "Supporter";
+    const displayName = item.anonymous ? "Anonymous Supporter" : name;
+    const img = item.logoUrl
+      ? `<img class="supporter-logo" src="${escapeHtml(item.logoUrl)}" alt="" onerror="this.style.display='none'">`
+      : `<div class="supporter-logo" style="display:grid;place-items:center;color:#f5c542"><i class="fa-solid fa-heart"></i></div>`;
+    const amount = Number(item.amount || 0) > 0 ? Number(item.amount).toLocaleString() : "—";
+    return `<tr>
+      <td><div style="display:flex;align-items:center;gap:10px">${img}<div><div class="title-cell">${escapeHtml(displayName)}</div><div class="sub-cell">${escapeHtml(item.websiteUrl || "")}</div></div></div></td>
+      <td>${supporterBadge(item.type)}</td>
+      <td>${escapeHtml(item.tier || "—")}</td>
+      <td>${escapeHtml(item.eventTitle || "Community")}</td>
+      <td>${item.showAmount ? amount : "Hidden"}</td>
+      <td>${item.visible === false ? '<span class="badge badge-hidden"><i class="fa-solid fa-eye-slash"></i>hidden</span>' : '<span class="badge badge-completed"><i class="fa-solid fa-eye"></i>public</span>'}</td>
+      <td><div class="actions">
+        <button class="btn btn-secondary btn-small" data-supporter-edit="${item.id}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+        <button class="btn btn-secondary btn-small" data-supporter-toggle="${item.id}" title="Toggle visibility"><i class="fa-solid ${item.visible === false ? "fa-eye" : "fa-eye-slash"}"></i></button>
+        <button class="btn btn-danger btn-small" data-supporter-delete="${item.id}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+      </div></td>
+    </tr>`;
+  }).join("");
+
+  document.querySelectorAll("[data-supporter-edit]").forEach(btn =>
+    btn.addEventListener("click", () => openSupporterEdit(btn.dataset.supporterEdit))
+  );
+  document.querySelectorAll("[data-supporter-toggle]").forEach(btn =>
+    btn.addEventListener("click", () => toggleSupporterVisibility(btn.dataset.supporterToggle))
+  );
+  document.querySelectorAll("[data-supporter-delete]").forEach(btn =>
+    btn.addEventListener("click", () => deleteSupporter(btn.dataset.supporterDelete))
+  );
+}
+
+function resetSupporterForm() {
+  $("supporterForm").reset();
+  $("supporterType").value = "sponsor";
+  $("supporterVisible").value = "true";
+  $("supporterAnonymous").value = "false";
+  $("supporterShowAmount").value = "false";
+  editingSupporterId = null;
+  $("supporterModalTitle").textContent = "Add Supporter";
+  $("saveSupporterBtn").innerHTML = `<i class="fa-solid fa-floppy-disk"></i>Save Supporter`;
+  updateSupporterFieldVisibility();
+}
+
+function fillSupporterForm(item) {
+  $("supporterType").value = item.type || "sponsor";
+  $("supporterName").value = item.name || item.displayName || "";
+  $("supporterTier").value = item.tier || "";
+  $("supporterEvent").value = item.eventTitle || "";
+  $("supporterAmount").value = item.amount ?? "";
+  $("supporterLogo").value = item.logoUrl || "";
+  $("supporterWebsite").value = item.websiteUrl || "";
+  $("supporterVisible").value = item.visible === false ? "false" : "true";
+  $("supporterAnonymous").value = item.anonymous ? "true" : "false";
+  $("supporterShowAmount").value = item.showAmount ? "true" : "false";
+  $("supporterMessage").value = item.message || "";
+  editingSupporterId = item.id;
+  $("supporterModalTitle").textContent = "Edit Supporter";
+  $("saveSupporterBtn").innerHTML = `<i class="fa-solid fa-floppy-disk"></i>Update Supporter`;
+  updateSupporterFieldVisibility();
+}
+
+function updateSupporterFieldVisibility() {
+  const isSponsor = $("supporterType").value === "sponsor";
+  $("supporterTier").disabled = !isSponsor;
+  $("anonymousGroup").style.display = isSponsor ? "none" : "";
+  $("showAmountGroup").style.display = isSponsor ? "none" : "";
+}
+
+function openSupporterAdd() {
+  resetSupporterForm();
+  $("supporterModal").classList.add("show");
+  $("supporterName").focus();
+}
+
+function openSupporterEdit(id) {
+  const item = supporters.find(x => x.id === id);
+  if (!item) return;
+  fillSupporterForm(item);
+  $("supporterModal").classList.add("show");
+  $("supporterName").focus();
+}
+
+function closeSupporterModal() {
+  $("supporterModal").classList.remove("show");
+  resetSupporterForm();
+}
+
+function collectSupporterData() {
+  const type = $("supporterType").value;
+  return {
+    type,
+    name: $("supporterName").value.trim(),
+    tier: type === "sponsor" ? $("supporterTier").value : "",
+    eventTitle: $("supporterEvent").value.trim(),
+    amount: Number($("supporterAmount").value || 0),
+    logoUrl: $("supporterLogo").value.trim(),
+    websiteUrl: $("supporterWebsite").value.trim(),
+    visible: $("supporterVisible").value === "true",
+    anonymous: type === "donator" && $("supporterAnonymous").value === "true",
+    showAmount: type === "donator" && $("supporterShowAmount").value === "true",
+    message: $("supporterMessage").value.trim()
+  };
+}
+
+$("supporterForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!currentUser) {
+    showToast("Not authorized", "Admin session is not active.", "error");
+    return;
+  }
+
+  const data = collectSupporterData();
+  if (!data.name) {
+    showToast("Missing fields", "Please enter a supporter name.", "error");
+    return;
+  }
+
+  $("saveSupporterBtn").disabled = true;
+
+  try {
+    if (editingSupporterId) {
+      await updateDoc(doc(db, "charitySupporters", editingSupporterId), {
+        ...data, updatedAt: serverTimestamp(), updatedBy: currentUser.email || ""
+      });
+      showToast("Updated", "Supporter updated successfully.");
+    } else {
+      await addDoc(collection(db, "charitySupporters"), {
+        ...data, createdAt: serverTimestamp(), createdBy: currentUser.email || "",
+        updatedAt: serverTimestamp(), updatedBy: currentUser.email || ""
+      });
+      showToast("Created", "Supporter added successfully.");
+    }
+
+    closeSupporterModal();
+    await loadSupporters();
+  } catch (error) {
+    console.error("Save supporter error:", error);
+    showToast("Save failed", error.message || "Unable to save supporter.", "error");
+  } finally {
+    $("saveSupporterBtn").disabled = false;
+    $("saveSupporterBtn").innerHTML = editingSupporterId
+      ? `<i class="fa-solid fa-floppy-disk"></i>Update Supporter`
+      : `<i class="fa-solid fa-floppy-disk"></i>Save Supporter`;
+  }
+});
+
+async function toggleSupporterVisibility(id) {
+  const item = supporters.find(x => x.id === id);
+  if (!item) return;
+
+  try {
+    await updateDoc(doc(db, "charitySupporters", id), {
+      visible: item.visible === false,
+      updatedAt: serverTimestamp(),
+      updatedBy: currentUser?.email || ""
+    });
+    await loadSupporters();
+    showToast("Visibility updated", item.visible === false ? "Supporter is now public." : "Supporter is now hidden.");
+  } catch (error) {
+    console.error(error);
+    showToast("Update failed", error.message || "Unable to change visibility.", "error");
+  }
+}
+
+async function deleteSupporter(id) {
+  const item = supporters.find(x => x.id === id);
+  if (!item) return;
+  if (!confirm(`Delete "${item.name || "this supporter"}"? This cannot be undone.`)) return;
+
+  try {
+    await deleteDoc(doc(db, "charitySupporters", id));
+    await loadSupporters();
+    showToast("Deleted", "Supporter deleted.");
+  } catch (error) {
+    console.error(error);
+    showToast("Delete failed", error.message || "Unable to delete supporter.", "error");
+  }
+}
+
 function resetForm() {
   form.reset();
   $("organizer").value = "NIGHTFALL DEVILS";
@@ -776,6 +1155,22 @@ async function deleteEvent(id) {
 searchInput.addEventListener("input", renderTable);
 
 $("addBtn").addEventListener("click", openAdd);
+$("addSupporterBtn").addEventListener("click", openSupporterAdd);
+$("closeSupporterModal").addEventListener("click", closeSupporterModal);
+$("cancelSupporterBtn").addEventListener("click", closeSupporterModal);
+$("supporterModal").addEventListener("click", e => {
+  if (e.target === $("supporterModal")) closeSupporterModal();
+});
+$("supporterType").addEventListener("change", updateSupporterFieldVisibility);
+document.querySelectorAll("[data-supporter-tab]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-supporter-tab]").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    supporterFilter = btn.dataset.supporterTab;
+    renderSupporters();
+  });
+});
+
 $("closeModal").addEventListener("click", closeModal);
 $("cancelBtn").addEventListener("click", closeModal);
 modal.addEventListener("click", e => {
@@ -828,6 +1223,7 @@ onAuthStateChanged(auth, async user => {
   currentUser = user;
   adminEmail.textContent = user.email;
   await loadCharityEvents();
+  await loadSupporters();
 });
 </script>
 
