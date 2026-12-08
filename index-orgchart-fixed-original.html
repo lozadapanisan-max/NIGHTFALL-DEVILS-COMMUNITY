@@ -1,0 +1,6278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Official NIGHTFALL DEVILS Community Website"
+    >
+
+    <meta
+        name="theme-color"
+        content="#d71920"
+    >
+
+    <!-- =====================================================
+         PWA / INSTALLABLE APP
+    ====================================================== -->
+
+    <link
+        rel="manifest"
+        href="manifest.json"
+    >
+
+    <link
+        rel="apple-touch-icon"
+        href="assets/logo/nightfall-devils-logo.png"
+    >
+
+    <meta
+        name="mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="black"
+    >
+
+    <meta
+        name="apple-mobile-web-app-title"
+        content="NIGHTFALL DEVILS"
+    >
+
+    <title>NIGHTFALL DEVILS | Official Community</title>
+
+
+    <!-- MAIN CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+
+    <style>
+
+        /* =====================================================
+           NIGHTFALL DEVILS
+           RED + WHITE + GOLD THEME
+        ===================================================== */
+
+        :root {
+            --red: #d71920;
+            --red-dark: #9f1016;
+            --gold: #f5c542;
+            --white: #ffffff;
+            --black: #090909;
+            --dark: #111111;
+            --gray: #aaaaaa;
+        }
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--black);
+            color: var(--white);
+            font-family:
+                "Segoe UI",
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            overflow-x: hidden;
+        }
+
+
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .site-header {
+            width: 100%;
+            position: relative;
+            z-index: 9999;
+            background: #090909;
+            border-bottom:
+                1px solid
+                rgba(245, 197, 66, 0.35);
+        }
+
+
+        .site-header .header-container {
+            width: 100%;
+            max-width: 1200px;
+            min-height: 70px;
+            margin: 0 auto;
+            padding: 0 20px;
+
+            display: flex;
+            align-items: center;
+
+            position: relative;
+        }
+
+
+
+        /* =====================================================
+           BRAND
+        ===================================================== */
+
+        .site-header .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+
+        .site-header .brand img {
+            width: 44px !important;
+            height: 44px !important;
+
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+        }
+
+
+        .site-header .brand-name {
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+
+        .site-header .brand-name strong {
+            color: var(--red);
+        }
+
+
+
+        /* =====================================================
+           DESKTOP NAVIGATION
+        ===================================================== */
+
+        .site-header .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: auto;
+        }
+
+
+        .site-header .nav-menu a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 10px 14px;
+
+            color: #ffffff;
+            text-decoration: none;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            border-radius: 7px;
+
+            transition: 0.25s ease;
+        }
+
+
+        .site-header .nav-menu a:hover {
+            color: var(--gold);
+
+            background:
+                rgba(215, 25, 32, 0.15);
+        }
+
+
+        .site-header .nav-menu a.active {
+            color: #ffffff;
+            background: var(--red);
+        }
+
+
+
+        /* =====================================================
+           MEMBER LOGIN NAVIGATION
+        ===================================================== */
+
+        .site-header .nav-menu a.member-login-link {
+            color: var(--gold);
+
+            border:
+                1px solid
+                rgba(245, 197, 66, 0.45);
+
+            background:
+                rgba(245, 197, 66, 0.05);
+        }
+
+
+        .site-header .nav-menu a.member-login-link:hover {
+            color: #111111;
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+
+
+        /* =====================================================
+           ADMIN NAVIGATION
+        ===================================================== */
+
+        .site-header .nav-menu a.admin-link {
+            color: var(--gold);
+
+            border:
+                1px solid
+                rgba(245, 197, 66, 0.45);
+
+            background:
+                rgba(245, 197, 66, 0.05);
+        }
+
+
+        .site-header .nav-menu a.admin-link:hover {
+            color: #111111;
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+
+
+        /* =====================================================
+           HAMBURGER BUTTON
+        ===================================================== */
+
+        .site-header .menu-toggle {
+            width: 44px;
+            height: 44px;
+
+            margin-left: auto;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            flex-direction: column;
+            gap: 5px;
+
+            padding: 0;
+
+            background: transparent;
+
+            border:
+                1px solid
+                rgba(245, 197, 66, 0.55);
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            position: relative;
+            z-index: 10001;
+
+            flex-shrink: 0;
+        }
+
+
+        .site-header .menu-toggle span {
+            width: 22px;
+            height: 2px;
+
+            display: block;
+
+            background: #ffffff;
+
+            border-radius: 5px;
+
+            transition: 0.25s ease;
+        }
+
+
+        .site-header .menu-toggle:hover {
+            border-color: var(--gold);
+
+            background:
+                rgba(215, 25, 32, 0.15);
+        }
+
+
+
+        /* =====================================================
+           HAMBURGER X ANIMATION
+        ===================================================== */
+
+        .site-header
+        .menu-toggle.active
+        span:nth-child(1) {
+
+            transform:
+                translateY(7px)
+                rotate(45deg);
+        }
+
+
+        .site-header
+        .menu-toggle.active
+        span:nth-child(2) {
+            opacity: 0;
+        }
+
+
+        .site-header
+        .menu-toggle.active
+        span:nth-child(3) {
+
+            transform:
+                translateY(-7px)
+                rotate(-45deg);
+        }
+
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .home-hero {
+
+            min-height: 88vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 70px 20px;
+
+            background:
+
+                radial-gradient(
+                    circle at center,
+                    rgba(215, 25, 32, 0.18),
+                    transparent 45%
+                ),
+
+                radial-gradient(
+                    circle at top right,
+                    rgba(245, 197, 66, 0.08),
+                    transparent 30%
+                ),
+
+                #090909;
+
+            text-align: center;
+        }
+
+
+        .hero-content {
+
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+
+        .hero-badge {
+
+            display: inline-block;
+
+            margin-bottom: 20px;
+
+            padding: 8px 16px;
+
+            border:
+                1px solid
+                var(--gold);
+
+            border-radius: 30px;
+
+            background:
+                rgba(245, 197, 66, 0.08);
+
+            color: var(--gold);
+
+            font-size: 12px;
+            font-weight: 800;
+
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+
+        .official-logo {
+
+            width: 100%;
+            max-width: 390px;
+            height: auto;
+
+            margin:
+                0 auto 25px;
+
+            display: block;
+
+            object-fit: contain;
+
+            border-radius: 20px;
+
+            box-shadow:
+
+                0 0 30px
+                rgba(215, 25, 32, 0.35),
+
+                0 0 60px
+                rgba(245, 197, 66, 0.12);
+        }
+
+
+        .home-hero h1 {
+
+            margin: 0 0 15px;
+
+            color: #ffffff;
+
+            font-size:
+                clamp(38px, 8vw, 75px);
+
+            line-height: 1.05;
+
+            font-weight: 900;
+
+            letter-spacing: 2px;
+        }
+
+
+        .home-hero h1 span {
+
+            color: var(--red);
+
+            text-shadow:
+                0 0 20px
+                rgba(215, 25, 32, 0.45);
+        }
+
+
+        .hero-subtitle {
+
+            max-width: 700px;
+
+            margin:
+                0 auto 25px;
+
+            color: #dddddd;
+
+            font-size: 17px;
+
+            line-height: 1.7;
+        }
+
+
+        .hero-date {
+
+            margin-bottom: 28px;
+
+            color: var(--gold);
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            line-height: 1.7;
+        }
+
+
+        .hero-buttons {
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+        }
+
+
+        .hero-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            min-width: 160px;
+
+            padding: 14px 22px;
+
+            border-radius: 9px;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            transition: 0.25s ease;
+        }
+
+
+        .hero-btn-primary {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #d71920,
+                    #a80f15
+                );
+
+            color: #ffffff;
+
+            box-shadow:
+                0 8px 25px
+                rgba(215, 25, 32, 0.28);
+        }
+
+
+        .hero-btn-primary:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 12px 30px
+                rgba(215, 25, 32, 0.4);
+        }
+
+
+        .hero-btn-secondary {
+
+            background: #ffffff;
+
+            color: #171717;
+
+            border:
+                2px solid
+                var(--gold);
+        }
+
+
+        .hero-btn-secondary:hover {
+
+            transform:
+                translateY(-3px);
+
+            background: #fff9e5;
+        }
+
+
+
+        /* =====================================================
+           MEMBER LOGIN BUTTON
+        ===================================================== */
+
+        .hero-btn-member-login {
+
+            background: #111111;
+
+            color: var(--gold);
+
+            border:
+                2px solid
+                var(--gold);
+
+            box-shadow:
+                0 8px 25px
+                rgba(245, 197, 66, 0.10);
+        }
+
+
+        .hero-btn-member-login:hover {
+
+            transform:
+                translateY(-3px);
+
+            background: var(--gold);
+
+            color: #111111;
+
+            box-shadow:
+                0 12px 30px
+                rgba(245, 197, 66, 0.25);
+        }
+
+
+
+        /* =====================================================
+           PWA INSTALL BUTTON
+           FIXED FOR CLICK / TOUCH
+        ===================================================== */
+
+        .hero-btn-install {
+
+            background: #111111 !important;
+
+            color: var(--gold) !important;
+
+            border:
+                2px solid
+                var(--gold) !important;
+
+            cursor: pointer !important;
+
+            font-family: inherit;
+
+            position: relative !important;
+
+            z-index: 100000 !important;
+
+            pointer-events: auto !important;
+
+            touch-action: manipulation;
+
+            user-select: none;
+
+            -webkit-user-select: none;
+
+            -webkit-tap-highlight-color:
+                rgba(245, 197, 66, 0.25);
+        }
+
+
+        .hero-btn-install:hover {
+
+            transform:
+                translateY(-3px);
+
+            background: var(--gold) !important;
+
+            color: #111111 !important;
+
+            box-shadow:
+                0 8px 25px
+                rgba(245, 197, 66, 0.25);
+        }
+
+
+        .hero-btn-install:active {
+
+            transform:
+                scale(0.97);
+        }
+
+
+        .hero-btn-install[hidden] {
+
+            display: none !important;
+        }
+
+
+        .hero-btn-install:disabled {
+
+            cursor: not-allowed !important;
+
+            opacity: 0.75;
+
+            pointer-events: none !important;
+        }
+
+
+
+        /* =====================================================
+           SECTIONS
+        ===================================================== */
+
+        .home-section {
+            padding: 75px 20px;
+        }
+
+
+        .home-section-dark {
+            background: #090909;
+        }
+
+
+        .home-section-light {
+            background: #f7f7f7;
+        }
+
+
+        .section-heading {
+
+            max-width: 750px;
+
+            margin:
+                0 auto 40px;
+
+            text-align: center;
+        }
+
+
+        .section-heading h2 {
+
+            margin: 0 0 10px;
+
+            color: #ffffff;
+
+            font-size:
+                clamp(28px, 5vw, 42px);
+
+            font-weight: 900;
+        }
+
+
+        .home-section-light
+        .section-heading h2 {
+            color: #171717;
+        }
+
+
+        .section-heading h2 span {
+            color: var(--red);
+        }
+
+
+        .section-heading p {
+
+            margin: 0;
+
+            color: #aaaaaa;
+
+            font-size: 15px;
+
+            line-height: 1.7;
+        }
+
+
+        .home-section-light
+        .section-heading p {
+            color: #666666;
+        }
+
+
+
+        /* =====================================================
+           COMMUNITY CARDS
+        ===================================================== */
+
+        .community-grid {
+
+            width: 100%;
+
+            max-width: 1100px;
+
+            margin: 0 auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+        }
+
+
+        .community-card {
+
+            padding:
+                25px 18px;
+
+            background: #ffffff;
+
+            border:
+                2px solid
+                var(--gold);
+
+            border-radius: 14px;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.22);
+
+            transition: 0.25s ease;
+        }
+
+
+        .community-card:hover {
+
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 16px 35px
+                rgba(0, 0, 0, 0.3);
+        }
+
+
+        .community-icon {
+
+            width: 58px;
+            height: 58px;
+
+            margin:
+                0 auto 15px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: var(--red);
+
+            color: #ffffff;
+
+            font-size: 25px;
+        }
+
+
+        .community-card h3 {
+
+            margin: 0 0 8px;
+
+            color: #171717;
+
+            font-size: 18px;
+
+            font-weight: 900;
+        }
+
+
+        .community-card p {
+
+            margin: 0;
+
+            color: #666666;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+
+        /* =====================================================
+           VALUES
+        ===================================================== */
+
+        .values-grid {
+
+            width: 100%;
+
+            max-width: 1000px;
+
+            margin: 0 auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+        }
+
+
+        .value-card {
+
+            padding: 20px;
+
+            border-left:
+                4px solid
+                var(--red);
+
+            background: #151515;
+
+            border-radius: 8px;
+        }
+
+
+        .value-card h3 {
+
+            margin: 0 0 7px;
+
+            color: var(--gold);
+
+            font-size: 16px;
+        }
+
+
+        .value-card p {
+
+            margin: 0;
+
+            color: #bbbbbb;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+
+        /* =====================================================
+           MEMBER ACCOUNT
+        ===================================================== */
+
+        .member-account-section {
+
+            padding: 75px 20px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #101010,
+                    #070707
+                );
+
+            border-top:
+                1px solid
+                rgba(245,197,66,0.15);
+
+            border-bottom:
+                1px solid
+                rgba(245,197,66,0.15);
+        }
+
+
+        .member-account-container {
+
+            width: 100%;
+
+            max-width: 1100px;
+
+            margin: 0 auto;
+        }
+
+
+        .member-account-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .member-account-card {
+
+            padding: 25px 20px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #181818,
+                    #0d0d0d
+                );
+
+            border:
+                1px solid
+                rgba(245,197,66,0.35);
+
+            border-radius: 14px;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0,0,0,0.3);
+        }
+
+
+        .member-account-icon {
+
+            width: 60px;
+            height: 60px;
+
+            margin:
+                0 auto 15px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                rgba(215,25,32,0.18);
+
+            border:
+                2px solid
+                var(--red);
+
+            color: var(--gold);
+
+            font-size: 26px;
+        }
+
+
+        .member-account-card h3 {
+
+            margin:
+                0 0 8px;
+
+            color: #ffffff;
+
+            font-size: 18px;
+
+            font-weight: 900;
+        }
+
+
+        .member-account-card p {
+
+            margin: 0;
+
+            color: #aaaaaa;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        .member-status-box {
+
+            width: 100%;
+
+            max-width: 850px;
+
+            margin: 0 auto;
+
+            padding: 25px;
+
+            background:
+                rgba(245,197,66,0.06);
+
+            border:
+                1px solid
+                rgba(245,197,66,0.35);
+
+            border-radius: 14px;
+
+            text-align: center;
+        }
+
+
+        .member-status-box h3 {
+
+            margin:
+                0 0 8px;
+
+            color: var(--gold);
+
+            font-size: 20px;
+
+            font-weight: 900;
+        }
+
+
+        .member-status-box p {
+
+            margin:
+                0 0 18px;
+
+            color: #bbbbbb;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        .member-account-buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+        }
+
+
+        .member-account-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: 180px;
+
+            padding: 13px 22px;
+
+            border-radius: 9px;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 900;
+
+            transition: 0.25s ease;
+        }
+
+
+        .member-account-btn-login {
+
+            background: var(--red);
+
+            color: #ffffff;
+
+            border:
+                2px solid
+                var(--red);
+        }
+
+
+        .member-account-btn-login:hover {
+
+            transform:
+                translateY(-3px);
+
+            background:
+                var(--red-dark);
+        }
+
+
+        .member-account-btn-register {
+
+            background: transparent;
+
+            color: var(--gold);
+
+            border:
+                2px solid
+                var(--gold);
+        }
+
+
+        .member-account-btn-register:hover {
+
+            transform:
+                translateY(-3px);
+
+            background: var(--gold);
+
+            color: #111111;
+        }
+
+
+
+        /* =====================================================
+           ORGANIZATION CHART
+           AUTOMATIC ROLE-BASED ORGANIZATION
+        ===================================================== */
+
+        .organization-section {
+
+            width: 100%;
+
+            padding: 80px 20px;
+
+            background: #050505;
+
+            border-top:
+                1px solid
+                rgba(245, 197, 66, 0.15);
+
+            border-bottom:
+                1px solid
+                rgba(245, 197, 66, 0.15);
+
+            overflow: hidden;
+        }
+
+
+        .organization-container {
+
+            width: 100%;
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            min-width: 0;
+        }
+
+
+        .organization-heading {
+
+            max-width: 750px;
+
+            margin:
+                0 auto 45px;
+
+            text-align: center;
+        }
+
+
+        .organization-heading h2 {
+
+            margin: 0 0 10px;
+
+            color: #ffffff;
+
+            font-size:
+                clamp(28px, 5vw, 42px);
+
+            font-weight: 900;
+        }
+
+
+        .organization-heading h2 span {
+            color: var(--red);
+        }
+
+
+        .organization-heading p {
+
+            margin: 0;
+
+            color: #aaaaaa;
+
+            font-size: 15px;
+
+            line-height: 1.7;
+        }
+
+
+
+        /* =====================================================
+           ORGANIZATION WRAPPER
+        ===================================================== */
+
+        .organization-chart-wrapper {
+
+            width: 100%;
+
+            max-width: 100%;
+
+            overflow-x: auto;
+
+            overflow-y: hidden;
+
+            padding:
+                15px 10px 50px;
+
+            -webkit-overflow-scrolling: touch;
+
+            scrollbar-width: thin;
+
+            scrollbar-color:
+                var(--red)
+                #111111;
+
+            overscroll-behavior-x: contain;
+        }
+
+
+        .organization-chart-wrapper::-webkit-scrollbar {
+            height: 8px;
+        }
+
+
+        .organization-chart-wrapper::-webkit-scrollbar-track {
+
+            background: #111111;
+
+            border-radius: 20px;
+        }
+
+
+        .organization-chart-wrapper::-webkit-scrollbar-thumb {
+
+            background: var(--red);
+
+            border-radius: 20px;
+        }
+
+
+
+        /* =====================================================
+           MAIN ORGANIZATION AREA
+        ===================================================== */
+
+        .organization-chart {
+
+            width: 100%;
+
+            min-width: 1100px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: stretch;
+
+            gap: 38px;
+        }
+
+
+
+        /* =====================================================
+           ROLE SECTION
+        ===================================================== */
+
+        .organization-role-section {
+
+            width: 100%;
+
+            position: relative;
+
+            padding:
+                25px 25px 35px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(255,255,255,0.025),
+                    rgba(255,255,255,0.008)
+                );
+
+            border:
+                1px solid
+                rgba(245,197,66,0.15);
+
+            border-radius: 20px;
+
+            min-width: 0;
+        }
+
+
+        .organization-role-section.role-founder {
+
+            border-color:
+                rgba(245,197,66,0.45);
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(215,25,32,0.10),
+                    rgba(245,197,66,0.025)
+                );
+        }
+
+
+        .organization-role-section.role-admin {
+            border-color:
+                rgba(215,25,32,0.38);
+        }
+
+
+        .organization-role-section.role-moderator {
+            border-color:
+                rgba(245,197,66,0.28);
+        }
+
+
+
+        /* =====================================================
+           ROLE TITLE
+        ===================================================== */
+
+        .organization-role-title {
+
+            width: fit-content;
+
+            min-width: 180px;
+
+            margin:
+                0 auto 30px;
+
+            padding:
+                10px 28px;
+
+            text-align: center;
+
+            color: #ffffff;
+
+            background: #111111;
+
+            border:
+                2px solid
+                var(--red);
+
+            border-radius: 999px;
+
+            font-size: 15px;
+
+            font-weight: 900;
+
+            letter-spacing: 1.5px;
+
+            box-shadow:
+                0 0 20px
+                rgba(215,25,32,0.12);
+
+            position: relative;
+
+            z-index: 5;
+        }
+
+
+        .role-founder
+        .organization-role-title {
+
+            color: var(--gold);
+
+            border-color: var(--gold);
+
+            box-shadow:
+                0 0 25px
+                rgba(245,197,66,0.15);
+        }
+
+
+
+        /* =====================================================
+           ROLE CONNECTOR FROM TITLE
+        ===================================================== */
+
+        .organization-role-title::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+
+            bottom: -30px;
+
+            width: 2px;
+
+            height: 30px;
+
+            transform:
+                translateX(-50%);
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    var(--gold),
+                    var(--red)
+                );
+        }
+
+
+
+        /* =====================================================
+           MEMBERS ROW
+        ===================================================== */
+
+        .organization-role-members {
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: flex-start;
+
+            gap: 25px;
+
+            position: relative;
+
+            padding-top: 20px;
+
+            min-width: 0;
+        }
+
+
+        .organization-role-members.has-multiple::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+
+            left: 8%;
+
+            right: 8%;
+
+            height: 2px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    var(--red),
+                    var(--gold),
+                    var(--red),
+                    transparent
+                );
+        }
+
+
+
+        /* =====================================================
+           MEMBER WRAPPER
+        ===================================================== */
+
+        .organization-member-wrapper {
+
+            min-width: 220px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            position: relative;
+        }
+
+
+        .organization-role-members.has-multiple
+        .organization-member-wrapper::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: -20px;
+
+            left: 50%;
+
+            width: 2px;
+
+            height: 20px;
+
+            transform:
+                translateX(-50%);
+
+            background: var(--red);
+        }
+
+
+        .organization-role-members.single-member
+        .organization-member-wrapper::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: -20px;
+
+            left: 50%;
+
+            width: 2px;
+
+            height: 20px;
+
+            transform:
+                translateX(-50%);
+
+            background: var(--gold);
+        }
+
+
+
+        /* =====================================================
+           ORGANIZATION CARD
+        ===================================================== */
+
+        .organization-card {
+
+            width: 220px;
+
+            min-height: 245px;
+
+            padding:
+                20px 16px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: flex-start;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #181818,
+                    #0b0b0b
+                );
+
+            border:
+                2px solid
+                rgba(245,197,66,0.45);
+
+            border-radius: 16px;
+
+            text-align: center;
+
+            box-shadow:
+                0 12px 35px
+                rgba(0,0,0,0.4);
+
+            transition: 0.25s ease;
+
+            position: relative;
+
+            min-width: 0;
+
+            overflow: hidden;
+        }
+
+
+        .organization-card:hover {
+
+            transform:
+                translateY(-6px);
+
+            border-color: var(--gold);
+
+            box-shadow:
+                0 18px 45px
+                rgba(215,25,32,0.25);
+        }
+
+
+        .organization-card.founder {
+
+            border:
+                2px solid
+                var(--gold);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(215,25,32,0.22),
+                    #0b0b0b
+                );
+
+            box-shadow:
+                0 0 35px
+                rgba(245,197,66,0.12);
+        }
+
+
+        .organization-card.admin {
+            border-color:
+                rgba(215,25,32,0.65);
+        }
+
+
+        .organization-card.moderator {
+            border-color:
+                rgba(245,197,66,0.55);
+        }
+
+
+        .organization-card.streamer {
+            border-color:
+                rgba(255,255,255,0.25);
+        }
+
+
+        .organization-card.member {
+            border-color:
+                rgba(255,255,255,0.18);
+        }
+
+
+
+        /* =====================================================
+           PHOTO
+        ===================================================== */
+
+        .organization-photo {
+
+            width: 75px;
+
+            height: 75px;
+
+            margin:
+                0 auto 13px;
+
+            border-radius: 50%;
+
+            overflow: hidden;
+
+            border:
+                2px solid
+                var(--gold);
+
+            background: #111111;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            box-shadow:
+                0 0 15px
+                rgba(245,197,66,0.12);
+        }
+
+
+        .organization-photo img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+
+
+        /* =====================================================
+           NAME
+        ===================================================== */
+
+        .organization-name {
+
+            width: 100%;
+
+            max-width: 100%;
+
+            margin-bottom: 6px;
+
+            color: #ffffff;
+
+            font-size: 16px;
+
+            font-weight: 900;
+
+            word-break: break-word;
+
+            overflow-wrap: anywhere;
+
+            line-height: 1.3;
+        }
+
+
+
+        /* =====================================================
+           USERNAME
+        ===================================================== */
+
+        .organization-username {
+
+            width: 100%;
+
+            max-width: 100%;
+
+            margin-bottom: 10px;
+
+            color: #999999;
+
+            font-size: 12px;
+
+            word-break: break-word;
+
+            overflow-wrap: anywhere;
+
+            line-height: 1.4;
+        }
+
+
+
+        /* =====================================================
+           POSITION
+        ===================================================== */
+
+        .organization-position {
+
+            display: inline-block;
+
+            max-width: 100%;
+
+            padding: 5px 12px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(215,25,32,0.16);
+
+            border:
+                1px solid
+                rgba(215,25,32,0.4);
+
+            color: var(--gold);
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            letter-spacing: 0.7px;
+
+            white-space: normal;
+
+            overflow-wrap: anywhere;
+        }
+
+
+
+        /* =====================================================
+           MEMBER CODE
+        ===================================================== */
+
+        .organization-code {
+
+            width: 100%;
+
+            max-width: 100%;
+
+            margin-top: 10px;
+
+            color: #666666;
+
+            font-size: 9px;
+
+            word-break: break-word;
+
+            overflow-wrap: anywhere;
+        }
+
+
+
+        /* =====================================================
+           ROLE COUNT
+        ===================================================== */
+
+        .organization-role-count {
+
+            display: block;
+
+            margin-top: 6px;
+
+            color: #777777;
+
+            font-size: 10px;
+
+            text-align: center;
+        }
+
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .organization-empty {
+
+            width: 100%;
+
+            max-width: 700px;
+
+            margin: 0 auto;
+
+            padding: 40px 25px;
+
+            border:
+                1px dashed
+                rgba(245,197,66,0.4);
+
+            border-radius: 14px;
+
+            text-align: center;
+
+            color: #999999;
+
+            line-height: 1.7;
+        }
+
+
+        .organization-empty strong {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: var(--gold);
+
+            font-size: 18px;
+        }
+
+
+        .organization-loading {
+
+            width: 100%;
+
+            padding: 45px 20px;
+
+            color: #999999;
+
+            text-align: center;
+        }
+
+
+        .organization-error {
+
+            width: 100%;
+
+            padding: 35px 20px;
+
+            color: #ff7777;
+
+            text-align: center;
+        }
+
+
+
+        /* =====================================================
+           HOW TO JOIN
+        ===================================================== */
+
+        .approval-grid {
+
+            width: 100%;
+
+            max-width: 1000px;
+
+            margin: 0 auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+
+        .approval-card {
+
+            padding:
+                25px 20px;
+
+            background: #ffffff;
+
+            border:
+                2px solid
+                var(--gold);
+
+            border-radius: 14px;
+
+            text-align: center;
+        }
+
+
+        .approval-number {
+
+            width: 45px;
+
+            height: 45px;
+
+            margin:
+                0 auto 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: var(--red);
+
+            color: #ffffff;
+
+            font-size: 18px;
+
+            font-weight: 900;
+        }
+
+
+        .approval-card h3 {
+
+            margin:
+                0 0 8px;
+
+            color: #171717;
+
+            font-size: 18px;
+        }
+
+
+        .approval-card p {
+
+            margin: 0;
+
+            color: #666666;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+
+        /* =====================================================
+           RULES
+        ===================================================== */
+
+        .rules-box {
+
+            width: 100%;
+
+            max-width: 900px;
+
+            margin: 0 auto;
+
+            padding: 30px;
+
+            background: #ffffff;
+
+            border:
+                2px solid
+                var(--gold);
+
+            border-radius: 16px;
+        }
+
+
+        .rules-list {
+
+            margin: 0;
+
+            padding-left: 22px;
+
+            color: #333333;
+        }
+
+
+        .rules-list li {
+
+            margin-bottom: 12px;
+
+            padding-left: 5px;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        .rules-list li::marker {
+
+            color: var(--red);
+
+            font-weight: 900;
+        }
+
+
+        .rules-link {
+
+            display: inline-block;
+
+            margin-top: 10px;
+
+            color: var(--red);
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            text-decoration: none;
+        }
+
+
+        .rules-link:hover {
+
+            color: var(--red-dark);
+
+            text-decoration: underline;
+        }
+
+
+
+        /* =====================================================
+           CTA
+        ===================================================== */
+
+        .home-cta {
+
+            padding: 80px 20px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #d71920,
+                    #8f0d12
+                );
+        }
+
+
+        .home-cta h2 {
+
+            margin: 0 0 10px;
+
+            color: #ffffff;
+
+            font-size:
+                clamp(28px, 5vw, 45px);
+
+            font-weight: 900;
+        }
+
+
+        .home-cta p {
+
+            max-width: 650px;
+
+            margin: 0 auto 25px;
+
+            color: #ffffff;
+
+            font-size: 15px;
+
+            line-height: 1.7;
+        }
+
+
+        .cta-btn {
+
+            display: inline-block;
+
+            padding: 14px 28px;
+
+            border:
+                2px solid
+                var(--gold);
+
+            border-radius: 9px;
+
+            background: #ffffff;
+
+            color: var(--red);
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 900;
+
+            transition: 0.25s ease;
+        }
+
+
+        .cta-btn:hover {
+
+            transform:
+                translateY(-3px);
+
+            background: #fff9e5;
+        }
+
+
+        .cta-member-login {
+
+            margin-left: 8px;
+
+            background: #111111;
+
+            color: var(--gold);
+
+            border-color: var(--gold);
+        }
+
+
+        .cta-member-login:hover {
+
+            background: var(--gold);
+
+            color: #111111;
+        }
+
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .site-footer {
+
+            padding: 25px 20px;
+
+            background: #050505;
+
+            border-top:
+                1px solid
+                rgba(245,197,66,0.25);
+
+            text-align: center;
+        }
+
+
+        .site-footer p {
+
+            margin: 5px 0;
+
+            color: #999999;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+        }
+
+
+        .site-footer p:first-child {
+
+            color: #ffffff;
+
+            font-weight: 700;
+        }
+
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            .community-grid,
+            .values-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .member-account-grid {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+
+            .approval-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .organization-chart {
+
+                min-width: 950px;
+            }
+
+
+            .organization-role-members {
+
+                gap: 18px;
+            }
+
+        }
+
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            /* =================================================
+               HEADER
+            ================================================= */
+
+            .site-header .header-container {
+
+                min-height: 64px;
+
+                padding: 0 14px;
+            }
+
+
+            .site-header .brand {
+
+                gap: 8px;
+
+                min-width: 0;
+            }
+
+
+            .site-header .brand img {
+
+                width: 40px !important;
+
+                height: 40px !important;
+            }
+
+
+            .site-header .brand-name {
+
+                font-size: 14px;
+
+                letter-spacing: 0.3px;
+            }
+
+
+            .site-header .menu-toggle {
+
+                display: flex !important;
+
+                margin-left: auto !important;
+
+                flex-shrink: 0;
+            }
+
+
+            .site-header .nav-menu {
+
+                position: absolute;
+
+                top: 64px;
+
+                left: 10px;
+
+                right: 10px;
+
+                display: none !important;
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                gap: 4px;
+
+                margin: 0;
+
+                padding: 10px;
+
+                background: #111111;
+
+                border:
+                    1px solid
+                    rgba(245,197,66,0.45);
+
+                border-radius: 10px;
+
+                box-shadow:
+                    0 15px 35px
+                    rgba(0,0,0,0.45);
+            }
+
+
+            .site-header
+            .nav-menu.show {
+
+                display: flex !important;
+            }
+
+
+            .site-header .nav-menu a {
+
+                width: 100%;
+
+                padding: 13px 15px;
+
+                box-sizing: border-box;
+
+                justify-content: flex-start;
+
+                border-radius: 7px;
+            }
+
+
+            .site-header
+            .nav-menu a.admin-link {
+
+                color: var(--gold);
+
+                border:
+                    1px solid
+                    rgba(245,197,66,0.45);
+
+                background:
+                    rgba(245,197,66,0.05);
+            }
+
+
+            .site-header
+            .nav-menu a.member-login-link {
+
+                color: var(--gold);
+
+                border:
+                    1px solid
+                    rgba(245,197,66,0.45);
+
+                background:
+                    rgba(245,197,66,0.05);
+            }
+
+
+
+            /* =================================================
+               HERO
+            ================================================== */
+
+            .home-hero {
+
+                min-height: auto;
+
+                padding:
+                    55px 16px 65px;
+            }
+
+
+            .official-logo {
+
+                max-width: 300px;
+
+                margin-bottom: 22px;
+
+                border-radius: 15px;
+            }
+
+
+            .hero-subtitle {
+                font-size: 14px;
+            }
+
+
+            .hero-buttons {
+
+                flex-direction: column;
+            }
+
+
+            .hero-btn {
+
+                width: 100%;
+
+                max-width: 320px;
+
+                box-sizing: border-box;
+            }
+
+
+
+            /* =================================================
+               MEMBER ACCOUNT
+            ================================================== */
+
+            .member-account-section {
+
+                padding:
+                    55px 16px;
+            }
+
+
+            .member-account-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 12px;
+            }
+
+
+            .member-account-card {
+
+                padding:
+                    22px 18px;
+            }
+
+
+            .member-status-box {
+
+                padding:
+                    22px 16px;
+            }
+
+
+            .member-account-buttons {
+
+                flex-direction: column;
+            }
+
+
+            .member-account-btn {
+
+                width: 100%;
+
+                max-width: 320px;
+            }
+
+
+
+            /* =================================================
+               SECTIONS
+            ================================================== */
+
+            .home-section {
+
+                padding:
+                    55px 16px;
+            }
+
+
+            .community-grid,
+            .values-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .rules-box {
+
+                padding:
+                    22px 18px;
+            }
+
+
+            .home-cta {
+
+                padding:
+                    60px 16px;
+            }
+
+
+            .cta-member-login {
+
+                margin-left: 0;
+
+                margin-top: 10px;
+            }
+
+
+
+            /* =================================================
+               MOBILE ORGANIZATION
+               2 MEMBERS / IMAGES PER ROW
+            ================================================= */
+
+            .organization-section {
+
+                width: 100%;
+
+                padding:
+                    55px 8px;
+
+                overflow: hidden;
+            }
+
+
+            .organization-container {
+
+                width: 100%;
+
+                max-width: 100%;
+
+                overflow: hidden;
+            }
+
+
+            .organization-heading {
+
+                width: 100%;
+
+                margin-bottom: 28px;
+
+                padding: 0 6px;
+            }
+
+
+            .organization-heading h2 {
+
+                font-size: 27px;
+
+                line-height: 1.15;
+            }
+
+
+            .organization-heading p {
+
+                font-size: 13px;
+
+                line-height: 1.6;
+            }
+
+
+            .organization-chart-wrapper {
+
+                width: 100%;
+
+                max-width: 100%;
+
+                padding:
+                    5px 0 25px;
+
+                overflow-x: hidden;
+
+                overflow-y: visible;
+            }
+
+
+            .organization-chart {
+
+                width: 100%;
+
+                min-width: 0;
+
+                max-width: 100%;
+
+                gap: 24px;
+            }
+
+
+            .organization-role-section {
+
+                width: 100%;
+
+                max-width: 100%;
+
+                padding:
+                    18px 8px 22px;
+
+                border-radius: 14px;
+
+                overflow: visible;
+            }
+
+
+            .organization-role-title {
+
+                width: auto;
+
+                min-width: 0;
+
+                max-width: 90%;
+
+                margin:
+                    0 auto 24px;
+
+                padding:
+                    8px 20px;
+
+                font-size: 12px;
+
+                letter-spacing: 1px;
+            }
+
+
+            .organization-role-title::after {
+
+                bottom: -24px;
+
+                height: 24px;
+            }
+
+
+            .organization-role-members {
+
+                width: 100%;
+
+                max-width: 100%;
+
+                padding-top: 16px;
+
+                display: grid;
+
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+                align-items: stretch;
+
+                justify-content: stretch;
+
+                gap: 12px;
+
+                position: relative;
+            }
+
+
+            .organization-role-members.has-multiple::before {
+
+                display: none;
+            }
+
+
+            .organization-role-members.has-multiple
+            .organization-member-wrapper::before {
+
+                display: none;
+            }
+
+
+            .organization-role-members.single-member
+            .organization-member-wrapper::before {
+
+                display: none;
+            }
+
+
+            .organization-member-wrapper {
+
+                width: 100%;
+
+                max-width: 100%;
+
+                min-width: 0;
+
+                display: flex;
+
+                align-items: stretch;
+
+                justify-content: stretch;
+
+                position: relative;
+            }
+
+
+            .organization-card {
+
+                width: 100%;
+
+                max-width: none;
+
+                min-width: 0;
+
+                min-height: 0;
+
+                height: 100%;
+
+                padding:
+                    14px 7px;
+
+                border-radius: 12px;
+
+                overflow: hidden;
+            }
+
+
+            .organization-card:hover {
+
+                transform: none;
+            }
+
+
+            .organization-photo {
+
+                width: 58px;
+
+                height: 58px;
+
+                margin:
+                    0 auto 9px;
+            }
+
+
+            .organization-name {
+
+                width: 100%;
+
+                font-size: 12px;
+
+                line-height: 1.25;
+
+                word-break: break-word;
+
+                overflow-wrap: anywhere;
+            }
+
+
+            .organization-username {
+
+                width: 100%;
+
+                margin-bottom: 7px;
+
+                font-size: 9px;
+
+                line-height: 1.3;
+
+                word-break: break-word;
+
+                overflow-wrap: anywhere;
+            }
+
+
+            .organization-position {
+
+                max-width: 95%;
+
+                padding:
+                    4px 7px;
+
+                font-size: 8px;
+
+                line-height: 1.25;
+
+                white-space: normal;
+
+                word-break: break-word;
+
+                overflow-wrap: anywhere;
+            }
+
+
+            .organization-code {
+
+                width: 100%;
+
+                margin-top: 7px;
+
+                font-size: 7px;
+
+                line-height: 1.25;
+
+                word-break: break-word;
+
+                overflow-wrap: anywhere;
+            }
+
+
+            .organization-role-count {
+
+                margin-top: 7px;
+
+                font-size: 9px;
+            }
+
+
+            .organization-empty,
+            .organization-loading,
+            .organization-error {
+
+                width: 100%;
+
+                max-width: 100%;
+
+                padding:
+                    30px 15px;
+
+                font-size: 13px;
+
+                overflow-wrap: anywhere;
+            }
+
+        }
+
+
+
+        /* =====================================================
+           3 CARDS PER ROW
+           FOR WIDER MOBILE / SMALL TABLETS
+        ===================================================== */
+
+        @media (min-width: 481px) and (max-width: 700px) {
+
+            .organization-role-members {
+
+                grid-template-columns:
+                    repeat(3, minmax(0, 1fr));
+
+                gap: 12px;
+            }
+
+
+            .organization-role-section {
+
+                padding:
+                    18px 10px 22px;
+            }
+
+
+            .organization-card {
+
+                padding:
+                    14px 7px;
+            }
+
+
+            .organization-photo {
+
+                width: 60px;
+
+                height: 60px;
+            }
+
+
+            .organization-name {
+
+                font-size: 12px;
+            }
+
+
+            .organization-username {
+
+                font-size: 9px;
+            }
+
+
+            .organization-position {
+
+                font-size: 8px;
+            }
+
+        }
+
+
+
+        /* =====================================================
+           SMALL MOBILE
+           STILL 2 CARDS PER ROW
+        ===================================================== */
+
+        @media (max-width: 480px) {
+
+            .organization-section {
+
+                padding-left: 6px;
+
+                padding-right: 6px;
+            }
+
+
+            .organization-heading h2 {
+
+                font-size: 25px;
+            }
+
+
+            .organization-heading p {
+
+                font-size: 12px;
+            }
+
+
+            .organization-role-section {
+
+                padding:
+                    16px 6px 20px;
+
+                border-radius: 13px;
+            }
+
+
+            .organization-role-title {
+
+                max-width: 85%;
+
+                padding:
+                    8px 18px;
+
+                font-size: 11px;
+            }
+
+
+            .organization-role-members {
+
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+                gap: 10px;
+
+                padding-top: 14px;
+            }
+
+
+            .organization-card {
+
+                width: 100%;
+
+                max-width: none;
+
+                padding:
+                    13px 6px;
+            }
+
+
+            .organization-photo {
+
+                width: 54px;
+
+                height: 54px;
+            }
+
+
+            .organization-name {
+
+                font-size: 11px;
+            }
+
+
+            .organization-username {
+
+                font-size: 8px;
+            }
+
+
+            .organization-position {
+
+                font-size: 7px;
+
+                padding:
+                    4px 6px;
+            }
+
+
+            .organization-code {
+
+                font-size: 7px;
+            }
+
+        }
+
+
+
+        /* =====================================================
+           VERY SMALL PHONES
+           STILL 2 CARDS PER ROW
+        ===================================================== */
+
+        @media (max-width: 380px) {
+
+            .site-header .brand-name {
+
+                font-size: 12px;
+            }
+
+
+            .site-header .brand img {
+
+                width:
+                    36px !important;
+
+                height:
+                    36px !important;
+            }
+
+
+            .site-header .menu-toggle {
+
+                width: 40px;
+
+                height: 40px;
+            }
+
+
+            .organization-section {
+
+                padding:
+                    48px 5px;
+            }
+
+
+            .organization-role-section {
+
+                padding:
+                    15px 5px 18px;
+            }
+
+
+            .organization-role-members {
+
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+                gap: 8px;
+            }
+
+
+            .organization-card {
+
+                width: 100%;
+
+                max-width: none;
+
+                padding:
+                    12px 4px;
+            }
+
+
+            .organization-photo {
+
+                width: 48px;
+
+                height: 48px;
+            }
+
+
+            .organization-name {
+
+                font-size: 10px;
+            }
+
+
+            .organization-username {
+
+                font-size: 7px;
+            }
+
+
+            .organization-position {
+
+                font-size: 7px;
+
+                padding:
+                    3px 5px;
+            }
+
+
+            .organization-code {
+
+                font-size: 6px;
+            }
+
+        }
+
+
+
+        /* =====================================================
+           ANNOUNCEMENT NAVIGATION
+        ===================================================== */
+
+        .site-header .nav-menu a.announcement-nav-link {
+            color: var(--gold);
+            border: 1px solid rgba(215, 25, 32, 0.55);
+            background: rgba(215, 25, 32, 0.08);
+        }
+
+        .site-header .nav-menu a.announcement-nav-link:hover {
+            color: #ffffff;
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+
+        /* =====================================================
+           ANNOUNCEMENT POPUP
+        ===================================================== */
+
+        .announcement-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 200000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .announcement-modal.show {
+            display: flex;
+            animation: announcementFadeIn 0.25s ease;
+        }
+
+        .announcement-box {
+            width: 100%;
+            max-width: 560px;
+            max-height: min(90vh, 700px);
+            overflow-y: auto;
+            padding: 30px 28px 26px;
+            position: relative;
+            background: linear-gradient(145deg, #181818, #090909);
+            border: 2px solid var(--gold);
+            border-radius: 18px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.65), 0 0 35px rgba(215,25,32,0.22);
+            text-align: center;
+        }
+
+        .announcement-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(215,25,32,0.15);
+            border: 2px solid var(--red);
+            color: var(--gold);
+            font-size: 30px;
+            box-shadow: 0 0 25px rgba(215,25,32,0.2);
+        }
+
+        .announcement-label {
+            margin-bottom: 7px;
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .announcement-box h2 {
+            margin: 0 0 12px;
+            color: #ffffff;
+            font-size: clamp(24px, 5vw, 34px);
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        .announcement-box h2 span {
+            color: var(--red);
+        }
+
+        .announcement-date {
+            margin-bottom: 18px;
+            color: #999999;
+            font-size: 12px;
+        }
+
+        .announcement-message {
+            margin: 0 auto 20px;
+            padding: 18px;
+            color: #dddddd;
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(245,197,66,0.20);
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.75;
+            text-align: left;
+        }
+
+        .announcement-message strong {
+            color: var(--gold);
+        }
+
+        .announcement-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .announcement-btn {
+            min-width: 150px;
+            padding: 12px 20px;
+            border-radius: 9px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .announcement-btn-primary {
+            color: #ffffff;
+            background: var(--red);
+            border: 2px solid var(--red);
+        }
+
+        .announcement-btn-primary:hover {
+            background: var(--red-dark);
+            transform: translateY(-2px);
+        }
+
+        .announcement-btn-secondary {
+            color: var(--gold);
+            background: transparent;
+            border: 2px solid var(--gold);
+        }
+
+        .announcement-btn-secondary:hover {
+            color: #111111;
+            background: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .announcement-dismiss {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            color: #999999;
+            font-size: 11px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .announcement-dismiss input {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--red);
+            cursor: pointer;
+        }
+
+        .announcement-close-x {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            background: transparent;
+            color: #aaaaaa;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .announcement-close-x:hover {
+            color: #ffffff;
+            background: rgba(215,25,32,0.18);
+        }
+
+        body.announcement-open {
+            overflow: hidden;
+        }
+
+        @keyframes announcementFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 700px) {
+            .announcement-modal {
+                padding: 12px;
+            }
+
+            .announcement-box {
+                padding: 28px 17px 20px;
+                border-radius: 15px;
+            }
+
+            .announcement-message {
+                padding: 15px;
+                font-size: 13px;
+            }
+
+            .announcement-actions {
+                flex-direction: column;
+            }
+
+            .announcement-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+
+            <a
+                href="index.html"
+                class="brand"
+            >
+
+                <img
+                    src="assets/logo/nightfall-devils-logo.png"
+                    alt="NIGHTFALL DEVILS Official Logo"
+                >
+
+                <span class="brand-name">
+
+                    NIGHTFALL
+                    <strong>DEVILS</strong>
+
+                </span>
+
+            </a>
+
+
+
+            <nav
+                class="nav-menu"
+                id="mainNav"
+            >
+
+                <a
+                    href="index.html"
+                    class="active"
+                >
+                    Home
+                </a>
+
+                <a href="pages/rules.html">
+                    Rules
+                </a>
+
+             <a href="pages/join.html">
+    Join
+</a>
+
+<a href="pages/recruitment.html">
+    Recruitment
+</a>
+
+<a href="pages/schedule.html">
+    Schedule
+</a>
+
+                <a href="#organization">
+                    Organization
+                </a>
+                
+<a href="pages/achievements.html">
+    🏆 Achievements
+</a>
+
+                <a href="pages/charity.html">
+                    🤝 Charity Events
+                </a>
+                
+                <a href="pages/members.html">
+                    Members
+                </a>
+
+
+                <!-- =================================================
+                     VIDEO GALLERY
+                ================================================== -->
+
+                <a href="pages/videos.html">
+                    🎬 Video Gallery
+                </a>
+
+
+                <!-- =================================================
+                     ANNOUNCEMENT
+                ================================================== -->
+
+                <a
+                    href="#"
+                    id="announcementNav"
+                    class="announcement-nav-link"
+                    aria-label="Open announcements"
+                >
+                    📢 Announcement
+                </a>
+
+
+                <!-- =================================================
+                     NEW MEMBER LOGIN
+                ================================================== -->
+
+                <a
+                    href="pages/member-login.html"
+                    class="member-login-link"
+                >
+                    🔐 Member Login
+                </a>
+
+
+                <a
+                    href="admin/login.html"
+                    class="admin-link"
+                >
+                    Admin
+                </a>
+
+            </nav>
+
+
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+        </div>
+
+    </header>
+
+
+
+
+
+    <!-- =====================================================
+         ANNOUNCEMENT POPUP
+         Opens automatically on first visit unless dismissed.
+    ===================================================== -->
+
+    <div
+        class="announcement-modal"
+        id="announcementModal"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="announcementTitle"
+    >
+
+        <div class="announcement-box">
+
+            <button
+                type="button"
+                class="announcement-close-x"
+                id="announcementCloseX"
+                aria-label="Close announcement"
+            >
+                ×
+            </button>
+
+            <div class="announcement-icon">📢</div>
+
+            <div class="announcement-label">
+                NIGHTFALL DEVILS OFFICIAL ANNOUNCEMENT
+            </div>
+
+            <h2 id="announcementTitle">
+                Important <span>Announcement</span>
+            </h2>
+
+            <div class="announcement-date" id="announcementDate">
+                Loading announcement...
+            </div>
+
+            <div class="announcement-message" id="announcementMessage">
+                Loading the latest announcement...
+            </div>
+
+            <div class="announcement-actions">
+
+                <button
+                    type="button"
+                    class="announcement-btn announcement-btn-primary"
+                    id="announcementGotIt"
+                >
+                    ✓ Got It
+                </button>
+
+                <button
+                    type="button"
+                    class="announcement-btn announcement-btn-secondary"
+                    id="announcementClose"
+                >
+                    Close
+                </button>
+
+            </div>
+
+            <label class="announcement-dismiss">
+                <input
+                    type="checkbox"
+                    id="announcementDontShow"
+                >
+                Don't show this announcement again on this device
+            </label>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="home-hero">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    OFFICIAL COMMUNITY
+                </div>
+
+
+                <img
+                    src="assets/logo/nightfall-devils-logo.png"
+                    alt="NIGHTFALL DEVILS Official Community Logo"
+                    class="official-logo"
+                >
+
+
+                <h1>
+
+                    NIGHTFALL
+                    <span>DEVILS</span>
+
+                </h1>
+
+
+                <p class="hero-subtitle">
+
+                    A community built on
+
+                    <strong>
+                        friendship, respect,
+                        unity, and support.
+                    </strong>
+
+                    We support our members,
+                    streamers, and friends while
+                    keeping our community safe
+                    and respectful.
+
+                </p>
+
+
+                <div class="hero-date">
+
+                    👿 Established October 18, 2026
+
+                    <br>
+
+                    Formerly TEAM MALALA
+
+                </div>
+
+
+                <div class="hero-buttons">
+
+                    <a
+                        href="pages/join.html"
+                        class="hero-btn hero-btn-primary"
+                    >
+
+                        👿 REQUEST TO JOIN
+
+                    </a>
+
+
+                    <a
+                        href="pages/members.html"
+                        class="hero-btn hero-btn-secondary"
+                    >
+
+                        👥 VIEW MEMBERS
+
+                    </a>
+
+
+                    <!-- =================================================
+                         NEW MEMBER LOGIN BUTTON
+                    ================================================== -->
+
+                    <a
+                        href="pages/member-login.html"
+                        class="hero-btn hero-btn-member-login"
+                    >
+
+                        🔐 MEMBER LOGIN
+
+                    </a>
+
+
+                    <!-- =================================================
+                         PWA INSTALL BUTTON
+                    ================================================== -->
+
+                    <button
+                        type="button"
+                        class="hero-btn hero-btn-install"
+                        id="installAppBtn"
+                        onclick="handleInstallApp(event)"
+                        aria-label="Install NIGHTFALL DEVILS app"
+                    >
+
+                        📲 INSTALL APP
+
+                    </button>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             WHAT WE STAND FOR
+        ================================================== -->
+
+        <section
+            class="home-section home-section-light"
+        >
+
+            <div class="section-heading">
+
+                <h2>
+
+                    WHAT WE
+
+                    <span>
+                        STAND FOR
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    NIGHTFALL DEVILS is more than
+                    just a group. We are a community
+                    that values friendship, respect,
+                    and support.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="community-grid">
+
+
+                <div class="community-card">
+
+                    <div class="community-icon">
+                        🤝
+                    </div>
+
+                    <h3>
+                        Friendship
+                    </h3>
+
+                    <p>
+
+                        Build genuine friendships
+                        and positive connections
+                        within the community.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="community-card">
+
+                    <div class="community-icon">
+                        ❤️
+                    </div>
+
+                    <h3>
+                        Support
+                    </h3>
+
+                    <p>
+
+                        Support our members and
+                        streamers through positive
+                        engagement.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="community-card">
+
+                    <div class="community-icon">
+                        🫡
+                    </div>
+
+                    <h3>
+                        Respect
+                    </h3>
+
+                    <p>
+
+                        Treat every member and
+                        every community with
+                        respect.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="community-card">
+
+                    <div class="community-icon">
+                        👿
+                    </div>
+
+                    <h3>
+                        Unity
+                    </h3>
+
+                    <p>
+
+                        Stay united and help each
+                        other grow together.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             VALUES
+        ================================================== -->
+
+        <section
+            class="home-section home-section-dark"
+        >
+
+            <div class="section-heading">
+
+                <h2>
+
+                    OUR
+
+                    <span>
+                        VALUES
+                    </span>
+
+                </h2>
+
+
+                <p>
+                    These principles guide our community.
+                </p>
+
+            </div>
+
+
+
+            <div class="values-grid">
+
+
+                <div class="value-card">
+
+                    <h3>
+                        👑 Unity
+                    </h3>
+
+                    <p>
+                        We stand together and
+                        support one another.
+                    </p>
+
+                </div>
+
+
+
+                <div class="value-card">
+
+                    <h3>
+                        🫡 Respect
+                    </h3>
+
+                    <p>
+                        No harassment, personal
+                        attacks, or unnecessary drama.
+                    </p>
+
+                </div>
+
+
+
+                <div class="value-card">
+
+                    <h3>
+                        ❤️ Support
+                    </h3>
+
+                    <p>
+                        Support our own streamers
+                        without attacking others.
+                    </p>
+
+                </div>
+
+
+
+                <div class="value-card">
+
+                    <h3>
+                        🔒 Privacy
+                    </h3>
+
+                    <p>
+                        Never disclose or share
+                        another member's personal
+                        information.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             MEMBER ACCOUNT
+        ================================================== -->
+
+        <section
+            class="member-account-section"
+            id="member-account"
+        >
+
+            <div class="member-account-container">
+
+                <div class="section-heading">
+
+                    <h2>
+
+                        MEMBER
+
+                        <span>
+                            ACCOUNT
+                        </span>
+
+                    </h2>
+
+
+                    <p>
+
+                        Every approved NIGHTFALL DEVILS
+                        member can have an individual
+                        account to check their membership
+                        information and current status.
+
+                    </p>
+
+                </div>
+
+
+                <div class="member-account-grid">
+
+
+                    <div class="member-account-card">
+
+                        <div class="member-account-icon">
+                            📝
+                        </div>
+
+                        <h3>
+                            Create Account
+                        </h3>
+
+                        <p>
+
+                            Create your own member
+                            account using your email
+                            and password.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="member-account-card">
+
+                        <div class="member-account-icon">
+                            🔍
+                        </div>
+
+                        <h3>
+                            Admin Review
+                        </h3>
+
+                        <p>
+
+                            Your account and membership
+                            information will be reviewed
+                            by the NIGHTFALL DEVILS Admin.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="member-account-card">
+
+                        <div class="member-account-icon">
+                            📊
+                        </div>
+
+                        <h3>
+                            Check Your Status
+                        </h3>
+
+                        <p>
+
+                            Log in anytime to see whether
+                            your membership is Pending,
+                            Approved, Active, Suspended,
+                            or Rejected.
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="member-status-box">
+
+                    <h3>
+                        🔐 MEMBER PORTAL
+                    </h3>
+
+
+                    <p>
+
+                        Already have a NIGHTFALL DEVILS
+                        account? Log in to check your
+                        membership status and account
+                        information.
+
+                    </p>
+
+
+                    <div class="member-account-buttons">
+
+                        <a
+                            href="pages/member-login.html"
+                            class="member-account-btn member-account-btn-login"
+                        >
+
+                            🔐 MEMBER LOGIN
+
+                        </a>
+
+
+                        <a
+                            href="pages/member-register.html"
+                            class="member-account-btn member-account-btn-register"
+                        >
+
+                            📝 CREATE ACCOUNT
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ORGANIZATION CHART
+        ================================================== -->
+
+        <section
+            class="organization-section"
+            id="organization"
+        >
+
+            <div class="organization-container">
+
+
+                <div class="organization-heading">
+
+                    <h2>
+
+                        ORGANIZATIONAL
+
+                        <span>
+                            CHART
+                        </span>
+
+                    </h2>
+
+
+                    <p>
+
+                        Meet the leadership and
+                        members of NIGHTFALL DEVILS.
+
+                        The organization chart is
+                        automatically grouped by role
+                        from the community database.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="organization-chart-wrapper">
+
+                    <div
+                        class="organization-chart"
+                        id="organizationChart"
+                    >
+
+                        <div class="organization-loading">
+
+                            Loading Organizational Chart...
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             HOW TO JOIN
+        ================================================== -->
+
+        <section
+            class="home-section home-section-light"
+        >
+
+            <div class="section-heading">
+
+                <h2>
+
+                    HOW TO
+
+                    <span>
+                        JOIN
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Every new member must be
+                    reviewed and approved by Admin.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="approval-grid">
+
+
+                <div class="approval-card">
+
+                    <div class="approval-number">
+                        1
+                    </div>
+
+                    <h3>
+                        Refer to Admin
+                    </h3>
+
+                    <p>
+
+                        Give your TikTok username
+                        and tell us which member
+                        referred you.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="approval-card">
+
+                    <div class="approval-number">
+                        2
+                    </div>
+
+                    <h3>
+                        Admin Review
+                    </h3>
+
+                    <p>
+
+                        Admin will review your
+                        request before you are
+                        added.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="approval-card">
+
+                    <div class="approval-number">
+                        3
+                    </div>
+
+                    <h3>
+                        Approved
+                    </h3>
+
+                    <p>
+
+                        Once approved, you may
+                        officially join the
+                        community.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div
+                style="
+                    max-width:700px;
+                    margin:30px auto 0;
+                    padding:18px;
+                    background:#fff0f0;
+                    border:2px solid #d71920;
+                    border-radius:10px;
+                    text-align:center;
+                "
+            >
+
+                <strong
+                    style="
+                        color:#d71920;
+                        font-size:17px;
+                    "
+                >
+
+                    NO APPROVAL = NO ADDING
+
+                </strong>
+
+
+                <br>
+
+
+                <span
+                    style="
+                        color:#555;
+                        font-size:13px;
+                    "
+                >
+
+                    Please wait for Admin approval
+                    before being added to the
+                    community.
+
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             COMMUNITY RULES
+        ================================================== -->
+
+        <section
+            class="home-section home-section-dark"
+        >
+
+            <div class="section-heading">
+
+                <h2>
+
+                    COMMUNITY
+
+                    <span>
+                        RULES
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Keep NIGHTFALL DEVILS a
+                    respectful and positive
+                    community.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="rules-box">
+
+                <ol class="rules-list">
+
+
+                    <li>
+
+                        <strong>
+                            Respect Everyone
+                        </strong>
+
+                        — Treat all members,
+                        streamers, and communities
+                        with respect.
+
+                    </li>
+
+
+                    <li>
+
+                        <strong>
+                            No Below-the-Belt Comments
+                        </strong>
+
+                        — Avoid personal attacks,
+                        insults, harassment, and
+                        unnecessary arguments.
+
+                    </li>
+
+
+                    <li>
+
+                        <strong>
+                            Do Not Involve Other Communities
+                        </strong>
+
+                        — Community issues should
+                        be handled privately.
+
+                    </li>
+
+
+                    <li>
+
+                        <strong>
+                            Support, Don't Bring Down
+                        </strong>
+
+                        — Support our streamers
+                        without attacking others.
+
+                    </li>
+
+
+                    <li>
+
+                        <strong>
+                            Protect Privacy
+                        </strong>
+
+                        — Never disclose or share
+                        personal information.
+
+                    </li>
+
+
+                    <li>
+
+                        <strong>
+                            Follow Platform Rules
+                        </strong>
+
+                        — Follow TikTok and other
+                        applicable platform rules.
+
+                    </li>
+
+
+                    <li>
+
+                        <strong>
+                            Keep Private Matters Private
+                        </strong>
+
+                        — Handle personal issues
+                        privately and respectfully.
+
+                    </li>
+
+
+                    <li>
+
+                        <strong>
+                            No Unnecessary Drama
+                        </strong>
+
+                        — Help keep the community
+                        peaceful and positive.
+
+                    </li>
+
+
+                </ol>
+
+
+
+                <a
+                    href="pages/rules.html"
+                    class="rules-link"
+                >
+
+                    View Full Community Rules →
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             STREAMER SUPPORT
+        ================================================== -->
+
+        <section
+            class="home-section home-section-light"
+        >
+
+            <div class="section-heading">
+
+                <h2>
+
+                    STREAMER
+
+                    <span>
+                        SUPPORT
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Check our schedule for upcoming
+                    LIVE streams, raids, and support
+                    activities.
+
+                </p>
+
+            </div>
+
+
+
+            <div
+                style="
+                    max-width:700px;
+                    margin:0 auto;
+                    text-align:center;
+                "
+            >
+
+                <a
+                    href="pages/schedule.html"
+                    class="hero-btn hero-btn-primary"
+                >
+
+                    📅 VIEW SCHEDULE
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FINAL CTA
+        ================================================== -->
+
+        <section class="home-cta">
+
+            <h2>
+                READY TO JOIN?
+            </h2>
+
+
+            <p>
+
+                If you want to be part of a
+                community built on friendship,
+                respect, unity, and support,
+                submit your membership request
+                or create your member account.
+
+            </p>
+
+
+            <a
+                href="pages/join.html"
+                class="cta-btn"
+            >
+
+                👿 REQUEST TO JOIN
+
+            </a>
+
+
+            <a
+                href="pages/member-login.html"
+                class="cta-btn cta-member-login"
+            >
+
+                🔐 MEMBER LOGIN
+
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <p>
+                © 2026 NIGHTFALL DEVILS
+            </p>
+
+            <p>
+                Formerly TEAM MALALA
+                • Established October 18, 2026
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+
+
+    <!-- =====================================================
+         FIREBASE ANNOUNCEMENT POPUP
+         PUBLIC HOMEPAGE -> announcements COLLECTION
+    ===================================================== -->
+
+    <script type="module">
+
+        import {
+            collection,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+        import {
+            db
+        } from "./js/firebase.js";
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const modal = document.getElementById("announcementModal");
+            const nav = document.getElementById("announcementNav");
+            const closeBtn = document.getElementById("announcementClose");
+            const closeX = document.getElementById("announcementCloseX");
+            const gotItBtn = document.getElementById("announcementGotIt");
+            const dontShow = document.getElementById("announcementDontShow");
+            const titleEl = document.getElementById("announcementTitle");
+            const dateEl = document.getElementById("announcementDate");
+            const messageEl = document.getElementById("announcementMessage");
+
+            const dismissedKey = "nightfallDevilsAnnouncementDismissedId";
+            let latestAnnouncement = null;
+            let announcementsLoaded = false;
+            let autoOpenTimer = null;
+
+
+            function escapeHtml(value) {
+                return String(value == null ? "" : value)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+
+            function formatMessage(value) {
+                return escapeHtml(value).replace(/\r?\n/g, "<br>");
+            }
+
+
+            function timestampValue(value) {
+                if (!value) return 0;
+
+                if (typeof value.toMillis === "function") {
+                    return value.toMillis();
+                }
+
+                if (value.seconds) {
+                    return Number(value.seconds) * 1000;
+                }
+
+                const parsed = new Date(value).getTime();
+                return Number.isFinite(parsed) ? parsed : 0;
+            }
+
+
+            function announcementTime(item) {
+                return Math.max(
+                    timestampValue(item.updatedAt),
+                    timestampValue(item.createdAt)
+                );
+            }
+
+
+            function formatDate(value) {
+                const millis = timestampValue(value);
+
+                if (!millis) {
+                    return "Official Announcement";
+                }
+
+                return new Intl.DateTimeFormat("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                }).format(new Date(millis));
+            }
+
+
+            function chooseLatestAnnouncement(items) {
+                return items
+                    .filter(function (item) {
+                        return item && item.published === true;
+                    })
+                    .sort(function (a, b) {
+
+                        if (Boolean(a.pinned) !== Boolean(b.pinned)) {
+                            return Boolean(b.pinned) - Boolean(a.pinned);
+                        }
+
+                        return announcementTime(b) - announcementTime(a);
+                    })[0] || null;
+            }
+
+
+            function renderAnnouncement(item) {
+                if (!item) return;
+
+                titleEl.textContent = item.title || "Important Announcement";
+                dateEl.textContent = formatDate(
+                    item.updatedAt || item.createdAt
+                );
+                messageEl.innerHTML = formatMessage(
+                    item.message || "No announcement message available."
+                );
+            }
+
+
+            function openAnnouncement() {
+                if (!modal) return;
+
+                if (latestAnnouncement) {
+                    renderAnnouncement(latestAnnouncement);
+                } else if (announcementsLoaded) {
+                    titleEl.textContent = "No Announcement";
+                    dateEl.textContent = "Currently unavailable";
+                    messageEl.textContent =
+                        "There is no published announcement available at this time.";
+                }
+
+                modal.classList.add("show");
+                modal.setAttribute("aria-hidden", "false");
+                document.body.classList.add("announcement-open");
+            }
+
+
+            function closeAnnouncement() {
+                if (!modal) return;
+
+                if (
+                    dontShow &&
+                    dontShow.checked &&
+                    latestAnnouncement
+                ) {
+                    localStorage.setItem(
+                        dismissedKey,
+                        latestAnnouncement.id
+                    );
+                }
+
+                modal.classList.remove("show");
+                modal.setAttribute("aria-hidden", "true");
+                document.body.classList.remove("announcement-open");
+            }
+
+
+            if (nav) {
+                nav.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    openAnnouncement();
+                });
+            }
+
+            if (closeBtn) closeBtn.addEventListener("click", closeAnnouncement);
+            if (closeX) closeX.addEventListener("click", closeAnnouncement);
+            if (gotItBtn) gotItBtn.addEventListener("click", closeAnnouncement);
+
+            if (modal) {
+                modal.addEventListener("click", function (event) {
+                    if (event.target === modal) {
+                        closeAnnouncement();
+                    }
+                });
+            }
+
+            document.addEventListener("keydown", function (event) {
+                if (
+                    event.key === "Escape" &&
+                    modal &&
+                    modal.classList.contains("show")
+                ) {
+                    closeAnnouncement();
+                }
+            });
+
+
+            onSnapshot(
+                collection(db, "announcements"),
+                function (snapshot) {
+
+                    const items = [];
+
+                    snapshot.forEach(function (docSnap) {
+                        items.push({
+                            id: docSnap.id,
+                            ...docSnap.data()
+                        });
+                    });
+
+                    latestAnnouncement = chooseLatestAnnouncement(items);
+                    announcementsLoaded = true;
+
+                    if (!latestAnnouncement) return;
+
+                    renderAnnouncement(latestAnnouncement);
+
+                    const dismissedId =
+                        localStorage.getItem(dismissedKey);
+
+                    if (dismissedId !== latestAnnouncement.id) {
+
+                        clearTimeout(autoOpenTimer);
+
+                        autoOpenTimer = setTimeout(
+                            openAnnouncement,
+                            450
+                        );
+                    }
+                },
+                function (error) {
+                    console.error(
+                        "NIGHTFALL DEVILS announcements error:",
+                        error
+                    );
+                    announcementsLoaded = true;
+                }
+            );
+
+        });
+
+    </script>
+
+
+    <!-- =====================================================
+         HAMBURGER JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const menuToggle =
+                    document.getElementById(
+                        "menuToggle"
+                    );
+
+                const mainNav =
+                    document.getElementById(
+                        "mainNav"
+                    );
+
+
+                if (
+                    menuToggle &&
+                    mainNav
+                ) {
+
+                    menuToggle.addEventListener(
+                        "click",
+                        function (event) {
+
+                            event.stopPropagation();
+
+                            const isOpen =
+                                mainNav.classList.toggle(
+                                    "show"
+                                );
+
+
+                            menuToggle.classList.toggle(
+                                "active"
+                            );
+
+
+                            menuToggle.setAttribute(
+                                "aria-expanded",
+                                isOpen
+                                    ? "true"
+                                    : "false"
+                            );
+
+                        }
+                    );
+
+
+                    const navLinks =
+                        mainNav.querySelectorAll(
+                            "a"
+                        );
+
+
+                    navLinks.forEach(
+                        function (link) {
+
+                            link.addEventListener(
+                                "click",
+                                function () {
+
+                                    mainNav.classList.remove(
+                                        "show"
+                                    );
+
+
+                                    menuToggle.classList.remove(
+                                        "active"
+                                    );
+
+
+                                    menuToggle.setAttribute(
+                                        "aria-expanded",
+                                        "false"
+                                    );
+
+                                }
+                            );
+
+                        }
+                    );
+
+
+                    document.addEventListener(
+                        "click",
+                        function (event) {
+
+                            if (
+                                !event.target.closest(
+                                    ".site-header"
+                                )
+                            ) {
+
+                                mainNav.classList.remove(
+                                    "show"
+                                );
+
+
+                                menuToggle.classList.remove(
+                                    "active"
+                                );
+
+
+                                menuToggle.setAttribute(
+                                    "aria-expanded",
+                                    "false"
+                                );
+
+                            }
+
+                        }
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+
+    <!-- =====================================================
+         PWA INSTALL + SERVICE WORKER
+    ===================================================== -->
+
+    <script>
+
+        let deferredInstallPrompt = null;
+
+
+        const installAppBtn =
+            document.getElementById(
+                "installAppBtn"
+            );
+
+
+
+        /* =====================================================
+           CHECK IF APP IS ALREADY INSTALLED
+        ===================================================== */
+
+        function isAppInstalled() {
+
+            return (
+                window.matchMedia(
+                    "(display-mode: standalone)"
+                ).matches ||
+
+                window.matchMedia(
+                    "(display-mode: fullscreen)"
+                ).matches ||
+
+                window.navigator.standalone === true
+            );
+
+        }
+
+
+
+        /* =====================================================
+           CHECK DEVICE
+        ===================================================== */
+
+        function isIOS() {
+
+            return /iphone|ipad|ipod/i.test(
+                window.navigator.userAgent
+            );
+
+        }
+
+
+        function isAndroid() {
+
+            return /android/i.test(
+                window.navigator.userAgent
+            );
+
+        }
+
+
+
+        /* =====================================================
+           UPDATE INSTALL BUTTON
+        ===================================================== */
+
+        function markAppInstalled() {
+
+            if (!installAppBtn) {
+                return;
+            }
+
+
+            installAppBtn.textContent =
+                "✅ APP INSTALLED";
+
+
+            installAppBtn.disabled =
+                true;
+
+
+            installAppBtn.setAttribute(
+                "aria-label",
+                "NIGHTFALL DEVILS app is already installed"
+            );
+
+        }
+
+
+
+        /* =====================================================
+           CAPTURE INSTALL PROMPT
+        ===================================================== */
+
+        window.addEventListener(
+            "beforeinstallprompt",
+            function (event) {
+
+                event.preventDefault();
+
+                deferredInstallPrompt =
+                    event;
+
+
+                console.log(
+                    "PWA install prompt is available."
+                );
+
+            }
+        );
+
+
+
+        /* =====================================================
+           GLOBAL INSTALL FUNCTION
+           USED BY INLINE ONCLICK
+        ===================================================== */
+
+        window.handleInstallApp =
+            async function (event) {
+
+                if (event) {
+
+                    event.preventDefault();
+
+                    event.stopPropagation();
+
+                }
+
+
+
+                /* =============================================
+                   ALREADY INSTALLED
+                ============================================== */
+
+                if (
+                    isAppInstalled()
+                ) {
+
+                    alert(
+                        "NIGHTFALL DEVILS is already installed as an app."
+                    );
+
+                    markAppInstalled();
+
+                    return;
+
+                }
+
+
+
+                /* =============================================
+                   AUTOMATIC INSTALL PROMPT
+                ============================================== */
+
+                if (
+                    deferredInstallPrompt
+                ) {
+
+                    try {
+
+                        deferredInstallPrompt.prompt();
+
+
+                        const result =
+                            await
+                            deferredInstallPrompt
+                                .userChoice;
+
+
+                        console.log(
+                            "PWA install result:",
+                            result.outcome
+                        );
+
+
+                        if (
+                            result.outcome ===
+                            "accepted"
+                        ) {
+
+                            console.log(
+                                "User accepted the PWA installation."
+                            );
+
+                        } else {
+
+                            console.log(
+                                "User dismissed the PWA installation."
+                            );
+
+                        }
+
+                    } catch (error) {
+
+                        console.error(
+                            "PWA install prompt error:",
+                            error
+                        );
+
+
+                        alert(
+                            "The install prompt could not be opened.\n\n" +
+                            "Please use your browser menu to install NIGHTFALL DEVILS."
+                        );
+
+                    }
+
+
+                    deferredInstallPrompt =
+                        null;
+
+
+                    return;
+
+                }
+
+
+
+                /* =============================================
+                   iPHONE / iPAD
+                ============================================== */
+
+                if (
+                    isIOS()
+                ) {
+
+                    alert(
+
+                        "📲 HOW TO INSTALL NIGHTFALL DEVILS\n\n" +
+
+                        "iPhone / iPad:\n" +
+
+                        "1. Open this website in Safari.\n" +
+
+                        "2. Tap the Share button.\n" +
+
+                        "3. Choose 'Add to Home Screen'.\n" +
+
+                        "4. Tap 'Add'."
+
+                    );
+
+                    return;
+
+                }
+
+
+
+                /* =============================================
+                   ANDROID
+                ============================================== */
+
+                if (
+                    isAndroid()
+                ) {
+
+                    alert(
+
+                        "📲 HOW TO INSTALL NIGHTFALL DEVILS\n\n" +
+
+                        "ANDROID / CHROME:\n\n" +
+
+                        "1. Tap the Chrome menu (⋮).\n" +
+
+                        "2. Choose 'Install app' or 'Add to Home screen'.\n" +
+
+                        "3. Confirm the installation.\n\n" +
+
+                        "If 'Install app' is not shown, " +
+
+                        "refresh the page and make sure " +
+
+                        "you are using HTTPS."
+
+                    );
+
+                    return;
+
+                }
+
+
+
+                /* =============================================
+                   COMPUTER / CHROME
+                ============================================== */
+
+                alert(
+
+                    "📲 HOW TO INSTALL NIGHTFALL DEVILS\n\n" +
+
+                    "COMPUTER / CHROME:\n\n" +
+
+                    "1. Look for the Install icon in the address bar, OR\n" +
+
+                    "2. Open the Chrome menu (⋮).\n" +
+
+                    "3. Choose 'Install NIGHTFALL DEVILS'.\n\n" +
+
+                    "If the option is unavailable, " +
+
+                    "make sure manifest.json and sw.js " +
+
+                    "are available and the site is opened " +
+
+                    "using HTTPS."
+
+                );
+
+            };
+
+
+
+        /* =====================================================
+           CHECK INITIAL INSTALL STATUS
+        ===================================================== */
+
+        if (
+            isAppInstalled()
+        ) {
+
+            markAppInstalled();
+
+        }
+
+
+
+        /* =====================================================
+           APP INSTALLED
+        ===================================================== */
+
+        window.addEventListener(
+            "appinstalled",
+            function () {
+
+                deferredInstallPrompt =
+                    null;
+
+
+                console.log(
+                    "NIGHTFALL DEVILS app installed."
+                );
+
+
+                markAppInstalled();
+
+            }
+        );
+
+
+
+        /* =====================================================
+           SERVICE WORKER
+        ===================================================== */
+
+        if (
+            "serviceWorker" in navigator
+        ) {
+
+            window.addEventListener(
+                "load",
+                function () {
+
+                    navigator.serviceWorker
+                        .register("./sw.js")
+                        .then(
+                            function (registration) {
+
+                                console.log(
+                                    "PWA Service Worker registered:",
+                                    registration.scope
+                                );
+
+                            }
+                        )
+                        .catch(
+                            function (error) {
+
+                                console.error(
+                                    "PWA Service Worker registration failed:",
+                                    error
+                                );
+
+                            }
+                        );
+
+                }
+            );
+
+        }
+
+    </script>
+
+
+
+    <!-- =====================================================
+         FIREBASE ORGANIZATION CHART
+         AUTOMATIC ROLE GROUPING
+    ===================================================== -->
+
+    <script type="module">
+
+        import {
+            collection,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+
+        import {
+            db
+        } from "./js/firebase.js";
+
+
+        const organizationChart =
+            document.getElementById(
+                "organizationChart"
+            );
+
+
+        let members = [];
+
+        let organization = [];
+
+        let membersLoaded = false;
+
+        let organizationLoaded = false;
+
+
+
+        /* =====================================================
+           LOAD MEMBERS
+        ===================================================== */
+
+        onSnapshot(
+
+            collection(
+                db,
+                "members"
+            ),
+
+            function (snapshot) {
+
+                members =
+                    snapshot.docs.map(
+                        function (document) {
+
+                            return {
+
+                                id:
+                                    document.id,
+
+                                ...document.data()
+
+                            };
+
+                        }
+                    );
+
+                membersLoaded = true;
+
+                renderOrganization();
+
+            },
+
+            function (error) {
+
+                console.error(
+                    "Members loading error:",
+                    error
+                );
+
+                showOrganizationError(
+                    "Unable to load members from the community database."
+                );
+
+            }
+
+        );
+
+
+
+        /* =====================================================
+           LOAD ORGANIZATION
+        ===================================================== */
+
+        onSnapshot(
+
+            collection(
+                db,
+                "organization"
+            ),
+
+            function (snapshot) {
+
+                organization =
+                    snapshot.docs.map(
+                        function (document) {
+
+                            return {
+
+                                id:
+                                    document.id,
+
+                                ...document.data()
+
+                            };
+
+                        }
+                    );
+
+                organizationLoaded = true;
+
+                renderOrganization();
+
+            },
+
+            function (error) {
+
+                console.error(
+                    "Organization loading error:",
+                    error
+                );
+
+                // Organization data is optional.
+                // Continue using the members collection so the chart
+                // does not remain stuck on the loading screen.
+                organization = [];
+                organizationLoaded = true;
+
+                renderOrganization();
+
+            }
+
+        );
+
+
+
+        /* =====================================================
+           RENDER ORGANIZATION
+        ===================================================== */
+
+        function renderOrganization() {
+
+            if (
+                !membersLoaded
+            ) {
+
+                organizationChart.innerHTML = `
+
+                    <div class="organization-loading">
+
+                        Loading Organizational Chart...
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            const activeMembers =
+                members.filter(
+                    function (member) {
+
+                        return (
+                            member.active !== false
+                        );
+
+                    }
+                );
+
+
+            const activeOrganization =
+                organization.filter(
+                    function (item) {
+
+                        return (
+                            item.active !== false
+                        );
+
+                    }
+                );
+
+
+            const nodes =
+                activeOrganization
+                    .map(
+                        function (item) {
+
+                            const member =
+                                activeMembers.find(
+                                    function (currentMember) {
+
+                                        return (
+                                            currentMember.id ===
+                                            item.memberId
+                                        );
+
+                                    }
+                                );
+
+
+                            if (!member) {
+
+                                return null;
+
+                            }
+
+
+                            return {
+
+                                ...item,
+
+                                member:
+                                    member
+
+                            };
+
+                        }
+                    )
+                    .filter(Boolean);
+
+
+
+            const assignedMemberIds =
+                new Set(
+                    nodes.map(
+                        function (node) {
+
+                            return node.memberId;
+
+                        }
+                    )
+                );
+
+
+            activeMembers.forEach(
+                function (member) {
+
+                    if (
+                        assignedMemberIds.has(
+                            member.id
+                        )
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    nodes.push({
+
+                        id:
+                            "auto-" + member.id,
+
+                        memberId:
+                            member.id,
+
+                        parentId:
+                            "",
+
+                        order:
+                            9999,
+
+                        active:
+                            true,
+
+                        member:
+                            member
+
+                    });
+
+                }
+            );
+
+
+            if (!nodes.length) {
+
+                organizationChart.innerHTML = `
+
+                    <div class="organization-empty">
+
+                        <strong>
+                            Organizational Chart
+                        </strong>
+
+                        No active community members
+                        are available yet.
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            organizationChart.innerHTML = "";
+
+
+            const roleOrder = [
+
+                "FOUNDER",
+
+                "ADMIN",
+
+                "MODERATOR",
+
+                "STREAMER",
+
+                "MEMBER"
+
+            ];
+
+
+            const groupedRoles = {};
+
+
+            roleOrder.forEach(
+                function (role) {
+
+                    groupedRoles[role] = [];
+
+                }
+            );
+
+
+            nodes.forEach(
+                function (node) {
+
+                    const role =
+                        getNodeRole(
+                            node
+                        );
+
+
+                    if (
+                        !roleOrder.includes(
+                            role
+                        )
+                    ) {
+
+                        groupedRoles.MEMBER.push(
+                            node
+                        );
+
+                    } else {
+
+                        groupedRoles[role].push(
+                            node
+                        );
+
+                    }
+
+                }
+            );
+
+
+            roleOrder.forEach(
+                function (role) {
+
+                    groupedRoles[role].sort(
+                        function (a, b) {
+
+                            const orderA =
+                                Number(
+                                    a.order ?? 9999
+                                );
+
+                            const orderB =
+                                Number(
+                                    b.order ?? 9999
+                                );
+
+
+                            if (
+                                orderA !==
+                                orderB
+                            ) {
+
+                                return (
+                                    orderA -
+                                    orderB
+                                );
+
+                            }
+
+
+                            const nameA =
+                                String(
+                                    a.member.displayName ||
+                                    a.member.name ||
+                                    ""
+                                ).toLowerCase();
+
+
+                            const nameB =
+                                String(
+                                    b.member.displayName ||
+                                    b.member.name ||
+                                    ""
+                                ).toLowerCase();
+
+
+                            return nameA.localeCompare(
+                                nameB
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+            roleOrder.forEach(
+                function (role) {
+
+                    const roleMembers =
+                        groupedRoles[
+                            role
+                        ];
+
+
+                    if (
+                        !roleMembers.length
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    const roleSection =
+                        createRoleSection(
+                            role,
+                            roleMembers
+                        );
+
+
+                    organizationChart.appendChild(
+                        roleSection
+                    );
+
+                }
+            );
+
+        }
+
+
+
+              /* =====================================================
+           GET ROLE
+        ===================================================== */
+
+        function getNodeRole(
+            node
+        ) {
+
+            const organizationPosition =
+                node &&
+                node.position;
+
+
+            const memberRole =
+                node &&
+                node.member &&
+                node.member.role;
+
+
+            const role =
+                organizationPosition ||
+                memberRole ||
+                "MEMBER";
+
+
+            return String(
+                role
+            )
+                .trim()
+                .toUpperCase();
+
+        }
+
+
+
+        /* =====================================================
+           CREATE ROLE SECTION
+        ===================================================== */
+
+        function createRoleSection(
+            role,
+            roleMembers
+        ) {
+
+            const section =
+                document.createElement(
+                    "section"
+                );
+
+
+            section.className =
+                "organization-role-section";
+
+
+            section.classList.add(
+                "role-" +
+                role.toLowerCase()
+            );
+
+
+            /* =================================================
+               ROLE TITLE
+            ================================================= */
+
+            const title =
+                document.createElement(
+                    "div"
+                );
+
+
+            title.className =
+                "organization-role-title";
+
+
+            title.textContent =
+                role;
+
+
+            section.appendChild(
+                title
+            );
+
+
+            /* =================================================
+               MEMBERS ROW
+            ================================================= */
+
+            const membersRow =
+                document.createElement(
+                    "div"
+                );
+
+
+            membersRow.className =
+                "organization-role-members";
+
+
+            if (
+                roleMembers.length > 1
+            ) {
+
+                membersRow.classList.add(
+                    "has-multiple"
+                );
+
+            } else {
+
+                membersRow.classList.add(
+                    "single-member"
+                );
+
+            }
+
+
+            /* =================================================
+               MEMBER CARDS
+            ================================================= */
+
+            roleMembers.forEach(
+                function (node) {
+
+                    const memberWrapper =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    memberWrapper.className =
+                        "organization-member-wrapper";
+
+
+                    const card =
+                        createMemberCard(
+                            node,
+                            role
+                        );
+
+
+                    memberWrapper.appendChild(
+                        card
+                    );
+
+
+                    membersRow.appendChild(
+                        memberWrapper
+                    );
+
+                }
+            );
+
+
+            section.appendChild(
+                membersRow
+            );
+
+
+            /* =================================================
+               MEMBER COUNT
+            ================================================= */
+
+            const count =
+                document.createElement(
+                    "span"
+                );
+
+
+            count.className =
+                "organization-role-count";
+
+
+            count.textContent =
+                roleMembers.length +
+                (
+                    roleMembers.length === 1
+                        ? " MEMBER"
+                        : " MEMBERS"
+                );
+
+
+            section.appendChild(
+                count
+            );
+
+
+            return section;
+
+        }
+
+
+
+        /* =====================================================
+           CREATE MEMBER CARD
+        ===================================================== */
+
+        function createMemberCard(
+            node,
+            role
+        ) {
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "organization-card";
+
+
+            card.classList.add(
+                role.toLowerCase()
+            );
+
+
+            const member =
+                node &&
+                node.member
+                    ? node.member
+                    : {};
+
+
+            /* =================================================
+               MEMBER NAME
+            ================================================= */
+
+            const displayName =
+                member.displayName ||
+                member.name ||
+                "Unknown Member";
+
+
+            /* =================================================
+               TIKTOK USERNAME
+            ================================================= */
+
+            const username =
+                member.tiktokUsername ||
+                "";
+
+
+            /* =================================================
+               MEMBER CODE
+            ================================================= */
+
+            const memberCode =
+                member.memberCode ||
+                "";
+
+
+            /* =================================================
+               PROFILE PHOTO
+            ================================================= */
+
+            const photo =
+                member.photoURL ||
+                member.photoUrl ||
+                "assets/logo/nightfall-devils-logo.png";
+
+
+            /* =================================================
+               MEMBER CARD
+            ================================================= */
+
+            card.innerHTML = `
+
+                <div
+                    class="organization-photo"
+                >
+
+                    <img
+                        src="${escapeHTML(
+                            photo
+                        )}"
+                        alt="${escapeHTML(
+                            displayName
+                        )}"
+                        onerror="
+                            this.onerror=null;
+                            this.src='assets/logo/nightfall-devils-logo.png';
+                        "
+                    >
+
+                </div>
+
+
+                <div
+                    class="organization-name"
+                >
+
+                    ${escapeHTML(
+                        displayName
+                    )}
+
+                </div>
+
+
+                ${
+                    username
+                        ? `
+
+                            <div
+                                class="organization-username"
+                            >
+
+                                @${escapeHTML(
+                                    String(
+                                        username
+                                    )
+                                        .replace(
+                                            /^@/,
+                                            ""
+                                        )
+                                )}
+
+                            </div>
+
+                          `
+                        : ""
+                }
+
+
+                <div
+                    class="organization-position"
+                >
+
+                    ${escapeHTML(
+                        role
+                    )}
+
+                </div>
+
+
+                ${
+                    memberCode
+                        ? `
+
+                            <div
+                                class="organization-code"
+                            >
+
+                                ${escapeHTML(
+                                    memberCode
+                                )}
+
+                            </div>
+
+                          `
+                        : ""
+                }
+
+            `;
+
+
+            return card;
+
+        }
+
+
+
+        /* =====================================================
+           ESCAPE HTML
+        ===================================================== */
+
+        function escapeHTML(
+            value
+        ) {
+
+            return String(
+                value ?? ""
+            )
+
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+
+        }
+
+
+        /* =====================================================
+           ERROR
+        ===================================================== */
+
+        function showOrganizationError(
+            message
+        ) {
+
+            organizationChart.innerHTML = `
+
+                <div class="organization-error">
+
+                    ${escapeHTML(
+                        message
+                    )}
+
+                    <br><br>
+
+                    <span
+                        style="
+                         
