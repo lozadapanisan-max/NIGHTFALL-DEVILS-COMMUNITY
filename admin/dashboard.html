@@ -5189,6 +5189,7 @@ button,
 
         </a>
 
+
         <!-- =================================================
              CHARITY EVENTS
         ================================================== -->
@@ -5205,7 +5206,6 @@ button,
             Charity Events
 
         </a>
-
 
 
         <!-- =================================================
@@ -6155,14 +6155,68 @@ button,
            CHECK ADMIN LOGIN
         ===================================================== */
 
+        /* =====================================================
+           ADMIN ACCESS CONTROL
+
+           Keep this dashboard compatible with the existing
+           login.html. Only these two administrator accounts
+           are allowed to enter the dashboard.
+        ===================================================== */
+
+        const ADMIN_EMAILS = [
+            "nightfalldevils@gmail.com",
+            "richmond009hari@gmail.com"
+        ];
+
+
+        let adminAuthResolved = false;
+
+
         onAuthStateChanged(
             auth,
             function (user) {
 
+                adminAuthResolved = true;
+
                 if (!user) {
 
-                    window.location.href =
-                        "login.html";
+                    window.location.replace(
+                        "login.html"
+                    );
+
+                    return;
+
+                }
+
+
+                const userEmail =
+                    String(user.email || "")
+                        .trim()
+                        .toLowerCase();
+
+
+                /*
+                 * SECURITY CHECK
+                 *
+                 * Do not allow a Firebase-authenticated
+                 * account that is not an approved admin.
+                 */
+
+                if (!ADMIN_EMAILS.includes(userEmail)) {
+
+                    console.warn(
+                        "Unauthorized admin account:",
+                        user.email
+                    );
+
+                    signOut(auth)
+                        .finally(function () {
+
+                            window.location.replace(
+                                "login.html"
+                            );
+
+                        });
 
                     return;
 
@@ -6199,6 +6253,7 @@ button,
 
                 loadDashboardData();
 
+
                 /*
                  * START ADMIN CHAT
                  */
@@ -6207,6 +6262,52 @@ button,
 
             }
         );
+
+
+        /*
+         * FAIL-SAFE
+         * If Firebase Auth cannot resolve at all, do not leave
+         * the user permanently stuck on VERIFYING ADMIN ACCESS.
+         */
+
+        setTimeout(function () {
+
+            if (adminAuthResolved) {
+                return;
+            }
+
+            console.error(
+                "Firebase Auth verification timed out."
+            );
+
+            loadingScreen.innerHTML = `
+                <img
+                    src="../assets/logo/nightfall-devils-logo.png"
+                    alt="NIGHTFALL DEVILS"
+                    class="loading-logo"
+                >
+                <div class="loading-text">
+                    ADMIN ACCESS VERIFICATION FAILED
+                </div>
+                <button
+                    type="button"
+                    onclick="window.location.replace('login.html')"
+                    style="
+                        margin-top:20px;
+                        padding:12px 22px;
+                        border:0;
+                        border-radius:10px;
+                        background:#d71920;
+                        color:#fff;
+                        font-weight:800;
+                        cursor:pointer;
+                    "
+                >
+                    RETURN TO LOGIN
+                </button>
+            `;
+
+        }, 10000);
 
 
 
@@ -6870,141 +6971,4 @@ button,
                     ).localeCompare(
                         String(
                             b.member.displayName ||
-                            ""
-                        )
-                    );
-
-                }
-            );
-
-
-            let roots =
-                nodes.filter(
-                    function (node) {
-
-                        return (
-                            node.position ===
-                            "FOUNDER"
-                        );
-
-                    }
-                );
-
-
-            if (
-                roots.length === 0
-            ) {
-
-                roots =
-                    nodes.filter(
-                        function (node) {
-
-                            return !node.parentId;
-
-                        }
-                    );
-
-            }
-
-
-            if (
-                roots.length === 0 &&
-                nodes.length > 0
-            ) {
-
-                roots = [
-                    nodes[0]
-                ];
-
-            }
-
-
-            let html = "";
-
-
-            roots.forEach(
-                function (root, index) {
-
-                    html +=
-                        renderOrganizationNode(
-                            root,
-                            nodes,
-                            0
-                        );
-
-
-                    if (
-                        index <
-                        roots.length - 1
-                    ) {
-
-                        html += `
-
-                            <div
-                                class="organization-connector"
-                            ></div>
-
-                        `;
-
-                    }
-
-                }
-            );
-
-
-            const assignedIds =
-                new Set();
-
-
-            function collectChildren(
-                parentId
-            ) {
-
-                nodes
-                    .filter(
-                        function (node) {
-
-                            return (
-                                node.parentId ===
-                                parentId
-                            );
-
-                        }
-                    )
-                    .forEach(
-                        function (node) {
-
-                            assignedIds.add(
-                                node.memberId
-                            );
-
-                            collectChildren(
-                                node.memberId
-                            );
-
-                        }
-                    );
-
-            }
-
-
-            roots.forEach(
-                function (root) {
-
-                    assignedIds.add(
-                        root.memberId
-                    );
-
-                    collectChildren(
-                        root.memberId
-                    );
-
-                }
-            );
-
-
-            const unassigned =
-                nodes.filter(
-                    function (node) {
-
-        
+                    
