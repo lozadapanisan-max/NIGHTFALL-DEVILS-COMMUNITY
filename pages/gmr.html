@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NDF GMR Ranking | NIGHTFALL DEVILS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --red: #d71920;
+            --red-dark: #a90f15;
+            --gold: #f5c542;
+            --black: #090909;
+            --black2: #111111;
+            --black3: #181818;
+            --white: #ffffff;
+            --gray: #a8a8a8;
+            --border: rgba(255,255,255,.09);
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: var(--black);
+            color: var(--white);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(9,9,9,.94);
+            backdrop-filter: blur(14px);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            width: min(1200px, 94%);
+            margin: auto;
+
+            min-height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 45px;
+            height: 45px;
+
+            border-radius: 12px;
+
+            display: grid;
+            place-items: center;
+
+            background: var(--red);
+
+            font-size: 23px;
+
+            box-shadow:
+                0 0 25px rgba(215,25,32,.25);
+        }
+
+        .brand-text strong {
+            display: block;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            letter-spacing: .5px;
+        }
+
+        .brand-text span {
+            display: block;
+
+            margin-top: 2px;
+
+            color: var(--gold);
+
+            font-size: 9px;
+            font-weight: 600;
+
+            letter-spacing: 1.4px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 9px 14px;
+
+            border: 1px solid var(--border);
+            border-radius: 9px;
+
+            color: #ddd;
+
+            font-size: 12px;
+
+            transition: .2s;
+        }
+
+        .back-btn:hover {
+            border-color: var(--red);
+            color: var(--white);
+            background: rgba(215,25,32,.1);
+        }
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .page {
+            width: min(1150px, 94%);
+            margin: auto;
+
+            padding: 45px 0 70px;
+        }
+
+        .hero {
+            position: relative;
+
+            overflow: hidden;
+
+            text-align: center;
+
+            padding: 45px 20px;
+
+            border: 1px solid var(--border);
+            border-radius: 22px;
+
+            background:
+                radial-gradient(
+                    circle at 50% -20%,
+                    rgba(215,25,32,.25),
+                    transparent 55%
+                ),
+                var(--black2);
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            right: -80px;
+            bottom: -90px;
+
+            background: rgba(245,197,66,.08);
+
+            border-radius: 50%;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 13px;
+
+            border: 1px solid rgba(245,197,66,.3);
+            border-radius: 30px;
+
+            color: var(--gold);
+
+            background: rgba(245,197,66,.06);
+
+            font-size: 10px;
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+        }
+
+        .hero h1 {
+            margin-top: 15px;
+
+            font-size: clamp(30px, 6vw, 54px);
+            line-height: 1.05;
+
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--red);
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 14px auto 0;
+
+            color: var(--gray);
+
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           PERIOD FILTER
+        ========================= */
+
+        .period-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+
+            margin: 28px 0;
+        }
+
+        .period-btn {
+            border: 1px solid var(--border);
+            background: var(--black2);
+
+            color: #aaa;
+
+            padding: 10px 18px;
+
+            border-radius: 10px;
+
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .period-btn:hover,
+        .period-btn.active {
+            background: var(--red);
+            border-color: var(--red);
+            color: var(--white);
+        }
+
+        /* =========================
+           TOP 3
+        ========================= */
+
+        .top-three {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+
+            margin-bottom: 25px;
+        }
+
+        .top-card {
+            position: relative;
+
+            padding: 25px 18px;
+
+            text-align: center;
+
+            background: var(--black2);
+
+            border: 1px solid var(--border);
+            border-radius: 18px;
+
+            overflow: hidden;
+        }
+
+        .top-card.first {
+            border-color: rgba(245,197,66,.4);
+
+            transform: translateY(-8px);
+        }
+
+        .top-card.second {
+            border-color: rgba(210,210,210,.25);
+        }
+
+        .top-card.third {
+            border-color: rgba(205,139,82,.25);
+        }
+
+        .medal {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .avatar {
+            width: 65px;
+            height: 65px;
+
+            margin: auto;
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    var(--red),
+                    #70070b
+                );
+
+            border: 3px solid #292929;
+
+            font-size: 22px;
+        }
+
+        .top-card.first .avatar {
+            border-color: var(--gold);
+        }
+
+        .streamer-name {
+            margin-top: 12px;
+
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .tiktok-name {
+            margin-top: 3px;
+
+            color: #888;
+
+            font-size: 11px;
+        }
+
+        .gmr-score {
+            margin-top: 14px;
+
+            color: var(--gold);
+
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .gmr-label {
+            color: #777;
+
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        /* =========================
+           RANKING
+        ========================= */
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin: 30px 0 14px;
+        }
+
+        .section-title h2 {
+            font-size: 18px;
+        }
+
+        .section-title span {
+            color: #777;
+            font-size: 10px;
+        }
+
+        .ranking-list {
+            display: grid;
+            gap: 9px;
+        }
+
+        .ranking-item {
+            display: grid;
+
+            grid-template-columns: 55px 1fr auto;
+
+            align-items: center;
+
+            gap: 14px;
+
+            padding: 14px 17px;
+
+            background: var(--black2);
+
+            border: 1px solid var(--border);
+
+            border-radius: 14px;
+
+            transition: .2s;
+        }
+
+        .ranking-item:hover {
+            border-color: rgba(215,25,32,.5);
+
+            transform: translateY(-1px);
+        }
+
+        .rank-number {
+            color: #888;
+
+            font-size: 17px;
+            font-weight: 800;
+
+            text-align: center;
+        }
+
+        .rank-streamer {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .small-avatar {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            background: #202020;
+
+            border: 1px solid #333;
+
+            font-size: 16px;
+        }
+
+        .rank-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .rank-tiktok {
+            margin-top: 2px;
+
+            color: #777;
+
+            font-size: 10px;
+        }
+
+        .rank-score {
+            text-align: right;
+        }
+
+        .rank-score strong {
+            display: block;
+
+            color: var(--gold);
+
+            font-size: 17px;
+        }
+
+        .rank-score span {
+            color: #666;
+
+            font-size: 9px;
+        }
+
+        /* =========================
+           EMPTY / LOADING
+        ========================= */
+
+        .loading-box {
+            padding: 45px 20px;
+
+            text-align: center;
+
+            background: var(--black2);
+
+            border: 1px solid var(--border);
+            border-radius: 16px;
+
+            color: #777;
+        }
+
+        .loading-box i {
+            margin-bottom: 10px;
+
+            color: var(--red);
+
+            font-size: 24px;
+        }
+
+        /* =========================
+           INFO
+        ========================= */
+
+        .info-box {
+            margin-top: 25px;
+
+            padding: 18px;
+
+            border-left: 3px solid var(--gold);
+
+            background: var(--black2);
+
+            border-radius: 10px;
+        }
+
+        .info-box strong {
+            display: block;
+
+            margin-bottom: 5px;
+
+            font-size: 12px;
+        }
+
+        .info-box p {
+            color: #888;
+
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            padding: 25px 15px;
+
+            text-align: center;
+
+            border-top: 1px solid var(--border);
+
+            color: #555;
+
+            font-size: 10px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                min-height: 64px;
+            }
+
+            .brand-logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .brand-text strong {
+                font-size: 13px;
+            }
+
+            .brand-text span {
+                font-size: 8px;
+            }
+
+            .page {
+                padding-top: 25px;
+            }
+
+            .hero {
+                padding: 35px 15px;
+                border-radius: 17px;
+            }
+
+            .top-three {
+                grid-template-columns: 1fr;
+
+                gap: 10px;
+            }
+
+            .top-card.first {
+                transform: none;
+            }
+
+            .top-card {
+                padding: 18px;
+            }
+
+            .period-tabs {
+                overflow-x: auto;
+                justify-content: flex-start;
+
+                padding-bottom: 3px;
+            }
+
+            .period-btn {
+                white-space: nowrap;
+            }
+
+            .ranking-item {
+                grid-template-columns: 38px 1fr auto;
+
+                padding: 11px;
+            }
+
+            .small-avatar {
+                width: 36px;
+                height: 36px;
+            }
+
+            .rank-score strong {
+                font-size: 14px;
+            }
+
+            .back-btn span {
+                display: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header>
+
+    <nav class="navbar">
+
+        <a href="../index.html" class="brand">
+
+            <div class="brand-logo">
+                😈
+            </div>
+
+            <div class="brand-text">
+
+                <strong>
+                    NIGHTFALL DEVILS
+                </strong>
+
+                <span>
+                    GMR STREAMER RANKING
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <a href="../index.html" class="back-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            <span>
+                Back to NDF
+            </span>
+
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =========================================
+     MAIN PAGE
+========================================= -->
+
+<main class="page">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-badge">
+
+            <i class="fa-solid fa-ranking-star"></i>
+
+            NDF STREAMER LEADERBOARD
+
+        </div>
+
+
+        <h1>
+
+            GMR <span>RANKING</span>
+
+        </h1>
+
+
+        <p>
+
+            Track the performance and ranking of
+            NIGHTFALL DEVILS TikTok streamers.
+
+            Rankings will be updated automatically
+            once the official GMR data connection is enabled.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- PERIOD -->
+
+    <div class="period-tabs">
+
+        <button
+            class="period-btn active"
+            data-period="overall"
+        >
+            Overall
+        </button>
+
+
+        <button
+            class="period-btn"
+            data-period="weekly"
+        >
+            Weekly
+        </button>
+
+
+        <button
+            class="period-btn"
+            data-period="monthly"
+        >
+            Monthly
+        </button>
+
+    </div>
+
+
+
+    <!-- TOP 3 -->
+
+    <section>
+
+        <div class="section-title">
+
+            <h2>
+                🏆 Top Streamers
+            </h2>
+
+            <span>
+                GMR LEADERBOARD
+            </span>
+
+        </div>
+
+
+        <div id="topThree" class="top-three">
+
+            <div class="loading-box">
+
+                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                <div>
+                    Loading ranking...
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FULL RANKING -->
+
+    <section>
+
+        <div class="section-title">
+
+            <h2>
+                Streamer Ranking
+            </h2>
+
+            <span id="rankingPeriod">
+                OVERALL
+            </span>
+
+        </div>
+
+
+        <div id="rankingList" class="ranking-list">
+
+            <div class="loading-box">
+
+                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                <div>
+                    Loading streamers...
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- INFORMATION -->
+
+    <div class="info-box">
+
+        <strong>
+            <i class="fa-solid fa-circle-info"></i>
+            About GMR
+        </strong>
+
+        <p>
+
+            GMR is the ranking system for NDF streamers.
+            The exact scoring formula and official TikTok
+            data connection will be configured in the
+            next phase.
+
+        </p>
+
+    </div>
+
+
+</main>
+
+
+
+<footer>
+
+    © NIGHTFALL DEVILS • GMR STREAMER RANKING
+
+</footer>
+
+
+
+<!-- =========================================
+     PAGE LOGIC
+========================================= -->
+
+<script>
+
+    /*
+     * TEMPORARY DEMO DATA
+     *
+     * Firebase connection will be added after
+     * the page design is approved.
+     */
+
+    const demoStreamers = [
+
+        {
+            name: "JIN-WOO",
+            tiktok: "@jinwoo",
+            gmr: 9850
+        },
+
+        {
+            name: "MJHAY",
+            tiktok: "@mjhay",
+            gmr: 8420
+        },
+
+        {
+            name: "BEN10",
+            tiktok: "@ben10",
+            gmr: 7950
+        },
+
+        {
+            name: "BOSS ALPHA",
+            tiktok: "@bossalpha",
+            gmr: 7410
+        },
+
+        {
+            name: "DARKARC",
+            tiktok: "@darkarc",
+            gmr: 6980
+        }
+
+    ];
+
+
+    let currentPeriod = "overall";
+
+
+    const topThree =
+        document.getElementById("topThree");
+
+    const rankingList =
+        document.getElementById("rankingList");
+
+    const rankingPeriod =
+        document.getElementById("rankingPeriod");
+
+
+
+    function formatNumber(number) {
+
+        return Number(number || 0)
+            .toLocaleString("en-US");
+
+    }
+
+
+
+    function renderRanking() {
+
+        const sorted =
+            [...demoStreamers]
+            .sort((a, b) => b.gmr - a.gmr);
+
+
+        /*
+         * TOP THREE
+         */
+
+        topThree.innerHTML = "";
+
+
+        sorted.slice(0, 3).forEach((streamer, index) => {
+
+            const medals = [
+                "🥇",
+                "🥈",
+                "🥉"
+            ];
+
+
+            const classes = [
+                "first",
+                "second",
+                "third"
+            ];
+
+
+            const card =
+                document.createElement("div");
+
+
+            card.className =
+                `top-card ${classes[index]}`;
+
+
+            card.innerHTML = `
+
+                <div class="medal">
+                    ${medals[index]}
+                </div>
+
+                <div class="avatar">
+                    😈
+                </div>
+
+                <div class="streamer-name">
+                    ${streamer.name}
+                </div>
+
+                <div class="tiktok-name">
+                    ${streamer.tiktok}
+                </div>
+
+                <div class="gmr-score">
+                    ${formatNumber(streamer.gmr)}
+                </div>
+
+                <div class="gmr-label">
+                    GMR POINTS
+                </div>
+
+            `;
+
+
+            topThree.appendChild(card);
+
+        });
+
+
+
+        /*
+         * FULL RANKING
+         */
+
+        rankingList.innerHTML = "";
+
+
+        sorted.forEach((streamer, index) => {
+
+            const item =
+                document.createElement("div");
+
+
+            item.className =
+                "ranking-item";
+
+
+            item.innerHTML = `
+
+                <div class="rank-number">
+                    #${index + 1}
+                </div>
+
+
+                <div class="rank-streamer">
+
+                    <div class="small-avatar">
+                        😈
+                    </div>
+
+                    <div>
+
+                        <div class="rank-name">
+                            ${streamer.name}
+                        </div>
+
+                        <div class="rank-tiktok">
+                            ${streamer.tiktok}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rank-score">
+
+                    <strong>
+                        ${formatNumber(streamer.gmr)}
+                    </strong>
+
+                    <span>
+                        GMR
+                    </span>
+
+                </div>
+
+            `;
+
+
+            rankingList.appendChild(item);
+
+        });
+
+
+        rankingPeriod.textContent =
+            currentPeriod.toUpperCase();
+
+    }
+
+
+
+    /*
+     * PERIOD BUTTONS
+     */
+
+    document
+        .querySelectorAll(".period-btn")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                document
+                    .querySelectorAll(".period-btn")
+                    .forEach(btn =>
+                        btn.classList.remove("active")
+                    );
+
+
+                button.classList.add("active");
+
+
+                currentPeriod =
+                    button.dataset.period;
+
+
+                /*
+                 * For now the demo values remain.
+                 * Firebase/TikTok data will replace
+                 * this in the next phase.
+                 */
+
+                renderRanking();
+
+            });
+
+        });
+
+
+
+    renderRanking();
+
+</script>
+
+
+</body>
+</html>
