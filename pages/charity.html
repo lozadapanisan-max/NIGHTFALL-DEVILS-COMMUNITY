@@ -2306,6 +2306,54 @@
         }
 
         .timeline-item i,
+        .transparency-flow .flow-item strong {
+            display: block;
+            margin-top: 8px;
+            color: #111111;
+            font-weight: 800;
+        }
+
+        .transparency-flow .flow-item small {
+            display: block;
+            margin-top: 5px;
+            color: #555555;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .transparency-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .transparency-summary-item {
+            background: #ffffff;
+            border: 1px solid rgba(215, 25, 32, 0.18);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+        }
+
+        .transparency-summary-item span {
+            display: block;
+            color: #555555;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .transparency-summary-item strong {
+            display: block;
+            margin-top: 5px;
+            color: #d71920;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
         .transparency i {
             color: var(--red) !important;
         }
@@ -2502,6 +2550,13 @@
 
         #eventModal .modal-image {
             border-color: rgba(0, 0, 0, 0.10) !important;
+        }
+
+
+        @media (max-width: 700px) {
+            .transparency-summary {
+                grid-template-columns: 1fr;
+            }
         }
 
     </style>
@@ -2946,34 +3001,55 @@
 
             <div class="flow-item">
                 <i class="fa-solid fa-bullhorn"></i>
-                Announcement
+                <strong>Announcement</strong>
+                <small>Charity event published</small>
             </div>
 
             <div class="flow-item">
                 <i class="fa-solid fa-hand-holding-dollar"></i>
-                Fundraising
+                <strong>Fundraising</strong>
+                <small id="transparencyGoal">Donation Goal: Loading...</small>
             </div>
 
             <div class="flow-item">
                 <i class="fa-solid fa-box-open"></i>
-                Collection
+                <strong>Collection</strong>
+                <small id="transparencyRaised">Amount Raised: Loading...</small>
             </div>
 
             <div class="flow-item">
                 <i class="fa-solid fa-people-carry-box"></i>
-                Distribution
+                <strong>Distribution</strong>
+                <small id="transparencyProgress">Funds distributed: Based on published records</small>
             </div>
 
             <div class="flow-item">
                 <i class="fa-solid fa-camera"></i>
-                Documentation
+                <strong>Documentation</strong>
+                <small>Photos and supporting records</small>
             </div>
 
             <div class="flow-item">
                 <i class="fa-solid fa-file-circle-check"></i>
-                Final Report
+                <strong>Final Report</strong>
+                <small>Final charity report</small>
             </div>
 
+        </div>
+
+        <div class="transparency-summary">
+            <div class="transparency-summary-item">
+                <span>Total Donation Goal</span>
+                <strong id="transparencyTotalGoal">QAR 0</strong>
+            </div>
+            <div class="transparency-summary-item">
+                <span>Total Amount Raised</span>
+                <strong id="transparencyTotalRaised">QAR 0</strong>
+            </div>
+            <div class="transparency-summary-item">
+                <span>Overall Progress</span>
+                <strong id="transparencyOverallProgress">0%</strong>
+            </div>
         </div>
 
     </section>
@@ -3470,6 +3546,7 @@
 
 
             updateStats();
+            updateTransparencyAmounts();
 
             renderEvents();
 
@@ -3504,6 +3581,62 @@
 
             `;
 
+        }
+
+    }
+
+
+    function updateTransparencyAmounts() {
+
+        const totalGoal = charityEvents.reduce(
+            (total, event) => total + numberValue(event.donationGoal),
+            0
+        );
+
+        const totalRaised = charityEvents.reduce(
+            (total, event) => total + numberValue(event.amountRaised),
+            0
+        );
+
+        const progress = totalGoal > 0
+            ? Math.min(100, (totalRaised / totalGoal) * 100)
+            : 0;
+
+        const goalEl = document.getElementById("transparencyGoal");
+        const raisedEl = document.getElementById("transparencyRaised");
+        const progressEl = document.getElementById("transparencyProgress");
+        const totalGoalEl = document.getElementById("transparencyTotalGoal");
+        const totalRaisedEl = document.getElementById("transparencyTotalRaised");
+        const overallProgressEl = document.getElementById("transparencyOverallProgress");
+
+        if (goalEl) {
+            goalEl.textContent = totalGoal > 0
+                ? `Goal: QAR ${formatNumber(totalGoal)}`
+                : "Donation Goal: Not recorded";
+        }
+
+        if (raisedEl) {
+            raisedEl.textContent = totalRaised > 0
+                ? `Raised: QAR ${formatNumber(totalRaised)}`
+                : "Amount Raised: Not recorded";
+        }
+
+        if (progressEl) {
+            progressEl.textContent = totalGoal > 0
+                ? `${progress.toFixed(0)}% of published donation goal`
+                : "Progress will appear when a goal is recorded";
+        }
+
+        if (totalGoalEl) {
+            totalGoalEl.textContent = `QAR ${formatNumber(totalGoal)}`;
+        }
+
+        if (totalRaisedEl) {
+            totalRaisedEl.textContent = `QAR ${formatNumber(totalRaised)}`;
+        }
+
+        if (overallProgressEl) {
+            overallProgressEl.textContent = `${progress.toFixed(0)}%`;
         }
 
     }
