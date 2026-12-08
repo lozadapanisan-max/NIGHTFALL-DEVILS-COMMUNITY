@@ -2553,6 +2553,12 @@
         }
 
 
+        @media (min-width: 701px) {
+            .transparency-summary {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
         @media (max-width: 700px) {
             .transparency-summary {
                 grid-template-columns: 1fr;
@@ -3040,15 +3046,27 @@
         <div class="transparency-summary">
             <div class="transparency-summary-item">
                 <span>Total Donation Goal</span>
-                <strong id="transparencyTotalGoal">QAR 0</strong>
+                <strong id="transparencyTotalGoal">₱ 0.00</strong>
             </div>
             <div class="transparency-summary-item">
                 <span>Total Amount Raised</span>
-                <strong id="transparencyTotalRaised">QAR 0</strong>
+                <strong id="transparencyTotalRaised">₱ 0.00</strong>
             </div>
             <div class="transparency-summary-item">
                 <span>Overall Progress</span>
                 <strong id="transparencyOverallProgress">0%</strong>
+            </div>
+            <div class="transparency-summary-item">
+                <span>Public Sponsor Contributions</span>
+                <strong id="transparencySponsorTotal">₱ 0.00</strong>
+            </div>
+            <div class="transparency-summary-item">
+                <span>Public Donator Contributions</span>
+                <strong id="transparencyDonatorTotal">₱ 0.00</strong>
+            </div>
+            <div class="transparency-summary-item">
+                <span>Total Public Support</span>
+                <strong id="transparencySupporterTotal">₱ 0.00</strong>
             </div>
         </div>
 
@@ -3197,6 +3215,8 @@
 
     let charityEvents = [];
 
+    let charitySupporters = [];
+
     let activeFilter = "all";
 
 
@@ -3238,10 +3258,13 @@
     }
 
 
-    function formatNumber(value) {
+    function formatNumber(value, currency = false) {
 
         return numberValue(value)
-            .toLocaleString();
+            .toLocaleString("en-PH", currency
+                ? { minimumFractionDigits: 2, maximumFractionDigits: 2 }
+                : undefined
+            );
 
     }
 
@@ -3349,6 +3372,8 @@
                             )
                     );
 
+            charitySupporters = supporters;
+
             const sponsors =
                 supporters.filter(item =>
                     String(item.type || "").toLowerCase() === "sponsor"
@@ -3379,6 +3404,8 @@
                         No donators have been published yet.
                        </div>`;
 
+            updateTransparencyAmounts();
+
         } catch (error) {
 
             console.error(
@@ -3397,6 +3424,30 @@
                  </div>`;
 
         }
+
+    }
+
+
+    function getSupporterAmount(item) {
+
+        return numberValue(
+            item.amount ??
+            item.contributionAmount ??
+            item.sponsorshipAmount ??
+            item.donationAmount ??
+            0
+        );
+
+    }
+
+
+    function publicAmount(item) {
+
+        const amount = getSupporterAmount(item);
+
+        return item.showAmount === true && amount > 0
+            ? ` • ₱${formatNumber(amount, true)}`
+            : "";
 
     }
 
@@ -3423,6 +3474,9 @@
             <div class="sponsor-name">${escapeHTML(name)}</div>
             ${item.tier
                 ? `<div class="sponsor-tier">${escapeHTML(item.tier)}</div>`
+                : ""}
+            ${publicAmount(item)
+                ? `<div class="sponsor-tier">${publicAmount(item)}</div>`
                 : ""}
         `;
 
@@ -3463,10 +3517,7 @@
                 ? `<div class="donor-message">“${escapeHTML(item.message)}”</div>`
                 : "";
 
-        const amount =
-            item.showAmount && Number(item.amount) > 0
-                ? ` • ${Number(item.amount).toLocaleString()}`
-                : "";
+        const amount = publicAmount(item);
 
         return `
             <div class="donor-card">
@@ -3598,6 +3649,31 @@
             0
         );
 
+        const publicSponsors = charitySupporters.filter(item =>
+            item.visible !== false &&
+            String(item.type || "").toLowerCase() === "sponsor" &&
+            item.showAmount === true
+        );
+
+        const publicDonators = charitySupporters.filter(item =>
+            item.visible !== false &&
+            String(item.type || "").toLowerCase() === "donator" &&
+            item.showAmount === true
+        );
+
+        const sponsorContributions = publicSponsors.reduce(
+            (total, item) => total + getSupporterAmount(item),
+            0
+        );
+
+        const donatorContributions = publicDonators.reduce(
+            (total, item) => total + getSupporterAmount(item),
+            0
+        );
+
+        const supporterContributions =
+            sponsorContributions + donatorContributions;
+
         const progress = totalGoal > 0
             ? Math.min(100, (totalRaised / totalGoal) * 100)
             : 0;
@@ -3608,16 +3684,19 @@
         const totalGoalEl = document.getElementById("transparencyTotalGoal");
         const totalRaisedEl = document.getElementById("transparencyTotalRaised");
         const overallProgressEl = document.getElementById("transparencyOverallProgress");
+        const sponsorTotalEl = document.getElementById("transparencySponsorTotal");
+        const donatorTotalEl = document.getElementById("transparencyDonatorTotal");
+        const supporterTotalEl = document.getElementById("transparencySupporterTotal");
 
         if (goalEl) {
             goalEl.textContent = totalGoal > 0
-                ? `Goal: QAR ${formatNumber(totalGoal)}`
+                ? `Goal: ₱${formatNumber(totalGoal, true)}`
                 : "Donation Goal: Not recorded";
         }
 
         if (raisedEl) {
             raisedEl.textContent = totalRaised > 0
-                ? `Raised: QAR ${formatNumber(totalRaised)}`
+                ? `Raised: ₱${formatNumber(totalRaised, true)}`
                 : "Amount Raised: Not recorded";
         }
 
@@ -3628,19 +3707,30 @@
         }
 
         if (totalGoalEl) {
-            totalGoalEl.textContent = `QAR ${formatNumber(totalGoal)}`;
+            totalGoalEl.textContent = `₱${formatNumber(totalGoal, true)}`;
         }
 
         if (totalRaisedEl) {
-            totalRaisedEl.textContent = `QAR ${formatNumber(totalRaised)}`;
+            totalRaisedEl.textContent = `₱${formatNumber(totalRaised, true)}`;
         }
 
         if (overallProgressEl) {
             overallProgressEl.textContent = `${progress.toFixed(0)}%`;
         }
 
-    }
+        if (sponsorTotalEl) {
+            sponsorTotalEl.textContent = `₱${formatNumber(sponsorContributions, true)}`;
+        }
 
+        if (donatorTotalEl) {
+            donatorTotalEl.textContent = `₱${formatNumber(donatorContributions, true)}`;
+        }
+
+        if (supporterTotalEl) {
+            supporterTotalEl.textContent = `₱${formatNumber(supporterContributions, true)}`;
+        }
+
+    }
 
     /* =========================================================
        STATS
@@ -4147,7 +4237,7 @@
                     event.donationGoal
                         ? infoBox(
                             "Donation Goal",
-                            event.donationGoal
+                            `₱${formatNumber(event.donationGoal, true)}`
                         )
                         : ""
                 }
@@ -4156,7 +4246,7 @@
                     event.amountRaised
                         ? infoBox(
                             "Amount Raised",
-                            event.amountRaised
+                            `₱${formatNumber(event.amountRaised, true)}`
                         )
                         : ""
                 }
