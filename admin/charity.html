@@ -1,1 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Charity Events | NDF Admin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#d71920;--red-dark:#a9080e;--gold:#f5c542;
+  --black:#050505;--dark:#090909;--dark2:#111;--dark3:#181818;
+  --white:#fff;--gray:#999;--green:#22c55e;--orange:#f59e0b;
+  --blue:#38bdf8;--border:rgba(255,255,255,.09);
+}
+html,body{min-height:100%}
+body{font-family:Poppins,sans-serif;background:var(--black);color:var(--white);font-size:14px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;left:0;top:0;width:250px;height:100vh;
+  background:linear-gradient(180deg,#0b0b0b,#050505);
+  border-right:1px solid var(--border);z-index:1000;
+  display:flex;flex-direction:column;
+}
+.sidebar-brand{
+  height:78px;padding:0 20px;display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--border);flex-shrink:0;
+}
+.brand-logo{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--red);background:var(--dark2)}
+.brand-name{font-size:15px;font-weight:800;line-height:1.2}
+.brand-name span{color:var(--red)}
+.admin-label{display:block;color:var(--gray);font-size:9px;letter-spacing:1px;margin-top:3px;text-transform:uppercase}
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px}
+.nav-section{margin-bottom:16px}
+.nav-section-title{font-size:10px;font-weight:800;color:#666;letter-spacing:1.4px;text-transform:uppercase;padding:8px 12px}
+.sidebar-link{
+  display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;
+  color:#bbb;font-size:13px;font-weight:600;margin-bottom:3px;transition:.2s;
+}
+.sidebar-link:hover{background:rgba(215,25,32,.12);color:#fff}
+.sidebar-link.active{background:linear-gradient(90deg,rgba(215,25,32,.22),rgba(215,25,32,.05));color:#fff;border-left:3px solid var(--red)}
+.sidebar-icon{width:22px;min-width:22px;text-align:center;color:var(--gold)}
+.sidebar-bottom{padding:12px;border-top:1px solid var(--border)}
+.logout-btn{
+  width:100%;border:1px solid rgba(215,25,32,.35);background:rgba(215,25,32,.08);
+  color:#fff;border-radius:10px;padding:11px;font-weight:700;
+}
+.logout-btn:hover{background:var(--red)}
+
+/* MAIN */
+.main{margin-left:250px;min-height:100vh}
+.topbar{
+  height:78px;border-bottom:1px solid var(--border);background:rgba(5,5,5,.94);
+  backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;position:sticky;top:0;z-index:900;
+}
+.page-heading h1{font-size:24px;font-weight:800}
+.page-heading h1 span{color:var(--red)}
+.page-heading p{color:var(--gray);font-size:12px;margin-top:2px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.admin-email{font-size:12px;color:#ddd}
+.mobile-menu{display:none;background:none;border:0;color:#fff;font-size:20px}
+.content{padding:26px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat-card{
+  background:linear-gradient(145deg,#121212,#0b0b0b);border:1px solid var(--border);
+  border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+.stat-icon{
+  width:46px;height:46px;border-radius:12px;background:rgba(215,25,32,.12);
+  border:1px solid rgba(215,25,32,.28);display:grid;place-items:center;color:var(--gold);font-size:18px;
+}
+.stat-value{font-size:23px;font-weight:800;line-height:1.1}
+.stat-label{font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:.7px;margin-top:3px}
+
+/* TOOLBAR / TABLE */
+.toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;
+}
+.search-box{position:relative;max-width:420px;flex:1}
+.search-box i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#777}
+.search-box input{
+  width:100%;height:44px;background:#101010;border:1px solid var(--border);
+  border-radius:10px;color:#fff;padding:0 14px 0 39px;outline:none;
+}
+.search-box input:focus{border-color:rgba(215,25,32,.7)}
+.btn{
+  border:0;border-radius:10px;padding:11px 16px;font-weight:700;display:inline-flex;
+  align-items:center;justify-content:center;gap:8px;transition:.2s;
+}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 7px 18px rgba(215,25,32,.2)}
+.btn-primary:hover{background:#ef2028;transform:translateY(-1px)}
+.btn-secondary{background:#252525;color:#fff;border:1px solid #333}
+.btn-secondary:hover{background:#303030}
+.btn-danger{background:#7f1115;color:#fff}
+.btn-danger:hover{background:#a9080e}
+.btn-small{padding:7px 10px;font-size:11px;border-radius:8px}
+
+.table-container{
+  overflow:auto;background:#0d0d0d;border:1px solid var(--border);border-radius:14px;
+}
+table{width:100%;border-collapse:collapse;min-width:980px}
+th,td{padding:13px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#888;background:#111}
+td{font-size:12px;color:#ddd;vertical-align:middle}
+tbody tr:hover{background:rgba(215,25,32,.035)}
+.title-cell{font-weight:700;color:#fff;max-width:280px}
+.sub-cell{font-size:10px;color:#777;margin-top:2px}
+.event-thumb{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#181818;border:1px solid #292929}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;
+  font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;
+}
+.badge-upcoming{background:rgba(56,189,248,.12);color:#7dd3fc;border:1px solid rgba(56,189,248,.25)}
+.badge-ongoing{background:rgba(245,197,66,.12);color:#f8d76a;border:1px solid rgba(245,197,66,.25)}
+.badge-completed{background:rgba(34,197,94,.12);color:#69e28f;border:1px solid rgba(34,197,94,.25)}
+.badge-hidden{background:rgba(153,153,153,.12);color:#aaa;border:1px solid rgba(153,153,153,.25)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.empty-state{text-align:center;padding:55px 20px;color:#777}
+.empty-state i{font-size:30px;color:#555;margin-bottom:12px}
+.empty-state h3{color:#aaa;margin-bottom:5px}
+
+/* MODAL */
+.modal{
+  position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:2000;
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal.show{display:flex}
+.modal-box{
+  width:min(920px,100%);max-height:92vh;overflow:auto;background:#101010;
+  border:1px solid rgba(215,25,32,.35);border-radius:16px;box-shadow:0 25px 70px rgba(0,0,0,.6);
+}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;padding:18px 20px;
+  border-bottom:1px solid var(--border);position:sticky;top:0;background:#101010;z-index:2;
+}
+.modal-header h2{font-size:18px}
+.close-btn{width:34px;height:34px;border:1px solid #333;background:#181818;color:#fff;border-radius:8px}
+.close-btn:hover{background:var(--red)}
+.modal-body{padding:20px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.form-group.full{grid-column:1/-1}
+.form-group label{display:block;font-size:11px;font-weight:700;color:#bbb;margin-bottom:7px}
+.form-group label span{color:#ff555c}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;background:#090909;border:1px solid #292929;color:#fff;border-radius:9px;
+  outline:none;padding:11px 12px;font-size:12px;
+}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--red)}
+.form-group textarea{min-height:115px;resize:vertical}
+.form-help{font-size:9px;color:#666;margin-top:5px}
+.modal-footer{
+  display:flex;justify-content:flex-end;gap:9px;padding:14px 20px;border-top:1px solid var(--border);
+  position:sticky;bottom:0;background:#101010;
+}
+.required-note{font-size:10px;color:#777;margin-bottom:14px}
+.preview{
+  display:none;margin-top:8px;border:1px solid #292929;border-radius:10px;padding:8px;
+  background:#090909;
+}
+.preview img{max-width:180px;max-height:110px;border-radius:7px;display:block}
+
+/* TOAST */
+.toast-container{position:fixed;right:18px;bottom:18px;z-index:3000;display:flex;flex-direction:column;gap:8px}
+.toast{
+  min-width:260px;max-width:360px;background:#151515;border:1px solid #333;color:#fff;
+  padding:12px 14px;border-radius:10px;box-shadow:0 15px 40px rgba(0,0,0,.45);font-size:12px;
+}
+.toast.success{border-color:rgba(34,197,94,.5)}
+.toast.error{border-color:rgba(215,25,32,.65)}
+.toast strong{display:block;margin-bottom:2px}
+
+/* MOBILE */
+@media(max-width:1000px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .sidebar{transform:translateX(-100%);transition:.25s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .mobile-menu{display:block}
+  .topbar{height:68px;padding:0 14px}
+  .page-heading h1{font-size:19px}
+  .page-heading p{display:none}
+  .admin-email{display:none}
+  .content{padding:15px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:9px}
+  .stat-card{padding:13px;gap:10px}
+  .stat-icon{width:40px;height:40px;font-size:15px}
+  .stat-value{font-size:19px}
+  .stat-label{font-size:8px}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search-box{max-width:none}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:auto}
+  .modal{padding:8px}
+  .modal-body{padding:15px}
+  .modal-footer{padding:12px 15px}
+  .toast-container{left:10px;right:10px}
+  .toast{min-width:0;max-width:none}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <img src="../assets/nightfall-logo.png" class="brand-logo" alt="NDF"
+         onerror="this.src='../assets/logo/nightfall-devils-logo.png'">
+    <div>
+      <div class="brand-name">NIGHTFALL <span>DEVILS</span></div>
+      <span class="admin-label">Admin Panel</span>
+    </div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-title">Main</div>
+      <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon"><i class="fa-solid fa-gauge-high"></i></span>Dashboard</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Community</div>
+      <a href="requests.html" class="sidebar-link"><span class="sidebar-icon"><i class="fa-solid fa-user-plus"></i></span>Join Requests</a>
+      <a href="members.html" class="sidebar-link"><span class="sidebar-icon"><i class="fa-solid fa-users"></i></span>Members</a>
+      <a href="organization.html" class="sidebar-link"><span class="sidebar-icon"><i class="fa-solid fa-sitemap"></i></span>Organization</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Content</div>
+      <a href="schedule.html" class="sidebar-link"><span class="sidebar-icon"><i class="fa-solid fa-calendar-days"></i></span>Schedule</a>
+      <a href="announcements.html" class="sidebar-link"><span class="sidebar-icon"><i class="fa-solid fa-bullhorn"></i></span>Announcements</a>
+      <a href="videos.html" class="sidebar-link"><span class="sidebar-icon"><i class="fa-solid fa-video"></i></span>Video Gallery</a>
+      <a href="achievements.html" class="sidebar-link"><span class="sidebar-icon"><i class="fa-solid fa-trophy"></i></span>Achievements</a>
+      <a href="charity.html" class="sidebar-link active"><span class="sidebar-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>Charity Events</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">System</div>
+      <a href="admin-chat.html" class="sidebar-link"><span class="sidebar-icon"><i class="fa-solid fa-comments"></i></span>Admin Chat</a>
+      <a href="../index.html" target="_blank" class="sidebar-link"><span class="sidebar-icon"><i class="fa-solid fa-globe"></i></span>View Website</a>
+      <a href="../pages/charity.html" target="_blank" class="sidebar-link"><span class="sidebar-icon"><i class="fa-solid fa-heart"></i></span>Public Charity</a>
+      <a href="../pages/join.html" target="_blank" class="sidebar-link"><span class="sidebar-icon"><i class="fa-solid fa-user-plus"></i></span>Join Page</a>
+    </div>
+  </div>
+
+  <div class="sidebar-bottom">
+    <button class="logout-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:13px;">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="page-heading">
+        <h1>Charity <span>Events</span></h1>
+        <p>Manage NIGHTFALL DEVILS charity activities, impact and transparency.</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="admin-email" id="adminEmail">Checking account...</span>
+    </div>
+  </header>
+
+  <section class="content">
+    <div class="stats">
+      <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-hand-holding-heart"></i></div><div><div class="stat-value" id="totalStat">0</div><div class="stat-label">Total Events</div></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div><div><div class="stat-value" id="completedStat">0</div><div class="stat-label">Completed</div></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-calendar-day"></i></div><div><div class="stat-value" id="upcomingStat">0</div><div class="stat-label">Upcoming</div></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-eye-slash"></i></div><div><div class="stat-value" id="hiddenStat">0</div><div class="stat-label">Hidden</div></div></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" placeholder="Search charity events...">
+      </div>
+      <button class="btn btn-primary" id="addBtn"><i class="fa-solid fa-plus"></i>Add Charity Event</button>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Type</th>
+            <th>Date</th>
+            <th>Beneficiary</th>
+            <th>Status</th>
+            <th>Impact</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="charityTable">
+          <tr><td colspan="7"><div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><h3>Loading charity events...</h3></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="charityModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="modalTitle">Add Charity Event</h2>
+      <button class="close-btn" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <form id="charityForm">
+      <div class="modal-body">
+        <div class="required-note"><span style="color:#ff555c">*</span> Required fields</div>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Event Title <span>*</span></label>
+            <input id="eventTitle" required maxlength="150" placeholder="e.g. NDF Community Charity Drive 2026">
+          </div>
+
+          <div class="form-group">
+            <label>Event Type <span>*</span></label>
+            <select id="eventType" required>
+              <option value="">Select type</option>
+              <option>Charity Drive</option>
+              <option>Donation Drive</option>
+              <option>Community Outreach</option>
+              <option>Relief Operation</option>
+              <option>Fundraising Event</option>
+              <option>Benefit Event</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Status <span>*</span></label>
+            <select id="status" required>
+              <option value="upcoming">Upcoming</option>
+              <option value="ongoing">Ongoing</option>
+              <option value="completed">Completed</option>
+              <option value="hidden">Hidden</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Event Date <span>*</span></label>
+            <input type="date" id="eventDate" required>
+          </div>
+
+          <div class="form-group">
+            <label>Location</label>
+            <input id="location" placeholder="City / venue / online">
+          </div>
+
+          <div class="form-group">
+            <label>Beneficiary</label>
+            <input id="beneficiary" placeholder="Beneficiary group or cause">
+          </div>
+
+          <div class="form-group">
+            <label>Organizer</label>
+            <input id="organizer" value="NIGHTFALL DEVILS">
+          </div>
+
+          <div class="form-group">
+            <label>Beneficiaries Supported</label>
+            <input type="number" min="0" id="beneficiaries" placeholder="0">
+          </div>
+
+          <div class="form-group">
+            <label>Donation Goal</label>
+            <input type="number" min="0" step="0.01" id="donationGoal" placeholder="0.00">
+            <div class="form-help">Optional. Use only if the event has a public fundraising target.</div>
+          </div>
+
+          <div class="form-group">
+            <label>Amount Raised</label>
+            <input type="number" min="0" step="0.01" id="amountRaised" placeholder="0.00">
+          </div>
+
+          <div class="form-group">
+            <label>Image URL</label>
+            <input type="url" id="imageUrl" placeholder="https://...">
+            <div class="preview" id="imagePreview"><img id="previewImg" alt="Preview"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Report / Proof URL</label>
+            <input type="url" id="reportUrl" placeholder="https://...">
+            <div class="form-help">Link to a public report or documentation. Avoid private documents and personal data.</div>
+          </div>
+
+          <div class="form-group">
+            <label>Video URL</label>
+            <input type="url" id="videoUrl" placeholder="https://www.tiktok.com/...">
+          </div>
+
+          <div class="form-group full">
+            <label>Description <span>*</span></label>
+            <textarea id="description" required maxlength="5000" placeholder="Explain the purpose, activity, result and community impact."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveBtn"><i class="fa-solid fa-floppy-disk"></i>Save Event</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script type="module">
+import { auth, db } from "../firebase-config.js";
+
+import {
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+
+import {
+  collection,
+  getDocs,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  doc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+const ADMIN_EMAILS = [
+  "nightfalldevils@gmail.com",
+  "richmond009hari@gmail.com"
+];
+
+let currentUser = null;
+let charityEvents = [];
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+
+const sidebar = $("sidebar");
+const mobileMenu = $("mobileMenu");
+const adminEmail = $("adminEmail");
+const table = $("charityTable");
+const searchInput = $("searchInput");
+const modal = $("charityModal");
+const modalTitle = $("modalTitle");
+const form = $("charityForm");
+const saveBtn = $("saveBtn");
+const imagePreview = $("imagePreview");
+const previewImg = $("previewImg");
+
+const fields = [
+  "eventTitle","eventType","beneficiary","eventDate","location","organizer",
+  "status","beneficiaries","donationGoal","amountRaised","imageUrl",
+  "reportUrl","videoUrl","description"
+];
+
+function showToast(title, message, type="success") {
+  const box = document.createElement("div");
+  box.className = `toast ${type}`;
+  box.innerHTML = `<strong>${escapeHtml(title)}</strong><div>${escapeHtml(message)}</div>`;
+  $("toastContainer").appendChild(box);
+  setTimeout(() => box.remove(), 3500);
+}
+
+function escapeHtml(value="") {
+  return String(value)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+function formatDate(value) {
+  if (!value) return "—";
+  const d = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleDateString(undefined, {year:"numeric",month:"short",day:"numeric"});
+}
+
+function statusBadge(status) {
+  const s = String(status || "hidden").toLowerCase();
+  const cls = ["upcoming","ongoing","completed","hidden"].includes(s) ? s : "hidden";
+  const icon = {
+    upcoming:"fa-calendar-day",
+    ongoing:"fa-circle-play",
+    completed:"fa-circle-check",
+    hidden:"fa-eye-slash"
+  }[cls];
+  return `<span class="badge badge-${cls}"><i class="fa-solid ${icon}"></i>${escapeHtml(cls)}</span>`;
+}
+
+function getNextIdNumber() {
+  return charityEvents.length + 1;
+}
+
+async function loadCharityEvents() {
+  try {
+    const snapshot = await getDocs(collection(db, "charityEvents"));
+    charityEvents = snapshot.docs.map(d => ({id:d.id, ...d.data()}));
+
+    charityEvents.sort((a,b) => {
+      const da = a.eventDate || "";
+      const dbb = b.eventDate || "";
+      return dbb.localeCompare(da);
+    });
+
+    renderTable();
+    updateStats();
+  } catch (error) {
+    console.error("Load charity events error:", error);
+    table.innerHTML = `<tr><td colspan="7"><div class="empty-state">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <h3>Failed to load charity events</h3>
+      <p>Check Firestore rules and the charityEvents collection.</p>
+    </div></td></tr>`;
+    showToast("Load failed", error.message || "Unable to load charity events.", "error");
+  }
+}
+
+function updateStats() {
+  $("totalStat").textContent = charityEvents.length;
+  $("completedStat").textContent = charityEvents.filter(x => x.status === "completed").length;
+  $("upcomingStat").textContent = charityEvents.filter(x => x.status === "upcoming").length;
+  $("hiddenStat").textContent = charityEvents.filter(x => x.status === "hidden").length;
+}
+
+function renderTable() {
+  const search = searchInput.value.toLowerCase().trim();
+
+  const filtered = charityEvents.filter(event => {
+    if (!search) return true;
+    const text = [
+      event.eventTitle,event.eventType,event.beneficiary,event.location,
+      event.organizer,event.description,event.status
+    ].filter(Boolean).join(" ").toLowerCase();
+    return text.includes(search);
+  });
+
+  if (!filtered.length) {
+    table.innerHTML = `<tr><td colspan="7"><div class="empty-state">
+      <i class="fa-solid fa-hand-holding-heart"></i>
+      <h3>No charity events found</h3>
+      <p>Add a charity event to start building the NDF impact record.</p>
+    </div></td></tr>`;
+    return;
+  }
+
+  table.innerHTML = filtered.map(event => {
+    const img = event.imageUrl
+      ? `<img class="event-thumb" src="${escapeHtml(event.imageUrl)}" alt="" onerror="this.style.display='none'">`
+      : `<div class="event-thumb" style="display:grid;place-items:center;color:#777"><i class="fa-solid fa-heart"></i></div>`;
+
+    const impact = Number(event.beneficiaries || 0).toLocaleString();
+    return `<tr>
+      <td>
+        <div style="display:flex;gap:10px;align-items:center">
+          ${img}
+          <div>
+            <div class="title-cell">${escapeHtml(event.eventTitle || "Untitled Event")}</div>
+            <div class="sub-cell">${escapeHtml(event.location || "Location not set")}</div>
+          </div>
+        </div>
+      </td>
+      <td>${escapeHtml(event.eventType || "—")}</td>
+      <td>${escapeHtml(formatDate(event.eventDate))}</td>
+      <td>${escapeHtml(event.beneficiary || "—")}</td>
+      <td>${statusBadge(event.status)}</td>
+      <td>${impact} supported</td>
+      <td>
+        <div class="actions">
+          <button class="btn btn-secondary btn-small" data-edit="${event.id}" title="Edit">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+          <button class="btn btn-secondary btn-small" data-toggle="${event.id}" title="Toggle visibility">
+            <i class="fa-solid ${event.status === "hidden" ? "fa-eye" : "fa-eye-slash"}"></i>
+          </button>
+          <button class="btn btn-danger btn-small" data-delete="${event.id}" title="Delete">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </td>
+    </tr>`;
+  }).join("");
+
+  table.querySelectorAll("[data-edit]").forEach(btn => {
+    btn.addEventListener("click", () => openEdit(btn.dataset.edit));
+  });
+
+  table.querySelectorAll("[data-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => toggleVisibility(btn.dataset.toggle));
+  });
+
+  table.querySelectorAll("[data-delete]").forEach(btn => {
+    btn.addEventListener("click", () => deleteEvent(btn.dataset.delete));
+  });
+}
+
+function resetForm() {
+  form.reset();
+  $("organizer").value = "NIGHTFALL DEVILS";
+  $("status").value = "upcoming";
+  editingId = null;
+  modalTitle.textContent = "Add Charity Event";
+  saveBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i>Save Event`;
+  imagePreview.style.display = "none";
+  previewImg.removeAttribute("src");
+}
+
+function fillForm(event) {
+  fields.forEach(key => {
+    const el = $(key);
+    if (!el) return;
+    el.value = event[key] ?? "";
+  });
+
+  editingId = event.id;
+  modalTitle.textContent = "Edit Charity Event";
+  saveBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i>Update Event`;
+
+  if (event.imageUrl) {
+    previewImg.src = event.imageUrl;
+    imagePreview.style.display = "block";
+  } else {
+    imagePreview.style.display = "none";
+  }
+}
+
+function openAdd() {
+  resetForm();
+  modal.classList.add("show");
+  $("eventTitle").focus();
+}
+
+function openEdit(id) {
+  const event = charityEvents.find(x => x.id === id);
+  if (!event) return;
+  fillForm(event);
+  modal.classList.add("show");
+  $("eventTitle").focus();
+}
+
+function closeModal() {
+  modal.classList.remove("show");
+  resetForm();
+}
+
+function collectFormData() {
+  return {
+    eventTitle: $("eventTitle").value.trim(),
+    eventType: $("eventType").value,
+    beneficiary: $("beneficiary").value.trim(),
+    eventDate: $("eventDate").value,
+    location: $("location").value.trim(),
+    organizer: $("organizer").value.trim() || "NIGHTFALL DEVILS",
+    status: $("status").value,
+    beneficiaries: Number($("beneficiaries").value || 0),
+    donationGoal: Number($("donationGoal").value || 0),
+    amountRaised: Number($("amountRaised").value || 0),
+    imageUrl: $("imageUrl").value.trim(),
+    reportUrl: $("reportUrl").value.trim(),
+    videoUrl: $("videoUrl").value.trim(),
+    description: $("description").value.trim()
+  };
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!currentUser) {
+    showToast("Not authorized", "Admin session is not active.", "error");
+    return;
+  }
+
+  const data = collectFormData();
+
+  if (!data.eventTitle || !data.eventType || !data.eventDate || !data.description) {
+    showToast("Missing fields", "Please complete all required fields.", "error");
+    return;
+  }
+
+  saveBtn.disabled = true;
+  saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>Saving...`;
+
+  try {
+    if (editingId) {
+      await updateDoc(doc(db, "charityEvents", editingId), {
+        ...data,
+        updatedAt: serverTimestamp(),
+        updatedBy: currentUser.email || ""
+      });
+      showToast("Updated", "Charity event updated successfully.");
+    } else {
+      await addDoc(collection(db, "charityEvents"), {
+        ...data,
+        eventNumber: getNextIdNumber(),
+        createdAt: serverTimestamp(),
+        createdBy: currentUser.email || "",
+        updatedAt: serverTimestamp(),
+        updatedBy: currentUser.email || ""
+      });
+      showToast("Created", "Charity event added successfully.");
+    }
+
+    closeModal();
+    await loadCharityEvents();
+  } catch (error) {
+    console.error("Save charity event error:", error);
+    showToast("Save failed", error.message || "Unable to save charity event.", "error");
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.innerHTML = editingId
+      ? `<i class="fa-solid fa-floppy-disk"></i>Update Event`
+      : `<i class="fa-solid fa-floppy-disk"></i>Save Event`;
+  }
+});
+
+async function toggleVisibility(id) {
+  const event = charityEvents.find(x => x.id === id);
+  if (!event) return;
+
+  const nextStatus = event.status === "hidden"
+    ? (event.previousStatus || "completed")
+    : "hidden";
+
+  try {
+    await updateDoc(doc(db, "charityEvents", id), {
+      status: nextStatus,
+      previousStatus: event.status === "hidden" ? undefined : event.status,
+      updatedAt: serverTimestamp(),
+      updatedBy: currentUser?.email || ""
+    });
+    showToast("Status updated", nextStatus === "hidden" ? "Event hidden from the public page." : "Event is visible again.");
+    await loadCharityEvents();
+  } catch (error) {
+    console.error(error);
+    showToast("Update failed", error.message || "Unable to change visibility.", "error");
+  }
+}
+
+async function deleteEvent(id) {
+  const event = charityEvents.find(x => x.id === id);
+  if (!event) return;
+
+  const ok = confirm(`Delete "${event.eventTitle || "this charity event"}"? This cannot be undone.`);
+  if (!ok) return;
+
+  try {
+    await deleteDoc(doc(db, "charityEvents", id));
+    showToast("Deleted", "Charity event deleted.");
+    await loadCharityEvents();
+  } catch (error) {
+    console.error(error);
+    showToast("Delete failed", error.message || "Unable to delete charity event.", "error");
+  }
+}
+
+searchInput.addEventListener("input", renderTable);
+
+$("addBtn").addEventListener("click", openAdd);
+$("closeModal").addEventListener("click", closeModal);
+$("cancelBtn").addEventListener("click", closeModal);
+modal.addEventListener("click", e => {
+  if (e.target === modal) closeModal();
+});
+
+$("imageUrl").addEventListener("input", () => {
+  const url = $("imageUrl").value.trim();
+  if (!url) {
+    imagePreview.style.display = "none";
+    previewImg.removeAttribute("src");
+    return;
+  }
+  previewImg.src = url;
+  imagePreview.style.display = "block";
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    window.location.href = "login.html";
+  } catch (error) {
+    showToast("Logout failed", error.message || "Unable to logout.", "error");
+  }
+});
+
+mobileMenu.addEventListener("click", () => sidebar.classList.toggle("open"));
+document.addEventListener("click", e => {
+  if (window.innerWidth > 760) return;
+  if (!sidebar.contains(e.target) && !mobileMenu.contains(e.target)) {
+    sidebar.classList.remove("open");
+  }
+});
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const email = (user.email || "").toLowerCase().trim();
+
+  if (!ADMIN_EMAILS.includes(email)) {
+    alert("You are not authorized to access the admin panel.");
+    await signOut(auth);
+    window.location.href = "login.html";
+    return;
+  }
+
+  currentUser = user;
+  adminEmail.textContent = user.email;
+  await loadCharityEvents();
+});
+</script>
+
+</body>
+</html>
