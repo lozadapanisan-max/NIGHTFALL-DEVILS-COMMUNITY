@@ -5908,6 +5908,13 @@ button,
         ===================================================== */
 
         import {
+            initializeApp
+        } from
+        "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+
+
+        import {
+            getAuth,
             onAuthStateChanged,
             signOut
         } from
@@ -5915,6 +5922,7 @@ button,
 
 
         import {
+            getFirestore,
             collection,
             onSnapshot,
             addDoc,
@@ -5929,14 +5937,37 @@ button,
 
 
         /*
-         * IMPORTANT:
-         * Use the same Firebase bridge as requests.html
+         * =====================================================
+         * FIREBASE CONNECTION
+         *
+         * This dashboard connects directly to the same
+         * NIGHTFALL DEVILS Firebase project.
+         * This avoids a broken/missing local firebase bridge
+         * preventing the admin loading screen from completing.
+         * =====================================================
          */
 
-        import {
-            auth,
-            db
-        } from "../js/firebase.js";
+        const firebaseConfig = {
+            apiKey: "AIzaSyBLmbuGWd9aUPCFBrkPFqGDKwZYvRkHqxQ",
+            authDomain: "nightfall-devils-b0d77.firebaseapp.com",
+            projectId: "nightfall-devils-b0d77",
+            storageBucket: "nightfall-devils-b0d77.firebasestorage.app",
+            messagingSenderId: "758952684668",
+            appId: "1:758952684668:web:5be641ca90c9d5134f2df9",
+            measurementId: "G-R6MZ05M4DR"
+        };
+
+
+        const firebaseApp =
+            initializeApp(firebaseConfig);
+
+
+        const auth =
+            getAuth(firebaseApp);
+
+
+        const db =
+            getFirestore(firebaseApp);
 
 
 
@@ -6155,159 +6186,157 @@ button,
            CHECK ADMIN LOGIN
         ===================================================== */
 
-        /* =====================================================
-           ADMIN ACCESS CONTROL
-
-           Keep this dashboard compatible with the existing
-           login.html. Only these two administrator accounts
-           are allowed to enter the dashboard.
-        ===================================================== */
-
         const ADMIN_EMAILS = [
             "nightfalldevils@gmail.com",
             "richmond009hari@gmail.com"
         ];
 
 
-        let adminAuthResolved = false;
+        let authCheckFinished = false;
+
+
+        function showLoginError(message) {
+
+            console.error("ADMIN AUTH ERROR:", message);
+
+            if (loadingScreen) {
+
+                const loadingText =
+                    loadingScreen.querySelector(".loading-text");
+
+                if (loadingText) {
+                    loadingText.textContent = message;
+                }
+
+            }
+
+        }
 
 
         onAuthStateChanged(
             auth,
-            function (user) {
+            async function (user) {
 
-                adminAuthResolved = true;
+                try {
 
-                if (!user) {
+                    if (!user) {
 
-                    window.location.replace(
-                        "login.html"
+                        window.location.replace(
+                            "login.html"
+                        );
+
+                        return;
+
+                    }
+
+
+                    const email =
+                        (user.email || "")
+                            .toLowerCase()
+                            .trim();
+
+
+                    if (!ADMIN_EMAILS.includes(email)) {
+
+                        await signOut(auth);
+
+                        window.location.replace(
+                            "login.html"
+                        );
+
+                        return;
+
+                    }
+
+
+                    /*
+                     * STORE CURRENT ADMIN
+                     */
+
+                    currentAdminUser = user;
+
+
+                    /*
+                     * DISPLAY ADMIN EMAIL
+                     */
+
+                    adminEmail.textContent =
+                        user.email || "Admin";
+
+
+                    /*
+                     * HIDE LOADING ONLY AFTER AUTH IS CONFIRMED
+                     */
+
+                    authCheckFinished = true;
+
+                    loadingScreen.style.display =
+                        "none";
+
+
+                    /*
+                     * START FIRESTORE
+                     */
+
+                    loadDashboardData();
+
+
+                    /*
+                     * START ADMIN CHAT
+                     */
+
+                    loadAdminChat();
+
+                } catch (error) {
+
+                    console.error(
+                        "ADMIN AUTH CHECK FAILED:",
+                        error
                     );
 
-                    return;
-
-                }
-
-
-                const userEmail =
-                    String(user.email || "")
-                        .trim()
-                        .toLowerCase();
-
-
-                /*
-                 * SECURITY CHECK
-                 *
-                 * Do not allow a Firebase-authenticated
-                 * account that is not an approved admin.
-                 */
-
-                if (!ADMIN_EMAILS.includes(userEmail)) {
-
-                    console.warn(
-                        "Unauthorized admin account:",
-                        user.email
+                    showLoginError(
+                        "ADMIN VERIFICATION FAILED — PLEASE LOGIN AGAIN"
                     );
 
-                    signOut(auth)
-                        .finally(function () {
-
-                            window.location.replace(
-                                "login.html"
-                            );
-
-                        });
-
-                    return;
+                    setTimeout(
+                        function () {
+                            window.location.replace("login.html");
+                        },
+                        1500
+                    );
 
                 }
-
-
-                /*
-                 * STORE CURRENT ADMIN
-                 */
-
-                currentAdminUser =
-                    user;
-
-
-                /*
-                 * DISPLAY ADMIN EMAIL
-                 */
-
-                adminEmail.textContent =
-                    user.email || "Admin";
-
-
-                /*
-                 * HIDE LOADING
-                 */
-
-                loadingScreen.style.display =
-                    "none";
-
-
-                /*
-                 * START FIRESTORE
-                 */
-
-                loadDashboardData();
-
-
-                /*
-                 * START ADMIN CHAT
-                 */
-
-                loadAdminChat();
 
             }
         );
 
 
         /*
-         * FAIL-SAFE
-         * If Firebase Auth cannot resolve at all, do not leave
-         * the user permanently stuck on VERIFYING ADMIN ACCESS.
+         * FAIL-SAFE: never leave the user stuck on the
+         * verification screen indefinitely.
          */
 
-        setTimeout(function () {
+        setTimeout(
+            function () {
 
-            if (adminAuthResolved) {
-                return;
-            }
+                if (!authCheckFinished) {
 
-            console.error(
-                "Firebase Auth verification timed out."
-            );
+                    showLoginError(
+                        "ADMIN VERIFICATION TIMEOUT — RETURNING TO LOGIN"
+                    );
 
-            loadingScreen.innerHTML = `
-                <img
-                    src="../assets/logo/nightfall-devils-logo.png"
-                    alt="NIGHTFALL DEVILS"
-                    class="loading-logo"
-                >
-                <div class="loading-text">
-                    ADMIN ACCESS VERIFICATION FAILED
-                </div>
-                <button
-                    type="button"
-                    onclick="window.location.replace('login.html')"
-                    style="
-                        margin-top:20px;
-                        padding:12px 22px;
-                        border:0;
-                        border-radius:10px;
-                        background:#d71920;
-                        color:#fff;
-                        font-weight:800;
-                        cursor:pointer;
-                    "
-                >
-                    RETURN TO LOGIN
-                </button>
-            `;
+                    setTimeout(
+                        function () {
+                            window.location.replace("login.html");
+                        },
+                        1200
+                    );
 
-        }, 10000);
+                }
+
+            },
+            10000
+        );
 
 
 
@@ -6943,32 +6972,4 @@ button,
                                     999
                                 )
 
-                        };
-
-                    }
-                );
-
-
-            nodes.sort(
-                function (a, b) {
-
-                    if (
-                        a.order !==
-                        b.order
-                    ) {
-
-                        return (
-                            a.order -
-                            b.order
-                        );
-
-                    }
-
-
-                    return String(
-                        a.member.displayName ||
-                        ""
-                    ).localeCompare(
-                        String(
-                            b.member.displayName ||
-                    
+   
