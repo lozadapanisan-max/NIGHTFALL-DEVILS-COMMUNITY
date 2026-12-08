@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NDF Admin - GMR Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Poppins, sans-serif;
+            background: #090909;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #0d0d0d;
+            border-bottom: 1px solid rgba(215,25,32,.35);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #d71920;
+            color: #fff;
+        }
+
+        .brand h1 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            display: block;
+            color: #f5c542;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            color: #fff;
+            text-decoration: none;
+
+            padding: 9px 14px;
+            border-radius: 9px;
+
+            background: #171717;
+            border: 1px solid rgba(255,255,255,.1);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 20px 60px;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+        }
+
+        .page-title h2 {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .page-title p {
+            margin-top: 5px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            padding: 20px;
+            border-radius: 15px;
+            background: #111;
+            border: 1px solid rgba(255,255,255,.07);
+        }
+
+        .stat-icon {
+            color: #d71920;
+            font-size: 20px;
+        }
+
+        .stat-value {
+            margin-top: 10px;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            color: #777;
+            font-size: 11px;
+        }
+
+        /* TOOLBAR */
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search {
+            flex: 1;
+            min-width: 220px;
+            position: relative;
+        }
+
+        .search i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 12px 14px 12px 40px;
+
+            background: #111;
+            color: #fff;
+
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 10px;
+
+            outline: none;
+            font-family: inherit;
+        }
+
+        .search input:focus {
+            border-color: #d71920;
+        }
+
+        .add-btn {
+            border: none;
+            background: #d71920;
+            color: #fff;
+
+            padding: 12px 17px;
+            border-radius: 10px;
+
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+        }
+
+        .add-btn:hover {
+            background: #b9151b;
+        }
+
+        /* TABLE */
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,.08);
+            background: #0f0f0f;
+        }
+
+        table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 14px;
+            background: #161616;
+            color: #777;
+            text-align: left;
+
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        td {
+            padding: 14px;
+            border-top: 1px solid rgba(255,255,255,.06);
+            font-size: 12px;
+        }
+
+        .streamer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #222;
+        }
+
+        .streamer strong {
+            display: block;
+        }
+
+        .streamer small {
+            color: #777;
+        }
+
+        .gmr {
+            color: #f5c542;
+            font-weight: 800;
+        }
+
+        .status {
+            padding: 5px 9px;
+            border-radius: 999px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .active {
+            background: rgba(46,204,113,.1);
+            color: #63e58d;
+        }
+
+        .inactive {
+            background: rgba(255,255,255,.07);
+            color: #888;
+        }
+
+        .connected {
+            color: #63e58d;
+        }
+
+        .pending {
+            color: #f5c542;
+        }
+
+        .actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .action-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,.1);
+
+            background: #171717;
+            color: #fff;
+
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            border-color: #d71920;
+        }
+
+        .delete:hover {
+            background: #d71920;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 50px;
+            color: #777;
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+
+            background: rgba(0,0,0,.78);
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+
+            background: #111;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 18px;
+            padding: 25px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+        }
+
+        .close {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 8px;
+            background: #222;
+            color: #fff;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #aaa;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px 12px;
+
+            background: #181818;
+            color: #fff;
+
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 9px;
+
+            outline: none;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #d71920;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .checkbox input {
+            width: auto;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .cancel-btn,
+        .save-btn {
+            padding: 11px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+        }
+
+        .cancel-btn {
+            background: #222;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,.1);
+        }
+
+        .save-btn {
+            background: #d71920;
+            color: #fff;
+            border: none;
+        }
+
+        /* TOAST */
+
+        #toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 2000;
+
+            min-width: 230px;
+
+            padding: 13px 16px;
+            border-radius: 10px;
+
+            background: #191919;
+            border: 1px solid rgba(255,255,255,.1);
+
+            display: none;
+            font-size: 12px;
+        }
+
+        #toast.show {
+            display: block;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 750px) {
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .page-title h2 {
+                font-size: 23px;
+            }
+
+            .brand h1 {
+                font-size: 14px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-ranking-star"></i>
+            </div>
+
+            <div>
+                <h1>NIGHTFALL DEVILS</h1>
+                <span>ADMIN GMR MANAGEMENT</span>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+        </a>
+
+    </div>
+</header>
+
+
+<main class="container">
+
+    <div class="page-title">
+        <h2>GMR Management</h2>
+        <p>Manage NIGHTFALL DEVILS TikTok streamer rankings.</p>
+    </div>
+
+
+    <!-- STATS -->
+
+    <section class="stats">
+
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div id="totalCount" class="stat-value">
+                0
+            </div>
+
+            <div class="stat-label">
+                Total Streamers
+            </div>
+        </div>
+
+
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div id="connectedCount" class="stat-value">
+                0
+            </div>
+
+            <div class="stat-label">
+                Connected
+            </div>
+        </div>
+
+
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="fa-solid fa-user-check"></i>
+            </div>
+
+            <div id="activeCount" class="stat-value">
+                0
+            </div>
+
+            <div class="stat-label">
+                Active
+            </div>
+        </div>
+
+
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <div id="topGMR" class="stat-value">
+                0
+            </div>
+
+            <div class="stat-label">
+                Top GMR
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- TOOLBAR -->
+
+    <div class="toolbar">
+
+        <div class="search">
+            <i class="fa-solid fa-search"></i>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search streamer or TikTok username..."
+            >
+        </div>
+
+        <button class="add-btn" id="addBtn">
+            <i class="fa-solid fa-plus"></i>
+            Add Streamer
+        </button>
+
+    </div>
+
+
+    <!-- TABLE -->
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Streamer</th>
+                    <th>Overall GMR</th>
+                    <th>Weekly</th>
+                    <th>Monthly</th>
+                    <th>Connection</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="streamerTable">
+
+                <tr>
+                    <td colspan="7">
+                        <div class="empty">
+                            Loading GMR streamers...
+                        </div>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="streamerModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h3 id="modalTitle">
+                Add Streamer
+            </h3>
+
+            <button class="close" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <form id="streamerForm">
+
+            <input
+                type="hidden"
+                id="editId"
+            >
+
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label>
+                        Streamer Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        required
+                        placeholder="MJHAY"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        TikTok Username *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="tiktokUsername"
+                        required
+                        placeholder="@username"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Overall GMR
+                    </label>
+
+                    <input
+                        type="number"
+                        id="currentGMR"
+                        min="0"
+                        value="0"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Weekly GMR
+                    </label>
+
+                    <input
+                        type="number"
+                        id="weeklyGMR"
+                        min="0"
+                        value="0"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Monthly GMR
+                    </label>
+
+                    <input
+                        type="number"
+                        id="monthlyGMR"
+                        min="0"
+                        value="0"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Profile Image URL
+                    </label>
+
+                    <input
+                        type="url"
+                        id="avatar"
+                        placeholder="https://..."
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Connection
+                    </label>
+
+                    <select id="connected">
+                        <option value="false">
+                            Pending
+                        </option>
+
+                        <option value="true">
+                            Connected
+                        </option>
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select id="active">
+
+                        <option value="true">
+                            Active
+                        </option>
+
+                        <option value="false">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    <i class="fa-solid fa-save"></i>
+                    Save Streamer
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div id="toast"></div>
+
+
+<script type="module">
+
+    import {
+        auth,
+        db
+    } from "../firebase-config.js";
+
+    import {
+        onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+    import {
+        collection,
+        getDocs,
+        addDoc,
+        updateDoc,
+        deleteDoc,
+        doc,
+        serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+
+    /* ==========================================
+       ADMIN EMAILS
+    ========================================== */
+
+    const ADMIN_EMAILS = [
+        "nightfalldevils@gmail.com",
+        "richmond009hari@gmail.com"
+    ];
+
+
+    /* ==========================================
+       VARIABLES
+    ========================================== */
+
+    let streamers = [];
+
+    let currentUser = null;
+
+
+    const table =
+        document.getElementById("streamerTable");
+
+    const modal =
+        document.getElementById("streamerModal");
+
+    const form =
+        document.getElementById("streamerForm");
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+
+    /* ==========================================
+       AUTH CHECK
+    ========================================== */
+
+    onAuthStateChanged(auth, async (user) => {
+
+        if (!user) {
+
+            alert("Please login as NDF administrator.");
+
+            window.location.href = "../index.html";
+
+            return;
+        }
+
+
+        if (!ADMIN_EMAILS.includes(
+            user.email.toLowerCase()
+        )) {
+
+            alert("Access denied. Administrator only.");
+
+            window.location.href = "../index.html";
+
+            return;
+        }
+
+
+        currentUser = user;
+
+        await loadStreamers();
+
+    });
+
+
+    /* ==========================================
+       LOAD STREAMERS
+    ========================================== */
+
+    async function loadStreamers() {
+
+        try {
+
+            const snapshot = await getDocs(
+                collection(db, "gmrStreamers")
+            );
+
+            streamers = [];
+
+            snapshot.forEach((item) => {
+
+                streamers.push({
+                    id: item.id,
+                    ...item.data()
+                });
+
+            });
+
+            updateStats();
+
+            renderTable();
+
+        } catch (error) {
+
+            console.error(error);
+
+            showToast(
+                "Unable to load GMR records."
+            );
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="7">
+                        <div class="empty">
+                            Unable to load GMR records.
+                        </div>
+                    </td>
+                </tr>
+            `;
+
+        }
+
+    }
+
+
+    /* ==========================================
+       STATS
+    ========================================== */
+
+    function updateStats() {
+
+        const total =
+            streamers.length;
+
+        const connected =
+            streamers.filter(
+                item => item.connected === true
+            ).length;
+
+        const active =
+            streamers.filter(
+                item => item.active !== false
+            ).length;
+
+        const top =
+            streamers.reduce(
+                (highest, item) =>
+                    Math.max(
+                        highest,
+                        Number(item.currentGMR) || 0
+                    ),
+                0
+            );
+
+
+        document.getElementById(
+            "totalCount"
+        ).textContent = total;
+
+
+        document.getElementById(
+            "connectedCount"
+        ).textContent = connected;
+
+
+        document.getElementById(
+            "activeCount"
+        ).textContent = active;
+
+
+        document.getElementById(
+            "topGMR"
+        ).textContent = formatNumber(top);
+
+    }
+
+
+    /* ==========================================
+       RENDER TABLE
+    ========================================== */
+
+    function renderTable() {
+
+        const search =
+            searchInput.value
+                .trim()
+                .toLowerCase();
+
+
+        const filtered =
+            streamers.filter(item => {
+
+                const name =
+                    String(item.name || "")
+                        .toLowerCase();
+
+                const username =
+                    String(item.tiktokUsername || "")
+                        .toLowerCase();
+
+                return (
+                    name.includes(search) ||
+                    username.includes(search)
+                );
+
+            });
+
+
+        if (!filtered.length) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="7">
+                        <div class="empty">
+                            <i class="fa-solid fa-users"></i>
+                            <br><br>
+                            No GMR streamers found.
+                        </div>
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+
+        filtered.sort(
+            (a, b) =>
+                (Number(b.currentGMR) || 0) -
+                (Number(a.currentGMR) || 0)
+        );
+
+
+        table.innerHTML =
+            filtered.map(item => {
+
+                const connected =
+                    item.connected === true;
+
+                const active =
+                    item.active !== false;
+
+
+                const avatar =
+                    item.avatar ||
+                    "https://via.placeholder.com/80";
+
+
+                return `
+                    <tr>
+
+                        <td>
+
+                            <div class="streamer">
+
+                                <img
+                                    class="avatar"
+                                    src="${escapeHTML(avatar)}"
+                                    alt=""
+                                >
+
+                                <div>
+
+                                    <strong>
+                                        ${escapeHTML(
+                                            item.name ||
+                                            "Unknown"
+                                        )}
+                                    </strong>
+
+                                    <small>
+                                        @${escapeHTML(
+                                            item.tiktokUsername ||
+                                            ""
+                                        )}
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td class="gmr">
+                            ${formatNumber(
+                                item.currentGMR
+                            )}
+                        </td>
+
+
+                        <td>
+                            ${formatNumber(
+                                item.weeklyGMR
+                            )}
+                        </td>
+
+
+                        <td>
+                            ${formatNumber(
+                                item.monthlyGMR
+                            )}
+                        </td>
+
+
+                        <td class="${
+                            connected
+                                ? "connected"
+                                : "pending"
+                        }">
+
+                            <i class="fa-solid ${
+                                connected
+                                    ? "fa-circle-check"
+                                    : "fa-clock"
+                            }"></i>
+
+                            ${
+                                connected
+                                    ? "Connected"
+                                    : "Pending"
+                            }
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="status ${
+                                active
+                                    ? "active"
+                                    : "inactive"
+                            }">
+
+                                ${
+                                    active
+                                        ? "ACTIVE"
+                                        : "INACTIVE"
+                                }
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="actions">
+
+                                <button
+                                    class="action-btn"
+                                    title="Edit"
+                                    onclick="editStreamer('${item.id}')"
+                                >
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    title="Activate / Deactivate"
+                                    onclick="toggleStreamer('${item.id}')"
+                                >
+                                    <i class="fa-solid ${
+                                        active
+                                            ? "fa-eye-slash"
+                                            : "fa-eye"
+                                    }"></i>
+                                </button>
+
+
+                                <button
+                                    class="action-btn delete"
+                                    title="Delete"
+                                    onclick="deleteStreamer('${item.id}')"
+                                >
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                `;
+
+            }).join("");
+
+    }
+
+
+    /* ==========================================
+       ADD STREAMER
+    ========================================== */
+
+    document
+        .getElementById("addBtn")
+        .addEventListener("click", () => {
+
+            form.reset();
+
+            document.getElementById(
+                "editId"
+            ).value = "";
+
+            document.getElementById(
+                "currentGMR"
+            ).value = 0;
+
+            document.getElementById(
+                "weeklyGMR"
+            ).value = 0;
+
+            document.getElementById(
+                "monthlyGMR"
+            ).value = 0;
+
+            document.getElementById(
+                "active"
+            ).value = "true";
+
+            document.getElementById(
+                "connected"
+            ).value = "false";
+
+
+            document.getElementById(
+                "modalTitle"
+            ).textContent =
+                "Add Streamer";
+
+
+            modal.classList.add("show");
+
+        });
+
+
+    /* ==========================================
+       SAVE
+    ========================================== */
+
+    form.addEventListener(
+        "submit",
+        async (event) => {
+
+            event.preventDefault();
+
+
+            if (!currentUser) {
+                return;
+            }
+
+
+            const editId =
+                document.getElementById(
+                    "editId"
+                ).value;
+
+
+            const data = {
+
+                name:
+                    document.getElementById(
+                        "name"
+                    ).value.trim(),
+
+                tiktokUsername:
+                    document.getElementById(
+                        "tiktokUsername"
+                    ).value
+                    .trim()
+                    .replace(/^@/, ""),
+
+                currentGMR:
+                    Number(
+                        document.getElementById(
+                            "currentGMR"
+                        ).value
+                    ) || 0,
+
+                weeklyGMR:
+                    Number(
+                        document.getElementById(
+                            "weeklyGMR"
+                        ).value
+                    ) || 0,
+
+                monthlyGMR:
+                    Number(
+                        document.getElementById(
+                            "monthlyGMR"
+                        ).value
+                    ) || 0,
+
+                avatar:
+                    document.getElementById(
+                        "avatar"
+                    ).value.trim(),
+
+                connected:
+                    document.getElementById(
+                        "connected"
+                    ).value === "true",
+
+                active:
+                    document.getElementById(
+                        "active"
+                    ).value === "true",
+
+                updatedAt:
+                    serverTimestamp(),
+
+                updatedBy:
+                    currentUser.email
+
+            };
+
+
+            try {
+
+                if (editId) {
+
+                    await updateDoc(
+                        doc(
+                            db,
+                            "gmrStreamers",
+                            editId
+                        ),
+                        data
+                    );
+
+                    showToast(
+                        "Streamer updated successfully."
+                    );
+
+                } else {
+
+                    await addDoc(
+                        collection(
+                            db,
+                            "gmrStreamers"
+                        ),
+                        {
+                            ...data,
+                            createdAt:
+                                serverTimestamp(),
+                            createdBy:
+                                currentUser.email
+                        }
+                    );
+
+                    showToast(
+                        "Streamer added successfully."
+                    );
+
+                }
+
+
+                closeModal();
+
+                await loadStreamers();
+
+            } catch (error) {
+
+                console.error(error);
+
+                showToast(
+                    "Unable to save streamer."
+                );
+
+            }
+
+        }
+    );
+
+
+    /* ==========================================
+       EDIT
+    ========================================== */
+
+    window.editStreamer =
+        function(id) {
+
+            const item =
+                streamers.find(
+                    streamer =>
+                        streamer.id === id
+                );
+
+            if (!item) {
+                return;
+            }
+
+
+            document.getElementById(
+                "editId"
+            ).value = id;
+
+
+            document.getElementById(
+                "name"
+            ).value =
+                item.name || "";
+
+
+            document.getElementById(
+                "tiktokUsername"
+            ).value =
+                item.tiktokUsername || "";
+
+
+            document.getElementById(
+                "currentGMR"
+            ).value =
+                item.currentGMR || 0;
+
+
+            document.getElementById(
+                "weeklyGMR"
+            ).value =
+                item.weeklyGMR || 0;
+
+
+            document.getElementById(
+                "monthlyGMR"
+            ).value =
+                item.monthlyGMR || 0;
+
+
+            document.getElementById(
+                "avatar"
+            ).value =
+                item.avatar || "";
+
+
+            document.getElementById(
+                "connected"
+            ).value =
+                item.connected === true
+                    ? "true"
+                    : "false";
+
+
+            document.getElementById(
+                "active"
+            ).value =
+                item.active !== false
+                    ? "true"
+                    : "false";
+
+
+            document.getElementById(
+                "modalTitle"
+            ).textContent =
+                "Edit Streamer";
+
+
+            modal.classList.add("show");
+
+        };
+
+
+    /* ==========================================
+       TOGGLE ACTIVE
+    ========================================== */
+
+    window.toggleStreamer =
+        async function(id) {
+
+            const item =
+                streamers.find(
+                    streamer =>
+                        streamer.id === id
+                );
+
+            if (!item) {
+                return;
+            }
+
+
+            try {
+
+                await updateDoc(
+                    doc(
+                        db,
+                        "gmrStreamers",
+                        id
+                    ),
+                    {
+                        active:
+                            item.active === false,
+                            ? true
+                            : false,
+
+                        updatedAt:
+                            serverTimestamp(),
+
+                        updatedBy:
+                            currentUser.email
+                    }
+                );
+
+
+                showToast(
+                    "Streamer status updated."
+                );
+
+
+                await loadStreamers();
+
+            } catch (error) {
+
+                console.error(error);
+
+                showToast(
+                    "Unable to update status."
+                );
+
+            }
+
+        };
+
+
+    /* ==========================================
+       DELETE
+    ========================================== */
+
+    window.deleteStreamer =
+        async function(id) {
+
+            const item =
+                streamers.find(
+                    streamer =>
+                        streamer.id === id
+                );
+
+            if (!item) {
+                return;
+            }
+
+
+            const confirmed =
+                confirm(
+                    `Delete ${item.name || "this streamer"} from GMR?`
+                );
+
+
+            if (!confirmed) {
+                return;
+            }
+
+
+            try {
+
+                await deleteDoc(
+                    doc(
+                        db,
+                        "gmrStreamers",
+                        id
+                    )
+                );
+
+
+                showToast(
+                    "Streamer deleted."
+                );
+
+
+                await loadStreamers();
+
+            } catch (error) {
+
+                console.error(error);
+
+                showToast(
+                    "Unable to delete streamer."
+                );
+
+            }
+
+        };
+
+
+    /* ==========================================
+       CLOSE MODAL
+    ========================================== */
+
+    function closeModal() {
+
+        modal.classList.remove("show");
+
+    }
+
+
+    document
+        .getElementById("closeModal")
+        .addEventListener(
+            "click",
+            closeModal
+        );
+
+
+    document
+        .getElementById("cancelBtn")
+        .addEventListener(
+            "click",
+            closeModal
+        );
+
+
+    modal.addEventListener(
+        "click",
+        event => {
+
+            if (
+                event.target === modal
+            ) {
+                closeModal();
+            }
+
+        }
+    );
+
+
+    /* ==========================================
+       SEARCH
+    ========================================== */
+
+    searchInput.addEventListener(
+        "input",
+        renderTable
+    );
+
+
+    /* ==========================================
+       FORMAT
+    ========================================== */
+
+    function formatNumber(value) {
+
+        return (
+            Number(value) || 0
+        ).toLocaleString("en-US");
+
+    }
+
+
+    /* ==========================================
+       ESCAPE HTML
+    ========================================== */
+
+    function escapeHTML(value) {
+
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+
+    }
+
+
+    /* ==========================================
+       TOAST
+    ========================================== */
+
+    function showToast(message) {
+
+        const toast =
+            document.getElementById(
+                "toast"
+            );
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 3000);
+
+    }
+
+</script>
+
+</body>
+</html>
