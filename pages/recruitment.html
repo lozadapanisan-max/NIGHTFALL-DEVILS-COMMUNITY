@@ -611,6 +611,173 @@
 
 
         /* =====================================================
+           RECRUITMENT QUESTIONS
+        ===================================================== */
+
+        .recruitment-questions {
+            margin-top: 55px;
+        }
+
+        .questions-list {
+            display: grid;
+
+            grid-template-columns: 1fr;
+
+            gap: 16px;
+        }
+
+        .question-card {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 18px;
+
+            padding: 22px;
+
+            background: #d2d5d9;
+
+            border:
+                1px solid
+                rgba(0,0,0,0.16);
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 10px 24px
+                rgba(0,0,0,0.10);
+        }
+
+        .question-number {
+            flex-shrink: 0;
+
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #d71920;
+
+            color: #ffffff;
+
+            font-size: 15px;
+
+            font-weight: 1000;
+        }
+
+        .question-content {
+            width: 100%;
+        }
+
+        .question-content h3 {
+            margin-bottom: 14px;
+
+            color: #111111;
+
+            font-size: 15px;
+
+            line-height: 1.5;
+        }
+
+        .question-content textarea {
+            width: 100%;
+
+            min-height: 80px;
+
+            padding:
+                12px 14px;
+
+            resize: vertical;
+
+            border:
+                1px solid
+                rgba(0,0,0,0.18);
+
+            border-radius: 9px;
+
+            background: #eeeeee;
+
+            color: #111111;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            outline: none;
+        }
+
+        .question-content textarea:focus {
+            border-color: #d71920;
+
+            box-shadow:
+                0 0 0 2px
+                rgba(215,25,32,0.12);
+        }
+
+        .question-content textarea::placeholder {
+            color: #777777;
+        }
+
+        .answer-options {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 5px;
+        }
+
+        .answer-options label {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding:
+                9px 13px;
+
+            border:
+                1px solid
+                rgba(0,0,0,0.16);
+
+            border-radius: 8px;
+
+            background: #eeeeee;
+
+            color: #111111;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s ease;
+        }
+
+        .answer-options label:hover {
+            border-color: #d71920;
+
+            color: #d71920;
+        }
+
+        .answer-options input {
+            accent-color: #d71920;
+        }
+
+        .question-content .answer-options + textarea {
+            margin-top: 12px;
+        }
+
+
+        /* =====================================================
            CTA
         ===================================================== */
 
@@ -723,6 +890,7 @@
                 translateY(-2px);
         }
 
+
         /* =====================================================
            TIKTOK RECRUITMENT GC BUTTON
         ===================================================== */
@@ -750,6 +918,7 @@
 
         .tiktok-gc-button {
             display: inline-flex;
+
             align-items: center;
             justify-content: center;
 
@@ -759,7 +928,8 @@
 
             min-height: 46px;
 
-            padding: 12px 20px;
+            padding:
+                12px 20px;
 
             border-radius: 9px;
 
@@ -767,7 +937,8 @@
 
             color: #ffffff;
 
-            border: 1px solid #ffffff;
+            border:
+                1px solid #ffffff;
 
             font-size: 13px;
 
@@ -778,7 +949,9 @@
 
         .tiktok-gc-button:hover {
             background: #151515;
+
             border-color: #d71920;
+
             transform: translateY(-2px);
         }
 
@@ -951,6 +1124,33 @@
                 width: 100%;
             }
 
+            .question-card {
+                flex-direction: column;
+
+                gap: 12px;
+
+                padding: 18px;
+            }
+
+            .question-number {
+                width: 38px;
+                height: 38px;
+            }
+
+            .question-content h3 {
+                font-size: 14px;
+            }
+
+            .answer-options {
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+            .answer-options label {
+                width: 100%;
+            }
+
         }
 
 
@@ -982,6 +1182,7 @@
             }
 
         }
+
 
         /* =====================================================
            ADMIN PANEL MATCHED BACKGROUND
@@ -1053,6 +1254,7 @@
             color: #333333;
             border-top-color: rgba(0,0,0,0.12);
         }
+
 
         /* =====================================================
            RECRUITMENT STATISTICS
@@ -1131,23 +1333,31 @@
         }
 
         @media (max-width: 950px) {
+
             .stats-grid-public {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
             }
+
         }
 
         @media (max-width: 700px) {
+
             .recruitment-stats {
-                padding: 0 12px 25px;
+                padding:
+                    0 12px 25px;
             }
 
             .stats-grid-public {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
                 gap: 10px;
             }
 
             .public-stat-card {
-                padding: 16px 10px;
+                padding:
+                    16px 10px;
             }
 
             .public-stat-number {
@@ -1157,17 +1367,22 @@
             .public-stat-label {
                 font-size: 9px;
             }
+
         }
 
         @media (max-width: 380px) {
+
             .stats-grid-public {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns:
+                    1fr 1fr;
             }
 
             .public-stat-number {
                 font-size: 22px;
             }
+
         }
+
 
         /* =====================================================
            FINAL LIGHT GRAY / BLACK / RED THEME
@@ -1181,7 +1396,8 @@
 
         .site-header {
             background: #aeb3b9 !important;
-            border-bottom-color: rgba(215, 25, 32, 0.55) !important;
+            border-bottom-color:
+                rgba(215, 25, 32, 0.55) !important;
         }
 
         .nav-menu a,
@@ -1227,19 +1443,29 @@
         .flow-card,
         .public-stat-card {
             background: #d2d5d9 !important;
-            border-color: rgba(0,0,0,0.16) !important;
-            box-shadow: 0 10px 24px rgba(0,0,0,0.12) !important;
+            border-color:
+                rgba(0,0,0,0.16) !important;
+
+            box-shadow:
+                0 10px 24px
+                rgba(0,0,0,0.12) !important;
         }
 
         .cta {
             background: #d2d5d9 !important;
-            border-color: rgba(215,25,32,0.45) !important;
+
+            border-color:
+                rgba(215,25,32,0.45) !important;
         }
 
         .notice {
             background: #d2d5d9 !important;
-            border-color: rgba(215,25,32,0.35) !important;
-            border-left-color: #d71920 !important;
+
+            border-color:
+                rgba(215,25,32,0.35) !important;
+
+            border-left-color:
+                #d71920 !important;
         }
 
         .notice h3 {
@@ -1263,17 +1489,22 @@
         .public-stat-icon,
         .requirement-icon {
             display: flex;
+
             align-items: center;
             justify-content: center;
+
             width: 52px;
             height: 52px;
-            margin: 0 auto 12px;
+
+            margin:
+                0 auto 12px;
         }
 
         .public-stat-icon svg,
         .requirement-icon svg {
             width: 34px;
             height: 34px;
+
             stroke-width: 2.4;
         }
 
@@ -1288,6 +1519,7 @@
 
         .flow-card .flow-status {
             display: inline-flex;
+
             align-items: center;
             justify-content: center;
         }
@@ -1299,20 +1531,27 @@
 
         .tiktok-gc-button {
             background: transparent !important;
+
             color: #d71920 !important;
-            border-color: #d71920 !important;
+
+            border-color:
+                #d71920 !important;
         }
 
         .cta-primary {
             background: #d71920 !important;
+
             color: #111111 !important;
         }
 
         .cta-secondary,
         .cta-tiktok {
             background: transparent !important;
+
             color: #d71920 !important;
-            border-color: #d71920 !important;
+
+            border-color:
+                #d71920 !important;
         }
 
         .nav-menu .member-login-link,
@@ -1322,16 +1561,83 @@
 
         .nav-menu a.active {
             color: #111111 !important;
-            background: #d71920 !important;
+
+            background:
+                #d71920 !important;
         }
 
+
+        /* =====================================================
+           RECRUITMENT QUESTIONS - FINAL THEME
+        ===================================================== */
+
+        .question-card {
+            background: #d2d5d9 !important;
+
+            border-color:
+                rgba(0,0,0,0.16) !important;
+
+            box-shadow:
+                0 10px 24px
+                rgba(0,0,0,0.12) !important;
+        }
+
+        .question-number {
+            background: #d71920 !important;
+
+            color: #ffffff !important;
+        }
+
+        .question-content h3 {
+            color: #111111 !important;
+        }
+
+        .question-content textarea {
+            background: #eeeeee !important;
+
+            color: #111111 !important;
+
+            border-color:
+                rgba(0,0,0,0.18) !important;
+        }
+
+        .question-content textarea:focus {
+            border-color:
+                #d71920 !important;
+        }
+
+        .answer-options label {
+            background: #eeeeee !important;
+
+            color: #111111 !important;
+
+            border-color:
+                rgba(0,0,0,0.16) !important;
+        }
+
+        .answer-options label:hover {
+            color: #d71920 !important;
+
+            border-color:
+                #d71920 !important;
+        }
+
+        .answer-options input {
+            accent-color:
+                #d71920;
+        }
+
+
         @media (max-width: 700px) {
+
             .hero-logo {
                 width: 145px;
                 height: 145px;
+
                 margin-left: auto;
                 margin-right: auto;
             }
+
         }
 
     </style>
@@ -1387,27 +1693,78 @@
                     Home
                 </a>
 
-                <a href="rules.html"><i data-lucide="scroll-text" aria-hidden="true"></i> Rules</a>
+                <a href="rules.html">
+                    <i
+                        data-lucide="scroll-text"
+                        aria-hidden="true"
+                    ></i>
+                    Rules
+                </a>
 
-                <a href="join.html"><i data-lucide="user-plus" aria-hidden="true"></i> Join</a>
+                <a href="join.html">
+                    <i
+                        data-lucide="user-plus"
+                        aria-hidden="true"
+                    ></i>
+                    Join
+                </a>
 
-                <a href="recruitment.html" class="active"><i data-lucide="badge-check" aria-hidden="true"></i> Recruitment</a>
+                <a
+                    href="recruitment.html"
+                    class="active"
+                >
+                    <i
+                        data-lucide="badge-check"
+                        aria-hidden="true"
+                    ></i>
+                    Recruitment
+                </a>
 
-                <a href="schedule.html"><i data-lucide="calendar-days" aria-hidden="true"></i> Schedule</a>
+                <a href="schedule.html">
+                    <i
+                        data-lucide="calendar-days"
+                        aria-hidden="true"
+                    ></i>
+                    Schedule
+                </a>
 
-                <a href="../index.html#organization"><i data-lucide="network" aria-hidden="true"></i> Organization</a>
+                <a href="../index.html#organization">
+                    <i
+                        data-lucide="network"
+                        aria-hidden="true"
+                    ></i>
+                    Organization
+                </a>
 
-                <a href="members.html"><i data-lucide="users" aria-hidden="true"></i> Members</a>
+                <a href="members.html">
+                    <i
+                        data-lucide="users"
+                        aria-hidden="true"
+                    ></i>
+                    Members
+                </a>
 
                 <a
                     href="member-login.html"
                     class="member-login-link"
-                ><i data-lucide="log-in" aria-hidden="true"></i> Member Login</a>
+                >
+                    <i
+                        data-lucide="log-in"
+                        aria-hidden="true"
+                    ></i>
+                    Member Login
+                </a>
 
                 <a
                     href="../admin/login.html"
                     class="admin-link"
-                ><i data-lucide="shield" aria-hidden="true"></i> Admin</a>
+                >
+                    <i
+                        data-lucide="shield"
+                        aria-hidden="true"
+                    ></i>
+                    Admin
+                </a>
 
             </nav>
 
@@ -1517,27 +1874,94 @@
             <div class="stats-grid-public">
 
                 <div class="public-stat-card">
-                    <div class="public-stat-icon"><i data-lucide="users" aria-hidden="true"></i></div>
-                    <div class="public-stat-number" id="totalMembersStat">0</div>
-                    <div class="public-stat-label">TOTAL APPLICANTS</div>
+
+                    <div class="public-stat-icon">
+                        <i
+                            data-lucide="users"
+                            aria-hidden="true"
+                        ></i>
+                    </div>
+
+                    <div
+                        class="public-stat-number"
+                        id="totalMembersStat"
+                    >
+                        0
+                    </div>
+
+                    <div class="public-stat-label">
+                        TOTAL APPLICANTS
+                    </div>
+
                 </div>
 
-                <div class="public-stat-card">
-                    <div class="public-stat-icon"><i data-lucide="circle-check" aria-hidden="true"></i></div>
-                    <div class="public-stat-number" id="approvedStat">0</div>
-                    <div class="public-stat-label">APPROVED</div>
-                </div>
 
                 <div class="public-stat-card">
-                    <div class="public-stat-icon"><i data-lucide="clock-3" aria-hidden="true"></i></div>
-                    <div class="public-stat-number" id="pendingStat">0</div>
-                    <div class="public-stat-label">PENDING</div>
+
+                    <div class="public-stat-icon">
+                        <i
+                            data-lucide="circle-check"
+                            aria-hidden="true"
+                        ></i>
+                    </div>
+
+                    <div
+                        class="public-stat-number"
+                        id="approvedStat"
+                    >
+                        0
+                    </div>
+
+                    <div class="public-stat-label">
+                        APPROVED
+                    </div>
+
                 </div>
 
+
                 <div class="public-stat-card">
-                    <div class="public-stat-icon"><i data-lucide="circle-x" aria-hidden="true"></i></div>
-                    <div class="public-stat-number" id="rejectedStat">0</div>
-                    <div class="public-stat-label">REJECTED</div>
+
+                    <div class="public-stat-icon">
+                        <i
+                            data-lucide="clock-3"
+                            aria-hidden="true"
+                        ></i>
+                    </div>
+
+                    <div
+                        class="public-stat-number"
+                        id="pendingStat"
+                    >
+                        0
+                    </div>
+
+                    <div class="public-stat-label">
+                        PENDING
+                    </div>
+
+                </div>
+
+
+                <div class="public-stat-card">
+
+                    <div class="public-stat-icon">
+                        <i
+                            data-lucide="circle-x"
+                            aria-hidden="true"
+                        ></i>
+                    </div>
+
+                    <div
+                        class="public-stat-number"
+                        id="rejectedStat"
+                    >
+                        0
+                    </div>
+
+                    <div class="public-stat-label">
+                        REJECTED
+                    </div>
+
                 </div>
 
             </div>
@@ -1571,7 +1995,12 @@
 
                 <div class="requirement-card">
 
-                    <div class="requirement-icon"><i data-lucide="users" aria-hidden="true"></i></div>
+                    <div class="requirement-icon">
+                        <i
+                            data-lucide="users"
+                            aria-hidden="true"
+                        ></i>
+                    </div>
 
                     <h3>
                         Community First
@@ -1588,7 +2017,12 @@
 
                 <div class="requirement-card">
 
-                    <div class="requirement-icon"><i data-lucide="handshake" aria-hidden="true"></i></div>
+                    <div class="requirement-icon">
+                        <i
+                            data-lucide="handshake"
+                            aria-hidden="true"
+                        ></i>
+                    </div>
 
                     <h3>
                         Respect
@@ -1606,7 +2040,12 @@
 
                 <div class="requirement-card">
 
-                    <div class="requirement-icon"><i data-lucide="shield-check" aria-hidden="true"></i></div>
+                    <div class="requirement-icon">
+                        <i
+                            data-lucide="shield-check"
+                            aria-hidden="true"
+                        ></i>
+                    </div>
 
                     <h3>
                         Privacy
@@ -1670,7 +2109,13 @@
                             target="_blank"
                             rel="noopener noreferrer"
                             class="tiktok-gc-button"
-                        ><i data-lucide="music-2" aria-hidden="true"></i> JOIN TIKTOK RECRUITMENT GC</a>
+                        >
+                            <i
+                                data-lucide="music-2"
+                                aria-hidden="true"
+                            ></i>
+                            JOIN TIKTOK RECRUITMENT GC
+                        </a>
 
                         <span class="flow-status">
                             Start
@@ -1817,7 +2262,14 @@
 
             <div class="notice">
 
-                <h3><i data-lucide="triangle-alert" aria-hidden="true"></i> Important Recruitment Notice</h3>
+                <h3>
+                    <i
+                        data-lucide="triangle-alert"
+                        aria-hidden="true"
+                    ></i>
+
+                    Important Recruitment Notice
+                </h3>
 
                 <p>
 
@@ -1833,6 +2285,545 @@
                     the process.
 
                 </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RECRUITMENT QUESTIONS
+            ================================================== -->
+
+            <div class="recruitment-questions">
+
+                <div class="section-title">
+
+                    <h2>
+                        Recruitment <span>Questions</span>
+                    </h2>
+
+                    <p>
+                        Please answer the following questions honestly
+                        as part of the NIGHTFALL DEVILS recruitment process.
+                    </p>
+
+                </div>
+
+
+                <div class="questions-list">
+
+
+                    <!-- QUESTION 1 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            1
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                Bakit gusto mong sumali sa NIGHTFALL DEVILS?
+                            </h3>
+
+                            <textarea
+                                name="q1"
+                                placeholder="Answer..."
+                                rows="3"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION 2 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            2
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                Ano ang inaasahan mo sa NFD community?
+                            </h3>
+
+                            <textarea
+                                name="q2"
+                                placeholder="Answer..."
+                                rows="3"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION 3 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            3
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                Handa ka bang suportahan ang ibang NFD members kapag available ka?
+                            </h3>
+
+                            <div class="answer-options">
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q3"
+                                        value="Yes"
+                                    >
+                                    Yes
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q3"
+                                        value="No"
+                                    >
+                                    No
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q3"
+                                        value="Maybe"
+                                    >
+                                    Maybe
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION 4 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            4
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                Handa ka bang makilahok sa NFD activities at events kapag available ka?
+                            </h3>
+
+                            <div class="answer-options">
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q4"
+                                        value="Yes"
+                                    >
+                                    Yes
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q4"
+                                        value="No"
+                                    >
+                                    No
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q4"
+                                        value="Maybe"
+                                    >
+                                    Maybe
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION 5 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            5
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                Kung hindi ka available sa isang NFD activity, ano ang gagawin mo?
+                            </h3>
+
+                            <textarea
+                                name="q5"
+                                placeholder="Answer..."
+                                rows="3"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION 6 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            6
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                Nabasa at naintindihan mo ba ang NFD rules?
+                            </h3>
+
+                            <div class="answer-options">
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q6"
+                                        value="Yes"
+                                    >
+                                    Yes
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q6"
+                                        value="No"
+                                    >
+                                    No
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION 7 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            7
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                Ano ang gagawin mo kung may member na lumalabag sa NFD rules?
+                            </h3>
+
+                            <textarea
+                                name="q7"
+                                placeholder="Answer..."
+                                rows="3"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION 8 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            8
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                Bakit mahalagang respetuhin ang privacy ng bawat member?
+                            </h3>
+
+                            <textarea
+                                name="q8"
+                                placeholder="Answer..."
+                                rows="3"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION 9 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            9
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                Nangangako ka bang hindi magbabahagi ng personal information ng ibang member nang walang permission?
+                            </h3>
+
+                            <div class="answer-options">
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q9"
+                                        value="Yes, I Agree"
+                                    >
+                                    Yes, I Agree
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q9"
+                                        value="No, I Do Not Agree"
+                                    >
+                                    No, I Do Not Agree
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION 10 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            10
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                Handa ka bang respetuhin ang decision ng NFD Admin/Moderators sa community issues?
+                            </h3>
+
+                            <div class="answer-options">
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q10"
+                                        value="Yes"
+                                    >
+                                    Yes
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q10"
+                                        value="No"
+                                    >
+                                    No
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q10"
+                                        value="Maybe"
+                                    >
+                                    Maybe
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION 11 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            11
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                Kung magkaroon ka ng conflict sa isang member, ano ang una mong gagawin?
+                            </h3>
+
+                            <div class="answer-options">
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q11"
+                                        value="Kakausapin ang member privately"
+                                    >
+                                    Kakausapin ang member privately
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q11"
+                                        value="Lalapit sa NFD Admin/Moderator"
+                                    >
+                                    Lalapit sa NFD Admin/Moderator
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q11"
+                                        value="Iba"
+                                    >
+                                    Iba
+                                </label>
+
+                            </div>
+
+                            <textarea
+                                name="q11_other"
+                                placeholder="Kung Iba, pakilagay dito..."
+                                rows="2"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION 12 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            12
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                Ano ang ibig sabihin sa iyo ng pagiging NFD member?
+                            </h3>
+
+                            <textarea
+                                name="q12"
+                                placeholder="Answer..."
+                                rows="3"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION 13 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            13
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                May gusto ka bang itanong bago sumali sa NFD?
+                            </h3>
+
+                            <div class="answer-options">
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q13"
+                                        value="Yes"
+                                    >
+                                    Yes
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="q13"
+                                        value="No"
+                                    >
+                                    No
+                                </label>
+
+                            </div>
+
+                            <textarea
+                                name="q13_details"
+                                placeholder="If Yes, please specify..."
+                                rows="2"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION 14 -->
+
+                    <div class="question-card">
+
+                        <div class="question-number">
+                            14
+                        </div>
+
+                        <div class="question-content">
+
+                            <h3>
+                                Ano ang commitment na maibibigay mo sa NFD kung ma-approve ka?
+                            </h3>
+
+                            <textarea
+                                name="q14"
+                                placeholder="Answer..."
+                                rows="3"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
 
             </div>
 
@@ -1861,7 +2852,13 @@
                         target="_blank"
                         rel="noopener noreferrer"
                         class="cta-button cta-primary"
-                    ><i data-lucide="music-2" aria-hidden="true"></i> JOIN TIKTOK RECRUITMENT GC</a>
+                    >
+                        <i
+                            data-lucide="music-2"
+                            aria-hidden="true"
+                        ></i>
+                        JOIN TIKTOK RECRUITMENT GC
+                    </a>
 
                     <a
                         href="join.html"
@@ -2123,10 +3120,17 @@
                 console.log(
                     "NIGHTFALL DEVILS Recruitment Statistics:",
                     {
-                        totalApplicants: totalApplicants,
-                        approved: approved,
-                        pending: pending,
-                        rejected: rejected
+                        totalApplicants:
+                            totalApplicants,
+
+                        approved:
+                            approved,
+
+                        pending:
+                            pending,
+
+                        rejected:
+                            rejected
                     }
                 );
 
@@ -2174,13 +3178,28 @@
 
     </script>
 
+
+    <!-- =====================================================
+         LUCIDE ICON INITIALIZATION
+    ====================================================== -->
+
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            if (window.lucide) {
-                lucide.createIcons();
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                if (window.lucide) {
+
+                    lucide.createIcons();
+
+                }
+
             }
-        });
+        );
+
     </script>
+
 
 </body>
 </html>
