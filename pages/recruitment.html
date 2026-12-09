@@ -36,15 +36,10 @@
                 Arial,
                 sans-serif;
 
-            background:
-                radial-gradient(
-                    circle at top,
-                    #2a0909 0%,
-                    #090909 45%,
-                    #030303 100%
-                );
+            background: #b8bcc2;
 
-            color: #ffffff;
+            color: #111111;
+
             min-height: 100vh;
         }
 
@@ -53,7 +48,9 @@
             color: inherit;
         }
 
-        button {
+        button,
+        input,
+        textarea {
             font-family: inherit;
         }
 
@@ -67,11 +64,11 @@
             top: 0;
             z-index: 1000;
 
-            background:
-                rgba(5, 5, 5, 0.96);
+            background: #aeb3b9;
 
             border-bottom:
-                1px solid rgba(215, 25, 32, 0.45);
+                1px solid
+                rgba(215, 25, 32, 0.55);
 
             backdrop-filter: blur(12px);
         }
@@ -95,7 +92,9 @@
         }
 
 
-        /* BRAND */
+        /* =====================================================
+           BRAND
+        ===================================================== */
 
         .brand {
             display: flex;
@@ -116,8 +115,12 @@
         .brand-name {
             font-size: 17px;
             font-weight: 900;
+
             letter-spacing: 1px;
+
             line-height: 1;
+
+            color: #111111;
         }
 
         .brand-name strong {
@@ -125,7 +128,9 @@
         }
 
 
-        /* NAV */
+        /* =====================================================
+           NAVIGATION
+        ===================================================== */
 
         .nav-menu {
             display: flex;
@@ -144,44 +149,58 @@
             border-radius: 8px;
 
             font-size: 13px;
+
             font-weight: 800;
 
-            color: #dddddd;
+            color: #111111;
 
             transition:
                 0.2s ease;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 6px;
         }
 
         .nav-menu a:hover {
             background:
-                rgba(215, 25, 32, 0.14);
+                rgba(215, 25, 32, 0.12);
 
-            color: #ffffff;
+            color: #111111;
         }
 
         .nav-menu a.active {
             background:
                 #d71920;
 
-            color: #ffffff;
+            color: #111111;
         }
 
         .nav-menu .member-login-link {
             border:
                 1px solid #d71920;
-
-            color: #ffffff;
         }
 
         .nav-menu .admin-link {
             border:
                 1px solid #f5c542;
+        }
 
-            color: #f5c542;
+        .nav-menu svg {
+            width: 15px;
+            height: 15px;
+
+            stroke-width: 2.4;
         }
 
 
-        /* MOBILE MENU BUTTON */
+        /* =====================================================
+           MOBILE MENU
+        ===================================================== */
 
         .menu-toggle {
             display: none;
@@ -189,7 +208,8 @@
             width: 42px;
             height: 42px;
 
-            border: 1px solid
+            border:
+                1px solid
                 rgba(215, 25, 32, 0.6);
 
             border-radius: 8px;
@@ -212,7 +232,7 @@
 
             border-radius: 3px;
 
-            background: #ffffff;
+            background: #111111;
         }
 
 
@@ -222,6 +242,8 @@
 
         main {
             width: 100%;
+
+            background: #b8bcc2;
         }
 
 
@@ -257,7 +279,7 @@
             background:
                 radial-gradient(
                     circle,
-                    rgba(215, 25, 32, 0.25),
+                    rgba(215, 25, 32, 0.20),
                     transparent 70%
                 );
 
@@ -284,9 +306,10 @@
 
             border-radius: 999px;
 
-            color: #f5c542;
+            color: #d71920;
 
             font-size: 11px;
+
             font-weight: 900;
 
             letter-spacing: 2px;
@@ -296,19 +319,19 @@
 
         .hero-logo {
             display: block;
+
             width: 180px;
             height: 180px;
-            margin-left: auto;
-            margin-right: auto;
+
+            margin:
+                0 auto 18px;
 
             object-fit: contain;
-
-            margin-bottom: 18px;
 
             filter:
                 drop-shadow(
                     0 0 20px
-                    rgba(215, 25, 32, 0.45)
+                    rgba(215, 25, 32, 0.35)
                 );
         }
 
@@ -323,6 +346,8 @@
             letter-spacing: 3px;
 
             text-transform: uppercase;
+
+            color: #111111;
         }
 
         .hero-title span {
@@ -335,7 +360,7 @@
             margin:
                 25px auto 0;
 
-            color: #cfcfcf;
+            color: #111111;
 
             font-size:
                 clamp(14px, 2vw, 18px);
@@ -346,10 +371,11 @@
         .hero-date {
             margin-top: 18px;
 
-            color: #f5c542;
+            color: #d71920;
 
             font-size: 13px;
-            font-weight: 800;
+
+            font-weight: 900;
         }
 
 
@@ -381,6 +407,8 @@
             font-weight: 1000;
 
             text-transform: uppercase;
+
+            color: #111111;
         }
 
         .section-title h2 span {
@@ -390,7 +418,7 @@
         .section-title p {
             margin-top: 10px;
 
-            color: #999999;
+            color: #111111;
 
             font-size: 14px;
         }
@@ -416,22 +444,42 @@
 
             border:
                 1px solid
-                rgba(255,255,255,0.08);
+                rgba(0,0,0,0.16);
 
             border-radius: 14px;
 
-            background:
-                rgba(255,255,255,0.035);
+            background: #d2d5d9;
 
             box-shadow:
-                0 12px 35px
-                rgba(0,0,0,0.25);
+                0 10px 24px
+                rgba(0,0,0,0.12);
         }
 
         .requirement-icon {
-            font-size: 30px;
+            width: 52px;
+            height: 52px;
 
-            margin-bottom: 14px;
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            margin:
+                0 auto 12px;
+        }
+
+        .requirement-icon svg {
+            width: 34px;
+            height: 34px;
+
+            stroke:
+                #d71920;
+
+            stroke-width: 2.4;
+        }
+
+        .requirement-card {
+            text-align: center;
         }
 
         .requirement-card h3 {
@@ -439,11 +487,11 @@
 
             margin-bottom: 8px;
 
-            color: #ffffff;
+            color: #111111;
         }
 
         .requirement-card p {
-            color: #aaaaaa;
+            color: #111111;
 
             font-size: 13px;
 
@@ -455,10 +503,6 @@
            RECRUITMENT FLOW
         ===================================================== */
 
-        .flow-container {
-            position: relative;
-        }
-
         .flow-grid {
             display: grid;
 
@@ -466,8 +510,6 @@
                 repeat(3, minmax(0, 1fr));
 
             gap: 20px;
-
-            position: relative;
         }
 
         .flow-card {
@@ -479,16 +521,17 @@
 
             border:
                 1px solid
-                rgba(215,25,32,0.35);
+                rgba(0,0,0,0.16);
 
             border-radius: 16px;
 
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(215,25,32,0.10),
-                    rgba(255,255,255,0.035)
-                );
+            background: #d2d5d9;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 24px
+                rgba(0,0,0,0.12);
 
             transition:
                 transform 0.2s ease,
@@ -500,7 +543,7 @@
                 translateY(-4px);
 
             border-color:
-                rgba(245,197,66,0.75);
+                rgba(215,25,32,0.65);
         }
 
         .flow-number {
@@ -520,13 +563,15 @@
             color: #ffffff;
 
             font-size: 17px;
+
             font-weight: 1000;
 
-            margin-bottom: 16px;
+            margin:
+                0 auto 16px;
 
             box-shadow:
                 0 0 18px
-                rgba(215,25,32,0.35);
+                rgba(215,25,32,0.25);
         }
 
         .flow-card h3 {
@@ -535,10 +580,12 @@
             margin-bottom: 9px;
 
             font-weight: 900;
+
+            color: #111111;
         }
 
         .flow-card p {
-            color: #a9a9a9;
+            color: #111111;
 
             font-size: 13px;
 
@@ -546,7 +593,10 @@
         }
 
         .flow-status {
-            display: inline-block;
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
 
             margin-top: 15px;
 
@@ -556,15 +606,16 @@
             border-radius: 999px;
 
             background:
-                rgba(245,197,66,0.12);
+                rgba(215,25,32,0.08);
 
             border:
                 1px solid
-                rgba(245,197,66,0.35);
+                rgba(215,25,32,0.30);
 
-            color: #f5c542;
+            color: #d71920;
 
             font-size: 10px;
+
             font-weight: 900;
 
             text-transform: uppercase;
@@ -572,7 +623,54 @@
 
 
         /* =====================================================
-           IMPORTANT NOTICE
+           TIKTOK GC BUTTON
+        ===================================================== */
+
+        .tiktok-gc-button {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            margin-top: 15px;
+
+            width: 100%;
+
+            min-height: 46px;
+
+            padding:
+                12px 20px;
+
+            border-radius: 9px;
+
+            background: transparent;
+
+            color: #d71920;
+
+            border:
+                1px solid #d71920;
+
+            font-size: 13px;
+
+            font-weight: 900;
+
+            transition:
+                0.2s ease;
+        }
+
+        .tiktok-gc-button:hover {
+            background:
+                rgba(215,25,32,0.08);
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        /* =====================================================
+           NOTICE
         ===================================================== */
 
         .notice {
@@ -582,31 +680,195 @@
 
             border:
                 1px solid
-                rgba(245,197,66,0.4);
+                rgba(215,25,32,0.35);
 
             border-left:
-                5px solid #f5c542;
+                5px solid #d71920;
 
             border-radius: 12px;
 
-            background:
-                rgba(245,197,66,0.06);
+            background: #d2d5d9;
+
+            box-shadow:
+                0 10px 25px
+                rgba(0,0,0,0.08);
         }
 
         .notice h3 {
-            color: #f5c542;
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #d71920;
 
             font-size: 17px;
 
             margin-bottom: 10px;
         }
 
+        .notice h3 svg {
+            width: 20px;
+            height: 20px;
+        }
+
         .notice p {
-            color: #cccccc;
+            color: #111111;
 
             font-size: 13px;
 
             line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           APPLICATION INFORMATION
+        ===================================================== */
+
+        .application-box {
+            margin-top: 60px;
+
+            padding: 28px;
+
+            border:
+                1px solid
+                rgba(0,0,0,0.16);
+
+            border-radius: 18px;
+
+            background: #d2d5d9;
+
+            box-shadow:
+                0 10px 25px
+                rgba(0,0,0,0.12);
+        }
+
+        .application-box-title {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 22px;
+        }
+
+        .application-box-title svg {
+            width: 26px;
+            height: 26px;
+
+            color: #d71920;
+
+            stroke: #d71920;
+        }
+
+        .application-box-title h2 {
+            color: #111111;
+
+            font-size: 23px;
+
+            font-weight: 1000;
+        }
+
+        .application-box-title h2 span {
+            color: #d71920;
+        }
+
+        .application-box-subtitle {
+            color: #333333;
+
+            font-size: 13px;
+
+            margin-bottom: 22px;
+
+            line-height: 1.6;
+        }
+
+        .applicant-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column:
+                1 / -1;
+        }
+
+        .form-group label {
+            color: #111111;
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+
+            letter-spacing: .4px;
+        }
+
+        .required {
+            color: #d71920;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+
+            min-height: 46px;
+
+            padding:
+                12px 14px;
+
+            border:
+                1px solid
+                rgba(0,0,0,0.20);
+
+            border-radius: 9px;
+
+            background: #eeeeee;
+
+            color: #111111;
+
+            font-size: 13px;
+
+            outline: none;
+
+            transition:
+                .2s ease;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color:
+                #d71920;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(215,25,32,0.10);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #777777;
         }
 
 
@@ -645,7 +907,7 @@
 
             box-shadow:
                 0 10px 24px
-                rgba(0,0,0,0.10);
+                rgba(0,0,0,0.12);
         }
 
         .question-number {
@@ -712,7 +974,8 @@
         }
 
         .question-content textarea:focus {
-            border-color: #d71920;
+            border-color:
+                #d71920;
 
             box-shadow:
                 0 0 0 2px
@@ -763,17 +1026,207 @@
         }
 
         .answer-options label:hover {
-            border-color: #d71920;
+            border-color:
+                #d71920;
 
-            color: #d71920;
+            color:
+                #d71920;
         }
 
         .answer-options input {
-            accent-color: #d71920;
+            accent-color:
+                #d71920;
         }
 
         .question-content .answer-options + textarea {
             margin-top: 12px;
+        }
+
+
+        /* =====================================================
+           AGREEMENT
+        ===================================================== */
+
+        .agreement-box {
+            margin-top: 25px;
+
+            padding: 18px;
+
+            border:
+                1px solid
+                rgba(215,25,32,0.30);
+
+            border-radius: 12px;
+
+            background:
+                rgba(215,25,32,0.05);
+        }
+
+        .agreement-label {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 10px;
+
+            cursor: pointer;
+        }
+
+        .agreement-label input {
+            width: 18px;
+            height: 18px;
+
+            flex-shrink: 0;
+
+            margin-top: 2px;
+
+            accent-color:
+                #d71920;
+        }
+
+        .agreement-label span {
+            color: #111111;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           SUBMIT AREA
+        ===================================================== */
+
+        .submit-area {
+            margin-top: 35px;
+
+            text-align: center;
+        }
+
+        .submit-button {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 9px;
+
+            min-width: 260px;
+
+            min-height: 52px;
+
+            padding:
+                13px 24px;
+
+            border:
+                1px solid #d71920;
+
+            border-radius: 10px;
+
+            background:
+                #d71920;
+
+            color: #ffffff;
+
+            font-size: 14px;
+
+            font-weight: 1000;
+
+            cursor: pointer;
+
+            transition:
+                .2s ease;
+        }
+
+        .submit-button:hover {
+            background:
+                #b9141a;
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(215,25,32,0.25);
+        }
+
+        .submit-button:disabled {
+            opacity: .65;
+
+            cursor:
+                not-allowed;
+
+            transform:
+                none;
+
+            box-shadow:
+                none;
+        }
+
+        .submit-button svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .submit-note {
+            margin-top: 12px;
+
+            color: #333333;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+           ERROR / SUCCESS
+        ===================================================== */
+
+        .form-message {
+            display: none;
+
+            margin-top: 18px;
+
+            padding: 14px 16px;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            line-height: 1.5;
+        }
+
+        .form-message.show {
+            display: block;
+        }
+
+        .form-message.error {
+            background:
+                rgba(215,25,32,0.10);
+
+            border:
+                1px solid
+                rgba(215,25,32,0.35);
+
+            color:
+                #9d1117;
+        }
+
+        .form-message.success {
+            background:
+                rgba(30,120,60,0.10);
+
+            border:
+                1px solid
+                rgba(30,120,60,0.35);
+
+            color:
+                #176b35;
         }
 
 
@@ -792,19 +1245,15 @@
             border-radius: 20px;
 
             background:
-                linear-gradient(
-                    135deg,
-                    #35090b,
-                    #160505
-                );
+                #d2d5d9;
 
             border:
                 1px solid
-                rgba(215,25,32,0.5);
+                rgba(215,25,32,0.45);
 
             box-shadow:
-                0 20px 60px
-                rgba(0,0,0,0.35);
+                0 15px 35px
+                rgba(0,0,0,0.12);
         }
 
         .cta h2 {
@@ -814,10 +1263,12 @@
             font-weight: 1000;
 
             margin-bottom: 12px;
+
+            color: #111111;
         }
 
         .cta p {
-            color: #aaaaaa;
+            color: #111111;
 
             font-size: 14px;
 
@@ -840,6 +1291,8 @@
             align-items: center;
             justify-content: center;
 
+            gap: 8px;
+
             min-height: 46px;
 
             padding:
@@ -848,6 +1301,7 @@
             border-radius: 9px;
 
             font-size: 13px;
+
             font-weight: 900;
 
             transition:
@@ -858,7 +1312,8 @@
             background:
                 #d71920;
 
-            color: #ffffff;
+            color:
+                #ffffff;
 
             border:
                 1px solid #d71920;
@@ -872,19 +1327,22 @@
                 translateY(-2px);
         }
 
-        .cta-secondary {
+        .cta-secondary,
+        .cta-tiktok {
             background:
                 transparent;
 
-            color: #f5c542;
+            color:
+                #d71920;
 
             border:
-                1px solid #f5c542;
+                1px solid #d71920;
         }
 
-        .cta-secondary:hover {
+        .cta-secondary:hover,
+        .cta-tiktok:hover {
             background:
-                rgba(245,197,66,0.1);
+                rgba(215,25,32,0.08);
 
             transform:
                 translateY(-2px);
@@ -892,67 +1350,121 @@
 
 
         /* =====================================================
-           TIKTOK RECRUITMENT GC BUTTON
+           STATISTICS
         ===================================================== */
 
-        .cta-tiktok {
-            background:
-                #000000;
+        .recruitment-stats {
+            width: 100%;
 
-            color: #ffffff;
+            max-width: 1250px;
+
+            margin:
+                0 auto;
+
+            padding:
+                0 20px 35px;
+        }
+
+        .stats-title {
+            text-align: center;
+
+            margin-bottom: 20px;
+        }
+
+        .stats-title h2 {
+            font-size:
+                clamp(22px, 4vw, 32px);
+
+            font-weight: 1000;
+
+            text-transform: uppercase;
+
+            color: #111111;
+        }
+
+        .stats-title h2 span {
+            color: #d71920;
+        }
+
+        .stats-title p {
+            margin-top: 7px;
+
+            color: #333333;
+
+            font-size: 13px;
+        }
+
+        .stats-grid-public {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 16px;
+        }
+
+        .public-stat-card {
+            background: #d2d5d9;
 
             border:
-                1px solid #ffffff;
+                1px solid
+                rgba(0,0,0,0.12);
+
+            border-radius: 14px;
+
+            padding:
+                20px 16px;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 25px
+                rgba(0,0,0,0.10);
         }
 
-        .cta-tiktok:hover {
-            background:
-                #151515;
+        .public-stat-icon {
+            width: 52px;
+            height: 52px;
 
-            border-color:
-                #d71920;
-
-            transform:
-                translateY(-2px);
-        }
-
-        .tiktok-gc-button {
-            display: inline-flex;
+            display: flex;
 
             align-items: center;
             justify-content: center;
 
-            margin-top: 15px;
+            margin:
+                0 auto 12px;
+        }
 
-            width: 100%;
+        .public-stat-icon svg {
+            width: 34px;
+            height: 34px;
 
-            min-height: 46px;
+            stroke:
+                #d71920;
 
-            padding:
-                12px 20px;
+            stroke-width: 2.4;
+        }
 
-            border-radius: 9px;
+        .public-stat-number {
+            font-size: 30px;
 
-            background: #000000;
+            line-height: 1;
 
-            color: #ffffff;
+            font-weight: 1000;
 
-            border:
-                1px solid #ffffff;
+            color: #111111;
+        }
 
-            font-size: 13px;
+        .public-stat-label {
+            margin-top: 8px;
+
+            font-size: 11px;
 
             font-weight: 900;
 
-            transition: 0.2s ease;
-        }
+            letter-spacing: .6px;
 
-        .tiktok-gc-button:hover {
-            background: #151515;
-
-            border-color: #d71920;
-
-            transform: translateY(-2px);
+            color: #333333;
         }
 
 
@@ -970,15 +1482,204 @@
 
             border-top:
                 1px solid
-                rgba(255,255,255,0.08);
+                rgba(0,0,0,0.12);
 
-            color: #777777;
+            color: #333333;
 
             font-size: 12px;
         }
 
         footer strong {
             color: #d71920;
+        }
+
+
+        /* =====================================================
+           SUCCESS MODAL
+        ===================================================== */
+
+        .success-modal {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 9999;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                rgba(0,0,0,0.70);
+
+            backdrop-filter:
+                blur(7px);
+        }
+
+        .success-modal.show {
+            display: flex;
+        }
+
+        .success-modal-card {
+            width: 100%;
+
+            max-width: 520px;
+
+            padding: 32px 25px;
+
+            border-radius: 18px;
+
+            background:
+                #d2d5d9;
+
+            border:
+                1px solid
+                rgba(215,25,32,0.45);
+
+            text-align: center;
+
+            box-shadow:
+                0 25px 80px
+                rgba(0,0,0,0.45);
+
+            animation:
+                modalIn .25s ease;
+        }
+
+        @keyframes modalIn {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(20px)
+                    scale(.96);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+
+            margin:
+                0 auto 18px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                #d71920;
+
+            color:
+                #ffffff;
+        }
+
+        .success-icon svg {
+            width: 38px;
+            height: 38px;
+        }
+
+        .success-modal-card h2 {
+            color: #111111;
+
+            font-size: 25px;
+
+            margin-bottom: 10px;
+        }
+
+        .success-modal-card p {
+            color: #333333;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+        .application-id-box {
+            margin:
+                20px 0;
+
+            padding:
+                15px;
+
+            border-radius: 10px;
+
+            background:
+                #eeeeee;
+
+            border:
+                1px solid
+                rgba(215,25,32,0.25);
+        }
+
+        .application-id-label {
+            display: block;
+
+            color: #555555;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 6px;
+        }
+
+        .application-id-value {
+            color:
+                #d71920;
+
+            font-size: 20px;
+
+            font-weight: 1000;
+
+            letter-spacing: 1px;
+        }
+
+        .modal-close {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            min-height: 45px;
+
+            padding:
+                11px 22px;
+
+            border-radius: 9px;
+
+            border:
+                1px solid #d71920;
+
+            background:
+                #d71920;
+
+            color:
+                #ffffff;
+
+            font-size: 13px;
+
+            font-weight: 900;
+
+            cursor: pointer;
         }
 
 
@@ -999,7 +1700,7 @@
 
             .nav-menu a {
                 padding:
-                    8px 8px;
+                    8px;
 
                 font-size: 11px;
             }
@@ -1010,6 +1711,11 @@
             }
 
             .flow-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .stats-grid-public {
                 grid-template-columns:
                     repeat(2, minmax(0, 1fr));
             }
@@ -1045,6 +1751,7 @@
 
                 left: 10px;
                 right: 10px;
+
                 top: 67px;
 
                 display: none;
@@ -1062,11 +1769,11 @@
                 border-radius: 12px;
 
                 background:
-                    rgba(10,10,10,0.98);
+                    rgba(174,179,185,0.98);
 
                 box-shadow:
                     0 20px 50px
-                    rgba(0,0,0,0.5);
+                    rgba(0,0,0,0.35);
             }
 
             .nav-menu.show {
@@ -1090,8 +1797,8 @@
             }
 
             .hero-logo {
-                width: 90px;
-                height: 90px;
+                width: 145px;
+                height: 145px;
             }
 
             .section {
@@ -1111,17 +1818,36 @@
                 min-height: auto;
             }
 
-            .cta {
+            .stats-grid-public {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+                gap: 10px;
+            }
+
+            .public-stat-card {
                 padding:
-                    35px 18px;
+                    16px 10px;
             }
 
-            .cta-buttons {
-                flex-direction: column;
+            .public-stat-number {
+                font-size: 25px;
             }
 
-            .cta-button {
-                width: 100%;
+            .public-stat-label {
+                font-size: 9px;
+            }
+
+            .application-box {
+                padding: 18px;
+            }
+
+            .applicant-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
             }
 
             .question-card {
@@ -1148,6 +1874,23 @@
             }
 
             .answer-options label {
+                width: 100%;
+            }
+
+            .submit-button {
+                width: 100%;
+            }
+
+            .cta {
+                padding:
+                    35px 18px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .cta-button {
                 width: 100%;
             }
 
@@ -1181,468 +1924,14 @@
                     20px 15px;
             }
 
-        }
-
-
-        /* =====================================================
-           ADMIN PANEL MATCHED BACKGROUND
-        ===================================================== */
-
-        body {
-            background: #b8bcc2 !important;
-            color: #111111;
-        }
-
-        .site-header {
-            background: #aeb3b9 !important;
-            border-bottom-color: rgba(215, 25, 32, 0.45);
-        }
-
-        .nav-menu a {
-            color: #111111;
-        }
-
-        .nav-menu a:hover {
-            background: rgba(215, 25, 32, 0.12);
-            color: #111111;
-        }
-
-        .nav-menu a.active {
-            color: #ffffff;
-        }
-
-        .nav-menu .member-login-link {
-            color: #111111;
-        }
-
-        .hero-subtitle,
-        .section-title p,
-        .requirement-card p,
-        .flow-card p,
-        .notice p,
-        .cta p {
-            color: #333333;
-        }
-
-        .requirement-card,
-        .flow-card {
-            background: #d2d5d9 !important;
-            border-color: rgba(0, 0, 0, 0.12);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.10);
-        }
-
-        .requirement-card h3,
-        .flow-card h3,
-        .section-title h2,
-        .cta h2 {
-            color: #111111;
-        }
-
-        .notice {
-            background: #d2d5d9 !important;
-            border-color: rgba(245,197,66,0.75);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-        }
-
-        .cta {
-            background: #d2d5d9 !important;
-            border-color: rgba(215,25,32,0.45);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
-        }
-
-        footer {
-            color: #333333;
-            border-top-color: rgba(0,0,0,0.12);
-        }
-
-
-        /* =====================================================
-           RECRUITMENT STATISTICS
-        ===================================================== */
-
-        .recruitment-stats {
-            width: 100%;
-            max-width: 1250px;
-            margin: 0 auto;
-            padding: 0 20px 35px;
-        }
-
-        .stats-title {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .stats-title h2 {
-            font-size: clamp(22px, 4vw, 32px);
-            font-weight: 1000;
-            text-transform: uppercase;
-            color: #111111;
-        }
-
-        .stats-title h2 span {
-            color: #d71920;
-        }
-
-        .stats-title p {
-            margin-top: 7px;
-            color: #333333;
-            font-size: 13px;
-        }
-
-        .stats-grid-public {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 16px;
-        }
-
-        .public-stat-card {
-            background: #d2d5d9;
-            border: 1px solid rgba(0,0,0,0.12);
-            border-radius: 14px;
-            padding: 20px 16px;
-            text-align: center;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.10);
-        }
-
-        .public-stat-icon {
-            font-size: 25px;
-            margin-bottom: 7px;
-        }
-
-        .public-stat-number {
-            font-size: 30px;
-            line-height: 1;
-            font-weight: 1000;
-            color: #111111;
-        }
-
-        .public-stat-label {
-            margin-top: 8px;
-            font-size: 11px;
-            font-weight: 900;
-            letter-spacing: .6px;
-            color: #333333;
-        }
-
-        .stats-status {
-            margin-top: 12px;
-            text-align: center;
-            font-size: 11px;
-            font-weight: 800;
-            color: #555555;
-        }
-
-        @media (max-width: 950px) {
-
-            .stats-grid-public {
-                grid-template-columns:
-                    repeat(2, minmax(0, 1fr));
-            }
-
-        }
-
-        @media (max-width: 700px) {
-
-            .recruitment-stats {
-                padding:
-                    0 12px 25px;
-            }
-
-            .stats-grid-public {
-                grid-template-columns:
-                    repeat(2, minmax(0, 1fr));
-
-                gap: 10px;
-            }
-
-            .public-stat-card {
-                padding:
-                    16px 10px;
-            }
-
-            .public-stat-number {
-                font-size: 25px;
-            }
-
-            .public-stat-label {
-                font-size: 9px;
-            }
-
-        }
-
-        @media (max-width: 380px) {
-
-            .stats-grid-public {
-                grid-template-columns:
-                    1fr 1fr;
-            }
-
             .public-stat-number {
                 font-size: 22px;
             }
 
         }
 
-
-        /* =====================================================
-           FINAL LIGHT GRAY / BLACK / RED THEME
-        ===================================================== */
-
-        body,
-        main {
-            background: #b8bcc2 !important;
-            color: #111111 !important;
-        }
-
-        .site-header {
-            background: #aeb3b9 !important;
-            border-bottom-color:
-                rgba(215, 25, 32, 0.55) !important;
-        }
-
-        .nav-menu a,
-        .brand-name,
-        .hero-title,
-        .section-title h2,
-        .requirement-card h3,
-        .flow-card h3,
-        .stats-title h2,
-        .public-stat-number,
-        .public-stat-label,
-        .cta h2,
-        footer {
-            color: #111111 !important;
-        }
-
-        .hero-title span,
-        .section-title h2 span,
-        .stats-title h2 span,
-        .brand-name strong,
-        footer strong {
-            color: #d71920 !important;
-        }
-
-        .hero-subtitle,
-        .section-title p,
-        .requirement-card p,
-        .flow-card p,
-        .notice p,
-        .cta p,
-        .stats-title p,
-        .stats-status {
-            color: #111111 !important;
-        }
-
-        .hero-date,
-        .hero-badge,
-        .flow-status {
-            color: #d71920 !important;
-        }
-
-        .requirement-card,
-        .flow-card,
-        .public-stat-card {
-            background: #d2d5d9 !important;
-            border-color:
-                rgba(0,0,0,0.16) !important;
-
-            box-shadow:
-                0 10px 24px
-                rgba(0,0,0,0.12) !important;
-        }
-
-        .cta {
-            background: #d2d5d9 !important;
-
-            border-color:
-                rgba(215,25,32,0.45) !important;
-        }
-
-        .notice {
-            background: #d2d5d9 !important;
-
-            border-color:
-                rgba(215,25,32,0.35) !important;
-
-            border-left-color:
-                #d71920 !important;
-        }
-
-        .notice h3 {
-            color: #d71920 !important;
-        }
-
-        .stats-title {
-            color: #111111 !important;
-        }
-
-        .public-stat-icon,
-        .requirement-icon,
-        .flow-number,
-        .cta-button svg,
-        .tiktok-gc-button svg,
-        .nav-menu svg {
-            color: #d71920 !important;
-            stroke: #d71920 !important;
-        }
-
-        .public-stat-icon,
-        .requirement-icon {
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            width: 52px;
-            height: 52px;
-
-            margin:
-                0 auto 12px;
-        }
-
-        .public-stat-icon svg,
-        .requirement-icon svg {
-            width: 34px;
-            height: 34px;
-
-            stroke-width: 2.4;
-        }
-
-        .flow-number {
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .flow-card {
-            text-align: center;
-        }
-
-        .flow-card .flow-status {
-            display: inline-flex;
-
-            align-items: center;
-            justify-content: center;
-        }
-
-        .tiktok-gc-button,
-        .cta-button {
-            gap: 8px;
-        }
-
-        .tiktok-gc-button {
-            background: transparent !important;
-
-            color: #d71920 !important;
-
-            border-color:
-                #d71920 !important;
-        }
-
-        .cta-primary {
-            background: #d71920 !important;
-
-            color: #111111 !important;
-        }
-
-        .cta-secondary,
-        .cta-tiktok {
-            background: transparent !important;
-
-            color: #d71920 !important;
-
-            border-color:
-                #d71920 !important;
-        }
-
-        .nav-menu .member-login-link,
-        .nav-menu .admin-link {
-            color: #111111 !important;
-        }
-
-        .nav-menu a.active {
-            color: #111111 !important;
-
-            background:
-                #d71920 !important;
-        }
-
-
-        /* =====================================================
-           RECRUITMENT QUESTIONS - FINAL THEME
-        ===================================================== */
-
-        .question-card {
-            background: #d2d5d9 !important;
-
-            border-color:
-                rgba(0,0,0,0.16) !important;
-
-            box-shadow:
-                0 10px 24px
-                rgba(0,0,0,0.12) !important;
-        }
-
-        .question-number {
-            background: #d71920 !important;
-
-            color: #ffffff !important;
-        }
-
-        .question-content h3 {
-            color: #111111 !important;
-        }
-
-        .question-content textarea {
-            background: #eeeeee !important;
-
-            color: #111111 !important;
-
-            border-color:
-                rgba(0,0,0,0.18) !important;
-        }
-
-        .question-content textarea:focus {
-            border-color:
-                #d71920 !important;
-        }
-
-        .answer-options label {
-            background: #eeeeee !important;
-
-            color: #111111 !important;
-
-            border-color:
-                rgba(0,0,0,0.16) !important;
-        }
-
-        .answer-options label:hover {
-            color: #d71920 !important;
-
-            border-color:
-                #d71920 !important;
-        }
-
-        .answer-options input {
-            accent-color:
-                #d71920;
-        }
-
-
-        @media (max-width: 700px) {
-
-            .hero-logo {
-                width: 145px;
-                height: 145px;
-
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-        }
-
     </style>
 
-    <!-- REAL SVG ICONS -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
 </head>
@@ -1651,1554 +1940,2389 @@
 <body>
 
 
-    <!-- =====================================================
-         HEADER
-    ===================================================== -->
+<!-- =====================================================
+     HEADER
+===================================================== -->
 
-    <header class="site-header">
+<header class="site-header">
 
-        <div class="header-container">
+    <div class="header-container">
 
+        <a
+            href="../index.html"
+            class="brand"
+        >
 
-            <!-- BRAND -->
-
-            <a
-                href="../index.html"
-                class="brand"
+            <img
+                src="../assets/logo/nightfall-devils-logo.png"
+                alt="NIGHTFALL DEVILS Official Logo"
             >
 
-                <img
-                    src="../assets/logo/nightfall-devils-logo.png"
-                    alt="NIGHTFALL DEVILS Official Logo"
-                >
+            <span class="brand-name">
+                NIGHTFALL
+                <strong>DEVILS</strong>
+            </span>
 
-                <span class="brand-name">
+        </a>
 
-                    NIGHTFALL
-                    <strong>DEVILS</strong>
 
-                </span>
+        <nav
+            class="nav-menu"
+            id="mainNav"
+        >
 
+            <a href="../index.html">
+                Home
             </a>
 
+            <a href="rules.html">
+                <i data-lucide="scroll-text"></i>
+                Rules
+            </a>
 
-            <!-- NAVIGATION -->
+            <a href="join.html">
+                <i data-lucide="user-plus"></i>
+                Join
+            </a>
 
-            <nav
-                class="nav-menu"
-                id="mainNav"
+            <a
+                href="recruitment.html"
+                class="active"
             >
+                <i data-lucide="badge-check"></i>
+                Recruitment
+            </a>
 
-                <a href="../index.html">
-                    Home
-                </a>
+            <a href="schedule.html">
+                <i data-lucide="calendar-days"></i>
+                Schedule
+            </a>
 
-                <a href="rules.html">
-                    <i
-                        data-lucide="scroll-text"
-                        aria-hidden="true"
-                    ></i>
-                    Rules
-                </a>
+            <a href="../index.html#organization">
+                <i data-lucide="network"></i>
+                Organization
+            </a>
 
-                <a href="join.html">
-                    <i
-                        data-lucide="user-plus"
-                        aria-hidden="true"
-                    ></i>
-                    Join
-                </a>
+            <a href="members.html">
+                <i data-lucide="users"></i>
+                Members
+            </a>
 
-                <a
-                    href="recruitment.html"
-                    class="active"
-                >
-                    <i
-                        data-lucide="badge-check"
-                        aria-hidden="true"
-                    ></i>
-                    Recruitment
-                </a>
-
-                <a href="schedule.html">
-                    <i
-                        data-lucide="calendar-days"
-                        aria-hidden="true"
-                    ></i>
-                    Schedule
-                </a>
-
-                <a href="../index.html#organization">
-                    <i
-                        data-lucide="network"
-                        aria-hidden="true"
-                    ></i>
-                    Organization
-                </a>
-
-                <a href="members.html">
-                    <i
-                        data-lucide="users"
-                        aria-hidden="true"
-                    ></i>
-                    Members
-                </a>
-
-                <a
-                    href="member-login.html"
-                    class="member-login-link"
-                >
-                    <i
-                        data-lucide="log-in"
-                        aria-hidden="true"
-                    ></i>
-                    Member Login
-                </a>
-
-                <a
-                    href="../admin/login.html"
-                    class="admin-link"
-                >
-                    <i
-                        data-lucide="shield"
-                        aria-hidden="true"
-                    ></i>
-                    Admin
-                </a>
-
-            </nav>
-
-
-            <!-- MOBILE MENU -->
-
-            <button
-                type="button"
-                class="menu-toggle"
-                id="menuToggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
+            <a
+                href="member-login.html"
+                class="member-login-link"
             >
+                <i data-lucide="log-in"></i>
+                Member Login
+            </a>
 
-                <span></span>
-                <span></span>
-                <span></span>
+            <a
+                href="../admin/login.html"
+                class="admin-link"
+            >
+                <i data-lucide="shield"></i>
+                Admin
+            </a>
 
-            </button>
+        </nav>
 
+
+        <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+        >
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="recruitment-hero">
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            OFFICIAL RECRUITMENT
+        </div>
+
+        <img
+            src="../assets/logo/nightfall-devils-logo.png"
+            alt="NIGHTFALL DEVILS"
+            class="hero-logo"
+        >
+
+        <h1 class="hero-title">
+            NIGHTFALL
+            <span>DEVILS</span>
+        </h1>
+
+        <p class="hero-subtitle">
+
+            Welcome to the official
+            NIGHTFALL DEVILS recruitment
+            process.
+
+            We are looking for respectful,
+            active, and supportive members
+            who want to be part of our
+            growing community.
+
+        </p>
+
+        <div class="hero-date">
+
+            👿 Recruitment • Screening • Approval
 
         </div>
 
-    </header>
+    </div>
+
+</section>
 
 
+<!-- =====================================================
+     RECRUITMENT STATISTICS
+===================================================== -->
 
-    <!-- =====================================================
-         MAIN
-    ===================================================== -->
+<section class="recruitment-stats">
 
-    <main>
+    <div class="stats-title">
 
+        <h2>
+            Recruitment <span>Statistics</span>
+        </h2>
 
-        <!-- =================================================
-             HERO
-        ================================================== -->
+        <p>
+            Recruitment statistics are managed through
+            the NIGHTFALL DEVILS recruitment system.
+        </p>
 
-        <section class="recruitment-hero">
-
-            <div class="hero-content">
-
-                <div class="hero-badge">
-                    OFFICIAL RECRUITMENT
-                </div>
-
-
-                <img
-                    src="../assets/logo/nightfall-devils-logo.png"
-                    alt="NIGHTFALL DEVILS"
-                    class="hero-logo"
-                >
+    </div>
 
 
-                <h1 class="hero-title">
+    <div class="stats-grid-public">
 
-                    NIGHTFALL
-                    <span>DEVILS</span>
+        <div class="public-stat-card">
 
-                </h1>
-
-
-                <p class="hero-subtitle">
-
-                    Welcome to the official
-                    NIGHTFALL DEVILS recruitment
-                    process.
-
-                    We are looking for respectful,
-                    active, and supportive members
-                    who want to be part of our
-                    growing community.
-
-                </p>
-
-
-                <div class="hero-date">
-
-                    👿 Recruitment • Screening • Approval
-
-                </div>
-
+            <div class="public-stat-icon">
+                <i data-lucide="users"></i>
             </div>
 
-
-        </section>
-
-
-        <!-- =================================================
-             RECRUITMENT STATISTICS
-        ================================================== -->
-
-        <section class="recruitment-stats">
-
-            <div class="stats-title">
-
-                <h2>
-                    Recruitment <span>Statistics</span>
-                </h2>
-
-                <p>
-                    Live recruitment application status summary from the NIGHTFALL DEVILS recruitment system.
-                </p>
-
+            <div
+                class="public-stat-number"
+                id="totalMembersStat"
+            >
+                —
             </div>
 
-            <div class="stats-grid-public">
-
-                <div class="public-stat-card">
-
-                    <div class="public-stat-icon">
-                        <i
-                            data-lucide="users"
-                            aria-hidden="true"
-                        ></i>
-                    </div>
-
-                    <div
-                        class="public-stat-number"
-                        id="totalMembersStat"
-                    >
-                        0
-                    </div>
-
-                    <div class="public-stat-label">
-                        TOTAL APPLICANTS
-                    </div>
-
-                </div>
-
-
-                <div class="public-stat-card">
-
-                    <div class="public-stat-icon">
-                        <i
-                            data-lucide="circle-check"
-                            aria-hidden="true"
-                        ></i>
-                    </div>
-
-                    <div
-                        class="public-stat-number"
-                        id="approvedStat"
-                    >
-                        0
-                    </div>
-
-                    <div class="public-stat-label">
-                        APPROVED
-                    </div>
-
-                </div>
-
-
-                <div class="public-stat-card">
-
-                    <div class="public-stat-icon">
-                        <i
-                            data-lucide="clock-3"
-                            aria-hidden="true"
-                        ></i>
-                    </div>
-
-                    <div
-                        class="public-stat-number"
-                        id="pendingStat"
-                    >
-                        0
-                    </div>
-
-                    <div class="public-stat-label">
-                        PENDING
-                    </div>
-
-                </div>
-
-
-                <div class="public-stat-card">
-
-                    <div class="public-stat-icon">
-                        <i
-                            data-lucide="circle-x"
-                            aria-hidden="true"
-                        ></i>
-                    </div>
-
-                    <div
-                        class="public-stat-number"
-                        id="rejectedStat"
-                    >
-                        0
-                    </div>
-
-                    <div class="public-stat-label">
-                        REJECTED
-                    </div>
-
-                </div>
-
+            <div class="public-stat-label">
+                TOTAL APPLICANTS
             </div>
 
-        </section>
+        </div>
 
 
+        <div class="public-stat-card">
 
-        <!-- =================================================
-             REQUIREMENTS
-        ================================================== -->
-
-        <section class="section">
-
-            <div class="section-title">
-
-                <h2>
-                    Before You <span>Join</span>
-                </h2>
-
-                <p>
-                    Please understand the basic requirements
-                    before entering the recruitment process.
-                </p>
-
+            <div class="public-stat-icon">
+                <i data-lucide="circle-check"></i>
             </div>
 
-
-            <div class="requirements">
-
-
-                <div class="requirement-card">
-
-                    <div class="requirement-icon">
-                        <i
-                            data-lucide="users"
-                            aria-hidden="true"
-                        ></i>
-                    </div>
-
-                    <h3>
-                        Community First
-                    </h3>
-
-                    <p>
-                        Be respectful and supportive
-                        of other NIGHTFALL DEVILS
-                        members and streamers.
-                    </p>
-
-                </div>
-
-
-                <div class="requirement-card">
-
-                    <div class="requirement-icon">
-                        <i
-                            data-lucide="handshake"
-                            aria-hidden="true"
-                        ></i>
-                    </div>
-
-                    <h3>
-                        Respect
-                    </h3>
-
-                    <p>
-                        Treat everyone fairly.
-                        Harassment, unnecessary
-                        conflict, and disrespect are
-                        not welcome.
-                    </p>
-
-                </div>
-
-
-                <div class="requirement-card">
-
-                    <div class="requirement-icon">
-                        <i
-                            data-lucide="shield-check"
-                            aria-hidden="true"
-                        ></i>
-                    </div>
-
-                    <h3>
-                        Privacy
-                    </h3>
-
-                    <p>
-                        Never disclose or share
-                        another member's personal
-                        information.
-                    </p>
-
-                </div>
-
+            <div
+                class="public-stat-number"
+                id="approvedStat"
+            >
+                —
             </div>
 
-
-
-            <!-- =================================================
-                 RECRUITMENT PROCESS
-            ================================================== -->
-
-            <div class="section-title">
-
-                <h2>
-                    Recruitment <span>Process</span>
-                </h2>
-
-                <p>
-                    Follow the steps below from recruitment
-                    until final membership approval.
-                </p>
-
+            <div class="public-stat-label">
+                APPROVED
             </div>
 
-
-            <div class="flow-container">
-
-                <div class="flow-grid">
+        </div>
 
 
-                    <!-- STEP 1 -->
+        <div class="public-stat-card">
 
-                    <div class="flow-card">
-
-                        <div class="flow-number">
-                            1
-                        </div>
-
-                        <h3>
-                            Recruitment GC
-                        </h3>
-
-                        <p>
-                            Enter the official TikTok
-                            recruitment group and wait for
-                            the recruitment team to assist you.
-                        </p>
-
-                        <a
-                            href="https://tiktok.me/group/ZSshxhc6W/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="tiktok-gc-button"
-                        >
-                            <i
-                                data-lucide="music-2"
-                                aria-hidden="true"
-                            ></i>
-                            JOIN TIKTOK RECRUITMENT GC
-                        </a>
-
-                        <span class="flow-status">
-                            Start
-                        </span>
-
-                    </div>
-
-
-                    <!-- STEP 2 -->
-
-                    <div class="flow-card">
-
-                        <div class="flow-number">
-                            2
-                        </div>
-
-                        <h3>
-                            Screening
-                        </h3>
-
-                        <p>
-                            The recruitment team will check
-                            your basic information and discuss
-                            the community requirements with you.
-                        </p>
-
-                        <span class="flow-status">
-                            Screening
-                        </span>
-
-                    </div>
-
-
-                    <!-- STEP 3 -->
-
-                    <div class="flow-card">
-
-                        <div class="flow-number">
-                            3
-                        </div>
-
-                        <h3>
-                            Passed Recruitment
-                        </h3>
-
-                        <p>
-                            If you pass the recruitment
-                            screening, you will proceed to
-                            the official website application.
-                        </p>
-
-                        <span class="flow-status">
-                            Passed
-                        </span>
-
-                    </div>
-
-
-                    <!-- STEP 4 -->
-
-                    <div class="flow-card">
-
-                        <div class="flow-number">
-                            4
-                        </div>
-
-                        <h3>
-                            Website Form
-                        </h3>
-
-                        <p>
-                            Complete the official NIGHTFALL
-                            DEVILS membership form with your
-                            required information.
-                        </p>
-
-                        <span class="flow-status">
-                            Application
-                        </span>
-
-                    </div>
-
-
-                    <!-- STEP 5 -->
-
-                    <div class="flow-card">
-
-                        <div class="flow-number">
-                            5
-                        </div>
-
-                        <h3>
-                            Admin Review
-                        </h3>
-
-                        <p>
-                            The administration will review
-                            the submitted application and the
-                            recruitment information.
-                        </p>
-
-                        <span class="flow-status">
-                            Review
-                        </span>
-
-                    </div>
-
-
-                    <!-- STEP 6 -->
-
-                    <div class="flow-card">
-
-                        <div class="flow-number">
-                            6
-                        </div>
-
-                        <h3>
-                            Approved
-                        </h3>
-
-                        <p>
-                            Once approved, the applicant
-                            becomes an official NIGHTFALL
-                            DEVILS member and can access
-                            the member dashboard.
-                        </p>
-
-                        <span class="flow-status">
-                            Approved
-                        </span>
-
-                    </div>
-
-
-                </div>
-
+            <div class="public-stat-icon">
+                <i data-lucide="clock-3"></i>
             </div>
 
+            <div
+                class="public-stat-number"
+                id="pendingStat"
+            >
+                —
+            </div>
+
+            <div class="public-stat-label">
+                PENDING
+            </div>
+
+        </div>
 
 
-            <!-- =================================================
-                 NOTICE
-            ================================================== -->
+        <div class="public-stat-card">
 
-            <div class="notice">
+            <div class="public-stat-icon">
+                <i data-lucide="circle-x"></i>
+            </div>
+
+            <div
+                class="public-stat-number"
+                id="rejectedStat"
+            >
+                —
+            </div>
+
+            <div class="public-stat-label">
+                REJECTED
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTENT
+===================================================== -->
+
+<section class="section">
+
+
+<!-- =====================================================
+     REQUIREMENTS
+===================================================== -->
+
+<div class="section-title">
+
+    <h2>
+        Before You <span>Join</span>
+    </h2>
+
+    <p>
+        Please understand the basic requirements
+        before entering the recruitment process.
+    </p>
+
+</div>
+
+
+<div class="requirements">
+
+
+    <div class="requirement-card">
+
+        <div class="requirement-icon">
+            <i data-lucide="users"></i>
+        </div>
+
+        <h3>
+            Community First
+        </h3>
+
+        <p>
+            Be respectful and supportive
+            of other NIGHTFALL DEVILS
+            members and streamers.
+        </p>
+
+    </div>
+
+
+    <div class="requirement-card">
+
+        <div class="requirement-icon">
+            <i data-lucide="handshake"></i>
+        </div>
+
+        <h3>
+            Respect
+        </h3>
+
+        <p>
+            Treat everyone fairly.
+            Harassment, unnecessary
+            conflict, and disrespect are
+            not welcome.
+        </p>
+
+    </div>
+
+
+    <div class="requirement-card">
+
+        <div class="requirement-icon">
+            <i data-lucide="shield-check"></i>
+        </div>
+
+        <h3>
+            Privacy
+        </h3>
+
+        <p>
+            Never disclose or share
+            another member's personal
+            information.
+        </p>
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     RECRUITMENT PROCESS
+===================================================== -->
+
+<div class="section-title">
+
+    <h2>
+        Recruitment <span>Process</span>
+    </h2>
+
+    <p>
+        Follow the steps below from recruitment
+        until final membership approval.
+    </p>
+
+</div>
+
+
+<div class="flow-grid">
+
+
+    <div class="flow-card">
+
+        <div class="flow-number">
+            1
+        </div>
+
+        <h3>
+            Recruitment GC
+        </h3>
+
+        <p>
+            Enter the official TikTok
+            recruitment group and wait for
+            the recruitment team to assist you.
+        </p>
+
+        <a
+            href="https://tiktok.me/group/ZSshxhc6W/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tiktok-gc-button"
+        >
+            <i data-lucide="music-2"></i>
+            JOIN TIKTOK RECRUITMENT GC
+        </a>
+
+        <span class="flow-status">
+            Start
+        </span>
+
+    </div>
+
+
+    <div class="flow-card">
+
+        <div class="flow-number">
+            2
+        </div>
+
+        <h3>
+            Screening
+        </h3>
+
+        <p>
+            The recruitment team will check
+            your basic information and discuss
+            the community requirements with you.
+        </p>
+
+        <span class="flow-status">
+            Screening
+        </span>
+
+    </div>
+
+
+    <div class="flow-card">
+
+        <div class="flow-number">
+            3
+        </div>
+
+        <h3>
+            Passed Recruitment
+        </h3>
+
+        <p>
+            If you pass the recruitment
+            screening, you will proceed to
+            the official website application.
+        </p>
+
+        <span class="flow-status">
+            Passed
+        </span>
+
+    </div>
+
+
+    <div class="flow-card">
+
+        <div class="flow-number">
+            4
+        </div>
+
+        <h3>
+            Website Form
+        </h3>
+
+        <p>
+            Complete the official NIGHTFALL
+            DEVILS membership form with your
+            required information.
+        </p>
+
+        <span class="flow-status">
+            Application
+        </span>
+
+    </div>
+
+
+    <div class="flow-card">
+
+        <div class="flow-number">
+            5
+        </div>
+
+        <h3>
+            Admin Review
+        </h3>
+
+        <p>
+            The administration will review
+            the submitted application and the
+            recruitment information.
+        </p>
+
+        <span class="flow-status">
+            Review
+        </span>
+
+    </div>
+
+
+    <div class="flow-card">
+
+        <div class="flow-number">
+            6
+        </div>
+
+        <h3>
+            Approved
+        </h3>
+
+        <p>
+            Once approved, the applicant
+            becomes an official NIGHTFALL
+            DEVILS member.
+        </p>
+
+        <span class="flow-status">
+            Approved
+        </span>
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     NOTICE
+===================================================== -->
+
+<div class="notice">
+
+    <h3>
+
+        <i data-lucide="triangle-alert"></i>
+
+        Important Recruitment Notice
+
+    </h3>
+
+    <p>
+
+        Passing recruitment does not automatically
+        mean that membership is approved.
+
+        The official membership application must
+        still be completed and reviewed by the
+        NIGHTFALL DEVILS administration.
+
+        Please provide accurate information and
+        respect the recruitment team throughout
+        the process.
+
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     APPLICATION FORM
+===================================================== -->
+
+<form
+    id="recruitmentForm"
+    novalidate
+>
+
+
+<!-- =====================================================
+     APPLICANT INFORMATION
+===================================================== -->
+
+<div class="application-box">
+
+    <div class="application-box-title">
+
+        <i data-lucide="user-round-check"></i>
+
+        <h2>
+            Applicant <span>Information</span>
+        </h2>
+
+    </div>
+
+    <p class="application-box-subtitle">
+
+        Please provide your correct information.
+        This information will be used by the NIGHTFALL
+        DEVILS administration for recruitment review.
+
+    </p>
+
+
+    <div class="applicant-grid">
+
+
+        <!-- TIKTOK USERNAME -->
+
+        <div class="form-group">
+
+            <label for="tiktokUsername">
+
+                TikTok Username
+                <span class="required">*</span>
+
+            </label>
+
+            <input
+                type="text"
+                id="tiktokUsername"
+                name="tiktokUsername"
+                placeholder="@yourusername"
+                maxlength="100"
+                required
+            >
+
+        </div>
+
+
+        <!-- DISPLAY NAME -->
+
+        <div class="form-group">
+
+            <label for="displayName">
+
+                Display Name
+                <span class="required">*</span>
+
+            </label>
+
+            <input
+                type="text"
+                id="displayName"
+                name="displayName"
+                placeholder="Your name / TikTok display name"
+                maxlength="150"
+                required
+            >
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+
+            <label for="email">
+
+                Email Address
+                <span class="required">*</span>
+
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="example@email.com"
+                maxlength="150"
+                required
+            >
+
+        </div>
+
+
+        <!-- REFERRED BY -->
+
+        <div class="form-group">
+
+            <label for="referredBy">
+
+                Referred By
+                <span class="required">*</span>
+
+            </label>
+
+            <input
+                type="text"
+                id="referredBy"
+                name="referredBy"
+                placeholder="NFD member / streamer"
+                maxlength="150"
+                required
+            >
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     QUESTIONS
+===================================================== -->
+
+<div class="recruitment-questions">
+
+    <div class="section-title">
+
+        <h2>
+            Recruitment <span>Questions</span>
+        </h2>
+
+        <p>
+            Please answer all questions honestly.
+        </p>
+
+    </div>
+
+
+    <div class="questions-list">
+
+
+        <!-- QUESTION 1 -->
+
+        <div class="question-card">
+
+            <div class="question-number">
+                1
+            </div>
+
+            <div class="question-content">
 
                 <h3>
-                    <i
-                        data-lucide="triangle-alert"
-                        aria-hidden="true"
-                    ></i>
-
-                    Important Recruitment Notice
+                    Bakit gusto mong sumali sa NIGHTFALL DEVILS?
                 </h3>
 
-                <p>
-
-                    Passing recruitment does not automatically
-                    mean that membership is approved.
-
-                    The official membership application must
-                    still be completed and reviewed by the
-                    NIGHTFALL DEVILS administration.
-
-                    Please provide accurate information and
-                    respect the recruitment team throughout
-                    the process.
-
-                </p>
+                <textarea
+                    name="q1"
+                    placeholder="Answer..."
+                    rows="3"
+                    required
+                ></textarea>
 
             </div>
 
+        </div>
 
 
-            <!-- =================================================
-                 RECRUITMENT QUESTIONS
-            ================================================== -->
+        <!-- QUESTION 2 -->
 
-            <div class="recruitment-questions">
+        <div class="question-card">
 
-                <div class="section-title">
+            <div class="question-number">
+                2
+            </div>
 
-                    <h2>
-                        Recruitment <span>Questions</span>
-                    </h2>
+            <div class="question-content">
 
-                    <p>
-                        Please answer the following questions honestly
-                        as part of the NIGHTFALL DEVILS recruitment process.
-                    </p>
+                <h3>
+                    Ano ang inaasahan mo sa NFD community?
+                </h3>
 
-                </div>
+                <textarea
+                    name="q2"
+                    placeholder="Answer..."
+                    rows="3"
+                    required
+                ></textarea>
 
+            </div>
 
-                <div class="questions-list">
+        </div>
 
 
-                    <!-- QUESTION 1 -->
+        <!-- QUESTION 3 -->
 
-                    <div class="question-card">
+        <div class="question-card">
 
-                        <div class="question-number">
-                            1
-                        </div>
+            <div class="question-number">
+                3
+            </div>
 
-                        <div class="question-content">
+            <div class="question-content">
 
-                            <h3>
-                                Bakit gusto mong sumali sa NIGHTFALL DEVILS?
-                            </h3>
+                <h3>
+                    Handa ka bang suportahan ang ibang NFD members kapag available ka?
+                </h3>
 
-                            <textarea
-                                name="q1"
-                                placeholder="Answer..."
-                                rows="3"
-                            ></textarea>
+                <div class="answer-options">
 
-                        </div>
+                    <label>
+                        <input
+                            type="radio"
+                            name="q3"
+                            value="Yes"
+                            required
+                        >
+                        Yes
+                    </label>
 
-                    </div>
+                    <label>
+                        <input
+                            type="radio"
+                            name="q3"
+                            value="No"
+                        >
+                        No
+                    </label>
 
-
-                    <!-- QUESTION 2 -->
-
-                    <div class="question-card">
-
-                        <div class="question-number">
-                            2
-                        </div>
-
-                        <div class="question-content">
-
-                            <h3>
-                                Ano ang inaasahan mo sa NFD community?
-                            </h3>
-
-                            <textarea
-                                name="q2"
-                                placeholder="Answer..."
-                                rows="3"
-                            ></textarea>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- QUESTION 3 -->
-
-                    <div class="question-card">
-
-                        <div class="question-number">
-                            3
-                        </div>
-
-                        <div class="question-content">
-
-                            <h3>
-                                Handa ka bang suportahan ang ibang NFD members kapag available ka?
-                            </h3>
-
-                            <div class="answer-options">
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q3"
-                                        value="Yes"
-                                    >
-                                    Yes
-                                </label>
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q3"
-                                        value="No"
-                                    >
-                                    No
-                                </label>
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q3"
-                                        value="Maybe"
-                                    >
-                                    Maybe
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- QUESTION 4 -->
-
-                    <div class="question-card">
-
-                        <div class="question-number">
-                            4
-                        </div>
-
-                        <div class="question-content">
-
-                            <h3>
-                                Handa ka bang makilahok sa NFD activities at events kapag available ka?
-                            </h3>
-
-                            <div class="answer-options">
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q4"
-                                        value="Yes"
-                                    >
-                                    Yes
-                                </label>
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q4"
-                                        value="No"
-                                    >
-                                    No
-                                </label>
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q4"
-                                        value="Maybe"
-                                    >
-                                    Maybe
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- QUESTION 5 -->
-
-                    <div class="question-card">
-
-                        <div class="question-number">
-                            5
-                        </div>
-
-                        <div class="question-content">
-
-                            <h3>
-                                Kung hindi ka available sa isang NFD activity, ano ang gagawin mo?
-                            </h3>
-
-                            <textarea
-                                name="q5"
-                                placeholder="Answer..."
-                                rows="3"
-                            ></textarea>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- QUESTION 6 -->
-
-                    <div class="question-card">
-
-                        <div class="question-number">
-                            6
-                        </div>
-
-                        <div class="question-content">
-
-                            <h3>
-                                Nabasa at naintindihan mo ba ang NFD rules?
-                            </h3>
-
-                            <div class="answer-options">
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q6"
-                                        value="Yes"
-                                    >
-                                    Yes
-                                </label>
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q6"
-                                        value="No"
-                                    >
-                                    No
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- QUESTION 7 -->
-
-                    <div class="question-card">
-
-                        <div class="question-number">
-                            7
-                        </div>
-
-                        <div class="question-content">
-
-                            <h3>
-                                Ano ang gagawin mo kung may member na lumalabag sa NFD rules?
-                            </h3>
-
-                            <textarea
-                                name="q7"
-                                placeholder="Answer..."
-                                rows="3"
-                            ></textarea>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- QUESTION 8 -->
-
-                    <div class="question-card">
-
-                        <div class="question-number">
-                            8
-                        </div>
-
-                        <div class="question-content">
-
-                            <h3>
-                                Bakit mahalagang respetuhin ang privacy ng bawat member?
-                            </h3>
-
-                            <textarea
-                                name="q8"
-                                placeholder="Answer..."
-                                rows="3"
-                            ></textarea>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- QUESTION 9 -->
-
-                    <div class="question-card">
-
-                        <div class="question-number">
-                            9
-                        </div>
-
-                        <div class="question-content">
-
-                            <h3>
-                                Nangangako ka bang hindi magbabahagi ng personal information ng ibang member nang walang permission?
-                            </h3>
-
-                            <div class="answer-options">
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q9"
-                                        value="Yes, I Agree"
-                                    >
-                                    Yes, I Agree
-                                </label>
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q9"
-                                        value="No, I Do Not Agree"
-                                    >
-                                    No, I Do Not Agree
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- QUESTION 10 -->
-
-                    <div class="question-card">
-
-                        <div class="question-number">
-                            10
-                        </div>
-
-                        <div class="question-content">
-
-                            <h3>
-                                Handa ka bang respetuhin ang decision ng NFD Admin/Moderators sa community issues?
-                            </h3>
-
-                            <div class="answer-options">
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q10"
-                                        value="Yes"
-                                    >
-                                    Yes
-                                </label>
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q10"
-                                        value="No"
-                                    >
-                                    No
-                                </label>
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q10"
-                                        value="Maybe"
-                                    >
-                                    Maybe
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- QUESTION 11 -->
-
-                    <div class="question-card">
-
-                        <div class="question-number">
-                            11
-                        </div>
-
-                        <div class="question-content">
-
-                            <h3>
-                                Kung magkaroon ka ng conflict sa isang member, ano ang una mong gagawin?
-                            </h3>
-
-                            <div class="answer-options">
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q11"
-                                        value="Kakausapin ang member privately"
-                                    >
-                                    Kakausapin ang member privately
-                                </label>
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q11"
-                                        value="Lalapit sa NFD Admin/Moderator"
-                                    >
-                                    Lalapit sa NFD Admin/Moderator
-                                </label>
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q11"
-                                        value="Iba"
-                                    >
-                                    Iba
-                                </label>
-
-                            </div>
-
-                            <textarea
-                                name="q11_other"
-                                placeholder="Kung Iba, pakilagay dito..."
-                                rows="2"
-                            ></textarea>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- QUESTION 12 -->
-
-                    <div class="question-card">
-
-                        <div class="question-number">
-                            12
-                        </div>
-
-                        <div class="question-content">
-
-                            <h3>
-                                Ano ang ibig sabihin sa iyo ng pagiging NFD member?
-                            </h3>
-
-                            <textarea
-                                name="q12"
-                                placeholder="Answer..."
-                                rows="3"
-                            ></textarea>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- QUESTION 13 -->
-
-                    <div class="question-card">
-
-                        <div class="question-number">
-                            13
-                        </div>
-
-                        <div class="question-content">
-
-                            <h3>
-                                May gusto ka bang itanong bago sumali sa NFD?
-                            </h3>
-
-                            <div class="answer-options">
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q13"
-                                        value="Yes"
-                                    >
-                                    Yes
-                                </label>
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="q13"
-                                        value="No"
-                                    >
-                                    No
-                                </label>
-
-                            </div>
-
-                            <textarea
-                                name="q13_details"
-                                placeholder="If Yes, please specify..."
-                                rows="2"
-                            ></textarea>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- QUESTION 14 -->
-
-                    <div class="question-card">
-
-                        <div class="question-number">
-                            14
-                        </div>
-
-                        <div class="question-content">
-
-                            <h3>
-                                Ano ang commitment na maibibigay mo sa NFD kung ma-approve ka?
-                            </h3>
-
-                            <textarea
-                                name="q14"
-                                placeholder="Answer..."
-                                rows="3"
-                            ></textarea>
-
-                        </div>
-
-                    </div>
-
+                    <label>
+                        <input
+                            type="radio"
+                            name="q3"
+                            value="Maybe"
+                        >
+                        Maybe
+                    </label>
 
                 </div>
 
             </div>
 
+        </div>
 
 
-            <!-- =================================================
-                 CTA
-            ================================================== -->
+        <!-- QUESTION 4 -->
 
-            <div class="cta">
+        <div class="question-card">
 
-                <h2>
-                    Ready to Start?
-                </h2>
+            <div class="question-number">
+                4
+            </div>
 
-                <p>
-                    Begin your NIGHTFALL DEVILS recruitment
-                    process and become part of the community.
-                </p>
+            <div class="question-content">
 
+                <h3>
+                    Handa ka bang makilahok sa NFD activities at events kapag available ka?
+                </h3>
 
-                <div class="cta-buttons">
+                <div class="answer-options">
 
-                    <a
-                        href="https://tiktok.me/group/ZSshxhc6W/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="cta-button cta-primary"
-                    >
-                        <i
-                            data-lucide="music-2"
-                            aria-hidden="true"
-                        ></i>
-                        JOIN TIKTOK RECRUITMENT GC
-                    </a>
+                    <label>
+                        <input
+                            type="radio"
+                            name="q4"
+                            value="Yes"
+                            required
+                        >
+                        Yes
+                    </label>
 
-                    <a
-                        href="join.html"
-                        class="cta-button cta-secondary"
-                    >
-                        👿 GO TO MEMBERSHIP FORM
-                    </a>
+                    <label>
+                        <input
+                            type="radio"
+                            name="q4"
+                            value="No"
+                        >
+                        No
+                    </label>
 
-                    <a
-                        href="../index.html"
-                        class="cta-button cta-tiktok"
-                    >
-                        ← BACK TO HOME
-                    </a>
+                    <label>
+                        <input
+                            type="radio"
+                            name="q4"
+                            value="Maybe"
+                        >
+                        Maybe
+                    </label>
 
                 </div>
 
             </div>
 
-        </section>
+        </div>
 
-    </main>
 
+        <!-- QUESTION 5 -->
+
+        <div class="question-card">
+
+            <div class="question-number">
+                5
+            </div>
+
+            <div class="question-content">
+
+                <h3>
+                    Kung hindi ka available sa isang NFD activity, ano ang gagawin mo?
+                </h3>
+
+                <textarea
+                    name="q5"
+                    placeholder="Answer..."
+                    rows="3"
+                    required
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION 6 -->
+
+        <div class="question-card">
+
+            <div class="question-number">
+                6
+            </div>
+
+            <div class="question-content">
+
+                <h3>
+                    Nabasa at naintindihan mo ba ang NFD rules?
+                </h3>
+
+                <div class="answer-options">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="q6"
+                            value="Yes"
+                            required
+                        >
+                        Yes
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="q6"
+                            value="No"
+                        >
+                        No
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION 7 -->
+
+        <div class="question-card">
+
+            <div class="question-number">
+                7
+            </div>
+
+            <div class="question-content">
+
+                <h3>
+                    Ano ang gagawin mo kung may member na lumalabag sa NFD rules?
+                </h3>
+
+                <textarea
+                    name="q7"
+                    placeholder="Answer..."
+                    rows="3"
+                    required
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION 8 -->
+
+        <div class="question-card">
+
+            <div class="question-number">
+                8
+            </div>
+
+            <div class="question-content">
+
+                <h3>
+                    Bakit mahalagang respetuhin ang privacy ng bawat member?
+                </h3>
+
+                <textarea
+                    name="q8"
+                    placeholder="Answer..."
+                    rows="3"
+                    required
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION 9 -->
+
+        <div class="question-card">
+
+            <div class="question-number">
+                9
+            </div>
+
+            <div class="question-content">
+
+                <h3>
+                    Nangangako ka bang hindi magbabahagi ng personal information ng ibang member nang walang permission?
+                </h3>
+
+                <div class="answer-options">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="q9"
+                            value="Yes, I Agree"
+                            required
+                        >
+                        Yes, I Agree
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="q9"
+                            value="No, I Do Not Agree"
+                        >
+                        No, I Do Not Agree
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION 10 -->
+
+        <div class="question-card">
+
+            <div class="question-number">
+                10
+            </div>
+
+            <div class="question-content">
+
+                <h3>
+                    Handa ka bang respetuhin ang decision ng NFD Admin/Moderators sa community issues?
+                </h3>
+
+                <div class="answer-options">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="q10"
+                            value="Yes"
+                            required
+                        >
+                        Yes
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="q10"
+                            value="No"
+                        >
+                        No
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="q10"
+                            value="Maybe"
+                        >
+                        Maybe
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION 11 -->
+
+        <div class="question-card">
+
+            <div class="question-number">
+                11
+            </div>
+
+            <div class="question-content">
+
+                <h3>
+                    Kung magkaroon ka ng conflict sa isang member, ano ang una mong gagawin?
+                </h3>
+
+                <div class="answer-options">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="q11"
+                            value="Kakausapin ang member privately"
+                            required
+                        >
+                        Kakausapin ang member privately
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="q11"
+                            value="Lalapit sa NFD Admin/Moderator"
+                        >
+                        Lalapit sa NFD Admin/Moderator
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="q11"
+                            value="Iba"
+                        >
+                        Iba
+                    </label>
+
+                </div>
+
+                <textarea
+                    name="q11_other"
+                    id="q11Other"
+                    placeholder="Kung Iba, pakilagay dito..."
+                    rows="2"
+                    disabled
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION 12 -->
+
+        <div class="question-card">
+
+            <div class="question-number">
+                12
+            </div>
+
+            <div class="question-content">
+
+                <h3>
+                    Ano ang ibig sabihin sa iyo ng pagiging NFD member?
+                </h3>
+
+                <textarea
+                    name="q12"
+                    placeholder="Answer..."
+                    rows="3"
+                    required
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION 13 -->
+
+        <div class="question-card">
+
+            <div class="question-number">
+                13
+            </div>
+
+            <div class="question-content">
+
+                <h3>
+                    May gusto ka bang itanong bago sumali sa NFD?
+                </h3>
+
+                <div class="answer-options">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="q13"
+                            value="Yes"
+                            required
+                        >
+                        Yes
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="q13"
+                            value="No"
+                        >
+                        No
+                    </label>
+
+                </div>
+
+                <textarea
+                    name="q13_details"
+                    id="q13Details"
+                    placeholder="If Yes, please specify..."
+                    rows="2"
+                    disabled
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION 14 -->
+
+        <div class="question-card">
+
+            <div class="question-number">
+                14
+            </div>
+
+            <div class="question-content">
+
+                <h3>
+                    Ano ang commitment na maibibigay mo sa NFD kung ma-approve ka?
+                </h3>
+
+                <textarea
+                    name="q14"
+                    placeholder="Answer..."
+                    rows="3"
+                    required
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+    </div>
 
 
     <!-- =====================================================
-         FOOTER
+         PRIVACY AGREEMENT
     ===================================================== -->
 
-    <footer>
+    <div class="agreement-box">
 
-        <strong>
-            NIGHTFALL DEVILS
-        </strong>
+        <label class="agreement-label">
+
+            <input
+                type="checkbox"
+                id="privacyAgreement"
+                required
+            >
+
+            <span>
+
+                I confirm that the information and answers
+                I provided are truthful and accurate. I understand
+                that NIGHTFALL DEVILS will use this information
+                for recruitment review and membership processing.
+                I also agree to respect the privacy of other
+                NFD members.
+
+            </span>
+
+        </label>
+
+    </div>
+
+
+    <!-- =====================================================
+         FORM MESSAGE
+    ===================================================== -->
+
+    <div
+        id="formMessage"
+        class="form-message"
+    ></div>
+
+
+    <!-- =====================================================
+         SUBMIT
+    ===================================================== -->
+
+    <div class="submit-area">
+
+        <button
+            type="submit"
+            class="submit-button"
+            id="submitButton"
+        >
+
+            <i data-lucide="send"></i>
+
+            <span id="submitButtonText">
+                SUBMIT RECRUITMENT ANSWERS
+            </span>
+
+        </button>
+
+        <div class="submit-note">
+
+            Please review all answers before submitting.
+            Your application will be reviewed by the
+            NIGHTFALL DEVILS administration.
+
+        </div>
+
+    </div>
+
+
+</div>
+
+</form>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<div class="cta">
+
+    <h2>
+        Need Recruitment Assistance?
+    </h2>
+
+    <p>
+        If you have not completed the recruitment
+        screening yet, you may join the official
+        TikTok recruitment GC.
+    </p>
+
+
+    <div class="cta-buttons">
+
+        <a
+            href="https://tiktok.me/group/ZSshxhc6W/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-button cta-primary"
+        >
+
+            <i data-lucide="music-2"></i>
+
+            JOIN TIKTOK RECRUITMENT GC
+
+        </a>
+
+
+        <a
+            href="join.html"
+            class="cta-button cta-secondary"
+        >
+
+            <i data-lucide="user-plus"></i>
+
+            GO TO MEMBERSHIP FORM
+
+        </a>
+
+
+        <a
+            href="../index.html"
+            class="cta-button cta-tiktok"
+        >
+
+            <i data-lucide="arrow-left"></i>
+
+            BACK TO HOME
+
+        </a>
+
+    </div>
+
+</div>
+
+
+</section>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <strong>
+        NIGHTFALL DEVILS
+    </strong>
+
+    <br>
+
+    Official Community • Established October 18, 2026
+
+    <br><br>
+
+    Built on friendship, respect, unity, and support.
+
+</footer>
+
+
+<!-- =====================================================
+     SUCCESS MODAL
+===================================================== -->
+
+<div
+    class="success-modal"
+    id="successModal"
+>
+
+    <div class="success-modal-card">
+
+        <div class="success-icon">
+
+            <i data-lucide="check"></i>
+
+        </div>
+
+        <h2>
+            Application Submitted!
+        </h2>
+
+        <p>
+
+            Your NIGHTFALL DEVILS recruitment
+            application has been successfully submitted.
+
+            Please keep your application ID for reference.
+
+        </p>
+
+
+        <div class="application-id-box">
+
+            <span class="application-id-label">
+                APPLICATION ID
+            </span>
+
+            <span
+                class="application-id-value"
+                id="applicationIdDisplay"
+            >
+                NFD-26-REQ-0000
+            </span>
+
+        </div>
+
+
+        <p>
+
+            Your application status is currently
+            <strong>Pending</strong>.
+
+            The NFD administration will review
+            your application.
+
+        </p>
 
         <br>
 
-        Official Community • Established October 18, 2026
+        <button
+            type="button"
+            class="modal-close"
+            id="closeSuccessModal"
+        >
 
-        <br><br>
+            CLOSE
 
-        Built on friendship, respect, unity, and support.
+        </button>
 
-    </footer>
+    </div>
 
-
-
-    <!-- =====================================================
-         JAVASCRIPT
-    ===================================================== -->
-
-    <script>
-
-        const menuToggle =
-            document.getElementById("menuToggle");
-
-        const mainNav =
-            document.getElementById("mainNav");
+</div>
 
 
-        if (menuToggle && mainNav) {
+<!-- =====================================================
+     MOBILE NAVIGATION
+===================================================== -->
 
-            menuToggle.addEventListener(
+<script>
+
+const menuToggle =
+    document.getElementById("menuToggle");
+
+const mainNav =
+    document.getElementById("mainNav");
+
+
+if (menuToggle && mainNav) {
+
+    menuToggle.addEventListener(
+        "click",
+        function () {
+
+            const isOpen =
+                mainNav.classList.toggle("show");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                isOpen ? "true" : "false"
+            );
+
+        }
+    );
+
+
+    mainNav
+        .querySelectorAll("a")
+        .forEach(function (link) {
+
+            link.addEventListener(
                 "click",
                 function () {
 
-                    const isOpen =
-                        mainNav.classList.toggle("show");
+                    mainNav.classList.remove("show");
 
                     menuToggle.setAttribute(
                         "aria-expanded",
-                        isOpen ? "true" : "false"
+                        "false"
                     );
 
                 }
             );
 
+        });
 
-            mainNav
-                .querySelectorAll("a")
-                .forEach(function (link) {
+}
 
-                    link.addEventListener(
-                        "click",
-                        function () {
+</script>
 
-                            mainNav.classList.remove("show");
 
-                            menuToggle.setAttribute(
-                                "aria-expanded",
-                                "false"
-                            );
+<!-- =====================================================
+     FIREBASE RECRUITMENT SUBMISSION
+===================================================== -->
 
-                        }
-                    );
+<script type="module">
 
-                });
+import {
+    collection,
+    addDoc,
+    serverTimestamp
+}
+from
+"https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
-        }
+import {
+    db
+}
+from "../js/firebase.js";
 
-    </script>
 
+/* =====================================================
+   ELEMENTS
+===================================================== */
 
+const recruitmentForm =
+    document.getElementById(
+        "recruitmentForm"
+    );
 
-    <!-- =====================================================
-         RECRUITMENT STATISTICS - LIVE MEMBER REQUEST COUNTS
-         Reads the actual memberRequests collection.
-         Numbers update automatically in real time.
-    ====================================================== -->
+const submitButton =
+    document.getElementById(
+        "submitButton"
+    );
 
-    <script type="module">
+const submitButtonText =
+    document.getElementById(
+        "submitButtonText"
+    );
 
-        import {
-            collection,
-            onSnapshot
-        } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+const formMessage =
+    document.getElementById(
+        "formMessage"
+    );
 
-        import { db } from "../js/firebase.js";
+const successModal =
+    document.getElementById(
+        "successModal"
+    );
 
+const applicationIdDisplay =
+    document.getElementById(
+        "applicationIdDisplay"
+    );
 
-        // =================================================
-        // STATISTIC ELEMENTS
-        // =================================================
+const closeSuccessModal =
+    document.getElementById(
+        "closeSuccessModal"
+    );
 
-        const totalApplicantsStat =
-            document.getElementById("totalMembersStat");
 
-        const approvedStat =
-            document.getElementById("approvedStat");
+/* =====================================================
+   MESSAGE
+===================================================== */
 
-        const pendingStat =
-            document.getElementById("pendingStat");
+function showMessage(
+    message,
+    type
+) {
 
-        const rejectedStat =
-            document.getElementById("rejectedStat");
+    if (!formMessage) return;
 
+    formMessage.textContent =
+        message;
 
-        // =================================================
-        // SET STAT NUMBER
-        // =================================================
+    formMessage.className =
+        "form-message show " + type;
 
-        function setStat(element, value) {
+    formMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
 
-            if (!element) return;
+}
 
-            element.textContent =
-                Number(value || 0).toLocaleString();
 
-        }
+/* =====================================================
+   GENERATE APPLICATION ID
+===================================================== */
 
+function generateApplicationId() {
 
-        // =================================================
-        // LIVE MEMBER REQUESTS COLLECTION
-        //
-        // Statistics are calculated directly from the
-        // actual recruitment records in memberRequests.
-        //
-        // Every document = 1 applicant.
-        // =================================================
+    const now =
+        new Date();
 
-        const memberRequestsRef =
-            collection(db, "memberRequests");
-
-
-        onSnapshot(
-
-            memberRequestsRef,
-
-            (snapshot) => {
-
-                let totalApplicants = 0;
-                let approved = 0;
-                let pending = 0;
-                let rejected = 0;
-
-
-                // =================================================
-                // COUNT ACTUAL RECORDS
-                // =================================================
-
-                snapshot.forEach((requestDoc) => {
-
-                    const data =
-                        requestDoc.data() || {};
-
-
-                    // Every record is one applicant.
-                    totalApplicants++;
-
-
-                    // ---------------------------------------------
-                    // Read application status
-                    // ---------------------------------------------
-
-                    const status =
-                        String(data.status || "pending")
-                            .trim()
-                            .toLowerCase();
-
-
-                    // ---------------------------------------------
-                    // Count status
-                    // ---------------------------------------------
-
-                    if (status === "approved") {
-
-                        approved++;
-
-                    }
-
-                    else if (
-                        status === "rejected" ||
-                        status === "declined"
-                    ) {
-
-                        rejected++;
-
-                    }
-
-                    else {
-
-                        // Any other status is treated as pending.
-                        pending++;
-
-                    }
-
-                });
-
-
-                // =================================================
-                // DISPLAY ACTUAL COUNTS
-                // =================================================
-
-                setStat(
-                    totalApplicantsStat,
-                    totalApplicants
-                );
-
-                setStat(
-                    approvedStat,
-                    approved
-                );
-
-                setStat(
-                    pendingStat,
-                    pending
-                );
-
-                setStat(
-                    rejectedStat,
-                    rejected
-                );
-
-
-                // =================================================
-                // CONSOLE DEBUG
-                // =================================================
-
-                console.log(
-                    "NIGHTFALL DEVILS Recruitment Statistics:",
-                    {
-                        totalApplicants:
-                            totalApplicants,
-
-                        approved:
-                            approved,
-
-                        pending:
-                            pending,
-
-                        rejected:
-                            rejected
-                    }
-                );
-
-            },
-
-
-            // =================================================
-            // FIREBASE ERROR
-            // =================================================
-
-            (error) => {
-
-                console.error(
-                    "Unable to load recruitment statistics:",
-                    error
-                );
-
-
-                // Keep the public page clean.
-                // No error/status text is displayed.
-
-                setStat(
-                    totalApplicantsStat,
-                    0
-                );
-
-                setStat(
-                    approvedStat,
-                    0
-                );
-
-                setStat(
-                    pendingStat,
-                    0
-                );
-
-                setStat(
-                    rejectedStat,
-                    0
-                );
-
-            }
-
+    const year =
+        String(
+            now.getFullYear()
+        ).slice(-2);
+
+    const random =
+        Math.floor(
+            1000 +
+            Math.random() * 9000
         );
 
-    </script>
+    return `NFD-${year}-REQ-${random}`;
+
+}
 
 
-    <!-- =====================================================
-         LUCIDE ICON INITIALIZATION
-    ====================================================== -->
+/* =====================================================
+   CLEAN TEXT
+===================================================== */
 
-    <script>
+function cleanText(value) {
 
-        document.addEventListener(
-            "DOMContentLoaded",
+    return String(
+        value || ""
+    ).trim();
+
+}
+
+
+/* =====================================================
+   GET RADIO VALUE
+===================================================== */
+
+function getRadioValue(name) {
+
+    const selected =
+        document.querySelector(
+            `input[name="${name}"]:checked`
+        );
+
+    return selected
+        ? cleanText(selected.value)
+        : "";
+
+}
+
+
+/* =====================================================
+   ENABLE / DISABLE CONDITIONAL FIELDS
+===================================================== */
+
+const q11Inputs =
+    document.querySelectorAll(
+        'input[name="q11"]'
+    );
+
+const q11Other =
+    document.getElementById(
+        "q11Other"
+    );
+
+
+q11Inputs.forEach(
+    function (input) {
+
+        input.addEventListener(
+            "change",
             function () {
 
-                if (window.lucide) {
+                if (
+                    this.value === "Iba"
+                    &&
+                    this.checked
+                ) {
 
-                    lucide.createIcons();
+                    q11Other.disabled =
+                        false;
+
+                    q11Other.required =
+                        true;
+
+                    q11Other.focus();
+
+                }
+                else {
+
+                    q11Other.disabled =
+                        true;
+
+                    q11Other.required =
+                        false;
+
+                    q11Other.value =
+                        "";
 
                 }
 
             }
         );
 
-    </script>
+    }
+);
+
+
+const q13Inputs =
+    document.querySelectorAll(
+        'input[name="q13"]'
+    );
+
+const q13Details =
+    document.getElementById(
+        "q13Details"
+    );
+
+
+q13Inputs.forEach(
+    function (input) {
+
+        input.addEventListener(
+            "change",
+            function () {
+
+                if (
+                    this.value === "Yes"
+                    &&
+                    this.checked
+                ) {
+
+                    q13Details.disabled =
+                        false;
+
+                    q13Details.required =
+                        true;
+
+                    q13Details.focus();
+
+                }
+                else {
+
+                    q13Details.disabled =
+                        true;
+
+                    q13Details.required =
+                        false;
+
+                    q13Details.value =
+                        "";
+
+                }
+
+            }
+        );
+
+    }
+);
+
+
+/* =====================================================
+   SUBMIT FORM
+===================================================== */
+
+if (recruitmentForm) {
+
+    recruitmentForm.addEventListener(
+        "submit",
+        async function (event) {
+
+            event.preventDefault();
+
+
+            /* ---------------------------------------------
+               HTML VALIDATION
+            --------------------------------------------- */
+
+            if (
+                !recruitmentForm.checkValidity()
+            ) {
+
+                recruitmentForm.reportValidity();
+
+                showMessage(
+                    "Please complete all required fields before submitting.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            /* ---------------------------------------------
+               EXTRA Q9 CHECK
+            --------------------------------------------- */
+
+            const q9 =
+                getRadioValue("q9");
+
+            if (
+                q9 !== "Yes, I Agree"
+            ) {
+
+                showMessage(
+                    "You must agree to the NFD privacy commitment before submitting your application.",
+                    "error"
+                );
+
+                document
+                    .querySelector(
+                        '[name="q9"]'
+                    )
+                    ?.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+                return;
+
+            }
+
+
+            /* ---------------------------------------------
+               Q6 RULES CHECK
+            --------------------------------------------- */
+
+            const q6 =
+                getRadioValue("q6");
+
+            if (
+                q6 !== "Yes"
+            ) {
+
+                showMessage(
+                    "You must confirm that you have read and understood the NFD rules.",
+                    "error"
+                );
+
+                document
+                    .querySelector(
+                        '[name="q6"]'
+                    )
+                    ?.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+                return;
+
+            }
+
+
+            /* ---------------------------------------------
+               PRIVACY AGREEMENT
+            --------------------------------------------- */
+
+            const privacyAgreement =
+                document.getElementById(
+                    "privacyAgreement"
+                );
+
+            if (
+                !privacyAgreement.checked
+            ) {
+
+                showMessage(
+                    "Please accept the privacy and application agreement.",
+                    "error"
+                );
+
+                privacyAgreement.focus();
+
+                return;
+
+            }
+
+
+            /* ---------------------------------------------
+               READ APPLICANT INFORMATION
+            --------------------------------------------- */
+
+            const tiktokUsername =
+                cleanText(
+                    document.getElementById(
+                        "tiktokUsername"
+                    ).value
+                );
+
+            const displayName =
+                cleanText(
+                    document.getElementById(
+                        "displayName"
+                    ).value
+                );
+
+            const email =
+                cleanText(
+                    document.getElementById(
+                        "email"
+                    ).value
+                ).toLowerCase();
+
+            const referredBy =
+                cleanText(
+                    document.getElementById(
+                        "referredBy"
+                    ).value
+                );
+
+
+            /* ---------------------------------------------
+               READ QUESTIONS
+            --------------------------------------------- */
+
+            const q1 =
+                cleanText(
+                    document.querySelector(
+                        '[name="q1"]'
+                    ).value
+                );
+
+            const q2 =
+                cleanText(
+                    document.querySelector(
+                        '[name="q2"]'
+                    ).value
+                );
+
+            const q3 =
+                getRadioValue("q3");
+
+            const q4 =
+                getRadioValue("q4");
+
+            const q5 =
+                cleanText(
+                    document.querySelector(
+                        '[name="q5"]'
+                    ).value
+                );
+
+            const q7 =
+                cleanText(
+                    document.querySelector(
+                        '[name="q7"]'
+                    ).value
+                );
+
+            const q8 =
+                cleanText(
+                    document.querySelector(
+                        '[name="q8"]'
+                    ).value
+                );
+
+            const q10 =
+                getRadioValue("q10");
+
+            const q11 =
+                getRadioValue("q11");
+
+            const q11OtherValue =
+                cleanText(
+                    q11Other?.value
+                );
+
+            const q12 =
+                cleanText(
+                    document.querySelector(
+                        '[name="q12"]'
+                    ).value
+                );
+
+            const q13 =
+                getRadioValue("q13");
+
+            const q13DetailsValue =
+                cleanText(
+                    q13Details?.value
+                );
+
+            const q14 =
+                cleanText(
+                    document.querySelector(
+                        '[name="q14"]'
+                    ).value
+                );
+
+
+            /* ---------------------------------------------
+               CONDITIONAL VALIDATION
+            --------------------------------------------- */
+
+            if (
+                q11 === "Iba"
+                &&
+                !q11OtherValue
+            ) {
+
+                showMessage(
+                    "Please specify your answer for Question 11.",
+                    "error"
+                );
+
+                q11Other.focus();
+
+                return;
+
+            }
+
+
+            if (
+                q13 === "Yes"
+                &&
+                !q13DetailsValue
+            ) {
+
+                showMessage(
+                    "Please specify your question for Question 13.",
+                    "error"
+                );
+
+                q13Details.focus();
+
+                return;
+
+            }
+
+
+            /* ---------------------------------------------
+               GENERATE APPLICATION ID
+            --------------------------------------------- */
+
+            const applicationId =
+                generateApplicationId();
+
+
+            /* ---------------------------------------------
+               FINAL FIRESTORE DATA
+            --------------------------------------------- */
+
+            const applicationData = {
+
+                applicationId:
+
+                    applicationId,
+
+                tiktokUsername:
+
+                    tiktokUsername,
+
+                displayName:
+
+                    displayName,
+
+                email:
+
+                    email,
+
+                referredBy:
+
+                    referredBy,
+
+
+                answers: {
+
+                    q1:
+                        q1,
+
+                    q2:
+                        q2,
+
+                    q3:
+                        q3,
+
+                    q4:
+                        q4,
+
+                    q5:
+                        q5,
+
+                    q6:
+                        q6,
+
+                    q7:
+                        q7,
+
+                    q8:
+                        q8,
+
+                    q9:
+                        q9,
+
+                    q10:
+                        q10,
+
+                    q11:
+                        q11,
+
+                    q11_other:
+                        q11 === "Iba"
+                            ? q11OtherValue
+                            : "",
+
+                    q12:
+                        q12,
+
+                    q13:
+                        q13,
+
+                    q13_details:
+                        q13 === "Yes"
+                            ? q13DetailsValue
+                            : "",
+
+                    q14:
+                        q14
+
+                },
+
+
+                status:
+                    "pending",
+
+                createdAt:
+                    serverTimestamp(),
+
+                submittedAt:
+                    serverTimestamp(),
+
+                reviewedAt:
+                    null,
+
+                reviewedBy:
+                    "",
+
+                rejectionReason:
+                    ""
+
+            };
+
+
+            /* ---------------------------------------------
+               DISABLE BUTTON
+            --------------------------------------------- */
+
+            submitButton.disabled =
+                true;
+
+            submitButtonText.textContent =
+                "SUBMITTING APPLICATION...";
+
+
+            try {
+
+
+                /* -----------------------------------------
+                   SAVE TO FIRESTORE
+                ----------------------------------------- */
+
+                await addDoc(
+                    collection(
+                        db,
+                        "memberRequests"
+                    ),
+                    applicationData
+                );
+
+
+                /* -----------------------------------------
+                   SUCCESS
+                ----------------------------------------- */
+
+                console.log(
+                    "NFD recruitment application submitted:",
+                    applicationId
+                );
+
+
+                applicationIdDisplay.textContent =
+                    applicationId;
+
+
+                successModal.classList.add(
+                    "show"
+                );
+
+
+                /* -----------------------------------------
+                   RESET FORM
+                ----------------------------------------- */
+
+                recruitmentForm.reset();
+
+
+                /* -----------------------------------------
+                   RESET CONDITIONAL FIELDS
+                ----------------------------------------- */
+
+                q11Other.disabled =
+                    true;
+
+                q11Other.required =
+                    false;
+
+                q11Other.value =
+                    "";
+
+
+                q13Details.disabled =
+                    true;
+
+                q13Details.required =
+                    false;
+
+                q13Details.value =
+                    "";
+
+
+                /* -----------------------------------------
+                   CLEAR MESSAGE
+                ----------------------------------------- */
+
+                formMessage.className =
+                    "form-message";
+
+                formMessage.textContent =
+                    "";
+
+
+            }
+            catch (error) {
+
+                console.error(
+                    "NFD recruitment submission error:",
+                    error
+                );
+
+
+                let errorMessage =
+                    "Unable to submit your application. Please try again.";
+
+                if (
+                    error?.code ===
+                    "permission-denied"
+                ) {
+
+                    errorMessage =
+                        "Submission was blocked by Firebase security rules. Please contact the NFD administrator.";
+
+                }
+
+
+                showMessage(
+                    errorMessage,
+                    "error"
+                );
+
+            }
+            finally {
+
+                submitButton.disabled =
+                    false;
+
+                submitButtonText.textContent =
+                    "SUBMIT RECRUITMENT ANSWERS";
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   CLOSE SUCCESS MODAL
+===================================================== */
+
+if (closeSuccessModal) {
+
+    closeSuccessModal.addEventListener(
+        "click",
+        function () {
+
+            successModal.classList.remove(
+                "show"
+            );
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   CLOSE MODAL WHEN CLICKING BACKGROUND
+===================================================== */
+
+if (successModal) {
+
+    successModal.addEventListener(
+        "click",
+        function (event) {
+
+            if (
+                event.target ===
+                successModal
+            ) {
+
+                successModal.classList.remove(
+                    "show"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+</script>
+
+
+<!-- =====================================================
+     LUCIDE ICON INITIALIZATION
+===================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        if (
+            window.lucide
+        ) {
+
+            lucide.createIcons();
+
+        }
+
+    }
+);
+
+</script>
 
 
 </body>
