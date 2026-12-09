@@ -1,1889 +1,1474 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="theme-color"
-        content="#090909"
-    >
+    <meta name="theme-color"
+          content="#b8bcc2">
 
-    <title>
-        Recruitment Requests | NIGHTFALL DEVILS
-    </title>
+    <title>NDF Recruitment Requests</title>
 
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
+    <!-- =====================================================
+         GOOGLE FONT
+    ====================================================== -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
 
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
-
+    <!-- =====================================================
+         LUCIDE ICONS
+    ====================================================== -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
 
         /* =====================================================
            ROOT
-        ===================================================== */
+        ====================================================== */
 
         :root {
-
             --red: #d71920;
-            --red-dark: #a90f15;
+            --red-dark: #b51218;
+            --red-light: #f4d6d8;
 
-            --gold: #f5c542;
-            --gold-dark: #c79b22;
+            --bg: #b8bcc2;
+            --sidebar: #aeb3b9;
+            --card: #d2d5d9;
+            --card-light: #e0e2e4;
 
-            --black: #090909;
-            --black-2: #111111;
-            --black-3: #171717;
+            --black: #111111;
+            --black-soft: #252525;
+
+            --gray-dark: #4e5358;
+            --gray: #70757a;
+            --gray-light: #969ba0;
 
             --white: #ffffff;
-            --text: #eeeeee;
-            --muted: #a7a7a7;
 
-            --green: #22c55e;
-            --orange: #f59e0b;
-            --blue: #3b82f6;
+            --green: #198754;
+            --green-light: #d8eadf;
 
-            --border: rgba(255,255,255,.08);
+            --yellow: #a97800;
+            --yellow-light: #f4e7bd;
+
+            --border: #979ca1;
 
             --shadow:
-                0 12px 35px rgba(0,0,0,.35);
+                0 4px 12px rgba(0, 0, 0, 0.08);
 
+            --shadow-lg:
+                0 12px 35px rgba(0, 0, 0, 0.18);
         }
 
+
+        /* =====================================================
+           RESET
+        ====================================================== */
 
         * {
-
-            box-sizing: border-box;
-
             margin: 0;
-
             padding: 0;
-
+            box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
-
-            font-family: "Poppins", sans-serif;
-
-            background:
-                radial-gradient(
-                    circle at top right,
-                    rgba(215,25,32,.10),
-                    transparent 30%
-                ),
-                var(--black);
-
-            color: var(--text);
-
             min-height: 100vh;
 
-        }
+            font-family:
+                "Poppins",
+                "Segoe UI",
+                Arial,
+                sans-serif;
 
+            background: var(--bg);
+            color: var(--black);
+        }
 
         button,
         input,
         select,
         textarea {
-
             font-family: inherit;
-
         }
-
 
         button {
-
             cursor: pointer;
-
         }
 
-
         a {
-
-            color: inherit;
-
             text-decoration: none;
-
         }
 
 
         /* =====================================================
-           LOADING
-        ===================================================== */
+           APP LAYOUT
+        ====================================================== */
 
-        #loadingScreen {
-
-            position: fixed;
-
-            inset: 0;
-
-            z-index: 99999;
-
-            background: #090909;
-
+        .app {
+            min-height: 100vh;
             display: flex;
-
-            flex-direction: column;
-
-            align-items: center;
-
-            justify-content: center;
-
-            gap: 18px;
-
-        }
-
-
-        .loading-logo {
-
-            width: 75px;
-
-            height: 75px;
-
-            border-radius: 50%;
-
-            border: 3px solid var(--red);
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            font-size: 30px;
-
-            color: var(--gold);
-
-            box-shadow:
-                0 0 25px rgba(215,25,32,.35);
-
-        }
-
-
-        .loader {
-
-            width: 40px;
-
-            height: 40px;
-
-            border-radius: 50%;
-
-            border: 4px solid rgba(255,255,255,.12);
-
-            border-top-color: var(--red);
-
-            animation: spin .8s linear infinite;
-
-        }
-
-
-        @keyframes spin {
-
-            to {
-
-                transform: rotate(360deg);
-
-            }
-
-        }
-
-
-        .loading-text {
-
-            color: var(--muted);
-
-            font-size: 13px;
-
         }
 
 
         /* =====================================================
            SIDEBAR
-        ===================================================== */
+        ====================================================== */
 
         .sidebar {
-
             position: fixed;
 
-            left: 0;
-
             top: 0;
-
+            left: 0;
             bottom: 0;
 
             width: 260px;
 
-            background:
-                linear-gradient(
-                    180deg,
-                    #101010,
-                    #090909
-                );
+            background: var(--sidebar);
 
-            border-right: 1px solid var(--border);
+            border-right:
+                1px solid #858a8f;
 
             z-index: 1000;
 
+            display: flex;
+            flex-direction: column;
+
+            transition: 0.3s ease;
+
             overflow-y: auto;
-
         }
-
 
         .sidebar-header {
+            padding: 22px 20px;
 
-            padding: 24px 20px;
-
-            border-bottom: 1px solid var(--border);
-
+            border-bottom:
+                1px solid #92979c;
         }
-
 
         .brand {
-
             display: flex;
-
             align-items: center;
-
             gap: 12px;
 
+            color: var(--black);
         }
 
-
-        .brand-icon {
-
-            width: 45px;
-
-            height: 45px;
-
-            border-radius: 50%;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--red),
-                    #760b0f
-                );
-
-            color: var(--gold);
-
-            font-size: 20px;
-
-            box-shadow:
-                0 0 20px rgba(215,25,32,.25);
-
-        }
-
-
-        .brand-title {
-
-            font-weight: 800;
-
-            font-size: 15px;
-
-            letter-spacing: .5px;
-
-        }
-
-
-        .brand-subtitle {
-
-            color: var(--muted);
-
-            font-size: 10px;
-
-            margin-top: 2px;
-
-        }
-
-
-        .sidebar-section {
-
-            padding: 18px 14px 8px;
-
-            color: #666;
-
-            font-size: 10px;
-
-            font-weight: 700;
-
-            letter-spacing: 1.3px;
-
-            text-transform: uppercase;
-
-        }
-
-
-        .sidebar-link {
-
-            margin: 3px 10px;
-
-            padding: 12px 13px;
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 12px;
-
-            border-radius: 10px;
-
-            color: #bdbdbd;
-
-            font-size: 13px;
-
-            transition: .2s ease;
-
-        }
-
-
-        .sidebar-link:hover {
-
-            background: rgba(215,25,32,.10);
-
-            color: #fff;
-
-        }
-
-
-        .sidebar-link.active {
-
-            background:
-                linear-gradient(
-                    90deg,
-                    rgba(215,25,32,.20),
-                    rgba(215,25,32,.06)
-                );
-
-            color: #fff;
-
-            border-left: 3px solid var(--red);
-
-        }
-
-
-        .sidebar-link i {
-
-            width: 22px;
-
-            text-align: center;
-
-            color: var(--gold);
-
-        }
-
-
-        .sidebar-link .badge {
-
-            margin-left: auto;
-
-            min-width: 21px;
-
-            height: 21px;
-
-            padding: 0 6px;
-
-            border-radius: 20px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            background: var(--red);
-
-            color: white;
-
-            font-size: 10px;
-
-            font-weight: 700;
-
-        }
-
-
-        .sidebar-bottom {
-
-            margin-top: 20px;
-
-            padding: 15px;
-
-            border-top: 1px solid var(--border);
-
-        }
-
-
-        .admin-card {
-
-            padding: 13px;
+        .brand-logo {
+            width: 46px;
+            height: 46px;
 
             border-radius: 12px;
 
-            background: var(--black-3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-            border: 1px solid var(--border);
+            background: var(--red);
+            color: var(--white);
 
+            font-size: 20px;
+            font-weight: 800;
+
+            box-shadow:
+                0 4px 10px
+                rgba(215, 25, 32, 0.25);
         }
 
-
-        .admin-label {
-
-            font-size: 9px;
-
-            text-transform: uppercase;
-
-            color: #777;
-
-            letter-spacing: 1px;
-
+        .brand-text {
+            line-height: 1.15;
         }
 
+        .brand-name {
+            font-size: 16px;
+            font-weight: 800;
 
-        .admin-email {
+            color: var(--black);
+        }
 
-            font-size: 11px;
-
-            color: #ddd;
-
+        .brand-subtitle {
             margin-top: 4px;
 
-            word-break: break-all;
+            font-size: 10px;
+            font-weight: 600;
 
+            color: var(--red);
+
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
 
-        .logout-btn {
+        /* =====================================================
+           SIDEBAR NAV
+        ====================================================== */
+
+        .sidebar-nav {
+            padding: 15px 10px;
+            flex: 1;
+        }
+
+        .nav-label {
+            padding:
+                10px 12px 7px;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            color: #555a5f;
+
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
 
             width: 100%;
 
-            margin-top: 10px;
+            padding: 12px 13px;
 
-            padding: 10px;
+            margin-bottom: 4px;
 
-            border: 1px solid rgba(215,25,32,.35);
+            border-radius: 10px;
 
-            border-radius: 9px;
+            color: #202020;
 
-            background: rgba(215,25,32,.08);
+            font-size: 13px;
+            font-weight: 600;
 
-            color: #ff8b8f;
+            transition: 0.2s ease;
+        }
 
-            font-size: 12px;
+        .sidebar-link:hover {
+            background: #d2d5d9;
+            color: var(--red);
+        }
 
+        .sidebar-link.active {
+            background: var(--red);
+            color: white;
+
+            box-shadow:
+                0 4px 10px
+                rgba(0, 0, 0, 0.12);
+        }
+
+        .sidebar-link i {
+            width: 18px;
+            height: 18px;
+
+            flex-shrink: 0;
         }
 
 
-        .logout-btn:hover {
+        /* =====================================================
+           SIDEBAR FOOTER
+        ====================================================== */
 
-            background: var(--red);
+        .sidebar-footer {
+            padding: 15px;
 
-            color: white;
+            border-top:
+                1px solid #92979c;
+        }
 
+        .admin-box {
+            background: #d2d5d9;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 10px;
+
+            padding: 12px;
+        }
+
+        .admin-label {
+            font-size: 10px;
+            font-weight: 700;
+
+            color: #666;
+
+            text-transform: uppercase;
+        }
+
+        .admin-email {
+            margin-top: 5px;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            color: var(--black);
+
+            word-break: break-word;
         }
 
 
         /* =====================================================
            MAIN
-        ===================================================== */
+        ====================================================== */
 
         .main {
-
             margin-left: 260px;
+
+            width: calc(100% - 260px);
 
             min-height: 100vh;
 
+            background: var(--bg);
         }
 
 
+        /* =====================================================
+           TOPBAR
+        ====================================================== */
+
         .topbar {
-
             height: 72px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
 
             padding: 0 28px;
 
-            border-bottom: 1px solid var(--border);
+            background: var(--sidebar);
 
-            background: rgba(9,9,9,.90);
-
-            backdrop-filter: blur(12px);
-
-            position: sticky;
-
-            top: 0;
-
-            z-index: 900;
-
-        }
-
-
-        .topbar-left {
+            border-bottom:
+                1px solid #858a8f;
 
             display: flex;
-
             align-items: center;
+            justify-content: space-between;
 
-            gap: 12px;
+            position: sticky;
+            top: 0;
 
+            z-index: 500;
         }
 
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
         .mobile-menu {
-
             display: none;
 
+            border: none;
+
             width: 40px;
-
             height: 40px;
-
-            border: 1px solid var(--border);
 
             border-radius: 9px;
 
-            background: var(--black-3);
-
+            background: var(--red);
             color: white;
-
         }
 
-
-        .page-title {
-
+        .topbar-title {
             font-size: 18px;
+            font-weight: 800;
 
-            font-weight: 700;
-
+            color: var(--black);
         }
 
-
-        .page-title span {
-
-            color: var(--red);
-
+        .topbar-subtitle {
+            font-size: 11px;
+            color: #555;
         }
 
-
-        .topbar-right {
-
+        .admin-badge {
             display: flex;
-
             align-items: center;
+            gap: 8px;
 
-            gap: 10px;
+            padding: 8px 12px;
 
-        }
+            border-radius: 20px;
 
+            background: #d2d5d9;
 
-        .admin-status {
+            border:
+                1px solid var(--border);
 
-            display: flex;
-
-            align-items: center;
-
-            gap: 7px;
+            color: var(--black);
 
             font-size: 11px;
-
-            color: var(--muted);
-
+            font-weight: 700;
         }
 
-
-        .online-dot {
-
+        .admin-dot {
             width: 8px;
-
             height: 8px;
 
             border-radius: 50%;
 
             background: var(--green);
-
-            box-shadow:
-                0 0 10px rgba(34,197,94,.7);
-
-        }
-
-
-        .content {
-
-            padding: 28px;
-
         }
 
 
         /* =====================================================
-           HEADER
-        ===================================================== */
+           CONTENT
+        ====================================================== */
+
+        .content {
+            padding: 28px;
+        }
+
+
+        /* =====================================================
+           HERO
+        ====================================================== */
 
         .hero {
+            padding: 26px;
+
+            border-radius: 16px;
+
+            background: var(--card);
+
+            border:
+                1px solid var(--border);
+
+            box-shadow: var(--shadow);
+
+            margin-bottom: 22px;
 
             display: flex;
-
-            align-items: flex-start;
-
+            align-items: center;
             justify-content: space-between;
 
             gap: 20px;
-
-            margin-bottom: 24px;
-
         }
 
+        .hero-content {
+            max-width: 760px;
+        }
 
-        .hero h1 {
-
-            font-size: 27px;
-
-            line-height: 1.2;
-
+        .hero-title {
+            font-size: 26px;
             font-weight: 800;
 
+            color: var(--black);
+
+            line-height: 1.2;
         }
 
-
-        .hero h1 span {
-
-            color: var(--gold);
-
+        .hero-title span {
+            color: var(--red);
         }
 
-
-        .hero p {
-
+        .hero-text {
             margin-top: 8px;
 
-            color: var(--muted);
-
             font-size: 13px;
+            line-height: 1.7;
 
-            max-width: 650px;
-
+            color: #484848;
         }
 
+        .hero-icon {
+            width: 70px;
+            height: 70px;
 
-        .back-btn {
+            flex-shrink: 0;
 
-            display: inline-flex;
+            border-radius: 18px;
 
+            display: flex;
             align-items: center;
+            justify-content: center;
 
-            gap: 8px;
-
-            padding: 11px 15px;
-
-            border-radius: 9px;
-
-            background: var(--black-3);
-
-            border: 1px solid var(--border);
-
-            color: #ddd;
-
-            font-size: 12px;
-
-        }
-
-
-        .back-btn:hover {
-
-            border-color: var(--red);
-
+            background: var(--red);
             color: white;
 
+            box-shadow:
+                0 6px 15px
+                rgba(215, 25, 32, 0.22);
+        }
+
+        .hero-icon i {
+            width: 34px;
+            height: 34px;
         }
 
 
         /* =====================================================
            STATS
-        ===================================================== */
+        ====================================================== */
 
         .stats-grid {
-
             display: grid;
 
             grid-template-columns:
-                repeat(4, minmax(0, 1fr));
+                repeat(4, 1fr);
 
             gap: 15px;
 
             margin-bottom: 22px;
-
         }
 
-
         .stat-card {
+            background: var(--card);
 
-            position: relative;
-
-            overflow: hidden;
-
-            padding: 18px;
+            border:
+                1px solid var(--border);
 
             border-radius: 14px;
 
-            background:
-                linear-gradient(
-                    145deg,
-                    #171717,
-                    #101010
-                );
-
-            border: 1px solid var(--border);
+            padding: 20px;
 
             box-shadow: var(--shadow);
 
-        }
-
-
-        .stat-card::after {
-
-            content: "";
-
-            position: absolute;
-
-            width: 90px;
-
-            height: 90px;
-
-            right: -35px;
-
-            bottom: -35px;
-
-            border-radius: 50%;
-
-            background: rgba(215,25,32,.08);
-
-        }
-
-
-        .stat-top {
-
             display: flex;
-
             align-items: center;
 
-            justify-content: space-between;
+            gap: 15px;
 
+            transition: 0.2s ease;
         }
 
+        .stat-card:hover {
+            transform: translateY(-2px);
+
+            background: #dfe1e3;
+        }
 
         .stat-icon {
+            width: 48px;
+            height: 48px;
 
-            width: 38px;
+            flex-shrink: 0;
 
-            height: 38px;
-
-            border-radius: 10px;
+            border-radius: 12px;
 
             display: flex;
-
             align-items: center;
-
             justify-content: center;
 
-            background: rgba(215,25,32,.12);
+            background: #b9bdc1;
 
             color: var(--red);
-
         }
 
-
-        .stat-card.pending .stat-icon {
-
-            color: var(--gold);
-
-            background: rgba(245,197,66,.10);
-
+        .stat-icon i {
+            width: 22px;
+            height: 22px;
         }
-
 
         .stat-card.approved .stat-icon {
-
             color: var(--green);
-
-            background: rgba(34,197,94,.10);
-
         }
-
 
         .stat-card.rejected .stat-icon {
-
-            color: #ff6868;
-
-            background: rgba(255,70,70,.10);
-
+            color: var(--red);
         }
 
+        .stat-info {
+            min-width: 0;
+        }
 
         .stat-label {
-
-            margin-top: 14px;
-
-            color: var(--muted);
-
             font-size: 11px;
 
+            color: #555;
+
+            font-weight: 600;
         }
 
-
         .stat-value {
-
             margin-top: 2px;
 
-            font-size: 26px;
-
+            font-size: 25px;
             font-weight: 800;
 
+            color: var(--black);
         }
 
 
         /* =====================================================
            TOOLBAR
-        ===================================================== */
+        ====================================================== */
 
         .toolbar {
+            background: var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 14px;
+
+            padding: 15px;
+
+            margin-bottom: 15px;
+
+            box-shadow: var(--shadow);
 
             display: flex;
-
             align-items: center;
 
             gap: 10px;
 
             flex-wrap: wrap;
-
-            padding: 15px;
-
-            margin-bottom: 16px;
-
-            border-radius: 14px;
-
-            background: var(--black-2);
-
-            border: 1px solid var(--border);
-
         }
 
-
         .search-box {
+            position: relative;
 
             flex: 1;
 
-            min-width: 220px;
-
-            position: relative;
-
+            min-width: 230px;
         }
 
-
         .search-box i {
-
             position: absolute;
 
             left: 13px;
-
             top: 50%;
 
-            transform: translateY(-50%);
+            transform:
+                translateY(-50%);
 
-            color: #777;
+            width: 17px;
+            height: 17px;
 
-            font-size: 13px;
-
+            color: #666;
         }
 
-
         .search-box input {
-
             width: 100%;
 
             height: 42px;
 
             padding:
-                0 13px 0 38px;
+                0 14px 0 40px;
+
+            background: #eeeeee;
+
+            color: var(--black);
+
+            border:
+                1px solid #999;
 
             border-radius: 9px;
 
-            border: 1px solid var(--border);
-
             outline: none;
-
-            background: #0d0d0d;
-
-            color: white;
-
-            font-size: 12px;
-
         }
-
 
         .search-box input:focus {
+            border-color: var(--red);
 
-            border-color: rgba(215,25,32,.65);
-
+            box-shadow:
+                0 0 0 2px
+                rgba(215, 25, 32, 0.12);
         }
 
-
         .filter-select {
-
             height: 42px;
 
-            min-width: 145px;
+            min-width: 150px;
 
             padding: 0 12px;
 
+            border:
+                1px solid #999;
+
             border-radius: 9px;
 
-            border: 1px solid var(--border);
+            background: #eeeeee;
+
+            color: var(--black);
 
             outline: none;
-
-            background: #0d0d0d;
-
-            color: white;
-
-            font-size: 12px;
-
         }
 
-
-        .refresh-btn {
-
-            height: 42px;
-
-            padding: 0 14px;
-
-            border-radius: 9px;
-
-            border: 1px solid var(--border);
-
-            background: #171717;
-
-            color: #ddd;
-
-            font-size: 12px;
-
-        }
-
-
-        .refresh-btn:hover {
-
-            color: var(--gold);
-
-            border-color: rgba(245,197,66,.4);
-
+        .filter-select:focus {
+            border-color: var(--red);
         }
 
 
         /* =====================================================
-           TABLE
-        ===================================================== */
+           BUTTON
+        ====================================================== */
+
+        .btn {
+            height: 42px;
+
+            padding:
+                0 15px;
+
+            border-radius: 9px;
+
+            border: none;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            transition: 0.2s ease;
+        }
+
+        .btn i {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-red {
+            background: var(--red);
+            color: white;
+        }
+
+        .btn-red:hover {
+            background: var(--red-dark);
+        }
+
+        .btn-gray {
+            background: #64696e;
+            color: white;
+        }
+
+        .btn-gray:hover {
+            background: #4f5458;
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-green:hover {
+            background: #146c43;
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: var(--red-dark);
+        }
+
+
+        /* =====================================================
+           TABLE CARD
+        ====================================================== */
 
         .table-card {
+            background: var(--card);
 
-            background: var(--black-2);
-
-            border: 1px solid var(--border);
+            border:
+                1px solid var(--border);
 
             border-radius: 14px;
 
-            overflow: hidden;
-
             box-shadow: var(--shadow);
 
+            overflow: hidden;
         }
-
 
         .table-header {
-
-            padding: 17px 18px;
+            padding: 18px 20px;
 
             display: flex;
-
             align-items: center;
-
             justify-content: space-between;
 
-            border-bottom: 1px solid var(--border);
+            gap: 10px;
 
+            border-bottom:
+                1px solid var(--border);
         }
 
+        .table-title {
+            font-size: 15px;
+            font-weight: 800;
 
-        .table-header h2 {
-
-            font-size: 14px;
-
-            font-weight: 700;
-
+            color: var(--black);
         }
 
-
-        .table-header span {
-
-            color: var(--muted);
-
+        .table-count {
             font-size: 11px;
+            font-weight: 600;
 
+            color: #555;
         }
-
 
         .table-wrapper {
-
-            width: 100%;
-
             overflow-x: auto;
-
         }
 
-
         table {
-
             width: 100%;
-
-            min-width: 850px;
 
             border-collapse: collapse;
 
+            min-width: 900px;
         }
 
+        thead {
+            background: #aeb3b9;
+        }
 
         th {
-
             padding: 13px 16px;
 
             text-align: left;
 
             font-size: 10px;
+            font-weight: 800;
 
-            color: #777;
+            color: var(--black);
 
             text-transform: uppercase;
 
-            letter-spacing: .7px;
+            border-bottom:
+                2px solid var(--red);
 
-            background: #0e0e0e;
-
-            border-bottom: 1px solid var(--border);
-
+            white-space: nowrap;
         }
 
-
         td {
-
             padding: 14px 16px;
 
             font-size: 12px;
 
-            border-bottom: 1px solid rgba(255,255,255,.045);
+            color: var(--black);
+
+            border-bottom:
+                1px solid #aaafb3;
 
             vertical-align: middle;
-
         }
 
-
-        tr:last-child td {
-
-            border-bottom: 0;
-
+        tbody tr {
+            transition: 0.15s ease;
         }
-
 
         tbody tr:hover {
-
-            background: rgba(255,255,255,.018);
-
+            background: #e0e2e4;
         }
 
 
+        /* =====================================================
+           APPLICANT
+        ====================================================== */
+
         .applicant {
-
             display: flex;
-
             align-items: center;
 
             gap: 11px;
-
         }
 
-
         .avatar {
-
-            width: 39px;
-
-            height: 39px;
-
-            flex: 0 0 39px;
+            width: 38px;
+            height: 38px;
 
             border-radius: 50%;
 
             display: flex;
-
             align-items: center;
-
             justify-content: center;
 
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--red),
-                    #61080c
-                );
+            flex-shrink: 0;
 
+            background: var(--red);
             color: white;
-
-            font-weight: 800;
 
             font-size: 13px;
-
+            font-weight: 800;
         }
-
 
         .applicant-name {
+            font-weight: 700;
 
-            font-weight: 600;
-
-            color: white;
-
+            color: var(--black);
         }
-
 
         .applicant-tiktok {
-
             margin-top: 2px;
 
-            color: var(--gold);
+            color: var(--red);
 
             font-size: 10px;
-
+            font-weight: 600;
         }
 
 
-        .email {
-
-            color: #bbb;
-
-            font-size: 11px;
-
-        }
-
-
-        .date {
-
-            color: #999;
-
-            font-size: 11px;
-
-        }
-
+        /* =====================================================
+           STATUS
+        ====================================================== */
 
         .status {
-
             display: inline-flex;
-
             align-items: center;
 
-            gap: 5px;
+            gap: 6px;
 
-            padding: 5px 9px;
+            padding: 5px 10px;
 
             border-radius: 20px;
 
             font-size: 10px;
-
-            font-weight: 700;
+            font-weight: 800;
 
             text-transform: uppercase;
+        }
 
+        .status::before {
+            content: "";
+
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+        }
+
+        .status-pending {
+            background: #e8e8e8;
+
+            color: #444;
+
+            border:
+                1px solid #a0a0a0;
+        }
+
+        .status-pending::before {
+            background: #777;
+        }
+
+        .status-approved {
+            background: var(--green-light);
+
+            color: #146c43;
+
+            border:
+                1px solid #8fc2a5;
+        }
+
+        .status-approved::before {
+            background: var(--green);
+        }
+
+        .status-rejected {
+            background: var(--red-light);
+
+            color: var(--red-dark);
+
+            border:
+                1px solid #d38c91;
+        }
+
+        .status-rejected::before {
+            background: var(--red);
         }
 
 
-        .status.pending {
-
-            color: var(--gold);
-
-            background: rgba(245,197,66,.10);
-
-            border: 1px solid rgba(245,197,66,.16);
-
-        }
-
-
-        .status.approved {
-
-            color: var(--green);
-
-            background: rgba(34,197,94,.10);
-
-            border: 1px solid rgba(34,197,94,.16);
-
-        }
-
-
-        .status.rejected {
-
-            color: #ff6d6d;
-
-            background: rgba(255,70,70,.10);
-
-            border: 1px solid rgba(255,70,70,.16);
-
-        }
-
+        /* =====================================================
+           ACTIONS
+        ====================================================== */
 
         .actions {
-
             display: flex;
+            align-items: center;
 
             gap: 6px;
-
         }
 
-
         .action-btn {
-
             width: 34px;
-
             height: 34px;
+
+            border: none;
 
             border-radius: 8px;
 
-            border: 1px solid var(--border);
-
-            background: #171717;
-
-            color: #bbb;
-
-            display: inline-flex;
-
+            display: flex;
             align-items: center;
-
             justify-content: center;
 
-            font-size: 12px;
-
-        }
-
-
-        .action-btn:hover {
+            background: #666b70;
 
             color: white;
+        }
 
-            border-color: var(--red);
+        .action-btn:hover {
+            background: var(--red);
+        }
 
-            background: rgba(215,25,32,.12);
+        .action-btn.green:hover {
+            background: var(--green);
+        }
 
+        .action-btn i {
+            width: 15px;
+            height: 15px;
         }
 
 
-        .action-btn.answers:hover {
-
-            border-color: var(--gold);
-
-            color: var(--gold);
-
-            background: rgba(245,197,66,.08);
-
-        }
-
+        /* =====================================================
+           EMPTY STATE
+        ====================================================== */
 
         .empty-state {
-
             padding: 60px 20px;
 
             text-align: center;
 
-            color: #777;
-
+            color: #555;
         }
 
+        .empty-icon {
+            width: 55px;
+            height: 55px;
 
-        .empty-state i {
+            margin: 0 auto 12px;
 
-            font-size: 35px;
+            border-radius: 50%;
 
-            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-            color: #444;
+            background: #b8bcc2;
 
+            color: var(--red);
         }
 
+        .empty-icon i {
+            width: 25px;
+            height: 25px;
+        }
 
         .empty-state h3 {
+            color: var(--black);
 
-            color: #aaa;
-
-            font-size: 14px;
-
+            font-size: 15px;
         }
 
-
         .empty-state p {
-
             margin-top: 5px;
 
             font-size: 11px;
+        }
 
+
+        /* =====================================================
+           LOADING
+        ====================================================== */
+
+        .loading {
+            padding: 50px 20px;
+
+            text-align: center;
+
+            color: var(--red);
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .spinner {
+            width: 28px;
+            height: 28px;
+
+            margin:
+                0 auto 12px;
+
+            border:
+                3px solid #a5a9ad;
+
+            border-top-color:
+                var(--red);
+
+            border-radius: 50%;
+
+            animation:
+                spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
         }
 
 
         /* =====================================================
            MODAL
-        ===================================================== */
+        ====================================================== */
 
-        .modal-overlay {
-
+        .modal {
             position: fixed;
 
             inset: 0;
 
-            z-index: 5000;
-
             display: none;
 
             align-items: center;
-
             justify-content: center;
 
             padding: 20px;
 
-            background: rgba(0,0,0,.78);
-
-            backdrop-filter: blur(7px);
-
-        }
-
-
-        .modal-overlay.show {
-
-            display: flex;
-
-        }
-
-
-        .modal {
-
-            width: 100%;
-
-            max-width: 850px;
-
-            max-height: 90vh;
-
-            overflow: hidden;
-
-            border-radius: 16px;
-
             background:
-                linear-gradient(
-                    145deg,
-                    #181818,
-                    #0d0d0d
-                );
+                rgba(0, 0, 0, 0.55);
 
-            border: 1px solid var(--border);
+            z-index: 5000;
+        }
 
-            box-shadow:
-                0 30px 80px rgba(0,0,0,.65);
-
+        .modal.show {
             display: flex;
-
-            flex-direction: column;
-
         }
 
+        .modal-content {
+            width: 100%;
+            max-width: 780px;
 
-        .modal-header {
-
-            padding: 17px 20px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            border-bottom: 1px solid var(--border);
-
-        }
-
-
-        .modal-header h2 {
-
-            font-size: 15px;
-
-            font-weight: 700;
-
-        }
-
-
-        .modal-close {
-
-            width: 34px;
-
-            height: 34px;
-
-            border-radius: 8px;
-
-            border: 1px solid var(--border);
-
-            background: #151515;
-
-            color: #aaa;
-
-            font-size: 18px;
-
-        }
-
-
-        .modal-close:hover {
-
-            color: white;
-
-            border-color: var(--red);
-
-        }
-
-
-        .modal-body {
+            max-height:
+                calc(100vh - 40px);
 
             overflow-y: auto;
 
-            padding: 20px;
+            background: var(--card);
 
+            border:
+                1px solid #8e9398;
+
+            border-radius: 15px;
+
+            box-shadow: var(--shadow-lg);
+
+            animation:
+                modalIn 0.2s ease;
         }
 
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform:
+                    translateY(10px)
+                    scale(.98);
+            }
 
-        .profile-header {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 15px;
-
-            padding: 15px;
-
-            border-radius: 12px;
-
-            background: #111;
-
-            border: 1px solid var(--border);
-
-            margin-bottom: 18px;
-
+            to {
+                opacity: 1;
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
         }
 
+        .modal-header {
+            position: sticky;
 
-        .profile-avatar {
+            top: 0;
 
-            width: 58px;
+            z-index: 2;
 
-            height: 58px;
+            padding: 17px 20px;
 
-            border-radius: 50%;
+            background: #aeb3b9;
+
+            border-bottom:
+                2px solid var(--red);
 
             display: flex;
-
             align-items: center;
+            justify-content: space-between;
 
-            justify-content: center;
+            gap: 10px;
+        }
 
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--red),
-                    #67090d
-                );
-
-            color: white;
-
-            font-size: 20px;
-
+        .modal-title {
+            font-size: 16px;
             font-weight: 800;
 
+            color: var(--black);
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: transparent;
+
+            color: var(--black);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--red);
+            color: white;
+        }
+
+        .modal-body {
+            padding: 20px;
         }
 
 
-        .profile-name {
+        /* =====================================================
+           APPLICATION DETAILS
+        ====================================================== */
 
-            font-size: 17px;
-
-            font-weight: 700;
-
-        }
-
-
-        .profile-tiktok {
-
-            color: var(--gold);
-
-            font-size: 11px;
-
-            margin-top: 2px;
-
-        }
-
-
-        .profile-status {
-
-            margin-left: auto;
-
-        }
-
-
-        .info-grid {
-
+        .details-grid {
             display: grid;
 
             grid-template-columns:
-                repeat(2, minmax(0,1fr));
+                repeat(2, 1fr);
 
-            gap: 10px;
+            gap: 12px;
 
-            margin-bottom: 20px;
-
+            margin-bottom: 18px;
         }
 
-
-        .info-box {
-
-            padding: 12px;
-
-            border-radius: 10px;
-
-            background: #111;
-
-            border: 1px solid var(--border);
-
-        }
-
-
-        .info-label {
-
-            color: #777;
-
-            font-size: 9px;
-
-            text-transform: uppercase;
-
-            letter-spacing: .8px;
-
-        }
-
-
-        .info-value {
-
-            margin-top: 4px;
-
-            color: #eee;
-
-            font-size: 12px;
-
-            word-break: break-word;
-
-        }
-
-
-        .section-title {
-
-            margin: 20px 0 10px;
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 8px;
-
-            font-size: 13px;
-
-            font-weight: 700;
-
-        }
-
-
-        .section-title i {
-
-            color: var(--gold);
-
-        }
-
-
-        .question-list {
-
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 9px;
-
-        }
-
-
-        .question-card {
-
+        .detail-card {
             padding: 13px;
 
+            background: var(--card-light);
+
+            border:
+                1px solid #a1a5a9;
+
             border-radius: 10px;
-
-            background: #111;
-
-            border: 1px solid var(--border);
-
         }
 
-
-        .question-number {
+        .detail-label {
+            font-size: 9px;
+            font-weight: 800;
 
             color: var(--red);
 
-            font-size: 10px;
+            text-transform: uppercase;
 
-            font-weight: 800;
-
-            margin-bottom: 5px;
-
+            letter-spacing: .5px;
         }
 
+        .detail-value {
+            margin-top: 4px;
 
-        .question {
-
-            font-size: 11px;
-
-            color: #ddd;
-
-            line-height: 1.5;
-
+            font-size: 12px;
             font-weight: 600;
 
+            color: var(--black);
+
+            word-break: break-word;
+        }
+
+        .section-heading {
+            margin:
+                20px 0 10px;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            color: var(--black);
+
+            border-left:
+                4px solid var(--red);
+
+            padding-left: 9px;
         }
 
 
-        .answer {
+        /* =====================================================
+           ANSWERS
+        ====================================================== */
 
-            margin-top: 8px;
+        .question-card {
+            padding: 14px;
 
-            padding: 9px 10px;
+            margin-bottom: 10px;
+
+            background: var(--card-light);
+
+            border:
+                1px solid #a1a5a9;
+
+            border-radius: 10px;
+        }
+
+        .question-number {
+            font-size: 10px;
+            font-weight: 800;
+
+            color: var(--red);
+
+            text-transform: uppercase;
+        }
+
+        .question-text {
+            margin-top: 3px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            color: var(--black);
+
+            line-height: 1.5;
+        }
+
+        .answer-box {
+            margin-top: 9px;
+
+            padding: 10px;
+
+            background: #f0f0f0;
+
+            border:
+                1px solid #b0b3b6;
 
             border-radius: 7px;
 
-            background: #090909;
-
-            border-left: 3px solid var(--gold);
-
-            color: #aaa;
-
             font-size: 11px;
 
-            line-height: 1.55;
+            color: #333;
+
+            line-height: 1.6;
 
             white-space: pre-wrap;
 
             word-break: break-word;
-
         }
 
 
-        .answer.empty {
-
-            color: #555;
-
-            font-style: italic;
-
-        }
-
+        /* =====================================================
+           MODAL FOOTER
+        ====================================================== */
 
         .modal-footer {
+            padding: 15px 20px;
 
-            padding: 13px 20px;
+            border-top:
+                1px solid var(--border);
 
-            border-top: 1px solid var(--border);
+            background: #c5c8cb;
 
             display: flex;
-
             justify-content: flex-end;
 
             gap: 8px;
 
-        }
-
-
-        .modal-btn {
-
-            padding: 10px 15px;
-
-            border-radius: 8px;
-
-            font-size: 11px;
-
-            border: 1px solid var(--border);
-
-        }
-
-
-        .modal-btn.close {
-
-            background: #171717;
-
-            color: #ccc;
-
-        }
-
-
-        .modal-btn.close:hover {
-
-            border-color: var(--red);
-
-            color: white;
-
+            flex-wrap: wrap;
         }
 
 
         /* =====================================================
            TOAST
-        ===================================================== */
+        ====================================================== */
 
-        #toastContainer {
-
+        .toast-container {
             position: fixed;
 
             right: 20px;
-
             bottom: 20px;
 
-            z-index: 10000;
+            z-index: 9000;
 
             display: flex;
-
             flex-direction: column;
 
             gap: 8px;
-
         }
 
-
         .toast {
-
-            min-width: 250px;
-
-            max-width: 360px;
+            min-width: 270px;
 
             padding: 13px 15px;
 
             border-radius: 10px;
 
-            background: #171717;
+            background: #242424;
 
-            border: 1px solid var(--border);
+            color: white;
 
-            box-shadow: var(--shadow);
-
-            color: #ddd;
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,.2);
 
             font-size: 11px;
+            font-weight: 600;
 
-            animation: toastIn .25s ease;
+            border-left:
+                4px solid var(--red);
 
+            animation:
+                toastIn .2s ease;
         }
-
 
         .toast.success {
-
-            border-left: 3px solid var(--green);
-
+            border-left-color:
+                var(--green);
         }
-
-
-        .toast.error {
-
-            border-left: 3px solid var(--red);
-
-        }
-
 
         @keyframes toastIn {
-
             from {
-
-                transform: translateY(10px);
-
                 opacity: 0;
-
+                transform:
+                    translateX(15px);
             }
 
             to {
-
-                transform: translateY(0);
-
                 opacity: 1;
-
+                transform:
+                    translateX(0);
             }
-
         }
 
 
         /* =====================================================
-           OVERLAY
-        ===================================================== */
+           MOBILE OVERLAY
+        ====================================================== */
 
         .sidebar-overlay {
-
-            display: none;
-
             position: fixed;
 
             inset: 0;
 
-            z-index: 999;
+            background:
+                rgba(0,0,0,.45);
 
-            background: rgba(0,0,0,.65);
+            z-index: 900;
 
+            display: none;
         }
 
 
         /* =====================================================
            RESPONSIVE
-        ===================================================== */
+        ====================================================== */
 
-        @media (max-width: 1050px) {
+        @media (max-width: 1100px) {
 
             .stats-grid {
-
                 grid-template-columns:
-                    repeat(2, minmax(0,1fr));
-
+                    repeat(2, 1fr);
             }
 
         }
@@ -1892,272 +1477,180 @@
         @media (max-width: 800px) {
 
             .sidebar {
-
-                transform: translateX(-100%);
-
-                transition: transform .25s ease;
-
+                transform:
+                    translateX(-100%);
             }
-
 
             .sidebar.open {
-
-                transform: translateX(0);
-
+                transform:
+                    translateX(0);
             }
-
 
             .sidebar-overlay.show {
-
                 display: block;
-
             }
-
 
             .main {
-
                 margin-left: 0;
 
+                width: 100%;
             }
-
 
             .mobile-menu {
-
-                display: inline-flex;
+                display: flex;
 
                 align-items: center;
-
                 justify-content: center;
-
             }
-
-
-            .topbar {
-
-                padding: 0 15px;
-
-            }
-
 
             .content {
-
-                padding: 18px 14px;
-
+                padding: 18px;
             }
 
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .admin-badge span {
+                display: none;
+            }
 
             .hero {
-
-                flex-direction: column;
-
+                padding: 20px;
             }
 
-
-            .hero h1 {
-
-                font-size: 23px;
-
+            .hero-title {
+                font-size: 21px;
             }
 
-
-            .topbar-right .admin-status {
-
-                display: none;
-
+            .hero-icon {
+                width: 55px;
+                height: 55px;
             }
 
         }
 
 
-        @media (max-width: 560px) {
+        @media (max-width: 600px) {
 
             .stats-grid {
-
                 grid-template-columns:
                     1fr 1fr;
 
-                gap: 9px;
-
+                gap: 10px;
             }
-
 
             .stat-card {
-
                 padding: 13px;
 
+                gap: 9px;
             }
-
-
-            .stat-value {
-
-                font-size: 22px;
-
-            }
-
 
             .stat-icon {
-
-                width: 33px;
-
-                height: 33px;
-
+                width: 38px;
+                height: 38px;
             }
 
+            .stat-value {
+                font-size: 20px;
+            }
+
+            .stat-label {
+                font-size: 9px;
+            }
+
+            .hero {
+                align-items: flex-start;
+            }
+
+            .hero-icon {
+                display: none;
+            }
 
             .toolbar {
-
-                padding: 11px;
-
+                flex-direction: column;
+                align-items: stretch;
             }
-
 
             .search-box {
-
-                min-width: 100%;
-
-            }
-
-
-            .filter-select {
-
-                flex: 1;
-
+                width: 100%;
                 min-width: 0;
-
             }
 
-
-            .refresh-btn {
-
-                width: 45px;
-
-                padding: 0;
-
+            .filter-select,
+            .toolbar .btn {
+                width: 100%;
             }
 
-
-            .info-grid {
-
+            .details-grid {
                 grid-template-columns: 1fr;
-
             }
-
-
-            .profile-header {
-
-                align-items: flex-start;
-
-            }
-
-
-            .profile-status {
-
-                margin-left: 0;
-
-                margin-top: 8px;
-
-            }
-
-
-            .modal-overlay {
-
-                padding: 10px;
-
-            }
-
 
             .modal {
-
-                max-height: 94vh;
-
+                padding: 10px;
             }
 
+            .modal-content {
+                max-height:
+                    calc(100vh - 20px);
+            }
 
             .modal-body {
-
-                padding: 14px;
-
+                padding: 15px;
             }
 
-
             .modal-footer {
+                flex-direction: column;
+            }
 
-                padding: 11px 14px;
+            .modal-footer .btn {
+                width: 100%;
+            }
 
+            .toast-container {
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+            }
+
+            .toast {
+                min-width: 0;
+                width: 100%;
             }
 
         }
 
     </style>
-
 </head>
 
 
 <body>
 
-
-    <!-- =====================================================
-         LOADING
-    ====================================================== -->
-
-    <div id="loadingScreen">
-
-        <div class="loading-logo">
-
-            <i class="fa-solid fa-skull-crossbones"></i>
-
-        </div>
-
-        <div class="loader"></div>
-
-        <div class="loading-text">
-
-            Checking administrator access...
-
-        </div>
-
-    </div>
-
-
-
-    <!-- =====================================================
-         SIDEBAR OVERLAY
-    ====================================================== -->
-
-    <div
-        class="sidebar-overlay"
-        id="sidebarOverlay"
-    ></div>
-
+<div class="app">
 
 
     <!-- =====================================================
          SIDEBAR
     ====================================================== -->
 
-    <aside
-        class="sidebar"
-        id="sidebar"
-    >
+    <aside class="sidebar" id="sidebar">
 
         <div class="sidebar-header">
 
             <div class="brand">
 
-                <div class="brand-icon">
-
-                    <i class="fa-solid fa-skull"></i>
-
+                <div class="brand-logo">
+                    N
                 </div>
 
-                <div>
+                <div class="brand-text">
 
-                    <div class="brand-title">
+                    <div class="brand-name">
                         NIGHTFALL DEVILS
                     </div>
 
                     <div class="brand-subtitle">
-                        ADMIN PANEL
+                        Admin Panel
                     </div>
 
                 </div>
@@ -2167,171 +1660,148 @@
         </div>
 
 
-        <div class="sidebar-section">
-            Main
-        </div>
+        <nav class="sidebar-nav">
+
+            <div class="nav-label">
+                Main
+            </div>
+
+            <a href="dashboard.html"
+               class="sidebar-link">
+
+                <i data-lucide="layout-dashboard"></i>
+
+                <span>Dashboard</span>
+
+            </a>
 
 
-        <a
-            href="dashboard.html"
-            class="sidebar-link"
-        >
+            <a href="requests.html"
+               class="sidebar-link">
 
-            <i class="fa-solid fa-gauge-high"></i>
+                <i data-lucide="inbox"></i>
 
-            <span>Dashboard</span>
+                <span>Join Requests</span>
 
-        </a>
+            </a>
 
 
-        <a
-            href="requests.html"
-            class="sidebar-link"
-        >
+            <a href="recruitment-requests.html"
+               class="sidebar-link active">
 
-            <i class="fa-solid fa-user-plus"></i>
+                <i data-lucide="clipboard-list"></i>
 
-            <span>Join Requests</span>
+                <span>Recruitment Requests</span>
 
-        </a>
+            </a>
 
 
-        <a
-            href="recruitment-requests.html"
-            class="sidebar-link active"
-        >
+            <a href="members.html"
+               class="sidebar-link">
 
-            <i class="fa-solid fa-clipboard-list"></i>
+                <i data-lucide="users"></i>
 
-            <span>Recruitment Requests</span>
+                <span>Members</span>
 
-        </a>
+            </a>
 
 
-        <a
-            href="members.html"
-            class="sidebar-link"
-        >
-
-            <i class="fa-solid fa-users"></i>
-
-            <span>Members</span>
-
-        </a>
+            <div class="nav-label">
+                Community
+            </div>
 
 
-        <a
-            href="organization.html"
-            class="sidebar-link"
-        >
+            <a href="organization.html"
+               class="sidebar-link">
 
-            <i class="fa-solid fa-sitemap"></i>
+                <i data-lucide="network"></i>
 
-            <span>Organization</span>
+                <span>Organization</span>
 
-        </a>
+            </a>
 
 
-        <a
-            href="schedule.html"
-            class="sidebar-link"
-        >
+            <a href="schedule.html"
+               class="sidebar-link">
 
-            <i class="fa-solid fa-calendar-days"></i>
+                <i data-lucide="calendar-days"></i>
 
-            <span>Schedule</span>
+                <span>Schedule</span>
 
-        </a>
+            </a>
 
 
-        <a
-            href="announcements.html"
-            class="sidebar-link"
-        >
+            <a href="announcements.html"
+               class="sidebar-link">
 
-            <i class="fa-solid fa-bullhorn"></i>
+                <i data-lucide="megaphone"></i>
 
-            <span>Announcements</span>
+                <span>Announcements</span>
 
-        </a>
+            </a>
 
 
-        <a
-            href="videos.html"
-            class="sidebar-link"
-        >
+            <a href="video-gallery.html"
+               class="sidebar-link">
 
-            <i class="fa-solid fa-video"></i>
+                <i data-lucide="video"></i>
 
-            <span>Video Gallery</span>
+                <span>Video Gallery</span>
 
-        </a>
+            </a>
 
 
-        <a
-            href="achievements.html"
-            class="sidebar-link"
-        >
+            <a href="achievements.html"
+               class="sidebar-link">
 
-            <i class="fa-solid fa-trophy"></i>
+                <i data-lucide="trophy"></i>
 
-            <span>Achievements</span>
+                <span>Achievements</span>
 
-        </a>
+            </a>
 
 
-        <div class="sidebar-section">
-            Recruitment
-        </div>
+            <div class="nav-label">
+                Public
+            </div>
 
 
-        <a
-            href="recruitment.html"
-            class="sidebar-link"
-        >
+            <a href="../pages/recruitment.html"
+               target="_blank"
+               class="sidebar-link">
 
-            <i class="fa-solid fa-user-group"></i>
+                <i data-lucide="external-link"></i>
 
-            <span>Public Recruitment</span>
+                <span>Public Recruitment</span>
 
-        </a>
+            </a>
+
+        </nav>
 
 
-        <div class="sidebar-bottom">
+        <div class="sidebar-footer">
 
-            <div class="admin-card">
+            <div class="admin-box">
 
                 <div class="admin-label">
                     Logged in as
                 </div>
 
-                <div
-                    class="admin-email"
-                    id="adminEmail"
-                >
+                <div class="admin-email"
+                     id="sidebarAdminEmail">
                     Checking...
                 </div>
 
             </div>
 
-
-            <button
-                class="logout-btn"
-                id="logoutButton"
-            >
-
-                <i class="fa-solid fa-right-from-bracket"></i>
-
-                &nbsp;
-
-                Logout
-
-            </button>
-
         </div>
 
     </aside>
 
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay">
+    </div>
 
 
     <!-- =====================================================
@@ -2341,148 +1811,136 @@
     <main class="main">
 
 
-        <!-- TOPBAR -->
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
 
         <header class="topbar">
 
             <div class="topbar-left">
 
-                <button
-                    class="mobile-menu"
-                    id="mobileMenuButton"
-                    type="button"
-                >
+                <button class="mobile-menu"
+                        id="mobileMenu">
 
-                    <i class="fa-solid fa-bars"></i>
+                    <i data-lucide="menu"></i>
 
                 </button>
 
+                <div>
 
-                <div class="page-title">
+                    <div class="topbar-title">
+                        Recruitment Requests
+                    </div>
 
-                    <span>NFD</span>
-
-                    Recruitment Requests
+                    <div class="topbar-subtitle">
+                        Manage NDF recruitment applications
+                    </div>
 
                 </div>
 
             </div>
 
 
-            <div class="topbar-right">
+            <div class="admin-badge">
 
-                <div class="admin-status">
+                <span class="admin-dot"></span>
 
-                    <span class="online-dot"></span>
-
-                    Admin Online
-
-                </div>
+                <span id="topbarAdminEmail">
+                    Admin
+                </span>
 
             </div>
 
         </header>
 
 
+        <!-- =================================================
+             CONTENT
+        ================================================== -->
 
-        <!-- CONTENT -->
-
-        <div class="content">
+        <section class="content">
 
 
-            <!-- HERO -->
+            <!-- =================================================
+                 HERO
+            ================================================== -->
 
-            <section class="hero">
+            <div class="hero">
 
-                <div>
+                <div class="hero-content">
 
-                    <h1>
+                    <div class="hero-title">
+                        Recruitment <span>Requests</span>
+                    </div>
 
-                        Recruitment
-                        <span>Requests</span>
-
-                    </h1>
-
-                    <p>
-
-                        Review and monitor recruitment applications
-                        submitted by members who want to join
-                        NIGHTFALL DEVILS.
-
-                    </p>
+                    <div class="hero-text">
+                        Review and manage applications submitted
+                        by members who want to join
+                        <strong>NIGHTFALL DEVILS</strong>.
+                    </div>
 
                 </div>
 
 
-                <a
-                    href="dashboard.html"
-                    class="back-btn"
-                >
+                <div class="hero-icon">
 
-                    <i class="fa-solid fa-arrow-left"></i>
+                    <i data-lucide="clipboard-check"></i>
 
-                    Back to Dashboard
+                </div>
 
-                </a>
-
-            </section>
-
+            </div>
 
 
             <!-- =================================================
                  STATISTICS
             ================================================== -->
 
-            <section class="stats-grid">
+            <div class="stats-grid">
 
 
                 <div class="stat-card">
 
-                    <div class="stat-top">
+                    <div class="stat-icon">
 
-                        <div class="stat-icon">
+                        <i data-lucide="files"></i>
 
-                            <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
 
+                    <div class="stat-info">
+
+                        <div class="stat-label">
+                            Total Applications
                         </div>
 
-                    </div>
+                        <div class="stat-value"
+                             id="totalApplications">
+                            0
+                        </div>
 
-                    <div class="stat-label">
-                        Total Applications
-                    </div>
-
-                    <div
-                        class="stat-value"
-                        id="totalApplications"
-                    >
-                        0
                     </div>
 
                 </div>
 
 
-                <div class="stat-card pending">
+                <div class="stat-card">
 
-                    <div class="stat-top">
+                    <div class="stat-icon">
 
-                        <div class="stat-icon">
+                        <i data-lucide="clock-3"></i>
 
-                            <i class="fa-solid fa-clock"></i>
+                    </div>
 
+                    <div class="stat-info">
+
+                        <div class="stat-label">
+                            Pending
                         </div>
 
-                    </div>
+                        <div class="stat-value"
+                             id="pendingApplications">
+                            0
+                        </div>
 
-                    <div class="stat-label">
-                        Pending
-                    </div>
-
-                    <div
-                        class="stat-value"
-                        id="pendingApplications"
-                    >
-                        0
                     </div>
 
                 </div>
@@ -2490,25 +1948,23 @@
 
                 <div class="stat-card approved">
 
-                    <div class="stat-top">
+                    <div class="stat-icon">
 
-                        <div class="stat-icon">
+                        <i data-lucide="circle-check"></i>
 
-                            <i class="fa-solid fa-circle-check"></i>
+                    </div>
 
+                    <div class="stat-info">
+
+                        <div class="stat-label">
+                            Approved
                         </div>
 
-                    </div>
+                        <div class="stat-value"
+                             id="approvedApplications">
+                            0
+                        </div>
 
-                    <div class="stat-label">
-                        Approved
-                    </div>
-
-                    <div
-                        class="stat-value"
-                        id="approvedApplications"
-                    >
-                        0
                     </div>
 
                 </div>
@@ -2516,49 +1972,44 @@
 
                 <div class="stat-card rejected">
 
-                    <div class="stat-top">
+                    <div class="stat-icon">
 
-                        <div class="stat-icon">
+                        <i data-lucide="circle-x"></i>
 
-                            <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
 
+                    <div class="stat-info">
+
+                        <div class="stat-label">
+                            Rejected
+                        </div>
+
+                        <div class="stat-value"
+                             id="rejectedApplications">
+                            0
                         </div>
 
                     </div>
 
-                    <div class="stat-label">
-                        Rejected
-                    </div>
-
-                    <div
-                        class="stat-value"
-                        id="rejectedApplications"
-                    >
-                        0
-                    </div>
-
                 </div>
 
-
-            </section>
-
+            </div>
 
 
             <!-- =================================================
                  TOOLBAR
             ================================================== -->
 
-            <section class="toolbar">
+            <div class="toolbar">
 
                 <div class="search-box">
 
-                    <i class="fa-solid fa-search"></i>
+                    <i data-lucide="search"></i>
 
                     <input
-                        type="search"
+                        type="text"
                         id="searchInput"
-                        placeholder="Search name, TikTok username, email..."
-                        autocomplete="off"
+                        placeholder="Search applicant, TikTok username, email..."
                     >
 
                 </div>
@@ -2566,8 +2017,7 @@
 
                 <select
                     class="filter-select"
-                    id="statusFilter"
-                >
+                    id="statusFilter">
 
                     <option value="all">
                         All Status
@@ -2589,48 +2039,34 @@
 
 
                 <button
-                    type="button"
-                    class="refresh-btn"
-                    id="refreshBtn"
-                    title="Refresh"
-                >
+                    class="btn btn-gray"
+                    id="refreshBtn">
 
-                    <i class="fa-solid fa-rotate"></i>
+                    <i data-lucide="refresh-cw"></i>
 
-                    <span class="refresh-text">
-                        Refresh
-                    </span>
+                    Refresh
 
                 </button>
 
-            </section>
-
+            </div>
 
 
             <!-- =================================================
-                 TABLE
+                 APPLICATION TABLE
             ================================================== -->
 
-            <section class="table-card">
-
+            <div class="table-card">
 
                 <div class="table-header">
 
-                    <h2>
+                    <div class="table-title">
+                        Applications
+                    </div>
 
-                        <i
-                            class="fa-solid fa-users"
-                            style="color:#f5c542;margin-right:6px;"
-                        ></i>
-
-                        Recruitment Applications
-
-                    </h2>
-
-
-                    <span id="resultCount">
+                    <div class="table-count"
+                         id="tableCount">
                         0 applications
-                    </span>
+                    </div>
 
                 </div>
 
@@ -2672,22 +2108,20 @@
                         </thead>
 
 
-                        <tbody
-                            id="requestsTableBody"
-                        >
+                        <tbody id="applicationsBody">
 
                             <tr>
 
-                                <td
-                                    colspan="6"
-                                    class="empty-state"
-                                >
+                                <td colspan="6">
 
-                                    <i class="fa-solid fa-spinner fa-spin"></i>
+                                    <div class="loading">
 
-                                    <h3>
-                                        Loading applications...
-                                    </h3>
+                                        <div class="spinner"></div>
+
+                                        Loading recruitment
+                                        applications...
+
+                                    </div>
 
                                 </td>
 
@@ -2699,1020 +2133,637 @@
 
                 </div>
 
-            </section>
+            </div>
 
-
-        </div>
+        </section>
 
     </main>
 
+</div>
 
 
-    <!-- =====================================================
-         VIEW APPLICATION MODAL
-    ====================================================== -->
+<!-- =========================================================
+     APPLICATION MODAL
+========================================================== -->
 
-    <div
-        class="modal-overlay"
-        id="viewModal"
-    >
+<div class="modal"
+     id="applicationModal">
 
-        <div class="modal">
+    <div class="modal-content">
 
+        <div class="modal-header">
 
-            <div class="modal-header">
-
-                <h2>
-
-                    <i
-                        class="fa-solid fa-user"
-                        style="color:#f5c542;margin-right:7px;"
-                    ></i>
-
-                    Applicant Details
-
-                </h2>
-
-
-                <button
-                    type="button"
-                    class="modal-close"
-                    data-close="viewModal"
-                >
-
-                    ×
-
-                </button>
-
+            <div class="modal-title">
+                Application Details
             </div>
 
+            <button
+                class="modal-close"
+                onclick="closeModal('applicationModal')">
 
-            <div
-                class="modal-body"
-                id="viewModalBody"
-            >
+                <i data-lucide="x"></i>
 
-            </div>
+            </button>
+
+        </div>
 
 
-            <div class="modal-footer">
+        <div class="modal-body"
+             id="applicationModalBody">
 
-                <button
-                    type="button"
-                    class="modal-btn close"
-                    data-close="viewModal"
-                >
+        </div>
 
-                    Close
 
-                </button>
+        <div class="modal-footer">
 
-            </div>
+            <button
+                class="btn btn-gray"
+                onclick="closeModal('applicationModal')">
+
+                Close
+
+            </button>
 
         </div>
 
     </div>
 
+</div>
 
 
-    <!-- =====================================================
-         ANSWERS MODAL
-    ====================================================== -->
+<!-- =========================================================
+     ANSWERS MODAL
+========================================================== -->
 
-    <div
-        class="modal-overlay"
-        id="answersModal"
-    >
+<div class="modal"
+     id="answersModal">
 
-        <div class="modal">
+    <div class="modal-content">
 
+        <div class="modal-header">
 
-            <div class="modal-header">
-
-                <h2>
-
-                    <i
-                        class="fa-solid fa-list-check"
-                        style="color:#f5c542;margin-right:7px;"
-                    ></i>
-
-                    Recruitment Answers
-
-                </h2>
-
-
-                <button
-                    type="button"
-                    class="modal-close"
-                    data-close="answersModal"
-                >
-
-                    ×
-
-                </button>
-
+            <div class="modal-title">
+                Recruitment Answers
             </div>
 
+            <button
+                class="modal-close"
+                onclick="closeModal('answersModal')">
 
-            <div
-                class="modal-body"
-                id="answersModalBody"
-            >
+                <i data-lucide="x"></i>
 
-            </div>
+            </button>
+
+        </div>
 
 
-            <div class="modal-footer">
+        <div class="modal-body"
+             id="answersModalBody">
 
-                <button
-                    type="button"
-                    class="modal-btn close"
-                    data-close="answersModal"
-                >
+        </div>
 
-                    Close
 
-                </button>
+        <div class="modal-footer">
 
-            </div>
+            <button
+                class="btn btn-gray"
+                onclick="closeModal('answersModal')">
+
+                Close
+
+            </button>
 
         </div>
 
     </div>
 
+</div>
 
 
-    <!-- =====================================================
-         TOAST
-    ====================================================== -->
+<!-- =========================================================
+     TOAST
+========================================================== -->
 
-    <div id="toastContainer"></div>
+<div class="toast-container"
+     id="toastContainer">
+</div>
 
 
+<!-- =========================================================
+     FIREBASE
+========================================================== -->
 
-    <!-- =====================================================
-         FIREBASE
-    ====================================================== -->
+<script type="module">
 
-    <script type="module">
+    import {
+        initializeApp
+    }
+    from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 
 
-        /* =====================================================
-           FIREBASE IMPORTS
-        ===================================================== */
+    import {
+        getAuth,
+        onAuthStateChanged
+    }
+    from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 
-        import {
 
-            onAuthStateChanged,
+    import {
+        getFirestore,
+        collection,
+        query,
+        orderBy,
+        onSnapshot,
+        doc,
+        updateDoc,
+        serverTimestamp
+    }
+    from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
-            signOut
 
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+    /* =====================================================
+       FIREBASE CONFIG
+    ====================================================== */
 
+    const firebaseConfig = {
 
-        import {
+        apiKey:
+            "AIzaSyBLmbuGWd9aUPCFBrkPFqGDKwZYvRkHqxQ",
 
-            collection,
+        authDomain:
+            "nightfall-devils-b0d77.firebaseapp.com",
 
-            onSnapshot,
+        projectId:
+            "nightfall-devils-b0d77",
 
-            query,
+        storageBucket:
+            "nightfall-devils-b0d77.firebasestorage.app",
 
-            orderBy
+        messagingSenderId:
+            "758952684668",
 
-        } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+        appId:
+            "1:758952684668:web:5be641ca90c9d5134f2df9",
 
+        measurementId:
+            "G-R6MZ05M4DR"
+    };
 
-        import {
 
-            auth,
+    /* =====================================================
+       INITIALIZE
+    ====================================================== */
 
-            db
+    const app =
+        initializeApp(firebaseConfig);
 
-        } from "../js/firebase.js";
+    const auth =
+        getAuth(app);
 
+    const db =
+        getFirestore(app);
 
 
-        /* =====================================================
-           ADMIN EMAILS
-        ===================================================== */
+    /* =====================================================
+       ADMIN EMAILS
+    ====================================================== */
 
-        const ADMIN_EMAILS = [
+    const ADMIN_EMAILS = [
 
-            "nightfalldevils@gmail.com",
+        "nightfalldevils@gmail.com",
 
-            "richmond009hari@gmail.com"
+        "richmond009hari@gmail.com"
 
-        ];
+    ];
 
 
+    /* =====================================================
+       GLOBAL DATA
+    ====================================================== */
 
-        /* =====================================================
-           STATE
-        ===================================================== */
+    let applications = [];
 
-        let currentUser = null;
+    let unsubscribeRequests = null;
 
-        let allRequests = [];
+    let currentAdminEmail = "";
 
-        let filteredRequests = [];
 
-        let unsubscribeRequests = null;
+    /* =====================================================
+       ELEMENTS
+    ====================================================== */
 
+    const applicationsBody =
+        document.getElementById(
+            "applicationsBody"
+        );
 
+    const searchInput =
+        document.getElementById(
+            "searchInput"
+        );
 
-        /* =====================================================
-           ELEMENTS
-        ===================================================== */
+    const statusFilter =
+        document.getElementById(
+            "statusFilter"
+        );
 
-        const loadingScreen =
-            document.getElementById(
-                "loadingScreen"
-            );
+    const refreshBtn =
+        document.getElementById(
+            "refreshBtn"
+        );
 
 
-        const adminEmail =
-            document.getElementById(
-                "adminEmail"
-            );
+    /* =====================================================
+       AUTH CHECK
+    ====================================================== */
 
+    onAuthStateChanged(
+        auth,
+        async (user) => {
 
-        const logoutButton =
-            document.getElementById(
-                "logoutButton"
-            );
+            if (!user) {
 
+                window.location.href =
+                    "login.html";
 
-        const mobileMenuButton =
-            document.getElementById(
-                "mobileMenuButton"
-            );
-
-
-        const sidebar =
-            document.getElementById(
-                "sidebar"
-            );
-
-
-        const sidebarOverlay =
-            document.getElementById(
-                "sidebarOverlay"
-            );
-
-
-        const totalApplications =
-            document.getElementById(
-                "totalApplications"
-            );
-
-
-        const pendingApplications =
-            document.getElementById(
-                "pendingApplications"
-            );
-
-
-        const approvedApplications =
-            document.getElementById(
-                "approvedApplications"
-            );
-
-
-        const rejectedApplications =
-            document.getElementById(
-                "rejectedApplications"
-            );
-
-
-        const searchInput =
-            document.getElementById(
-                "searchInput"
-            );
-
-
-        const statusFilter =
-            document.getElementById(
-                "statusFilter"
-            );
-
-
-        const refreshBtn =
-            document.getElementById(
-                "refreshBtn"
-            );
-
-
-        const resultCount =
-            document.getElementById(
-                "resultCount"
-            );
-
-
-        const requestsTableBody =
-            document.getElementById(
-                "requestsTableBody"
-            );
-
-
-        const viewModal =
-            document.getElementById(
-                "viewModal"
-            );
-
-
-        const viewModalBody =
-            document.getElementById(
-                "viewModalBody"
-            );
-
-
-        const answersModal =
-            document.getElementById(
-                "answersModal"
-            );
-
-
-        const answersModalBody =
-            document.getElementById(
-                "answersModalBody"
-            );
-
-
-        const toastContainer =
-            document.getElementById(
-                "toastContainer"
-            );
-
-
-
-        /* =====================================================
-           RECRUITMENT QUESTIONS
-        ===================================================== */
-
-        const QUESTIONS = [
-
-            {
-                key: "q1",
-                text:
-                    "Bakit gusto mong sumali sa NIGHTFALL DEVILS?"
-            },
-
-            {
-                key: "q2",
-                text:
-                    "Ano ang inaasahan mo sa NFD community?"
-            },
-
-            {
-                key: "q3",
-                text:
-                    "Handa ka bang suportahan ang ibang NFD members kapag available ka?"
-            },
-
-            {
-                key: "q4",
-                text:
-                    "Handa ka bang makilahok sa NFD activities at events kapag available ka?"
-            },
-
-            {
-                key: "q5",
-                text:
-                    "Kung hindi ka available sa isang NFD activity, ano ang gagawin mo?"
-            },
-
-            {
-                key: "q6",
-                text:
-                    "Nabasa at naintindihan mo ba ang NFD rules?"
-            },
-
-            {
-                key: "q7",
-                text:
-                    "Ano ang gagawin mo kung may member na lumalabag sa NFD rules?"
-            },
-
-            {
-                key: "q8",
-                text:
-                    "Bakit mahalagang respetuhin ang privacy ng bawat member?"
-            },
-
-            {
-                key: "q9",
-                text:
-                    "Nangangako ka bang hindi magbabahagi ng personal information ng ibang member nang walang permission?"
-            },
-
-            {
-                key: "q10",
-                text:
-                    "Handa ka bang respetuhin ang decision ng NFD Admin/Moderators sa community issues?"
-            },
-
-            {
-                key: "q11",
-                text:
-                    "Kung magkaroon ka ng conflict sa isang member, ano ang una mong gagawin?"
-            },
-
-            {
-                key: "q12",
-                text:
-                    "Ano ang ibig sabihin sa iyo ng pagiging NFD member?"
-            },
-
-            {
-                key: "q13",
-                text:
-                    "May gusto ka bang itanong bago sumali sa NFD?"
-            },
-
-            {
-                key: "q14",
-                text:
-                    "Ano ang commitment na maibibigay mo sa NFD kung ma-approve ka?"
+                return;
             }
 
-        ];
 
-
-
-        /* =====================================================
-           AUTH
-        ===================================================== */
-
-        onAuthStateChanged(
-
-            auth,
-
-            async function(user) {
-
-                if (!user) {
-
-                    window.location.href =
-                        "login.html";
-
-                    return;
-
-                }
-
-
-                currentUser = user;
-
-
-                const email =
-                    String(
-                        user.email || ""
-                    )
+            const email =
+                String(user.email || "")
                     .trim()
                     .toLowerCase();
 
 
-                if (
-                    !ADMIN_EMAILS.includes(
-                        email
+            if (!ADMIN_EMAILS.includes(email)) {
+
+                alert(
+                    "Access denied. Admin account required."
+                );
+
+                window.location.href =
+                    "login.html";
+
+                return;
+            }
+
+
+            currentAdminEmail = email;
+
+
+            document.getElementById(
+                "topbarAdminEmail"
+            ).textContent = email;
+
+
+            document.getElementById(
+                "sidebarAdminEmail"
+            ).textContent = email;
+
+
+            startRequestsListener();
+
+        },
+        (error) => {
+
+            console.error(
+                "Authentication error:",
+                error
+            );
+
+            showToast(
+                "Authentication error.",
+                false
+            );
+
+        }
+    );
+
+
+    /* =====================================================
+       START FIRESTORE LISTENER
+    ====================================================== */
+
+    function startRequestsListener() {
+
+        if (unsubscribeRequests) {
+
+            unsubscribeRequests();
+
+            unsubscribeRequests = null;
+        }
+
+
+        const requestsRef =
+            collection(
+                db,
+                "memberRequests"
+            );
+
+
+        let requestsQuery;
+
+
+        try {
+
+            requestsQuery =
+                query(
+                    requestsRef,
+                    orderBy(
+                        "createdAt",
+                        "desc"
                     )
-                ) {
-
-                    showToast(
-                        "You are not authorized to access the Admin Panel.",
-                        "error"
-                    );
-
-                    await signOut(auth);
-
-                    window.location.href =
-                        "login.html";
-
-                    return;
-
-                }
-
-
-                adminEmail.textContent =
-                    user.email ||
-                    "Administrator";
-
-
-                loadingScreen.style.display =
-                    "none";
-
-
-                startRealtimeRequests();
-
-            }
-
-        );
-
-
-
-        /* =====================================================
-           REALTIME REQUESTS
-        ===================================================== */
-
-        function startRealtimeRequests() {
-
-            if (unsubscribeRequests) {
-
-                unsubscribeRequests();
-
-            }
-
-
-            const requestsRef =
-                collection(
-                    db,
-                    "memberRequests"
                 );
 
+        }
+        catch (error) {
 
-            let requestQuery;
+            console.error(error);
+
+            requestsQuery =
+                requestsRef;
+
+        }
 
 
-            try {
+        unsubscribeRequests =
+            onSnapshot(
+                requestsQuery,
+                (snapshot) => {
 
-                requestQuery =
-                    query(
-                        requestsRef,
-                        orderBy(
-                            "createdAt",
-                            "desc"
-                        )
+                    applications = [];
+
+
+                    snapshot.forEach(
+                        (documentSnapshot) => {
+
+                            applications.push({
+
+                                id:
+                                    documentSnapshot.id,
+
+                                ...documentSnapshot.data()
+
+                            });
+
+                        }
                     );
 
-            } catch(error) {
 
-                console.warn(
-                    "Order query failed:",
-                    error
-                );
+                    updateStatistics();
 
-                requestQuery =
-                    requestsRef;
+                    renderApplications();
 
-            }
+                },
+                (error) => {
 
-
-            unsubscribeRequests =
-                onSnapshot(
-
-                    requestQuery,
-
-                    function(snapshot) {
-
-                        allRequests =
-                            snapshot.docs.map(
-                                function(docSnap) {
-
-                                    return {
-
-                                        id:
-                                            docSnap.id,
-
-                                        ...docSnap.data()
-
-                                    };
-
-                                }
-                            );
+                    console.error(
+                        "Firestore listener error:",
+                        error
+                    );
 
 
-                        updateStatistics();
+                    applicationsBody.innerHTML = `
 
-                        applyFilters();
+                        <tr>
 
-                    },
+                            <td colspan="6">
 
-                    function(error) {
+                                <div class="empty-state">
 
-                        console.error(
-                            "memberRequests listener error:",
-                            error
-                        );
+                                    <div class="empty-icon">
 
+                                        <i data-lucide="triangle-alert"></i>
 
-                        requestsTableBody.innerHTML = `
-
-                            <tr>
-
-                                <td
-                                    colspan="6"
-                                    class="empty-state"
-                                >
-
-                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                    </div>
 
                                     <h3>
-                                        Unable to load recruitment requests
+                                        Unable to load applications
                                     </h3>
 
                                     <p>
                                         ${escapeHtml(
                                             error.message ||
-                                            "Firestore error"
+                                            "Please check Firebase permissions."
                                         )}
                                     </p>
 
-                                </td>
+                                </div>
 
-                            </tr>
+                            </td>
 
-                        `;
+                        </tr>
 
-
-                        showToast(
-                            "Unable to load recruitment requests.",
-                            "error"
-                        );
-
-                    }
-
-                );
-
-        }
+                    `;
 
 
+                    lucide.createIcons();
 
-        /* =====================================================
-           STATISTICS
-        ===================================================== */
+                    showToast(
+                        "Unable to load recruitment requests.",
+                        false
+                    );
 
-        function updateStatistics() {
+                }
+            );
 
-            let pending = 0;
-
-            let approved = 0;
-
-            let rejected = 0;
-
-
-            allRequests.forEach(
-
-                function(request) {
-
-                    const status =
-                        normalizeStatus(
-                            request.status
-                        );
+    }
 
 
-                    if (
-                        status ===
-                        "approved"
-                    ) {
+    /* =====================================================
+       UPDATE STATISTICS
+    ====================================================== */
 
-                        approved++;
+    function updateStatistics() {
 
-                    } else if (
-                        status ===
-                        "rejected"
-                    ) {
+        let total = applications.length;
 
-                        rejected++;
+        let pending = 0;
 
-                    } else {
+        let approved = 0;
 
-                        pending++;
+        let rejected = 0;
 
-                    }
+
+        applications.forEach(
+            (application) => {
+
+                const status =
+                    normalizeStatus(
+                        application.status
+                    );
+
+
+                if (
+                    status === "approved"
+                ) {
+
+                    approved++;
+
+                }
+                else if (
+                    status === "rejected" ||
+                    status === "declined"
+                ) {
+
+                    rejected++;
+
+                }
+                else {
+
+                    pending++;
 
                 }
 
-            );
+            }
+        );
 
 
-            totalApplications.textContent =
-                allRequests.length;
+        document.getElementById(
+            "totalApplications"
+        ).textContent = total;
 
 
-            pendingApplications.textContent =
-                pending;
+        document.getElementById(
+            "pendingApplications"
+        ).textContent = pending;
 
 
-            approvedApplications.textContent =
-                approved;
+        document.getElementById(
+            "approvedApplications"
+        ).textContent = approved;
 
 
-            rejectedApplications.textContent =
-                rejected;
+        document.getElementById(
+            "rejectedApplications"
+        ).textContent = rejected;
 
-        }
+    }
 
 
+    /* =====================================================
+       RENDER APPLICATIONS
+    ====================================================== */
 
-        /* =====================================================
-           FILTERS
-        ===================================================== */
+    function renderApplications() {
 
-        function applyFilters() {
-
-            const search =
-                String(
-                    searchInput.value || ""
-                )
+        const search =
+            searchInput.value
                 .trim()
                 .toLowerCase();
 
 
-            const status =
-                statusFilter.value;
+        const filter =
+            statusFilter.value;
 
 
-            filteredRequests =
-                allRequests.filter(
+        let filtered =
+            applications.filter(
+                (application) => {
 
-                    function(request) {
-
-                        const name =
-                            String(
-                                request.displayName ||
-                                ""
-                            )
-                            .toLowerCase();
-
-
-                        const username =
-                            String(
-                                request.tiktokUsername ||
-                                ""
-                            )
-                            .toLowerCase();
-
-
-                        const email =
-                            String(
-                                request.email ||
-                                ""
-                            )
-                            .toLowerCase();
-
-
-                        const referredBy =
-                            String(
-                                request.referredBy ||
-                                ""
-                            )
-                            .toLowerCase();
-
-
-                        const matchesSearch =
-                            !search ||
-
-                            name.includes(search) ||
-
-                            username.includes(search) ||
-
-                            email.includes(search) ||
-
-                            referredBy.includes(search);
-
-
-                        const requestStatus =
-                            normalizeStatus(
-                                request.status
-                            );
-
-
-                        const matchesStatus =
-                            status === "all" ||
-
-                            requestStatus ===
-                                status;
-
-
-                        return (
-                            matchesSearch &&
-                            matchesStatus
+                    const status =
+                        normalizeStatus(
+                            application.status
                         );
+
+
+                    const searchable = [
+
+                        application.displayName,
+
+                        application.tiktokUsername,
+
+                        application.email,
+
+                        application.referredBy,
+
+                        application.applicationId,
+
+                        application.id
+
+                    ]
+                    .filter(Boolean)
+                    .join(" ")
+                    .toLowerCase();
+
+
+                    const matchesSearch =
+                        !search ||
+                        searchable.includes(
+                            search
+                        );
+
+
+                    let matchesStatus = true;
+
+
+                    if (
+                        filter === "pending"
+                    ) {
+
+                        matchesStatus =
+                            status === "pending";
+
+                    }
+                    else if (
+                        filter === "approved"
+                    ) {
+
+                        matchesStatus =
+                            status === "approved";
+
+                    }
+                    else if (
+                        filter === "rejected"
+                    ) {
+
+                        matchesStatus =
+                            status === "rejected" ||
+                            status === "declined";
 
                     }
 
-                );
+
+                    return (
+                        matchesSearch &&
+                        matchesStatus
+                    );
+
+                }
+            );
 
 
-            renderRequests();
-
-        }
-
-
-
-        /* =====================================================
-           RENDER TABLE
-        ===================================================== */
-
-        function renderRequests() {
-
-            resultCount.textContent =
-                `${filteredRequests.length} ${
-                    filteredRequests.length === 1
-                        ? "application"
-                        : "applications"
-                }`;
+        document.getElementById(
+            "tableCount"
+        ).textContent =
+            `${filtered.length} application${filtered.length === 1 ? "" : "s"}`;
 
 
-            if (
-                filteredRequests.length === 0
-            ) {
+        if (!filtered.length) {
 
-                requestsTableBody.innerHTML = `
-
-                    <tr>
-
-                        <td
-                            colspan="6"
-                            class="empty-state"
-                        >
-
-                            <i class="fa-solid fa-inbox"></i>
-
-                            <h3>
-                                No recruitment applications found
-                            </h3>
-
-                            <p>
-                                There are no applications matching your current filter.
-                            </p>
-
-                        </td>
-
-                    </tr>
-
-                `;
-
-                return;
-
-            }
-
-
-            requestsTableBody.innerHTML =
-                filteredRequests
-                    .map(
-                        renderRequestRow
-                    )
-                    .join("");
-
-        }
-
-
-
-        /* =====================================================
-           REQUEST ROW
-        ===================================================== */
-
-        function renderRequestRow(
-            request
-        ) {
-
-            const name =
-                request.displayName ||
-                "Unnamed Applicant";
-
-
-            const username =
-                request.tiktokUsername ||
-                "No TikTok username";
-
-
-            const email =
-                request.email ||
-                "No email";
-
-
-            const referredBy =
-                request.referredBy ||
-                "—";
-
-
-            const status =
-                normalizeStatus(
-                    request.status
-                );
-
-
-            const date =
-                formatDate(
-                    request.createdAt
-                );
-
-
-            const initial =
-                getInitial(
-                    name
-                );
-
-
-            return `
+            applicationsBody.innerHTML = `
 
                 <tr>
 
-                    <td>
+                    <td colspan="6">
 
-                        <div class="applicant">
+                        <div class="empty-state">
 
-                            <div class="avatar">
+                            <div class="empty-icon">
 
-                                ${escapeHtml(initial)}
-
-                            </div>
-
-
-                            <div>
-
-                                <div class="applicant-name">
-
-                                    ${escapeHtml(name)}
-
-                                </div>
-
-
-                                <div class="applicant-tiktok">
-
-                                    @${escapeHtml(
-                                        removeAt(username)
-                                    )}
-
-                                </div>
+                                <i data-lucide="inbox"></i>
 
                             </div>
 
-                        </div>
+                            <h3>
+                                No applications found
+                            </h3>
 
-                    </td>
-
-
-                    <td>
-
-                        <div class="email">
-
-                            ${escapeHtml(email)}
-
-                        </div>
-
-                    </td>
-
-
-                    <td>
-
-                        ${escapeHtml(referredBy)}
-
-                    </td>
-
-
-                    <td>
-
-                        <div class="date">
-
-                            ${escapeHtml(date)}
-
-                        </div>
-
-                    </td>
-
-
-                    <td>
-
-                        ${renderStatus(status)}
-
-                    </td>
-
-
-                    <td>
-
-                        <div class="actions">
-
-                            <button
-                                type="button"
-                                class="action-btn"
-                                title="View Application"
-                                data-action="view"
-                                data-id="${escapeAttribute(
-                                    request.id
-                                )}"
-                            >
-
-                                <i class="fa-solid fa-eye"></i>
-
-                            </button>
-
-
-                            <button
-                                type="button"
-                                class="action-btn answers"
-                                title="View Answers"
-                                data-action="answers"
-                                data-id="${escapeAttribute(
-                                    request.id
-                                )}"
-                            >
-
-                                <i class="fa-solid fa-list-check"></i>
-
-                            </button>
+                            <p>
+                                There are no recruitment
+                                applications matching your filter.
+                            </p>
 
                         </div>
 
@@ -3722,181 +2773,336 @@
 
             `;
 
-        }
 
+            lucide.createIcons();
 
-
-        /* =====================================================
-           STATUS
-        ===================================================== */
-
-        function normalizeStatus(
-            status
-        ) {
-
-            const value =
-                String(
-                    status || "pending"
-                )
-                .trim()
-                .toLowerCase();
-
-
-            if (
-                value === "approved"
-            ) {
-
-                return "approved";
-
-            }
-
-
-            if (
-                value === "rejected" ||
-                value === "declined"
-            ) {
-
-                return "rejected";
-
-            }
-
-
-            return "pending";
+            return;
 
         }
 
 
+        applicationsBody.innerHTML =
+            filtered.map(
+                (application) =>
+                    createApplicationRow(
+                        application
+                    )
+            ).join("");
 
-        function renderStatus(
-            status
+
+        lucide.createIcons();
+
+    }
+
+
+    /* =====================================================
+       CREATE TABLE ROW
+    ====================================================== */
+
+    function createApplicationRow(
+        application
+    ) {
+
+        const name =
+            application.displayName ||
+            "Unknown Applicant";
+
+
+        const username =
+            application.tiktokUsername ||
+            "No username";
+
+
+        const email =
+            application.email ||
+            "No email";
+
+
+        const referredBy =
+            application.referredBy ||
+            "Not specified";
+
+
+        const status =
+            normalizeStatus(
+                application.status
+            );
+
+
+        const submitted =
+            formatDate(
+                application.createdAt
+            );
+
+
+        const initials =
+            getInitials(name);
+
+
+        let statusClass =
+            "status-pending";
+
+        let statusText =
+            "Pending";
+
+
+        if (status === "approved") {
+
+            statusClass =
+                "status-approved";
+
+            statusText =
+                "Approved";
+
+        }
+        else if (
+            status === "rejected" ||
+            status === "declined"
         ) {
 
-            if (
-                status === "approved"
-            ) {
+            statusClass =
+                "status-rejected";
 
-                return `
+            statusText =
+                "Rejected";
 
-                    <span class="status approved">
+        }
 
-                        <i class="fa-solid fa-check"></i>
 
-                        Approved
+        return `
 
+            <tr>
+
+                <td>
+
+                    <div class="applicant">
+
+                        <div class="avatar">
+                            ${escapeHtml(initials)}
+                        </div>
+
+                        <div>
+
+                            <div class="applicant-name">
+                                ${escapeHtml(name)}
+                            </div>
+
+                            <div class="applicant-tiktok">
+                                @${escapeHtml(
+                                    cleanTikTokUsername(
+                                        username
+                                    )
+                                )}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+
+                <td>
+                    ${escapeHtml(email)}
+                </td>
+
+
+                <td>
+                    ${escapeHtml(referredBy)}
+                </td>
+
+
+                <td>
+                    ${escapeHtml(submitted)}
+                </td>
+
+
+                <td>
+
+                    <span class="status ${statusClass}">
+                        ${statusText}
                     </span>
 
-                `;
-
-            }
+                </td>
 
 
-            if (
-                status === "rejected"
-            ) {
+                <td>
 
-                return `
-
-                    <span class="status rejected">
-
-                        <i class="fa-solid fa-xmark"></i>
-
-                        Rejected
-
-                    </span>
-
-                `;
-
-            }
+                    <div class="actions">
 
 
-            return `
+                        <button
+                            class="action-btn"
+                            title="View Application"
+                            onclick="viewApplication('${application.id}')">
 
-                <span class="status pending">
+                            <i data-lucide="eye"></i>
 
-                    <i class="fa-solid fa-clock"></i>
-
-                    Pending
-
-                </span>
-
-            `;
-
-        }
+                        </button>
 
 
+                        <button
+                            class="action-btn"
+                            title="View Answers"
+                            onclick="viewAnswers('${application.id}')">
 
-        /* =====================================================
-           VIEW APPLICATION
-        ===================================================== */
+                            <i data-lucide="file-question"></i>
 
-        function openViewModal(
-            request
-        ) {
+                        </button>
 
-            if (!request) {
+
+                        ${
+                            status !== "approved"
+                            ?
+                            `
+                            <button
+                                class="action-btn green"
+                                title="Approve"
+                                onclick="approveApplication('${application.id}')">
+
+                                <i data-lucide="check"></i>
+
+                            </button>
+                            `
+                            :
+                            ""
+                        }
+
+
+                        ${
+                            status !== "rejected" &&
+                            status !== "declined"
+                            ?
+                            `
+                            <button
+                                class="action-btn"
+                                title="Reject"
+                                onclick="rejectApplication('${application.id}')">
+
+                                <i data-lucide="x"></i>
+
+                            </button>
+                            `
+                            :
+                            ""
+                        }
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+    }
+
+
+    /* =====================================================
+       VIEW APPLICATION
+    ====================================================== */
+
+    window.viewApplication =
+        function (id) {
+
+            const application =
+                applications.find(
+                    (item) =>
+                        item.id === id
+                );
+
+
+            if (!application) {
+
+                showToast(
+                    "Application not found.",
+                    false
+                );
 
                 return;
-
             }
 
 
             const name =
-                request.displayName ||
-                "Unnamed Applicant";
+                application.displayName ||
+                "Unknown";
 
 
             const username =
-                request.tiktokUsername ||
-                "—";
+                application.tiktokUsername ||
+                "Not provided";
 
 
             const email =
-                request.email ||
-                "—";
+                application.email ||
+                "Not provided";
 
 
             const referredBy =
-                request.referredBy ||
-                "—";
+                application.referredBy ||
+                "Not provided";
+
+
+            const applicationId =
+                application.applicationId ||
+                application.id;
 
 
             const status =
                 normalizeStatus(
-                    request.status
+                    application.status
                 );
 
 
-            const message =
-                request.message ||
-                "No message provided.";
+            const reviewedBy =
+                application.reviewedBy ||
+                "Not reviewed";
 
 
-            viewModalBody.innerHTML = `
+            const reviewedAt =
+                formatDate(
+                    application.reviewedAt
+                );
 
-                <div class="profile-header">
 
-                    <div class="profile-avatar">
+            const submitted =
+                formatDate(
+                    application.createdAt
+                );
 
-                        ${escapeHtml(
-                            getInitial(name)
-                        )}
+
+            document.getElementById(
+                "applicationModalBody"
+            ).innerHTML = `
+
+                <div class="details-grid">
+
+
+                    <div class="detail-card">
+
+                        <div class="detail-label">
+                            Application ID
+                        </div>
+
+                        <div class="detail-value">
+                            ${escapeHtml(
+                                applicationId
+                            )}
+                        </div>
 
                     </div>
 
 
-                    <div>
+                    <div class="detail-card">
 
-                        <div class="profile-name">
-
-                            ${escapeHtml(name)}
-
+                        <div class="detail-label">
+                            Status
                         </div>
 
+                        <div class="detail-value">
 
-                        <div class="profile-tiktok">
-
-                            @${escapeHtml(
-                                removeAt(username)
+                            ${createStatusBadge(
+                                status
                             )}
 
                         </div>
@@ -3904,569 +3110,759 @@
                     </div>
 
 
-                    <div class="profile-status">
+                    <div class="detail-card">
 
-                        ${renderStatus(status)}
-
-                    </div>
-
-                </div>
-
-
-                <div class="info-grid">
-
-
-                    <div class="info-box">
-
-                        <div class="info-label">
+                        <div class="detail-label">
                             Applicant Name
                         </div>
 
-                        <div class="info-value">
+                        <div class="detail-value">
                             ${escapeHtml(name)}
                         </div>
 
                     </div>
 
 
-                    <div class="info-box">
+                    <div class="detail-card">
 
-                        <div class="info-label">
+                        <div class="detail-label">
                             TikTok Username
                         </div>
 
-                        <div class="info-value">
+                        <div class="detail-value">
                             @${escapeHtml(
-                                removeAt(username)
+                                cleanTikTokUsername(
+                                    username
+                                )
                             )}
                         </div>
 
                     </div>
 
 
-                    <div class="info-box">
+                    <div class="detail-card">
 
-                        <div class="info-label">
+                        <div class="detail-label">
                             Email
                         </div>
 
-                        <div class="info-value">
+                        <div class="detail-value">
                             ${escapeHtml(email)}
                         </div>
 
                     </div>
 
 
-                    <div class="info-box">
+                    <div class="detail-card">
 
-                        <div class="info-label">
+                        <div class="detail-label">
                             Referred By
                         </div>
 
-                        <div class="info-value">
+                        <div class="detail-value">
                             ${escapeHtml(referredBy)}
                         </div>
 
                     </div>
 
 
-                    <div class="info-box">
+                    <div class="detail-card">
 
-                        <div class="info-label">
+                        <div class="detail-label">
                             Submitted
                         </div>
 
-                        <div class="info-value">
-                            ${escapeHtml(
-                                formatDateTime(
-                                    request.createdAt
-                                )
-                            )}
+                        <div class="detail-value">
+                            ${escapeHtml(submitted)}
                         </div>
 
                     </div>
 
 
-                    <div class="info-box">
+                    <div class="detail-card">
 
-                        <div class="info-label">
-                            Request ID
+                        <div class="detail-label">
+                            Reviewed By
                         </div>
 
-                        <div class="info-value">
-                            ${escapeHtml(
-                                request.id
-                            )}
+                        <div class="detail-value">
+                            ${escapeHtml(reviewedBy)}
                         </div>
 
                     </div>
 
+
+                    <div class="detail-card">
+
+                        <div class="detail-label">
+                            Reviewed At
+                        </div>
+
+                        <div class="detail-value">
+                            ${escapeHtml(reviewedAt)}
+                        </div>
+
+                    </div>
 
                 </div>
 
 
-                <div class="section-title">
-
-                    <i class="fa-solid fa-message"></i>
-
+                <div class="section-heading">
                     Applicant Message
-
                 </div>
 
 
                 <div class="question-card">
 
-                    <div class="answer">
-
-                        ${escapeHtml(message)}
-
-                    </div>
-
-                </div>
-
-
-                <div class="section-title">
-
-                    <i class="fa-solid fa-list-check"></i>
-
-                    Recruitment Answers
-
-                </div>
-
-
-                <div class="question-list">
-
-                    ${renderQuestions(
-                        request
-                    )}
-
-                </div>
-
-            `;
-
-
-            openModal(
-                viewModal
-            );
-
-        }
-
-
-
-        /* =====================================================
-           VIEW ANSWERS
-        ===================================================== */
-
-        function openAnswersModal(
-            request
-        ) {
-
-            if (!request) {
-
-                return;
-
-            }
-
-
-            const name =
-                request.displayName ||
-                "Applicant";
-
-
-            answersModalBody.innerHTML = `
-
-                <div class="profile-header">
-
-                    <div class="profile-avatar">
+                    <div class="answer-box">
 
                         ${escapeHtml(
-                            getInitial(name)
+                            application.message ||
+                            "No message provided."
                         )}
 
                     </div>
 
-
-                    <div>
-
-                        <div class="profile-name">
-
-                            ${escapeHtml(name)}
-
-                        </div>
+                </div>
 
 
-                        <div class="profile-tiktok">
+                ${
+                    application.reviewReason
+                    ?
+                    `
+                    <div class="section-heading">
+                        Review Notes
+                    </div>
 
-                            @${escapeHtml(
-                                removeAt(
-                                    request.tiktokUsername ||
-                                    ""
-                                )
+                    <div class="question-card">
+
+                        <div class="answer-box">
+                            ${escapeHtml(
+                                application.reviewReason
                             )}
-
                         </div>
 
                     </div>
-
-                </div>
-
-
-                <div class="question-list">
-
-                    ${renderQuestions(
-                        request
-                    )}
-
-                </div>
+                    `
+                    :
+                    ""
+                }
 
             `;
 
 
             openModal(
-                answersModal
+                "applicationModal"
             );
 
-        }
+            lucide.createIcons();
+
+        };
 
 
+    /* =====================================================
+       VIEW ANSWERS
+    ====================================================== */
 
-        /* =====================================================
-           RENDER ALL 14 QUESTIONS
-        ===================================================== */
+    window.viewAnswers =
+        function (id) {
 
-        function renderQuestions(
-            request
-        ) {
+            const application =
+                applications.find(
+                    (item) =>
+                        item.id === id
+                );
+
+
+            if (!application) {
+
+                showToast(
+                    "Application not found.",
+                    false
+                );
+
+                return;
+            }
+
 
             const answers =
-                request.answers || {};
+                application.answers ||
+                {};
 
 
-            return QUESTIONS
-                .map(
-                    function(question, index) {
+            const questions = [
 
-                        let answer =
-                            answers[
-                                question.key
-                            ];
+                {
+                    key: "q1",
+                    text:
+                        "Bakit gusto mong sumali sa NIGHTFALL DEVILS?"
+                },
+
+                {
+                    key: "q2",
+                    text:
+                        "Ano ang inaasahan mo sa NFD community?"
+                },
+
+                {
+                    key: "q3",
+                    text:
+                        "Handa ka bang suportahan ang ibang NFD members kapag available ka?"
+                },
+
+                {
+                    key: "q4",
+                    text:
+                        "Handa ka bang makilahok sa NFD activities at events kapag available ka?"
+                },
+
+                {
+                    key: "q5",
+                    text:
+                        "Kung hindi ka available sa isang NFD activity, ano ang gagawin mo?"
+                },
+
+                {
+                    key: "q6",
+                    text:
+                        "Nabasa at naintindihan mo ba ang NFD rules?"
+                },
+
+                {
+                    key: "q7",
+                    text:
+                        "Ano ang gagawin mo kung may member na lumalabag sa NFD rules?"
+                },
+
+                {
+                    key: "q8",
+                    text:
+                        "Bakit mahalagang respetuhin ang privacy ng bawat member?"
+                },
+
+                {
+                    key: "q9",
+                    text:
+                        "Nangangako ka bang hindi magbabahagi ng personal information ng ibang member nang walang permission?"
+                },
+
+                {
+                    key: "q10",
+                    text:
+                        "Handa ka bang respetuhin ang decision ng NFD Admin/Moderators sa community issues?"
+                },
+
+                {
+                    key: "q11",
+                    text:
+                        "Kung magkaroon ka ng conflict sa isang member, ano ang una mong gagawin?"
+                },
+
+                {
+                    key: "q12",
+                    text:
+                        "Ano ang ibig sabihin sa iyo ng pagiging NFD member?"
+                },
+
+                {
+                    key: "q13",
+                    text:
+                        "May gusto ka bang itanong bago sumali sa NFD?"
+                },
+
+                {
+                    key: "q14",
+                    text:
+                        "Ano ang commitment na maibibigay mo sa NFD kung ma-approve ka?"
+                }
+
+            ];
 
 
-                        /*
-                         * Backward compatibility:
-                         * Some older forms may have stored
-                         * answers directly as q1, q2, etc.
-                         */
-
-                        if (
-                            answer === undefined ||
-                            answer === null ||
-                            answer === ""
-                        ) {
-
-                            answer =
-                                request[
-                                    question.key
-                                ];
-
-                        }
+            let html = "";
 
 
-                        if (
-                            answer === undefined ||
-                            answer === null ||
-                            answer === ""
-                        ) {
+            questions.forEach(
+                (question, index) => {
 
-                            answer =
-                                "No answer provided";
-
-                        }
-
-
-                        return `
-
-                            <div class="question-card">
-
-                                <div class="question-number">
-
-                                    QUESTION ${index + 1}
-
-                                </div>
+                    const answer =
+                        answers[question.key] ??
+                        application[
+                            question.key
+                        ] ??
+                        "No answer provided.";
 
 
-                                <div class="question">
+                    html += `
 
-                                    ${escapeHtml(
-                                        question.text
-                                    )}
+                        <div class="question-card">
 
-                                </div>
-
-
-                                <div class="answer ${
-                                    answer ===
-                                    "No answer provided"
-                                        ? "empty"
-                                        : ""
-                                }">
-
-                                    ${escapeHtml(
-                                        String(answer)
-                                    )}
-
-                                </div>
-
+                            <div class="question-number">
+                                Question ${index + 1}
                             </div>
 
-                        `;
+                            <div class="question-text">
+                                ${escapeHtml(
+                                    question.text
+                                )}
+                            </div>
+
+                            <div class="answer-box">
+                                ${escapeHtml(
+                                    String(answer)
+                                )}
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }
+            );
+
+
+            document.getElementById(
+                "answersModalBody"
+            ).innerHTML = html;
+
+
+            openModal(
+                "answersModal"
+            );
+
+
+            lucide.createIcons();
+
+        };
+
+
+    /* =====================================================
+       APPROVE APPLICATION
+    ====================================================== */
+
+    window.approveApplication =
+        async function (id) {
+
+            const application =
+                applications.find(
+                    (item) =>
+                        item.id === id
+                );
+
+
+            if (!application) {
+
+                showToast(
+                    "Application not found.",
+                    false
+                );
+
+                return;
+            }
+
+
+            const name =
+                application.displayName ||
+                "this applicant";
+
+
+            const confirmed =
+                confirm(
+                    `Approve ${name} as an NFD applicant?`
+                );
+
+
+            if (!confirmed) {
+                return;
+            }
+
+
+            try {
+
+                const applicationRef =
+                    doc(
+                        db,
+                        "memberRequests",
+                        id
+                    );
+
+
+                await updateDoc(
+                    applicationRef,
+                    {
+
+                        status:
+                            "approved",
+
+                        reviewedBy:
+                            currentAdminEmail,
+
+                        reviewedAt:
+                            serverTimestamp(),
+
+                        reviewReason:
+                            "Application approved by NDF Admin."
 
                     }
-                )
-                .join("");
-
-        }
+                );
 
 
-
-        /* =====================================================
-           EVENTS - TABLE ACTIONS
-        ===================================================== */
-
-        requestsTableBody.addEventListener(
-
-            "click",
-
-            function(event) {
-
-                const button =
-                    event.target.closest(
-                        "[data-action]"
-                    );
+                showToast(
+                    "Application approved successfully.",
+                    true
+                );
 
 
-                if (!button) {
+            }
+            catch (error) {
 
-                    return;
-
-                }
-
-
-                const id =
-                    button.dataset.id;
+                console.error(
+                    error
+                );
 
 
-                const action =
-                    button.dataset.action;
-
-
-                const request =
-                    allRequests.find(
-                        function(item) {
-
-                            return item.id === id;
-
-                        }
-                    );
-
-
-                if (!request) {
-
-                    showToast(
-                        "Application not found.",
-                        "error"
-                    );
-
-                    return;
-
-                }
-
-
-                if (
-                    action === "view"
-                ) {
-
-                    openViewModal(
-                        request
-                    );
-
-                }
-
-
-                if (
-                    action === "answers"
-                ) {
-
-                    openAnswersModal(
-                        request
-                    );
-
-                }
+                showToast(
+                    "Failed to approve application.",
+                    false
+                );
 
             }
 
-        );
+        };
 
 
+    /* =====================================================
+       REJECT APPLICATION
+    ====================================================== */
 
-        /* =====================================================
-           SEARCH
-        ===================================================== */
+    window.rejectApplication =
+        async function (id) {
 
-        searchInput.addEventListener(
+            const application =
+                applications.find(
+                    (item) =>
+                        item.id === id
+                );
 
-            "input",
 
-            function() {
+            if (!application) {
 
-                applyFilters();
+                showToast(
+                    "Application not found.",
+                    false
+                );
 
+                return;
             }
 
-        );
+
+            const reason =
+                prompt(
+                    "Enter the reason for rejecting this application:"
+                );
 
 
-
-        /* =====================================================
-           STATUS FILTER
-        ===================================================== */
-
-        statusFilter.addEventListener(
-
-            "change",
-
-            function() {
-
-                applyFilters();
-
+            if (reason === null) {
+                return;
             }
 
-        );
+
+            const cleanReason =
+                reason.trim();
 
 
+            if (!cleanReason) {
 
-        /* =====================================================
-           REFRESH
-        ===================================================== */
+                showToast(
+                    "Please provide a rejection reason.",
+                    false
+                );
 
-        refreshBtn.addEventListener(
-
-            "click",
-
-            function() {
-
-                refreshBtn.disabled =
-                    true;
+                return;
+            }
 
 
-                const icon =
-                    refreshBtn.querySelector(
-                        "i"
+            const confirmed =
+                confirm(
+                    "Reject this recruitment application?"
+                );
+
+
+            if (!confirmed) {
+                return;
+            }
+
+
+            try {
+
+                const applicationRef =
+                    doc(
+                        db,
+                        "memberRequests",
+                        id
                     );
 
 
-                if (icon) {
+                await updateDoc(
+                    applicationRef,
+                    {
 
-                    icon.classList.add(
-                        "fa-spin"
-                    );
+                        status:
+                            "rejected",
 
-                }
+                        reviewedBy:
+                            currentAdminEmail,
 
+                        reviewedAt:
+                            serverTimestamp(),
 
-                setTimeout(
+                        reviewReason:
+                            cleanReason
 
-                    function() {
-
-                        updateStatistics();
-
-                        applyFilters();
-
-
-                        refreshBtn.disabled =
-                            false;
+                    }
+                );
 
 
-                        if (icon) {
+                showToast(
+                    "Application rejected.",
+                    true
+                );
 
-                            icon.classList.remove(
-                                "fa-spin"
+
+            }
+            catch (error) {
+
+                console.error(
+                    error
+                );
+
+
+                showToast(
+                    "Failed to reject application.",
+                    false
+                );
+
+            }
+
+        };
+
+
+    /* =====================================================
+       MODAL FUNCTIONS
+    ====================================================== */
+
+    window.openModal =
+        function (id) {
+
+            const modal =
+                document.getElementById(id);
+
+
+            if (modal) {
+
+                modal.classList.add(
+                    "show"
+                );
+
+                document.body.style.overflow =
+                    "hidden";
+
+            }
+
+        };
+
+
+    window.closeModal =
+        function (id) {
+
+            const modal =
+                document.getElementById(id);
+
+
+            if (modal) {
+
+                modal.classList.remove(
+                    "show"
+                );
+
+                document.body.style.overflow =
+                    "";
+
+            }
+
+        };
+
+
+    /* =====================================================
+       CLOSE MODAL WHEN CLICKING OUTSIDE
+    ====================================================== */
+
+    document.querySelectorAll(".modal")
+        .forEach(
+            (modal) => {
+
+                modal.addEventListener(
+                    "click",
+                    (event) => {
+
+                        if (
+                            event.target === modal
+                        ) {
+
+                            closeModal(
+                                modal.id
                             );
 
                         }
 
+                    }
+                );
 
-                        showToast(
-                            "Recruitment requests refreshed.",
-                            "success"
+            }
+        );
+
+
+    /* =====================================================
+       ESC KEY
+    ====================================================== */
+
+    document.addEventListener(
+        "keydown",
+        (event) => {
+
+            if (
+                event.key === "Escape"
+            ) {
+
+                document.querySelectorAll(
+                    ".modal.show"
+                ).forEach(
+                    (modal) => {
+
+                        closeModal(
+                            modal.id
                         );
 
-                    },
-
-                    500
-
+                    }
                 );
 
             }
 
-        );
+        }
+    );
 
 
+    /* =====================================================
+       SEARCH
+    ====================================================== */
 
-        /* =====================================================
-           MOBILE SIDEBAR
-        ===================================================== */
-
-        mobileMenuButton.addEventListener(
-
-            "click",
-
-            function() {
-
-                sidebar.classList.toggle(
-                    "open"
-                );
-
-                sidebarOverlay.classList.toggle(
-                    "show"
-                );
-
-            }
-
-        );
+    searchInput.addEventListener(
+        "input",
+        renderApplications
+    );
 
 
-        sidebarOverlay.addEventListener(
+    /* =====================================================
+       FILTER
+    ====================================================== */
 
-            "click",
+    statusFilter.addEventListener(
+        "change",
+        renderApplications
+    );
 
-            closeSidebar
 
-        );
+    /* =====================================================
+       REFRESH
+    ====================================================== */
+
+    refreshBtn.addEventListener(
+        "click",
+        () => {
+
+            refreshBtn.disabled = true;
 
 
-        document
-            .querySelectorAll(
-                ".sidebar-link"
-            )
-            .forEach(
+            refreshBtn.innerHTML = `
 
-                function(link) {
+                <i data-lucide="loader-circle"></i>
 
-                    link.addEventListener(
+                Refreshing...
 
-                        "click",
+            `;
 
-                        closeSidebar
 
-                    );
+            lucide.createIcons();
 
-                }
 
+            setTimeout(
+                () => {
+
+                    renderApplications();
+
+
+                    refreshBtn.disabled =
+                        false;
+
+
+                    refreshBtn.innerHTML = `
+
+                        <i data-lucide="refresh-cw"></i>
+
+                        Refresh
+
+                    `;
+
+
+                    lucide.createIcons();
+
+                },
+                500
             );
 
+        }
+    );
 
-        function closeSidebar() {
+
+    /* =====================================================
+       MOBILE SIDEBAR
+    ====================================================== */
+
+    const mobileMenu =
+        document.getElementById(
+            "mobileMenu"
+        );
+
+    const sidebar =
+        document.getElementById(
+            "sidebar"
+        );
+
+    const sidebarOverlay =
+        document.getElementById(
+            "sidebarOverlay"
+        );
+
+
+    mobileMenu.addEventListener(
+        "click",
+        () => {
+
+            sidebar.classList.add(
+                "open"
+            );
+
+            sidebarOverlay.classList.add(
+                "show"
+            );
+
+        }
+    );
+
+
+    sidebarOverlay.addEventListener(
+        "click",
+        () => {
 
             sidebar.classList.remove(
                 "open"
@@ -4477,490 +3873,307 @@
             );
 
         }
+    );
 
 
+    /* =====================================================
+       HELPERS
+    ====================================================== */
 
-        /* =====================================================
-           LOGOUT
-        ===================================================== */
+    function normalizeStatus(
+        status
+    ) {
 
-        logoutButton.addEventListener(
-
-            "click",
-
-            async function() {
-
-                try {
-
-                    await signOut(
-                        auth
-                    );
-
-                    window.location.href =
-                        "login.html";
-
-                } catch(error) {
-
-                    console.error(
-                        "Logout error:",
-                        error
-                    );
-
-                    showToast(
-                        "Unable to logout.",
-                        "error"
-                    );
-
-                }
-
-            }
-
-        );
-
-
-
-        /* =====================================================
-           MODAL EVENTS
-        ===================================================== */
-
-        document
-            .querySelectorAll(
-                "[data-close]"
+        const value =
+            String(
+                status || "pending"
             )
-            .forEach(
-
-                function(button) {
-
-                    button.addEventListener(
-
-                        "click",
-
-                        function() {
-
-                            const modalId =
-                                button.dataset.close;
+            .trim()
+            .toLowerCase();
 
 
-                            const modal =
-                                document.getElementById(
-                                    modalId
-                                );
-
-
-                            closeModal(
-                                modal
-                            );
-
-                        }
-
-                    );
-
-                }
-
-            );
-
-
-        [viewModal, answersModal]
-            .forEach(
-
-                function(modal) {
-
-                    modal.addEventListener(
-
-                        "click",
-
-                        function(event) {
-
-                            if (
-                                event.target ===
-                                modal
-                            ) {
-
-                                closeModal(
-                                    modal
-                                );
-
-                            }
-
-                        }
-
-                    );
-
-                }
-
-            );
-
-
-        document.addEventListener(
-
-            "keydown",
-
-            function(event) {
-
-                if (
-                    event.key !==
-                    "Escape"
-                ) {
-
-                    return;
-
-                }
-
-
-                closeModal(
-                    viewModal
-                );
-
-                closeModal(
-                    answersModal
-                );
-
-            }
-
-        );
-
-
-
-        function openModal(
-            modal
+        if (
+            value === "approved"
         ) {
 
-            if (!modal) {
-
-                return;
-
-            }
-
-
-            modal.classList.add(
-                "show"
-            );
-
-
-            document.body.style.overflow =
-                "hidden";
+            return "approved";
 
         }
 
 
-
-        function closeModal(
-            modal
+        if (
+            value === "rejected" ||
+            value === "declined"
         ) {
 
-            if (!modal) {
+            return "rejected";
 
-                return;
-
-            }
+        }
 
 
-            modal.classList.remove(
-                "show"
+        return "pending";
+
+    }
+
+
+    function createStatusBadge(
+        status
+    ) {
+
+        const normalized =
+            normalizeStatus(
+                status
             );
 
 
-            if (
-                !document.querySelector(
-                    ".modal-overlay.show"
-                )
-            ) {
+        if (
+            normalized === "approved"
+        ) {
 
-                document.body.style.overflow =
-                    "";
-
-            }
+            return `
+                <span class="status status-approved">
+                    Approved
+                </span>
+            `;
 
         }
 
 
-
-        /* =====================================================
-           TOAST
-        ===================================================== */
-
-        function showToast(
-            message,
-            type = "success"
+        if (
+            normalized === "rejected"
         ) {
 
-            const toast =
-                document.createElement(
-                    "div"
-                );
-
-
-            toast.className =
-                `toast ${type}`;
-
-
-            toast.textContent =
-                message;
-
-
-            toastContainer.appendChild(
-                toast
-            );
-
-
-            setTimeout(
-
-                function() {
-
-                    toast.remove();
-
-                },
-
-                3500
-
-            );
+            return `
+                <span class="status status-rejected">
+                    Rejected
+                </span>
+            `;
 
         }
 
 
+        return `
+            <span class="status status-pending">
+                Pending
+            </span>
+        `;
 
-        /* =====================================================
-           DATE HELPERS
-        ===================================================== */
+    }
 
-        function formatDate(
-            timestamp
+
+    function getInitials(
+        name
+    ) {
+
+        const value =
+            String(
+                name || "N"
+            ).trim();
+
+
+        const parts =
+            value.split(/\s+/);
+
+
+        if (
+            parts.length === 1
         ) {
 
-            if (!timestamp) {
-
-                return "—";
-
-            }
-
-
-            try {
-
-                let date;
-
-
-                if (
-                    timestamp.toDate
-                ) {
-
-                    date =
-                        timestamp.toDate();
-
-                } else if (
-                    timestamp.seconds
-                ) {
-
-                    date =
-                        new Date(
-                            timestamp.seconds *
-                            1000
-                        );
-
-                } else {
-
-                    date =
-                        new Date(
-                            timestamp
-                        );
-
-                }
-
-
-                if (
-                    isNaN(
-                        date.getTime()
-                    )
-                ) {
-
-                    return "—";
-
-                }
-
-
-                return new Intl.DateTimeFormat(
-                    "en-US",
-                    {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric"
-                    }
-                ).format(date);
-
-            } catch(error) {
-
-                return "—";
-
-            }
-
-        }
-
-
-
-        function formatDateTime(
-            timestamp
-        ) {
-
-            if (!timestamp) {
-
-                return "—";
-
-            }
-
-
-            try {
-
-                let date;
-
-
-                if (
-                    timestamp.toDate
-                ) {
-
-                    date =
-                        timestamp.toDate();
-
-                } else if (
-                    timestamp.seconds
-                ) {
-
-                    date =
-                        new Date(
-                            timestamp.seconds *
-                            1000
-                        );
-
-                } else {
-
-                    date =
-                        new Date(
-                            timestamp
-                        );
-
-                }
-
-
-                if (
-                    isNaN(
-                        date.getTime()
-                    )
-                ) {
-
-                    return "—";
-
-                }
-
-
-                return new Intl.DateTimeFormat(
-                    "en-US",
-                    {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                        hour: "numeric",
-                        minute: "2-digit"
-                    }
-                ).format(date);
-
-            } catch(error) {
-
-                return "—";
-
-            }
-
-        }
-
-
-
-        /* =====================================================
-           TEXT HELPERS
-        ===================================================== */
-
-        function getInitial(
-            name
-        ) {
-
-            const value =
-                String(
-                    name || "?"
-                )
-                .trim();
-
-
-            if (!value) {
-
-                return "?";
-
-            }
-
-
-            return value
-                .charAt(0)
+            return parts[0]
+                .substring(0, 2)
                 .toUpperCase();
 
         }
 
 
+        return (
+            parts[0][0] +
+            parts[parts.length - 1][0]
+        ).toUpperCase();
 
-        function removeAt(
-            username
-        ) {
+    }
 
-            return String(
-                username || ""
-            )
-            .replace(/^@+/, "");
 
+    function cleanTikTokUsername(
+        username
+    ) {
+
+        return String(
+            username || ""
+        )
+        .replace(/^@+/, "");
+
+    }
+
+
+    function formatDate(
+        timestamp
+    ) {
+
+        if (!timestamp) {
+            return "Not available";
         }
 
 
+        try {
 
-        function escapeHtml(
-            value
-        ) {
+            let date;
 
-            return String(
-                value ?? ""
-            )
-            .replace(
-                /&/g,
-                "&amp;"
-            )
-            .replace(
-                /</g,
-                "&lt;"
-            )
-            .replace(
-                />/g,
-                "&gt;"
-            )
-            .replace(
-                /"/g,
-                "&quot;"
-            )
-            .replace(
-                /'/g,
-                "&#039;"
+
+            if (
+                timestamp &&
+                typeof timestamp.toDate ===
+                    "function"
+            ) {
+
+                date =
+                    timestamp.toDate();
+
+            }
+            else if (
+                timestamp instanceof Date
+            ) {
+
+                date = timestamp;
+
+            }
+            else {
+
+                date =
+                    new Date(timestamp);
+
+            }
+
+
+            if (
+                isNaN(
+                    date.getTime()
+                )
+            ) {
+
+                return "Not available";
+
+            }
+
+
+            return date.toLocaleString(
+                "en-US",
+                {
+
+                    year: "numeric",
+
+                    month: "short",
+
+                    day: "numeric",
+
+                    hour: "numeric",
+
+                    minute: "2-digit"
+
+                }
             );
 
         }
+        catch {
 
-
-
-        function escapeAttribute(
-            value
-        ) {
-
-            return escapeHtml(
-                value
-            );
+            return "Not available";
 
         }
 
+    }
 
 
-    </script>
+    function escapeHtml(
+        value
+    ) {
 
+        return String(
+            value ?? ""
+        )
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+    }
+
+
+    /* =====================================================
+       TOAST
+    ====================================================== */
+
+    function showToast(
+        message,
+        success = true
+    ) {
+
+        const container =
+            document.getElementById(
+                "toastContainer"
+            );
+
+
+        const toast =
+            document.createElement(
+                "div"
+            );
+
+
+        toast.className =
+            "toast" +
+            (
+                success
+                ?
+                " success"
+                :
+                ""
+            );
+
+
+        toast.textContent =
+            message;
+
+
+        container.appendChild(
+            toast
+        );
+
+
+        setTimeout(
+            () => {
+
+                toast.remove();
+
+            },
+            3500
+        );
+
+    }
+
+
+    /* =====================================================
+       INITIAL ICONS
+    ====================================================== */
+
+    lucide.createIcons();
+
+</script>
 
 </body>
-
 </html>
