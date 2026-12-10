@@ -12,7 +12,7 @@
 
     <meta
         name="theme-color"
-        content="#090909"
+        content="#e9e9e9"
     >
 
     <title>
@@ -75,14 +75,14 @@
                 'Poppins',
                 sans-serif;
 
-            background:
-                #070707;
-
-            color:
-                #ffffff;
-
             min-height:
                 100vh;
+
+            color:
+                #161616;
+
+            background:
+                #e7e7e7;
 
             overflow-x:
                 hidden;
@@ -100,40 +100,40 @@
                 #d71920;
 
             --red-dark:
-                #9f0f15;
+                #8d0d12;
 
             --red-light:
-                #ff333b;
+                #ff3a40;
 
             --gold:
                 #f5c542;
 
-            --gold-light:
-                #ffe27a;
+            --gold-dark:
+                #c58b00;
 
-            --black:
-                #070707;
+            --silver:
+                #cfd2d8;
 
-            --card:
-                #111111;
+            --bronze:
+                #c98552;
 
-            --card-2:
+            --dark:
                 #151515;
 
-            --border:
-                rgba(255,255,255,0.08);
+            --dark-2:
+                #222;
 
-            --muted:
-                #8a8a8a;
+            --gray:
+                #737373;
 
             --green:
-                #35d07f;
+                #24b866;
 
         }
 
 
         /* =====================================================
-           BACKGROUND GLOW
+           BACKGROUND
         ====================================================== */
 
         body::before {
@@ -144,30 +144,20 @@
             position:
                 fixed;
 
-            width:
-                500px;
-
-            height:
-                500px;
-
-            top:
-                -200px;
-
-            left:
-                -180px;
-
-            background:
-                radial-gradient(
-                    circle,
-                    rgba(215,25,32,0.16),
-                    transparent 68%
-                );
-
-            pointer-events:
-                none;
+            inset:
+                0;
 
             z-index:
-                -1;
+                -5;
+
+            background:
+
+                radial-gradient(
+                    circle at 50% 35%,
+                    rgba(255,255,255,0.95),
+                    rgba(231,231,231,0.90) 45%,
+                    rgba(205,205,205,0.95) 100%
+                );
 
         }
 
@@ -180,30 +170,232 @@
             position:
                 fixed;
 
-            width:
-                500px;
+            inset:
+                0;
 
-            height:
-                500px;
+            z-index:
+                -4;
 
-            bottom:
-                -220px;
+            opacity:
+                .35;
 
-            right:
-                -180px;
+            background-image:
 
-            background:
-                radial-gradient(
-                    circle,
-                    rgba(245,197,66,0.10),
-                    transparent 68%
+                linear-gradient(
+                    135deg,
+                    rgba(255,255,255,.35) 25%,
+                    transparent 25%
+                ),
+                linear-gradient(
+                    315deg,
+                    rgba(0,0,0,.025) 25%,
+                    transparent 25%
                 );
+
+            background-size:
+                80px 80px;
 
             pointer-events:
                 none;
 
+        }
+
+
+        /* =====================================================
+           RED DECORATIVE SHAPES
+        ====================================================== */
+
+        .bg-red-top {
+
+            position:
+                fixed;
+
             z-index:
-                -1;
+                -2;
+
+            top:
+                -100px;
+
+            left:
+                -130px;
+
+            width:
+                680px;
+
+            height:
+                210px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #8f0d12,
+                    #d71920 55%,
+                    #ff343b
+                );
+
+            transform:
+                rotate(-10deg);
+
+            clip-path:
+                polygon(
+                    0 20%,
+                    100% 0,
+                    85% 65%,
+                    20% 100%
+                );
+
+            opacity:
+                .95;
+
+        }
+
+
+        .bg-red-top::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                100%;
+
+            height:
+                22px;
+
+            right:
+                -100px;
+
+            bottom:
+                20px;
+
+            background:
+                rgba(255,255,255,.25);
+
+            transform:
+                rotate(-3deg);
+
+        }
+
+
+        .bg-red-right {
+
+            position:
+                fixed;
+
+            z-index:
+                -2;
+
+            right:
+                -160px;
+
+            top:
+                120px;
+
+            width:
+                430px;
+
+            height:
+                80px;
+
+            background:
+                var(--red);
+
+            transform:
+                rotate(-28deg);
+
+            clip-path:
+                polygon(
+                    0 40%,
+                    100% 0,
+                    80% 100%,
+                    10% 75%
+                );
+
+            opacity:
+                .9;
+
+        }
+
+
+        .bg-red-left {
+
+            position:
+                fixed;
+
+            z-index:
+                -2;
+
+            left:
+                -150px;
+
+            top:
+                280px;
+
+            width:
+                420px;
+
+            height:
+                85px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #d71920,
+                    #ff4b50
+                );
+
+            transform:
+                rotate(-18deg);
+
+            clip-path:
+                polygon(
+                    0 50%,
+                    100% 0,
+                    70% 100%,
+                    10% 70%
+                );
+
+            opacity:
+                .9;
+
+        }
+
+
+        .bg-red-bottom {
+
+            position:
+                fixed;
+
+            z-index:
+                -2;
+
+            right:
+                -100px;
+
+            bottom:
+                80px;
+
+            width:
+                400px;
+
+            height:
+                70px;
+
+            background:
+                var(--red);
+
+            transform:
+                rotate(-30deg);
+
+            clip-path:
+                polygon(
+                    0 40%,
+                    100% 0,
+                    80% 100%,
+                    15% 70%
+                );
 
         }
 
@@ -223,35 +415,88 @@
             z-index:
                 1000;
 
+            height:
+                82px;
+
             background:
-                rgba(7,7,7,0.88);
+                linear-gradient(
+                    100deg,
+                    #171717 0%,
+                    #202020 58%,
+                    #101010 100%
+                );
 
             border-bottom:
-                1px solid
-                rgba(215,25,32,0.25);
+                4px solid
+                var(--red);
 
-            backdrop-filter:
-                blur(18px);
+            box-shadow:
+                0 8px 30px
+                rgba(0,0,0,.20);
 
-            -webkit-backdrop-filter:
-                blur(18px);
+        }
+
+
+        header::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            right:
+                0;
+
+            top:
+                0;
+
+            width:
+                45%;
+
+            height:
+                100%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    transparent 30%,
+                    rgba(215,25,32,.8) 31%,
+                    rgba(215,25,32,.8) 42%,
+                    transparent 43%
+                );
+
+            opacity:
+                .7;
+
+            pointer-events:
+                none;
 
         }
 
 
         .header-container {
 
+            position:
+                relative;
+
+            z-index:
+                2;
+
             width:
                 100%;
 
             max-width:
-                1250px;
+                1320px;
+
+            height:
+                100%;
 
             margin:
                 auto;
 
             padding:
-                14px 22px;
+                0 30px;
 
             display:
                 flex;
@@ -261,9 +506,6 @@
 
             justify-content:
                 space-between;
-
-            gap:
-                20px;
 
         }
 
@@ -281,24 +523,18 @@
                 center;
 
             gap:
-                12px;
-
-            min-width:
-                0;
+                13px;
 
         }
 
 
-        .brand-icon {
+        .brand-logo {
 
             width:
-                46px;
+                62px;
 
             height:
-                46px;
-
-            flex-shrink:
-                0;
+                62px;
 
             display:
                 flex;
@@ -309,28 +545,28 @@
             justify-content:
                 center;
 
-            border-radius:
-                14px;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    var(--red-light),
-                    var(--red-dark)
-                );
-
-            color:
-                #fff;
-
-            font-size:
-                19px;
-
-            box-shadow:
-                0 8px 25px
-                rgba(215,25,32,0.30);
-
             position:
                 relative;
+
+            border-radius:
+                50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #3b3b3b,
+                    #111
+                );
+
+            border:
+                3px solid
+                var(--red);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(215,25,32,.12),
+                0 8px 20px
+                rgba(0,0,0,.4);
 
             overflow:
                 hidden;
@@ -338,74 +574,70 @@
         }
 
 
-        .brand-icon::after {
+        .brand-logo i {
 
-            content:
-                "";
+            color:
+                var(--red-light);
 
-            position:
-                absolute;
+            font-size:
+                30px;
 
-            inset:
-                1px;
-
-            border-radius:
-                13px;
-
-            border:
-                1px solid
-                rgba(255,255,255,0.15);
-
-        }
-
-
-        .brand-text {
-
-            min-width:
-                0;
+            filter:
+                drop-shadow(
+                    0 0 7px
+                    rgba(215,25,32,.45)
+                );
 
         }
 
 
         .brand-text h1 {
 
+            color:
+                #fff;
+
             font-size:
-                17px;
+                23px;
 
             font-weight:
                 900;
 
-            line-height:
-                1.1;
+            font-style:
+                italic;
 
             letter-spacing:
-                0.2px;
+                -.5px;
 
-            white-space:
-                nowrap;
+            line-height:
+                1;
 
         }
 
 
-        .brand-text span {
-
-            display:
-                block;
-
-            margin-top:
-                3px;
+        .brand-text h1 span {
 
             color:
-                var(--gold);
+                var(--red);
+
+        }
+
+
+        .brand-text p {
+
+            margin-top:
+                4px;
+
+            color:
+                #cfcfcf;
 
             font-size:
-                9px;
+                12px;
 
             font-weight:
-                700;
+                500;
 
             letter-spacing:
-                1.5px;
+                1px;
 
         }
 
@@ -416,45 +648,42 @@
 
         .back-btn {
 
-            text-decoration:
-                none;
-
-            color:
-                #fff;
-
             display:
                 inline-flex;
 
             align-items:
                 center;
 
-            justify-content:
-                center;
-
             gap:
-                8px;
+                10px;
 
             padding:
-                10px 15px;
-
-            border-radius:
-                11px;
+                12px 22px;
 
             border:
-                1px solid
-                rgba(255,255,255,0.10);
+                2px solid
+                #fff;
+
+            border-radius:
+                30px;
+
+            color:
+                #fff;
 
             background:
-                rgba(255,255,255,0.045);
+                rgba(0,0,0,.15);
+
+            text-decoration:
+                none;
 
             font-size:
                 12px;
 
             font-weight:
-                600;
+                700;
 
             transition:
-                all 0.25s ease;
+                .25s ease;
 
         }
 
@@ -468,20 +697,19 @@
                 var(--red);
 
             transform:
-                translateY(-1px);
-
-            box-shadow:
-                0 8px 20px
-                rgba(215,25,32,0.25);
+                translateY(-2px);
 
         }
 
 
         /* =====================================================
-           PAGE
+           MAIN
         ====================================================== */
 
         .page {
+
+            position:
+                relative;
 
             width:
                 100%;
@@ -493,7 +721,7 @@
                 auto;
 
             padding:
-                0 22px 70px;
+                35px 25px 70px;
 
         }
 
@@ -504,186 +732,19 @@
 
         .hero {
 
-            position:
-                relative;
-
-            padding:
-                68px 20px 38px;
-
             text-align:
                 center;
 
-            overflow:
-                hidden;
-
-        }
-
-
-        .hero::before {
-
-            content:
-                "";
-
-            position:
-                absolute;
-
-            width:
-                360px;
-
-            height:
-                180px;
-
-            left:
-                50%;
-
-            top:
-                25px;
-
-            transform:
-                translateX(-50%);
-
-            background:
-                radial-gradient(
-                    ellipse,
-                    rgba(215,25,32,0.18),
-                    transparent 70%
-                );
-
-            pointer-events:
-                none;
+            padding:
+                5px 10px 25px;
 
         }
 
 
         .hero-badge {
 
-            position:
-                relative;
-
             display:
                 inline-flex;
-
-            align-items:
-                center;
-
-            gap:
-                8px;
-
-            padding:
-                8px 14px;
-
-            border-radius:
-                999px;
-
-            color:
-                var(--gold);
-
-            background:
-                rgba(245,197,66,0.07);
-
-            border:
-                1px solid
-                rgba(245,197,66,0.22);
-
-            font-size:
-                10px;
-
-            font-weight:
-                800;
-
-            letter-spacing:
-                1.2px;
-
-            text-transform:
-                uppercase;
-
-            box-shadow:
-                0 0 25px
-                rgba(245,197,66,0.04);
-
-        }
-
-
-        .hero-badge i {
-
-            font-size:
-                12px;
-
-        }
-
-
-        .hero h2 {
-
-            position:
-                relative;
-
-            margin-top:
-                19px;
-
-            font-size:
-                clamp(38px, 7vw, 64px);
-
-            line-height:
-                1;
-
-            font-weight:
-                900;
-
-            letter-spacing:
-                -2px;
-
-            text-transform:
-                uppercase;
-
-        }
-
-
-        .hero h2 span {
-
-            display:
-                inline-block;
-
-            color:
-                var(--red);
-
-            text-shadow:
-                0 0 35px
-                rgba(215,25,32,0.25);
-
-        }
-
-
-        .hero p {
-
-            position:
-                relative;
-
-            max-width:
-                650px;
-
-            margin:
-                18px auto 0;
-
-            color:
-                #8d8d8d;
-
-            font-size:
-                13px;
-
-            line-height:
-                1.8;
-
-        }
-
-
-        /* =====================================================
-           PERIOD SELECTOR
-        ====================================================== */
-
-        .controls {
-
-            display:
-                flex;
 
             align-items:
                 center;
@@ -692,41 +753,222 @@
                 center;
 
             gap:
-                6px;
+                10px;
 
-            width:
-                max-content;
-
-            max-width:
-                100%;
-
-            margin:
-                0 auto 35px;
+            min-width:
+                320px;
 
             padding:
-                5px;
+                8px 22px;
+
+            color:
+                #fff;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #f32a31,
+                    #b90f15
+                );
+
+            border:
+                2px solid
+                #ff4c52;
+
+            border-radius:
+                30px;
+
+            box-shadow:
+                0 5px 15px
+                rgba(215,25,32,.25);
+
+            font-size:
+                14px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                1px;
+
+        }
+
+
+        .hero-title {
+
+            margin:
+                17px 0 5px;
+
+            display:
+                flex;
+
+            justify-content:
+                center;
+
+            align-items:
+                center;
+
+            gap:
+                12px;
+
+            color:
+                #171717;
+
+            font-size:
+                clamp(42px, 7vw, 76px);
+
+            font-weight:
+                900;
+
+            font-style:
+                italic;
+
+            letter-spacing:
+                -3px;
+
+            line-height:
+                .95;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        .hero-title span {
+
+            color:
+                var(--red);
+
+        }
+
+
+        .hero-title::before,
+        .hero-title::after {
+
+            content:
+                "";
+
+            width:
+                70px;
+
+            height:
+                90px;
+
+            border:
+                5px solid
+                var(--red);
+
+            border-top:
+                0;
+
+            border-bottom:
+                0;
+
+            opacity:
+                .8;
+
+        }
+
+
+        .hero-title::before {
+
+            transform:
+                skew(-20deg);
+
+            border-right:
+                0;
+
+        }
+
+
+        .hero-title::after {
+
+            transform:
+                skew(20deg);
+
+            border-left:
+                0;
+
+        }
+
+
+        .hero-description {
+
+            max-width:
+                720px;
+
+            margin:
+                10px auto 0;
+
+            color:
+                #303030;
+
+            font-size:
+                14px;
+
+            line-height:
+                1.6;
+
+            font-weight:
+                500;
+
+        }
+
+
+        /* =====================================================
+           PERIOD NAV
+        ====================================================== */
+
+        .period-wrapper {
+
+            display:
+                flex;
+
+            justify-content:
+                center;
+
+            margin:
+                10px 0 32px;
+
+        }
+
+
+        .period-nav {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            width:
+                min(720px, 100%);
+
+            padding:
+                4px;
+
+            background:
+                rgba(255,255,255,.75);
 
             border:
                 1px solid
-                rgba(255,255,255,0.08);
+                rgba(0,0,0,.15);
 
             border-radius:
                 15px;
 
-            background:
-                rgba(255,255,255,0.035);
-
             box-shadow:
-                0 12px 35px
-                rgba(0,0,0,0.25);
+                0 8px 25px
+                rgba(0,0,0,.12);
+
+            backdrop-filter:
+                blur(10px);
 
         }
 
 
         .period-btn {
-
-            position:
-                relative;
 
             border:
                 0;
@@ -734,32 +976,40 @@
             outline:
                 none;
 
-            background:
-                transparent;
-
-            color:
-                #777;
+            cursor:
+                pointer;
 
             padding:
-                11px 23px;
+                12px 20px;
 
             border-radius:
                 11px;
 
-            cursor:
-                pointer;
+            background:
+                transparent;
+
+            color:
+                #444;
 
             font-family:
                 inherit;
 
             font-size:
-                12px;
+                13px;
 
             font-weight:
                 700;
 
             transition:
-                all 0.25s ease;
+                .25s ease;
+
+        }
+
+
+        .period-btn i {
+
+            margin-right:
+                7px;
 
         }
 
@@ -767,7 +1017,7 @@
         .period-btn:hover {
 
             color:
-                #fff;
+                var(--red);
 
         }
 
@@ -779,14 +1029,14 @@
 
             background:
                 linear-gradient(
-                    135deg,
-                    var(--red-light),
-                    var(--red-dark)
+                    180deg,
+                    #ef3036,
+                    #b90d13
                 );
 
             box-shadow:
-                0 7px 20px
-                rgba(215,25,32,0.28);
+                0 5px 14px
+                rgba(215,25,32,.30);
 
         }
 
@@ -807,7 +1057,7 @@
                 14px;
 
             margin-bottom:
-                30px;
+                28px;
 
         }
 
@@ -817,48 +1067,33 @@
             position:
                 relative;
 
-            padding:
-                20px;
-
             min-height:
                 110px;
 
-            border:
-                1px solid
-                var(--border);
-
-            border-radius:
+            padding:
                 17px;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(255,255,255,0.055),
-                    rgba(255,255,255,0.018)
-                );
 
             overflow:
                 hidden;
 
-            transition:
-                transform 0.25s ease,
-                border-color 0.25s ease;
+            background:
+                rgba(255,255,255,.82);
+
+            border:
+                1px solid
+                rgba(0,0,0,.10);
+
+            border-radius:
+                16px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,.10);
 
         }
 
 
-        .stat-card:hover {
-
-            transform:
-                translateY(-3px);
-
-            border-color:
-                rgba(215,25,32,0.28);
-
-        }
-
-
-        .stat-card::after {
+        .stat-card::before {
 
             content:
                 "";
@@ -866,72 +1101,20 @@
             position:
                 absolute;
 
-            width:
-                90px;
+            left:
+                0;
 
-            height:
-                90px;
-
-            right:
-                -35px;
-
-            bottom:
-                -35px;
-
-            border-radius:
-                50%;
-
-            background:
-                rgba(215,25,32,0.08);
-
-        }
-
-
-        .stat-top {
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                space-between;
-
-            gap:
-                10px;
-
-        }
-
-
-        .stat-icon {
+            top:
+                0;
 
             width:
-                36px;
+                4px;
 
             height:
-                36px;
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            border-radius:
-                10px;
+                100%;
 
             background:
-                rgba(215,25,32,0.10);
-
-            color:
                 var(--red);
-
-            font-size:
-                14px;
 
         }
 
@@ -945,7 +1128,7 @@
                 9px;
 
             font-weight:
-                700;
+                800;
 
             text-transform:
                 uppercase;
@@ -959,25 +1142,16 @@
         .stat-value {
 
             margin-top:
-                13px;
+                8px;
+
+            color:
+                #161616;
 
             font-size:
-                23px;
+                25px;
 
             font-weight:
                 900;
-
-            line-height:
-                1;
-
-            white-space:
-                nowrap;
-
-            overflow:
-                hidden;
-
-            text-overflow:
-                ellipsis;
 
         }
 
@@ -985,7 +1159,7 @@
         .stat-value.gold {
 
             color:
-                var(--gold);
+                #c18a00;
 
         }
 
@@ -993,15 +1167,45 @@
         .stat-value.red {
 
             color:
-                var(--red-light);
+                var(--red);
 
         }
 
 
-        .stat-value.small {
+        .stat-icon {
 
-            font-size:
-                16px;
+            position:
+                absolute;
+
+            right:
+                15px;
+
+            top:
+                15px;
+
+            width:
+                35px;
+
+            height:
+                35px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                10px;
+
+            background:
+                rgba(215,25,32,.08);
+
+            color:
+                var(--red);
 
         }
 
@@ -1016,84 +1220,38 @@
                 flex;
 
             align-items:
-                end;
+                center;
 
             justify-content:
                 space-between;
 
-            gap:
-                15px;
-
             margin:
-                0 0 16px;
+                15px 0 15px;
 
         }
 
 
-        .section-title {
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            gap:
-                9px;
-
-        }
-
-
-        .section-title-icon {
-
-            width:
-                34px;
-
-            height:
-                34px;
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            border-radius:
-                10px;
+        .section-heading h3 {
 
             color:
-                var(--gold);
-
-            background:
-                rgba(245,197,66,0.08);
+                #171717;
 
             font-size:
-                13px;
-
-        }
-
-
-        .section-title h3 {
-
-            font-size:
-                17px;
+                20px;
 
             font-weight:
-                800;
+                900;
 
         }
 
 
-        .section-subtitle {
+        .section-heading p {
 
             color:
-                #666;
+                #777;
 
             font-size:
-                10px;
+                11px;
 
         }
 
@@ -1108,16 +1266,16 @@
                 grid;
 
             grid-template-columns:
-                1fr 1.08fr 1fr;
-
-            gap:
-                15px;
+                1fr 1.12fr 1fr;
 
             align-items:
                 end;
 
+            gap:
+                14px;
+
             margin-bottom:
-                38px;
+                35px;
 
         }
 
@@ -1128,7 +1286,13 @@
                 relative;
 
             min-height:
-                270px;
+                330px;
+
+            padding:
+                25px 18px 22px;
+
+            text-align:
+                center;
 
             display:
                 flex;
@@ -1140,38 +1304,31 @@
                 center;
 
             justify-content:
-                center;
-
-            padding:
-                28px 18px 24px;
-
-            text-align:
-                center;
-
-            border:
-                1px solid
-                rgba(255,255,255,0.08);
-
-            border-radius:
-                22px;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    #151515,
-                    #0d0d0d
-                );
-
-            box-shadow:
-                0 15px 40px
-                rgba(0,0,0,0.25);
+                flex-end;
 
             overflow:
                 hidden;
 
+            border-radius:
+                24px 24px 12px 12px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #292929,
+                    #111
+                );
+
+            border:
+                3px solid
+                #737373;
+
+            box-shadow:
+                0 15px 35px
+                rgba(0,0,0,.28);
+
             transition:
-                transform 0.3s ease,
-                border-color 0.3s ease;
+                .3s ease;
 
         }
 
@@ -1179,10 +1336,7 @@
         .rank-card:hover {
 
             transform:
-                translateY(-5px);
-
-            border-color:
-                rgba(215,25,32,0.28);
+                translateY(-7px);
 
         }
 
@@ -1195,49 +1349,26 @@
             position:
                 absolute;
 
-            top:
+            inset:
                 0;
-
-            left:
-                0;
-
-            right:
-                0;
-
-            height:
-                3px;
 
             background:
-                var(--red);
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.10),
+                    transparent 35%
+                );
+
+            pointer-events:
+                none;
 
         }
 
 
-        .rank-card::after {
+        .rank-card.second {
 
-            content:
-                "";
-
-            position:
-                absolute;
-
-            width:
-                180px;
-
-            height:
-                180px;
-
-            top:
-                -100px;
-
-            right:
-                -80px;
-
-            border-radius:
-                50%;
-
-            background:
-                rgba(215,25,32,0.08);
+            border-color:
+                #c7cbd2;
 
         }
 
@@ -1245,47 +1376,36 @@
         .rank-card.first {
 
             min-height:
-                315px;
+                385px;
 
             border-color:
-                rgba(245,197,66,0.32);
+                var(--gold);
 
             background:
                 linear-gradient(
                     145deg,
-                    #1b1810,
-                    #0d0d0d
+                    #5e270c,
+                    #1d0d06 65%,
+                    #100b08
                 );
 
             box-shadow:
-                0 18px 50px
-                rgba(245,197,66,0.08);
-
-            transform:
-                translateY(-18px);
+                0 18px 45px
+                rgba(195,125,0,.25);
 
         }
 
 
-        .rank-card.first:hover {
+        .rank-card.third {
 
-            transform:
-                translateY(-23px);
-
-        }
-
-
-        .rank-card.first::before {
-
-            height:
-                4px;
+            border-color:
+                var(--bronze);
 
             background:
                 linear-gradient(
-                    90deg,
-                    #d99d16,
-                    var(--gold),
-                    #d99d16
+                    145deg,
+                    #3d2418,
+                    #17100c
                 );
 
         }
@@ -1301,46 +1421,52 @@
                 absolute;
 
             top:
-                12px;
+                -23px;
 
-            right:
-                15px;
+            left:
+                50%;
+
+            transform:
+                translateX(-50%);
 
             color:
                 var(--gold);
 
             font-size:
-                17px;
+                43px;
 
             filter:
                 drop-shadow(
-                    0 0 8px
-                    rgba(245,197,66,0.45)
+                    0 5px 8px
+                    rgba(0,0,0,.5)
                 );
 
         }
 
 
         /* =====================================================
-           RANK NUMBER
+           RANK BADGE
         ====================================================== */
 
-        .rank-number {
+        .rank-badge {
 
             position:
-                relative;
+                absolute;
 
-            z-index:
-                2;
+            top:
+                18px;
+
+            left:
+                50%;
+
+            transform:
+                translateX(-50%);
 
             width:
-                38px;
+                62px;
 
             height:
-                38px;
-
-            margin-bottom:
-                14px;
+                62px;
 
             display:
                 flex;
@@ -1352,47 +1478,80 @@
                 center;
 
             border-radius:
-                50%;
+                17px;
 
             background:
-                #242424;
-
-            color:
-                #fff;
+                linear-gradient(
+                    145deg,
+                    #f3f3f3,
+                    #8d929c
+                );
 
             border:
-                1px solid
-                rgba(255,255,255,0.08);
+                4px solid
+                #e4e6ea;
+
+            color:
+                #262a33;
 
             font-size:
-                14px;
+                23px;
 
-            font-weight:
-                900;
+            box-shadow:
+                0 6px 15px
+                rgba(0,0,0,.45);
 
         }
 
 
-        .first .rank-number {
+        .first .rank-badge {
 
             width:
-                45px;
+                72px;
 
             height:
-                45px;
+                72px;
+
+            border-radius:
+                20px;
 
             background:
-                var(--gold);
-
-            color:
-                #111;
+                linear-gradient(
+                    145deg,
+                    #fff276,
+                    #e9a400
+                );
 
             border-color:
-                var(--gold);
+                #ffe15b;
+
+            color:
+                #7d3d00;
+
+            font-size:
+                28px;
 
             box-shadow:
-                0 0 22px
-                rgba(245,197,66,0.20);
+                0 0 25px
+                rgba(245,197,66,.45);
+
+        }
+
+
+        .third .rank-badge {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffd0a4,
+                    #a75d2d
+                );
+
+            border-color:
+                #e9a36d;
+
+            color:
+                #5e301a;
 
         }
 
@@ -1401,22 +1560,32 @@
            AVATAR
         ====================================================== */
 
-        .streamer-avatar {
+        .avatar-wrap {
 
             position:
                 relative;
 
-            z-index:
-                2;
+            margin-top:
+                42px;
+
+        }
+
+
+        .first .avatar-wrap {
+
+            margin-top:
+                50px;
+
+        }
+
+
+        .avatar {
 
             width:
-                76px;
+                92px;
 
             height:
-                76px;
-
-            margin:
-                0 auto 13px;
+                92px;
 
             border-radius:
                 50%;
@@ -1424,53 +1593,418 @@
             object-fit:
                 cover;
 
+            display:
+                block;
+
             background:
-                #202020;
+                #444;
 
             border:
-                3px solid
-                var(--red);
+                4px solid
+                #ddd;
 
             box-shadow:
-                0 8px 25px
-                rgba(0,0,0,0.4);
+                0 7px 20px
+                rgba(0,0,0,.45);
 
         }
 
 
-        .first .streamer-avatar {
+        .first .avatar {
 
             width:
-                88px;
+                110px;
 
             height:
-                88px;
+                110px;
 
             border-color:
                 var(--gold);
 
             box-shadow:
-                0 0 0 4px
-                rgba(245,197,66,0.07),
-                0 10px 30px
-                rgba(245,197,66,0.12);
+                0 0 0 5px
+                rgba(245,197,66,.10),
+                0 10px 25px
+                rgba(0,0,0,.45);
 
         }
 
 
+        .second .avatar {
+
+            border-color:
+                #dce0e6;
+
+        }
+
+
+        .third .avatar {
+
+            border-color:
+                #d98c55;
+
+        }
+
+
+        /* =====================================================
+           STREAMER INFO
+        ====================================================== */
+
         .streamer-name {
 
-            position:
-                relative;
+            margin-top:
+                12px;
 
-            z-index:
-                2;
-
-            max-width:
-                100%;
+            color:
+                #fff;
 
             font-size:
-                16px;
+                18px;
+
+            font-weight:
+                900;
+
+        }
+
+
+        .first .streamer-name {
+
+            font-size:
+                21px;
+
+        }
+
+
+        .username {
+
+            color:
+                #aaa;
+
+            font-size:
+                10px;
+
+        }
+
+
+        .gmr-number {
+
+            margin-top:
+                13px;
+
+            color:
+                var(--gold);
+
+            font-size:
+                28px;
+
+            font-weight:
+                900;
+
+            letter-spacing:
+                -.5px;
+
+        }
+
+
+        .first .gmr-number {
+
+            color:
+                #ffd954;
+
+            font-size:
+                34px;
+
+            text-shadow:
+                0 0 14px
+                rgba(245,197,66,.22);
+
+        }
+
+
+        .gmr-label {
+
+            color:
+                #b7b7b7;
+
+            font-size:
+                10px;
+
+            font-weight:
+                700;
+
+            letter-spacing:
+                2px;
+
+        }
+
+
+        /* =====================================================
+           TABLE
+        ====================================================== */
+
+        .ranking-box {
+
+            overflow:
+                hidden;
+
+            border:
+                1px solid
+                rgba(0,0,0,.20);
+
+            border-radius:
+                22px;
+
+            background:
+                #171717;
+
+            box-shadow:
+                0 18px 45px
+                rgba(0,0,0,.22);
+
+        }
+
+
+        .ranking-header {
+
+            padding:
+                15px 20px;
+
+            color:
+                #fff;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #e31c23,
+                    #9e0d12
+                );
+
+            display:
+                grid;
+
+            grid-template-columns:
+                80px 1fr 180px 150px;
+
+            align-items:
+                center;
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                1px;
+
+        }
+
+
+        .ranking-row {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                80px 1fr 180px 150px;
+
+            align-items:
+                center;
+
+            min-height:
+                74px;
+
+            padding:
+                8px 20px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,.06);
+
+            color:
+                #fff;
+
+            transition:
+                .2s ease;
+
+        }
+
+
+        .ranking-row:hover {
+
+            background:
+                rgba(215,25,32,.08);
+
+        }
+
+
+        .row-rank {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                10px;
+
+            color:
+                var(--gold);
+
+            font-size:
+                15px;
+
+            font-weight:
+                900;
+
+        }
+
+
+        .small-badge {
+
+            width:
+                43px;
+
+            height:
+                43px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                12px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #f2f2f2,
+                    #969ba4
+                );
+
+            border:
+                3px solid
+                #d5d7dc;
+
+            color:
+                #333;
+
+            font-weight:
+                900;
+
+            font-size:
+                13px;
+
+        }
+
+
+        .small-badge.gold {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #fff16c,
+                    #d99800
+                );
+
+            border-color:
+                #ffe14d;
+
+            color:
+                #704000;
+
+        }
+
+
+        .small-badge.bronze {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffd0a4,
+                    #a75d2d
+                );
+
+            border-color:
+                #df9563;
+
+            color:
+                #5e301a;
+
+        }
+
+
+        .row-streamer {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                13px;
+
+            min-width:
+                0;
+
+        }
+
+
+        .table-avatar {
+
+            width:
+                48px;
+
+            height:
+                48px;
+
+            flex-shrink:
+                0;
+
+            border-radius:
+                50%;
+
+            object-fit:
+                cover;
+
+            border:
+                3px solid
+                #555;
+
+            background:
+                #333;
+
+        }
+
+
+        .row-name {
+
+            min-width:
+                0;
+
+        }
+
+
+        .row-name strong {
+
+            display:
+                block;
+
+            color:
+                #fff;
+
+            font-size:
+                13px;
 
             font-weight:
                 800;
@@ -1487,405 +2021,7 @@
         }
 
 
-        .first .streamer-name {
-
-            font-size:
-                18px;
-
-        }
-
-
-        .tiktok-name {
-
-            position:
-                relative;
-
-            z-index:
-                2;
-
-            margin-top:
-                3px;
-
-            color:
-                #777;
-
-            font-size:
-                10px;
-
-        }
-
-
-        .gmr-value {
-
-            position:
-                relative;
-
-            z-index:
-                2;
-
-            margin-top:
-                15px;
-
-            color:
-                var(--gold);
-
-            font-size:
-                25px;
-
-            font-weight:
-                900;
-
-            letter-spacing:
-                -0.5px;
-
-        }
-
-
-        .first .gmr-value {
-
-            font-size:
-                29px;
-
-        }
-
-
-        .gmr-label {
-
-            position:
-                relative;
-
-            z-index:
-                2;
-
-            color:
-                #666;
-
-            font-size:
-                8px;
-
-            font-weight:
-                700;
-
-            text-transform:
-                uppercase;
-
-            letter-spacing:
-                1.5px;
-
-        }
-
-
-        /* =====================================================
-           TABLE CARD
-        ====================================================== */
-
-        .table-card {
-
-            border:
-                1px solid
-                rgba(255,255,255,0.08);
-
-            border-radius:
-                20px;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(255,255,255,0.035),
-                    rgba(255,255,255,0.015)
-                );
-
-            overflow:
-                hidden;
-
-            box-shadow:
-                0 20px 50px
-                rgba(0,0,0,0.22);
-
-        }
-
-
-        .table-header {
-
-            padding:
-                18px 20px;
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                space-between;
-
-            gap:
-                15px;
-
-            border-bottom:
-                1px solid
-                rgba(255,255,255,0.06);
-
-            background:
-                rgba(255,255,255,0.02);
-
-        }
-
-
-        .live-indicator {
-
-            display:
-                inline-flex;
-
-            align-items:
-                center;
-
-            gap:
-                7px;
-
-            color:
-                #777;
-
-            font-size:
-                9px;
-
-            font-weight:
-                600;
-
-        }
-
-
-        .live-dot {
-
-            width:
-                7px;
-
-            height:
-                7px;
-
-            border-radius:
-                50%;
-
-            background:
-                var(--green);
-
-            box-shadow:
-                0 0 10px
-                rgba(53,208,127,0.6);
-
-        }
-
-
-        .table-wrapper {
-
-            overflow-x:
-                auto;
-
-        }
-
-
-        table {
-
-            width:
-                100%;
-
-            min-width:
-                680px;
-
-            border-collapse:
-                collapse;
-
-        }
-
-
-        th {
-
-            padding:
-                13px 18px;
-
-            text-align:
-                left;
-
-            color:
-                #666;
-
-            font-size:
-                9px;
-
-            font-weight:
-                700;
-
-            text-transform:
-                uppercase;
-
-            letter-spacing:
-                1px;
-
-            background:
-                rgba(0,0,0,0.18);
-
-        }
-
-
-        td {
-
-            padding:
-                14px 18px;
-
-            border-top:
-                1px solid
-                rgba(255,255,255,0.045);
-
-            font-size:
-                12px;
-
-            vertical-align:
-                middle;
-
-        }
-
-
-        tbody tr {
-
-            transition:
-                background 0.2s ease;
-
-        }
-
-
-        tbody tr:hover {
-
-            background:
-                rgba(215,25,32,0.045);
-
-        }
-
-
-        .rank-cell {
-
-            width:
-                70px;
-
-            color:
-                var(--gold);
-
-            font-size:
-                12px;
-
-            font-weight:
-                900;
-
-        }
-
-
-        .rank-medal {
-
-            display:
-                inline-flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            width:
-                27px;
-
-            height:
-                27px;
-
-            border-radius:
-                8px;
-
-            background:
-                rgba(245,197,66,0.08);
-
-            color:
-                var(--gold);
-
-        }
-
-
-        .streamer-cell {
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            gap:
-                11px;
-
-            min-width:
-                220px;
-
-        }
-
-
-        .table-avatar {
-
-            width:
-                40px;
-
-            height:
-                40px;
-
-            flex-shrink:
-                0;
-
-            border-radius:
-                50%;
-
-            object-fit:
-                cover;
-
-            background:
-                #222;
-
-            border:
-                2px solid
-                rgba(255,255,255,0.08);
-
-        }
-
-
-        .streamer-info {
-
-            min-width:
-                0;
-
-        }
-
-
-        .streamer-cell strong {
-
-            display:
-                block;
-
-            font-size:
-                12px;
-
-            font-weight:
-                700;
-
-            white-space:
-                nowrap;
-
-            overflow:
-                hidden;
-
-            text-overflow:
-                ellipsis;
-
-            max-width:
-                200px;
-
-        }
-
-
-        .streamer-cell small {
+        .row-name small {
 
             display:
                 block;
@@ -1894,7 +2030,7 @@
                 2px;
 
             color:
-                #666;
+                #888;
 
             font-size:
                 9px;
@@ -1902,13 +2038,13 @@
         }
 
 
-        .gmr-cell {
+        .row-gmr {
 
             color:
                 var(--gold);
 
             font-size:
-                14px;
+                18px;
 
             font-weight:
                 900;
@@ -1922,26 +2058,35 @@
 
         .status {
 
+            width:
+                max-content;
+
+            min-width:
+                110px;
+
             display:
                 inline-flex;
+
+            justify-content:
+                center;
 
             align-items:
                 center;
 
             gap:
-                6px;
+                7px;
 
             padding:
-                6px 10px;
+                7px 13px;
 
             border-radius:
-                999px;
+                30px;
 
             font-size:
-                9px;
+                10px;
 
             font-weight:
-                700;
+                800;
 
         }
 
@@ -1949,14 +2094,14 @@
         .status.connected {
 
             color:
-                #69e69d;
+                #fff;
 
             background:
-                rgba(53,208,127,0.08);
+                #157b45;
 
-            border:
-                1px solid
-                rgba(53,208,127,0.12);
+            box-shadow:
+                inset 0 0 0 1px
+                rgba(255,255,255,.08);
 
         }
 
@@ -1964,35 +2109,36 @@
         .status.pending {
 
             color:
-                var(--gold);
+                #fff;
 
             background:
-                rgba(245,197,66,0.08);
+                #9b7414;
 
-            border:
-                1px solid
-                rgba(245,197,66,0.12);
+        }
+
+
+        .status i {
+
+            font-size:
+                8px;
 
         }
 
 
         /* =====================================================
-           EMPTY / MESSAGE
+           MESSAGE
         ====================================================== */
 
         .message {
 
-            width:
-                100%;
-
             padding:
-                50px 20px;
+                55px 20px;
 
             text-align:
                 center;
 
             color:
-                #666;
+                #888;
 
         }
 
@@ -2003,13 +2149,13 @@
                 block;
 
             margin-bottom:
-                13px;
+                12px;
 
             color:
                 var(--red);
 
             font-size:
-                30px;
+                35px;
 
         }
 
@@ -2022,44 +2168,26 @@
         }
 
 
-        .message small {
-
-            display:
-                block;
-
-            margin-top:
-                7px;
-
-            color:
-                #444;
-
-            font-size:
-                9px;
-
-        }
-
-
         /* =====================================================
            FOOTER
         ====================================================== */
 
         footer {
 
+            margin-top:
+                35px;
+
             padding:
-                30px 20px;
+                25px 20px;
 
             text-align:
                 center;
 
             color:
-                #555;
+                #777;
 
             font-size:
                 10px;
-
-            border-top:
-                1px solid
-                rgba(255,255,255,0.05);
 
         }
 
@@ -2076,7 +2204,7 @@
            ANIMATION
         ====================================================== */
 
-        @keyframes fadeUp {
+        @keyframes cardIn {
 
             from {
 
@@ -2084,7 +2212,7 @@
                     0;
 
                 transform:
-                    translateY(15px);
+                    translateY(25px);
 
             }
 
@@ -2104,31 +2232,23 @@
         .rank-card {
 
             animation:
-                fadeUp 0.5s ease both;
+                cardIn .5s ease both;
 
         }
 
 
-        .rank-card:nth-child(2) {
+        .rank-card.first {
 
             animation-delay:
-                0.08s;
+                .05s;
 
         }
 
 
-        .rank-card:nth-child(3) {
+        .rank-card.third {
 
             animation-delay:
-                0.16s;
-
-        }
-
-
-        .stat-card {
-
-            animation:
-                fadeUp 0.45s ease both;
+                .10s;
 
         }
 
@@ -2147,21 +2267,20 @@
             }
 
 
-            .podium {
+            .ranking-header,
+            .ranking-row {
 
                 grid-template-columns:
-                    repeat(3, 1fr);
-
-                gap:
-                    10px;
+                    65px 1fr 130px 120px;
 
             }
 
 
-            .rank-card {
+            .hero-title::before,
+            .hero-title::after {
 
-                padding:
-                    24px 12px;
+                width:
+                    40px;
 
             }
 
@@ -2174,27 +2293,37 @@
 
         @media (max-width: 700px) {
 
-            .header-container {
+            header {
 
-                padding:
-                    11px 14px;
+                height:
+                    68px;
 
             }
 
 
-            .brand-icon {
+            .header-container {
+
+                padding:
+                    0 13px;
+
+            }
+
+
+            .brand-logo {
 
                 width:
-                    39px;
+                    45px;
 
                 height:
-                    39px;
+                    45px;
 
-                border-radius:
-                    11px;
+            }
+
+
+            .brand-logo i {
 
                 font-size:
-                    16px;
+                    21px;
 
             }
 
@@ -2202,18 +2331,15 @@
             .brand-text h1 {
 
                 font-size:
-                    14px;
+                    15px;
 
             }
 
 
-            .brand-text span {
+            .brand-text p {
 
                 font-size:
                     7px;
-
-                letter-spacing:
-                    1px;
 
             }
 
@@ -2221,18 +2347,10 @@
             .back-btn {
 
                 padding:
-                    8px 10px;
+                    8px 12px;
 
                 font-size:
-                    10px;
-
-            }
-
-
-            .back-btn i {
-
-                font-size:
-                    10px;
+                    9px;
 
             }
 
@@ -2240,73 +2358,87 @@
             .page {
 
                 padding:
-                    0 12px 50px;
+                    25px 12px 50px;
 
             }
 
 
             .hero {
 
-                padding:
-                    48px 8px 28px;
-
-            }
-
-
-            .hero h2 {
-
-                font-size:
-                    40px;
-
-                letter-spacing:
-                    -1.5px;
-
-            }
-
-
-            .hero p {
-
-                font-size:
-                    11px;
-
-                line-height:
-                    1.7;
+                padding-top:
+                    0;
 
             }
 
 
             .hero-badge {
 
+                min-width:
+                    auto;
+
+                width:
+                    90%;
+
                 font-size:
-                    8px;
+                    9px;
 
                 padding:
-                    7px 11px;
+                    8px 12px;
 
             }
 
 
-            .controls {
+            .hero-title {
+
+                font-size:
+                    42px;
+
+                letter-spacing:
+                    -2px;
+
+            }
+
+
+            .hero-title::before,
+            .hero-title::after {
+
+                display:
+                    none;
+
+            }
+
+
+            .hero-description {
+
+                font-size:
+                    11px;
+
+            }
+
+
+            .period-nav {
 
                 width:
                     100%;
-
-                margin-bottom:
-                    25px;
 
             }
 
 
             .period-btn {
 
-                flex:
-                    1;
-
                 padding:
-                    10px 8px;
+                    10px 5px;
 
                 font-size:
-                    10px;
+                    9px;
+
+            }
+
+
+            .period-btn i {
+
+                margin-right:
+                    3px;
 
             }
 
@@ -2317,10 +2449,7 @@
                     repeat(2, 1fr);
 
                 gap:
-                    9px;
-
-                margin-bottom:
-                    27px;
+                    8px;
 
             }
 
@@ -2328,13 +2457,18 @@
             .stat-card {
 
                 min-height:
-                    95px;
+                    90px;
 
                 padding:
-                    14px;
+                    13px;
 
-                border-radius:
-                    14px;
+            }
+
+
+            .stat-value {
+
+                font-size:
+                    19px;
 
             }
 
@@ -2342,78 +2476,21 @@
             .stat-icon {
 
                 width:
-                    31px;
+                    28px;
 
                 height:
-                    31px;
+                    28px;
 
                 font-size:
-                    11px;
-
-            }
-
-
-            .stat-label {
-
-                font-size:
-                    7px;
-
-            }
-
-
-            .stat-value {
-
-                margin-top:
                     10px;
 
-                font-size:
-                    18px;
-
             }
 
 
-            .stat-value.small {
+            .section-heading h3 {
 
                 font-size:
-                    12px;
-
-            }
-
-
-            .section-heading {
-
-                margin-bottom:
-                    12px;
-
-            }
-
-
-            .section-title h3 {
-
-                font-size:
-                    14px;
-
-            }
-
-
-            .section-title-icon {
-
-                width:
-                    30px;
-
-                height:
-                    30px;
-
-                font-size:
-                    11px;
-
-            }
-
-
-            .section-subtitle {
-
-                display:
-                    none;
+                    16px;
 
             }
 
@@ -2423,14 +2500,8 @@
                 grid-template-columns:
                     1fr;
 
-                max-width:
-                    430px;
-
-                margin:
-                    0 auto 30px;
-
                 gap:
-                    10px;
+                    12px;
 
             }
 
@@ -2439,18 +2510,7 @@
             .rank-card.first {
 
                 min-height:
-                    235px;
-
-                transform:
-                    none;
-
-            }
-
-
-            .rank-card.first:hover {
-
-                transform:
-                    translateY(-3px);
+                    300px;
 
             }
 
@@ -2463,29 +2523,7 @@
             }
 
 
-            .streamer-avatar {
-
-                width:
-                    72px;
-
-                height:
-                    72px;
-
-            }
-
-
-            .first .streamer-avatar {
-
-                width:
-                    82px;
-
-                height:
-                    82px;
-
-            }
-
-
-            .table-card {
+            .ranking-box {
 
                 border-radius:
                     15px;
@@ -2493,10 +2531,104 @@
             }
 
 
-            .table-header {
+            .ranking-header {
+
+                display:
+                    none;
+
+            }
+
+
+            .ranking-row {
+
+                grid-template-columns:
+                    55px 1fr;
+
+                grid-template-rows:
+                    auto auto;
+
+                gap:
+                    5px 10px;
 
                 padding:
-                    15px;
+                    13px;
+
+            }
+
+
+            .row-rank {
+
+                grid-row:
+                    span 2;
+
+            }
+
+
+            .row-gmr {
+
+                grid-column:
+                    2;
+
+                font-size:
+                    14px;
+
+            }
+
+
+            .row-status {
+
+                position:
+                    absolute;
+
+                right:
+                    13px;
+
+            }
+
+
+            .row-streamer {
+
+                padding-right:
+                    100px;
+
+            }
+
+
+            .status {
+
+                min-width:
+                    88px;
+
+                padding:
+                    6px 9px;
+
+                font-size:
+                    8px;
+
+            }
+
+
+            .small-badge {
+
+                width:
+                    38px;
+
+                height:
+                    38px;
+
+                font-size:
+                    11px;
+
+            }
+
+
+            .table-avatar {
+
+                width:
+                    42px;
+
+                height:
+                    42px;
 
             }
 
@@ -2509,7 +2641,7 @@
 
         @media (max-width: 420px) {
 
-            .brand-text span {
+            .brand-text p {
 
                 display:
                     none;
@@ -2517,50 +2649,51 @@
             }
 
 
-            .hero h2 {
+            .brand-text h1 {
 
                 font-size:
-                    34px;
+                    13px;
 
             }
 
 
-            .hero {
-
-                padding-top:
-                    40px;
-
-            }
-
-
-            .stats-grid {
-
-                gap:
-                    7px;
-
-            }
-
-
-            .stat-card {
+            .back-btn {
 
                 padding:
-                    12px;
+                    7px 9px;
 
             }
 
 
-            .stat-value {
+            .back-btn span {
+
+                display:
+                    none;
+
+            }
+
+
+            .hero-title {
 
                 font-size:
-                    16px;
+                    35px;
 
             }
 
 
-            .stat-value.small {
+            .hero-description {
 
                 font-size:
                     10px;
+
+            }
+
+
+            .rank-card,
+            .rank-card.first {
+
+                min-height:
+                    285px;
 
             }
 
@@ -2575,6 +2708,19 @@
 
 
     <!-- =====================================================
+         DECORATIVE BACKGROUND
+    ====================================================== -->
+
+    <div class="bg-red-top"></div>
+
+    <div class="bg-red-right"></div>
+
+    <div class="bg-red-left"></div>
+
+    <div class="bg-red-bottom"></div>
+
+
+    <!-- =====================================================
          HEADER
     ====================================================== -->
 
@@ -2585,10 +2731,11 @@
 
             <div class="brand">
 
-                <div class="brand-icon">
+
+                <div class="brand-logo">
 
                     <i
-                        class="fa-solid fa-ranking-star"
+                        class="fa-solid fa-skull-crossbones"
                     ></i>
 
                 </div>
@@ -2597,14 +2744,22 @@
                 <div class="brand-text">
 
                     <h1>
-                        NIGHTFALL DEVILS
+
+                        NIGHTFALL
+
+                        <span>
+                            DEVILS
+                        </span>
+
                     </h1>
 
-                    <span>
+
+                    <p>
                         GMR RANKING SYSTEM
-                    </span>
+                    </p>
 
                 </div>
+
 
             </div>
 
@@ -2615,12 +2770,15 @@
             >
 
                 <i
-                    class="fa-solid fa-arrow-left"
+                    class="fa-solid fa-house"
                 ></i>
 
-                Back
+                <span>
+                    Back to Home
+                </span>
 
             </a>
+
 
         </div>
 
@@ -2628,10 +2786,10 @@
 
 
     <!-- =====================================================
-         MAIN PAGE
+         MAIN
     ====================================================== -->
 
-    <div class="page">
+    <main class="page">
 
 
         <!-- =================================================
@@ -2652,7 +2810,7 @@
             </div>
 
 
-            <h2>
+            <h1 class="hero-title">
 
                 GMR
 
@@ -2660,10 +2818,10 @@
                     RANKING
                 </span>
 
-            </h2>
+            </h1>
 
 
-            <p>
+            <p class="hero-description">
 
                 Track and recognize the performance
                 of NIGHTFALL DEVILS TikTok streamers
@@ -2671,48 +2829,65 @@
 
             </p>
 
+
         </section>
 
 
         <!-- =================================================
-             PERIOD
+             PERIOD SELECTOR
         ================================================== -->
 
-        <div class="controls">
+        <div class="period-wrapper">
+
+            <div class="period-nav">
 
 
-            <button
-                type="button"
-                class="period-btn active"
-                data-period="overall"
-            >
+                <button
+                    type="button"
+                    class="period-btn active"
+                    data-period="overall"
+                >
 
-                Overall
+                    <i
+                        class="fa-solid fa-crown"
+                    ></i>
 
-            </button>
+                    Overall
 
-
-            <button
-                type="button"
-                class="period-btn"
-                data-period="weekly"
-            >
-
-                Weekly
-
-            </button>
+                </button>
 
 
-            <button
-                type="button"
-                class="period-btn"
-                data-period="monthly"
-            >
+                <button
+                    type="button"
+                    class="period-btn"
+                    data-period="weekly"
+                >
 
-                Monthly
+                    <i
+                        class="fa-solid fa-calendar-week"
+                    ></i>
 
-            </button>
+                    Weekly
 
+                </button>
+
+
+                <button
+                    type="button"
+                    class="period-btn"
+                    data-period="monthly"
+                >
+
+                    <i
+                        class="fa-solid fa-chart-column"
+                    ></i>
+
+                    Monthly
+
+                </button>
+
+
+            </div>
 
         </div>
 
@@ -2724,26 +2899,11 @@
         <section class="stats-grid">
 
 
-            <!-- TOTAL STREAMERS -->
-
             <div class="stat-card">
 
-                <div class="stat-top">
-
-                    <div class="stat-label">
-                        Total Streamers
-                    </div>
-
-                    <div class="stat-icon">
-
-                        <i
-                            class="fa-solid fa-users"
-                        ></i>
-
-                    </div>
-
+                <div class="stat-label">
+                    Total Streamers
                 </div>
-
 
                 <div
                     class="stat-value"
@@ -2752,29 +2912,22 @@
                     0
                 </div>
 
-            </div>
+                <div class="stat-icon">
 
-
-            <!-- TOTAL GMR -->
-
-            <div class="stat-card">
-
-                <div class="stat-top">
-
-                    <div class="stat-label">
-                        Total GMR
-                    </div>
-
-                    <div class="stat-icon">
-
-                        <i
-                            class="fa-solid fa-chart-line"
-                        ></i>
-
-                    </div>
+                    <i
+                        class="fa-solid fa-users"
+                    ></i>
 
                 </div>
 
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Total GMR
+                </div>
 
                 <div
                     class="stat-value gold"
@@ -2783,66 +2936,60 @@
                     0
                 </div>
 
-            </div>
+                <div class="stat-icon">
 
-
-            <!-- TOP STREAMER -->
-
-            <div class="stat-card">
-
-                <div class="stat-top">
-
-                    <div class="stat-label">
-                        Top Streamer
-                    </div>
-
-                    <div class="stat-icon">
-
-                        <i
-                            class="fa-solid fa-crown"
-                        ></i>
-
-                    </div>
+                    <i
+                        class="fa-solid fa-chart-line"
+                    ></i>
 
                 </div>
 
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Top Streamer
+                </div>
 
                 <div
-                    class="stat-value small"
+                    class="stat-value"
                     id="topStreamer"
                 >
                     —
                 </div>
 
-            </div>
+                <div class="stat-icon">
 
-
-            <!-- AVERAGE GMR -->
-
-            <div class="stat-card">
-
-                <div class="stat-top">
-
-                    <div class="stat-label">
-                        Average GMR
-                    </div>
-
-                    <div class="stat-icon">
-
-                        <i
-                            class="fa-solid fa-chart-column"
-                        ></i>
-
-                    </div>
+                    <i
+                        class="fa-solid fa-trophy"
+                    ></i>
 
                 </div>
 
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Average GMR
+                </div>
 
                 <div
                     class="stat-value red"
                     id="averageGMR"
                 >
                     0
+                </div>
+
+                <div class="stat-icon">
+
+                    <i
+                        class="fa-solid fa-chart-simple"
+                    ></i>
+
                 </div>
 
             </div>
@@ -2852,49 +2999,40 @@
 
 
         <!-- =================================================
-             PODIUM TITLE
+             TOP PERFORMERS
         ================================================== -->
 
         <div class="section-heading">
 
+            <div>
 
-            <div class="section-title">
-
-                <div class="section-title-icon">
-
+                <h3>
                     <i
                         class="fa-solid fa-trophy"
+                        style="color:#d71920;"
                     ></i>
 
-                </div>
+                    Top Performers
+                </h3>
 
-
-                <div>
-
-                    <h3>
-                        Top Performers
-                    </h3>
-
-                    <div class="section-subtitle">
-                        Highest GMR performance
-                    </div>
-
-                </div>
+                <p>
+                    Highest GMR performance
+                </p>
 
             </div>
-
 
         </div>
 
 
         <!-- =================================================
-             TOP 3 PODIUM
+             PODIUM
         ================================================== -->
 
-        <div
+        <section
             id="podium"
             class="podium"
         >
+
 
             <div class="message">
 
@@ -2908,122 +3046,65 @@
 
             </div>
 
-        </div>
+
+        </section>
 
 
         <!-- =================================================
              FULL RANKING
         ================================================== -->
 
-        <section class="table-card">
+        <section class="ranking-box">
 
 
-            <div class="table-header">
+            <!-- DESKTOP HEADER -->
 
+            <div class="ranking-header">
 
-                <div class="section-title">
-
-                    <div class="section-title-icon">
-
-                        <i
-                            class="fa-solid fa-list-ol"
-                        ></i>
-
-                    </div>
-
-
-                    <div>
-
-                        <h3>
-                            Full Ranking
-                        </h3>
-
-                    </div>
-
+                <div>
+                    Rank
                 </div>
 
-
-                <div class="live-indicator">
-
-                    <span
-                        class="live-dot"
-                    ></span>
-
-                    Live Data
-
+                <div>
+                    Streamer
                 </div>
 
+                <div>
+                    GMR
+                </div>
+
+                <div>
+                    Status
+                </div>
 
             </div>
 
 
-            <div class="table-wrapper">
+            <!-- ROWS -->
 
-                <table>
+            <div
+                id="rankingBody"
+            >
 
+                <div class="message">
 
-                    <thead>
+                    <i
+                        class="fa-solid fa-spinner fa-spin"
+                    ></i>
 
-                        <tr>
+                    <p>
+                        Loading ranking...
+                    </p>
 
-                            <th>
-                                Rank
-                            </th>
-
-                            <th>
-                                Streamer
-                            </th>
-
-                            <th>
-                                GMR
-                            </th>
-
-                            <th>
-                                Status
-                            </th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody
-                        id="rankingBody"
-                    >
-
-                        <tr>
-
-                            <td
-                                colspan="4"
-                            >
-
-                                <div class="message">
-
-                                    <i
-                                        class="fa-solid fa-spinner fa-spin"
-                                    ></i>
-
-                                    <p>
-                                        Loading...
-                                    </p>
-
-                                </div>
-
-                            </td>
-
-                        </tr>
-
-                    </tbody>
-
-
-                </table>
+                </div>
 
             </div>
+
 
         </section>
 
 
-    </div>
+    </main>
 
 
     <!-- =====================================================
@@ -3046,7 +3127,7 @@
 
 
     <!-- =====================================================
-         FIREBASE / GMR SCRIPT
+         FIREBASE
     ====================================================== -->
 
     <script type="module">
@@ -3124,6 +3205,69 @@
 
 
         /* =====================================================
+           BADGE SYSTEM
+           
+           Change these URLs later if you have actual
+           NDF badge image files.
+        ====================================================== */
+
+        const BADGES = {
+
+            silver:
+                "https://via.placeholder.com/100/9fa3ab/ffffff?text=★",
+
+            gold:
+                "https://via.placeholder.com/100/f5c542/7b4d00?text=★",
+
+            elite:
+                "https://via.placeholder.com/100/e5a900/ffffff?text=★"
+
+        };
+
+
+        /* =====================================================
+           GET RANK TIER
+        ====================================================== */
+
+        function getRankTier(
+            gmr,
+            rank
+        ) {
+
+
+            if (
+                rank === 1
+            ) {
+
+                return "elite";
+
+            }
+
+
+            if (
+                gmr >= 100000
+            ) {
+
+                return "elite";
+
+            }
+
+
+            if (
+                gmr >= 50000
+            ) {
+
+                return "gold";
+
+            }
+
+
+            return "silver";
+
+        }
+
+
+        /* =====================================================
            LOAD GMR
         ====================================================== */
 
@@ -3134,7 +3278,7 @@
 
 
                 console.log(
-                    "NDF GMR: Starting Firestore load..."
+                    "NDF GMR: Loading..."
                 );
 
 
@@ -3147,33 +3291,20 @@
                     );
 
 
-                console.log(
-                    "NDF GMR: Firestore documents:",
-                    snapshot.size
-                );
-
-
                 streamers = [];
 
 
                 snapshot.forEach(
-                    documentSnapshot => {
+                    docSnapshot => {
 
 
                         const data =
-                            documentSnapshot.data();
-
-
-                        console.log(
-                            "NDF GMR: Loaded:",
-                            documentSnapshot.id,
-                            data
-                        );
+                            docSnapshot.data();
 
 
                         /*
-                         * Only explicitly inactive
-                         * streamers are hidden.
+                         * Hide only explicitly
+                         * inactive streamers.
                          */
 
                         if (
@@ -3188,19 +3319,13 @@
                         streamers.push({
 
                             id:
-                                documentSnapshot.id,
+                                docSnapshot.id,
 
                             ...data
 
                         });
 
                     }
-                );
-
-
-                console.log(
-                    "NDF GMR: Active streamers:",
-                    streamers.length
                 );
 
 
@@ -3211,14 +3336,12 @@
 
 
                 console.error(
-                    "NDF GMR FIRESTORE ERROR",
+                    "NDF GMR ERROR:",
                     error
                 );
 
 
-                showFirebaseError(
-                    error
-                );
+                showError();
 
             }
 
@@ -3226,7 +3349,7 @@
 
 
         /* =====================================================
-           GET GMR
+           GET GMR VALUE
         ====================================================== */
 
         function getGMR(
@@ -3243,7 +3366,6 @@
                 "weekly"
             ) {
 
-
                 value =
                     streamer.weeklyGMR ??
                     streamer.weekly ??
@@ -3257,7 +3379,6 @@
                 "monthly"
             ) {
 
-
                 value =
                     streamer.monthlyGMR ??
                     streamer.monthly ??
@@ -3267,7 +3388,6 @@
 
 
             else {
-
 
                 value =
                     streamer.currentGMR ??
@@ -3285,10 +3405,11 @@
             ) {
 
                 value =
-                    value.replace(
-                        /,/g,
-                        ""
-                    );
+                    value
+                        .replace(
+                            /,/g,
+                            ""
+                        );
 
             }
 
@@ -3302,16 +3423,77 @@
 
 
         /* =====================================================
-           UPDATE STATISTICS
+           SORT
+        ====================================================== */
+
+        function getSortedStreamers() {
+
+
+            return [...streamers]
+                .sort(
+                    (
+                        a,
+                        b
+                    ) => {
+
+                        return (
+                            getGMR(b) -
+                            getGMR(a)
+                        );
+
+                    }
+                );
+
+        }
+
+
+        /* =====================================================
+           RENDER
+        ====================================================== */
+
+        function renderRanking() {
+
+
+            const sorted =
+                getSortedStreamers();
+
+
+            updateStatistics(
+                sorted
+            );
+
+
+            if (
+                sorted.length ===
+                0
+            ) {
+
+                showEmpty();
+
+                return;
+
+            }
+
+
+            renderPodium(
+                sorted
+            );
+
+
+            renderTable(
+                sorted
+            );
+
+        }
+
+
+        /* =====================================================
+           STATISTICS
         ====================================================== */
 
         function updateStatistics(
             sorted
         ) {
-
-
-            const count =
-                sorted.length;
 
 
             const values =
@@ -3335,13 +3517,14 @@
 
 
             const average =
-                count > 0
-                    ? total / count
+                values.length
+                    ? total /
+                      values.length
                     : 0;
 
 
             totalStreamers.textContent =
-                count.toLocaleString(
+                sorted.length.toLocaleString(
                     "en-US"
                 );
 
@@ -3359,22 +3542,18 @@
 
 
             if (
-                sorted.length > 0
+                sorted.length
             ) {
 
-
-                const first =
-                    sorted[0];
-
-
                 topStreamer.textContent =
-                    first.name ||
-                    first.tiktokUsername ||
+                    sorted[0].name ||
+                    sorted[0].displayName ||
+                    sorted[0].tiktokUsername ||
                     "Unknown";
 
+            }
 
-            } else {
-
+            else {
 
                 topStreamer.textContent =
                     "—";
@@ -3385,96 +3564,13 @@
 
 
         /* =====================================================
-           RENDER RANKING
+           PODIUM
         ====================================================== */
 
-        function renderRanking() {
+        function renderPodium(
+            sorted
+        ) {
 
-
-            /*
-             * Sort highest GMR first.
-             */
-
-            const sorted =
-                [...streamers].sort(
-                    (
-                        a,
-                        b
-                    ) =>
-                        getGMR(b) -
-                        getGMR(a)
-                );
-
-
-            /*
-             * Update statistics.
-             */
-
-            updateStatistics(
-                sorted
-            );
-
-
-            /* =================================================
-               NO DATA
-            ================================================== */
-
-            if (
-                sorted.length ===
-                0
-            ) {
-
-
-                podium.innerHTML = `
-
-                    <div class="message">
-
-                        <i
-                            class="fa-solid fa-users"
-                        ></i>
-
-                        <p>
-                            No streamers registered yet.
-                        </p>
-
-                    </div>
-
-                `;
-
-
-                rankingBody.innerHTML = `
-
-                    <tr>
-
-                        <td colspan="4">
-
-                            <div class="message">
-
-                                <i
-                                    class="fa-solid fa-chart-column"
-                                ></i>
-
-                                <p>
-                                    No GMR records available.
-                                </p>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
-                `;
-
-
-                return;
-
-            }
-
-
-            /* =================================================
-               TOP 3
-            ================================================== */
 
             const topThree =
                 sorted.slice(
@@ -3483,47 +3579,115 @@
                 );
 
 
+            /*
+             * We display:
+             *
+             * #2
+             * #1
+             * #3
+             *
+             * like the reference design.
+             */
+
+            const order = [
+
+                topThree[1],
+
+                topThree[0],
+
+                topThree[2]
+
+            ];
+
+
             podium.innerHTML =
-                topThree
+                order
+                    .filter(
+                        Boolean
+                    )
                     .map(
                         (
                             streamer,
-                            index
+                            visualIndex
                         ) => {
 
 
-                            const rank =
-                                index + 1;
+                            const actualRank =
+                                sorted.indexOf(
+                                    streamer
+                                ) + 1;
 
 
-                            const avatar =
-                                streamer.avatar ||
-                                streamer.photoURL ||
-                                "https://via.placeholder.com/150";
+                            const gmr =
+                                getGMR(
+                                    streamer
+                                );
 
 
                             const name =
                                 streamer.name ||
+                                streamer.displayName ||
                                 "Unknown Streamer";
 
 
                             const username =
                                 streamer.tiktokUsername ||
+                                streamer.username ||
                                 "unknown";
+
+
+                            const avatar =
+                                streamer.avatar ||
+                                streamer.photoURL ||
+                                "https://via.placeholder.com/200";
+
+
+                            let cardClass =
+                                "";
+
+
+                            if (
+                                actualRank ===
+                                1
+                            ) {
+
+                                cardClass =
+                                    "first";
+
+                            }
+
+
+                            else if (
+                                actualRank ===
+                                2
+                            ) {
+
+                                cardClass =
+                                    "second";
+
+                            }
+
+
+                            else {
+
+                                cardClass =
+                                    "third";
+
+                            }
 
 
                             return `
 
-                                <div
-                                    class="rank-card ${
-                                        rank === 1
-                                            ? "first"
-                                            : ""
-                                    }"
+                                <article
+                                    class="
+                                        rank-card
+                                        ${cardClass}
+                                    "
                                 >
 
+
                                     ${
-                                        rank === 1
+                                        actualRank === 1
                                             ? `
                                                 <div class="crown">
                                                     <i class="fa-solid fa-crown"></i>
@@ -3534,30 +3698,36 @@
 
 
                                     <div
-                                        class="rank-number"
+                                        class="rank-badge"
                                     >
 
                                         ${
-                                            rank === 1
-                                                ? "1"
-                                                : rank
+                                            actualRank === 1
+                                                ? `<i class="fa-solid fa-star"></i>`
+                                                : actualRank
                                         }
 
                                     </div>
 
 
-                                    <img
-                                        class="streamer-avatar"
-                                        src="${escapeAttribute(
-                                            avatar
-                                        )}"
-                                        alt="${escapeHTML(
-                                            name
-                                        )}"
-                                        onerror="
-                                            this.src='https://via.placeholder.com/150';
-                                        "
+                                    <div
+                                        class="avatar-wrap"
                                     >
+
+                                        <img
+                                            class="avatar"
+                                            src="${escapeAttribute(
+                                                avatar
+                                            )}"
+                                            alt="${escapeHTML(
+                                                name
+                                            )}"
+                                            onerror="
+                                                this.src='https://via.placeholder.com/200';
+                                            "
+                                        >
+
+                                    </div>
 
 
                                     <div
@@ -3572,7 +3742,7 @@
 
 
                                     <div
-                                        class="tiktok-name"
+                                        class="username"
                                     >
 
                                         @${escapeHTML(
@@ -3583,13 +3753,11 @@
 
 
                                     <div
-                                        class="gmr-value"
+                                        class="gmr-number"
                                     >
 
                                         ${formatGMR(
-                                            getGMR(
-                                                streamer
-                                            )
+                                            gmr
                                         )}
 
                                     </div>
@@ -3604,7 +3772,7 @@
                                     </div>
 
 
-                                </div>
+                                </article>
 
                             `;
 
@@ -3612,10 +3780,24 @@
                     )
                     .join("");
 
+        }
 
-            /* =================================================
-               FULL TABLE
-            ================================================== */
+
+        /* =====================================================
+           TABLE
+        ====================================================== */
+
+        function renderTable(
+            sorted
+        ) {
+
+
+            /*
+             * Reference design shows the
+             * remaining rankings below podium.
+             *
+             * We show all streamers here.
+             */
 
             rankingBody.innerHTML =
                 sorted
@@ -3630,20 +3812,28 @@
                                 index + 1;
 
 
-                            const avatar =
-                                streamer.avatar ||
-                                streamer.photoURL ||
-                                "https://via.placeholder.com/100";
+                            const gmr =
+                                getGMR(
+                                    streamer
+                                );
 
 
                             const name =
                                 streamer.name ||
+                                streamer.displayName ||
                                 "Unknown Streamer";
 
 
                             const username =
                                 streamer.tiktokUsername ||
+                                streamer.username ||
                                 "unknown";
+
+
+                            const avatar =
+                                streamer.avatar ||
+                                streamer.photoURL ||
+                                "https://via.placeholder.com/100";
 
 
                             const connected =
@@ -3651,166 +3841,154 @@
                                 true;
 
 
-                            let rankIcon =
-                                `<span class="rank-medal">${rank}</span>`;
+                            const tier =
+                                getRankTier(
+                                    gmr,
+                                    rank
+                                );
+
+
+                            let badgeClass =
+                                "";
 
 
                             if (
-                                rank === 1
+                                tier ===
+                                "gold"
                             ) {
 
-                                rankIcon =
-                                    `
-                                        <span
-                                            class="rank-medal"
-                                            style="
-                                                color:#f5c542;
-                                                background:rgba(245,197,66,0.10);
-                                            "
-                                        >
-                                            <i class="fa-solid fa-crown"></i>
-                                        </span>
-                                    `;
+                                badgeClass =
+                                    "gold";
 
                             }
 
 
-                            else if (
-                                rank === 2
+                            if (
+                                tier ===
+                                "elite"
                             ) {
 
-                                rankIcon =
-                                    `
-                                        <span
-                                            class="rank-medal"
-                                            style="
-                                                color:#d7d7d7;
-                                                background:rgba(215,215,215,0.08);
-                                            "
-                                        >
-                                            2
-                                        </span>
-                                    `;
-
-                            }
-
-
-                            else if (
-                                rank === 3
-                            ) {
-
-                                rankIcon =
-                                    `
-                                        <span
-                                            class="rank-medal"
-                                            style="
-                                                color:#cd8b55;
-                                                background:rgba(205,139,85,0.08);
-                                            "
-                                        >
-                                            3
-                                        </span>
-                                    `;
+                                badgeClass =
+                                    "gold";
 
                             }
 
 
                             return `
 
-                                <tr>
+                                <div
+                                    class="ranking-row"
+                                >
 
 
-                                    <td
-                                        class="rank-cell"
+                                    <div
+                                        class="row-rank"
                                     >
 
-                                        ${rankIcon}
-
-                                    </td>
-
-
-                                    <td>
-
-
                                         <div
-                                            class="streamer-cell"
+                                            class="
+                                                small-badge
+                                                ${badgeClass}
+                                            "
                                         >
 
-
-                                            <img
-                                                class="table-avatar"
-                                                src="${escapeAttribute(
-                                                    avatar
-                                                )}"
-                                                alt="${escapeHTML(
-                                                    name
-                                                )}"
-                                                onerror="
-                                                    this.src='https://via.placeholder.com/100';
-                                                "
-                                            >
-
-
-                                            <div
-                                                class="streamer-info"
-                                            >
-
-                                                <strong>
-
-                                                    ${escapeHTML(
-                                                        name
-                                                    )}
-
-                                                </strong>
-
-
-                                                <small>
-
-                                                    @${escapeHTML(
-                                                        username
-                                                    )}
-
-                                                </small>
-
-                                            </div>
-
+                                            ${
+                                                rank === 1
+                                                    ? `<i class="fa-solid fa-star"></i>`
+                                                    : rank
+                                            }
 
                                         </div>
 
 
-                                    </td>
+                                        <span>
+                                            #${rank}
+                                        </span>
+
+                                    </div>
 
 
-                                    <td
-                                        class="gmr-cell"
+                                    <div
+                                        class="row-streamer"
+                                    >
+
+
+                                        <img
+                                            class="table-avatar"
+                                            src="${escapeAttribute(
+                                                avatar
+                                            )}"
+                                            alt="${escapeHTML(
+                                                name
+                                            )}"
+                                            onerror="
+                                                this.src='https://via.placeholder.com/100';
+                                            "
+                                        >
+
+
+                                        <div
+                                            class="row-name"
+                                        >
+
+                                            <strong>
+
+                                                ${escapeHTML(
+                                                    name
+                                                )}
+
+                                            </strong>
+
+
+                                            <small>
+
+                                                @${escapeHTML(
+                                                    username
+                                                )}
+
+                                            </small>
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                    <div
+                                        class="row-gmr"
                                     >
 
                                         ${formatGMR(
-                                            getGMR(
-                                                streamer
-                                            )
+                                            gmr
                                         )}
 
-                                    </td>
+                                    </div>
 
 
-                                    <td>
-
+                                    <div
+                                        class="row-status"
+                                    >
 
                                         <span
-                                            class="status ${
-                                                connected
-                                                    ? "connected"
-                                                    : "pending"
-                                            }"
+                                            class="
+                                                status
+                                                ${
+                                                    connected
+                                                        ? "connected"
+                                                        : "pending"
+                                                }
+                                            "
                                         >
 
                                             <i
-                                                class="fa-solid ${
-                                                    connected
-                                                        ? "fa-circle-check"
-                                                        : "fa-clock"
-                                                }"
+                                                class="
+                                                    fa-solid
+                                                    ${
+                                                        connected
+                                                            ? "fa-circle"
+                                                            : "fa-clock"
+                                                    }
+                                                "
                                             ></i>
 
 
@@ -3820,14 +3998,12 @@
                                                     : "Pending"
                                             }
 
-
                                         </span>
 
+                                    </div>
 
-                                    </td>
 
-
-                                </tr>
+                                </div>
 
                             `;
 
@@ -3839,62 +4015,53 @@
 
 
         /* =====================================================
-           FORMAT GMR
+           EMPTY
         ====================================================== */
 
-        function formatGMR(
-            value
-        ) {
+        function showEmpty() {
 
 
-            return Number(
-                value || 0
-            ).toLocaleString(
-                "en-US",
-                {
-                    maximumFractionDigits:
-                        0
-                }
-            );
+            podium.innerHTML = `
+
+                <div class="message">
+
+                    <i
+                        class="fa-solid fa-users-slash"
+                    ></i>
+
+                    <p>
+                        No GMR streamers registered yet.
+                    </p>
+
+                </div>
+
+            `;
+
+
+            rankingBody.innerHTML = `
+
+                <div class="message">
+
+                    <i
+                        class="fa-solid fa-chart-column"
+                    ></i>
+
+                    <p>
+                        No GMR records available.
+                    </p>
+
+                </div>
+
+            `;
 
         }
 
 
         /* =====================================================
-           FIREBASE ERROR
+           ERROR
         ====================================================== */
 
-        function showFirebaseError(
-            error
-        ) {
-
-
-            console.error(
-                "Firebase error code:",
-                error?.code
-            );
-
-
-            console.error(
-                "Firebase error message:",
-                error?.message
-            );
-
-
-            totalStreamers.textContent =
-                "0";
-
-
-            totalGMR.textContent =
-                "0";
-
-
-            averageGMR.textContent =
-                "0";
-
-
-            topStreamer.textContent =
-                "—";
+        function showError() {
 
 
             podium.innerHTML = `
@@ -3920,25 +4087,17 @@
 
             rankingBody.innerHTML = `
 
-                <tr>
+                <div class="message">
 
-                    <td colspan="4">
+                    <i
+                        class="fa-solid fa-triangle-exclamation"
+                    ></i>
 
-                        <div class="message">
+                    <p>
+                        Unable to load GMR data.
+                    </p>
 
-                            <i
-                                class="fa-solid fa-triangle-exclamation"
-                            ></i>
-
-                            <p>
-                                Unable to load GMR data.
-                            </p>
-
-                        </div>
-
-                    </td>
-
-                </tr>
+                </div>
 
             `;
 
@@ -3946,7 +4105,29 @@
 
 
         /* =====================================================
-           HTML ESCAPE
+           FORMAT
+        ====================================================== */
+
+        function formatGMR(
+            value
+        ) {
+
+
+            return Number(
+                value || 0
+            ).toLocaleString(
+                "en-US",
+                {
+                    maximumFractionDigits:
+                        0
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           ESCAPE HTML
         ====================================================== */
 
         function escapeHTML(
@@ -3987,7 +4168,7 @@
 
 
         /* =====================================================
-           ATTRIBUTE ESCAPE
+           ESCAPE ATTRIBUTE
         ====================================================== */
 
         function escapeAttribute(
@@ -4042,12 +4223,6 @@
                                 button.dataset.period;
 
 
-                            console.log(
-                                "NDF GMR period:",
-                                currentPeriod
-                            );
-
-
                             renderRanking();
 
                         }
@@ -4061,16 +4236,10 @@
            START
         ====================================================== */
 
-        console.log(
-            "NDF GMR Ranking System initialized."
-        );
-
-
         loadGMR();
 
 
     </script>
-
 
 </body>
 
