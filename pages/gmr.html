@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
@@ -7,6 +8,11 @@
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#090909"
     >
 
     <title>
@@ -30,7 +36,7 @@
     >
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet"
     >
 
@@ -45,10 +51,6 @@
     >
 
 
-    <!-- =====================================================
-         STYLE
-    ====================================================== -->
-
     <style>
 
         /* =====================================================
@@ -62,9 +64,10 @@
         }
 
 
-        /* =====================================================
-           BODY
-        ====================================================== */
+        html {
+            scroll-behavior: smooth;
+        }
+
 
         body {
 
@@ -73,13 +76,134 @@
                 sans-serif;
 
             background:
-                #090909;
+                #070707;
 
             color:
-                #fff;
+                #ffffff;
 
             min-height:
                 100vh;
+
+            overflow-x:
+                hidden;
+
+        }
+
+
+        /* =====================================================
+           VARIABLES
+        ====================================================== */
+
+        :root {
+
+            --red:
+                #d71920;
+
+            --red-dark:
+                #9f0f15;
+
+            --red-light:
+                #ff333b;
+
+            --gold:
+                #f5c542;
+
+            --gold-light:
+                #ffe27a;
+
+            --black:
+                #070707;
+
+            --card:
+                #111111;
+
+            --card-2:
+                #151515;
+
+            --border:
+                rgba(255,255,255,0.08);
+
+            --muted:
+                #8a8a8a;
+
+            --green:
+                #35d07f;
+
+        }
+
+
+        /* =====================================================
+           BACKGROUND GLOW
+        ====================================================== */
+
+        body::before {
+
+            content:
+                "";
+
+            position:
+                fixed;
+
+            width:
+                500px;
+
+            height:
+                500px;
+
+            top:
+                -200px;
+
+            left:
+                -180px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(215,25,32,0.16),
+                    transparent 68%
+                );
+
+            pointer-events:
+                none;
+
+            z-index:
+                -1;
+
+        }
+
+
+        body::after {
+
+            content:
+                "";
+
+            position:
+                fixed;
+
+            width:
+                500px;
+
+            height:
+                500px;
+
+            bottom:
+                -220px;
+
+            right:
+                -180px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(245,197,66,0.10),
+                    transparent 68%
+                );
+
+            pointer-events:
+                none;
+
+            z-index:
+                -1;
 
         }
 
@@ -100,14 +224,17 @@
                 1000;
 
             background:
-                rgba(9, 9, 9, 0.96);
+                rgba(7,7,7,0.88);
 
             border-bottom:
                 1px solid
-                rgba(215, 25, 32, 0.35);
+                rgba(215,25,32,0.25);
 
             backdrop-filter:
-                blur(10px);
+                blur(18px);
+
+            -webkit-backdrop-filter:
+                blur(18px);
 
         }
 
@@ -118,13 +245,13 @@
                 100%;
 
             max-width:
-                1200px;
+                1250px;
 
             margin:
                 auto;
 
             padding:
-                16px 20px;
+                14px 22px;
 
             display:
                 flex;
@@ -156,19 +283,22 @@
             gap:
                 12px;
 
+            min-width:
+                0;
+
         }
 
 
         .brand-icon {
 
             width:
-                45px;
+                46px;
 
             height:
-                45px;
+                46px;
 
-            border-radius:
-                50%;
+            flex-shrink:
+                0;
 
             display:
                 flex;
@@ -179,18 +309,60 @@
             justify-content:
                 center;
 
+            border-radius:
+                14px;
+
             background:
-                #d71920;
+                linear-gradient(
+                    145deg,
+                    var(--red-light),
+                    var(--red-dark)
+                );
 
             color:
                 #fff;
 
             font-size:
-                20px;
+                19px;
 
             box-shadow:
-                0 0 20px
-                rgba(215, 25, 32, 0.4);
+                0 8px 25px
+                rgba(215,25,32,0.30);
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+
+        }
+
+
+        .brand-icon::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            inset:
+                1px;
+
+            border-radius:
+                13px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.15);
+
+        }
+
+
+        .brand-text {
+
+            min-width:
+                0;
 
         }
 
@@ -198,27 +370,42 @@
         .brand-text h1 {
 
             font-size:
-                18px;
+                17px;
 
             font-weight:
-                800;
+                900;
 
             line-height:
                 1.1;
+
+            letter-spacing:
+                0.2px;
+
+            white-space:
+                nowrap;
 
         }
 
 
         .brand-text span {
 
+            display:
+                block;
+
+            margin-top:
+                3px;
+
             color:
-                #f5c542;
+                var(--gold);
 
             font-size:
-                11px;
+                9px;
 
             font-weight:
-                600;
+                700;
+
+            letter-spacing:
+                1.5px;
 
         }
 
@@ -241,6 +428,9 @@
             align-items:
                 center;
 
+            justify-content:
+                center;
+
             gap:
                 8px;
 
@@ -248,17 +438,23 @@
                 10px 15px;
 
             border-radius:
-                10px;
+                11px;
 
             border:
                 1px solid
-                rgba(255,255,255,0.15);
+                rgba(255,255,255,0.10);
 
             background:
-                rgba(255,255,255,0.05);
+                rgba(255,255,255,0.045);
+
+            font-size:
+                12px;
+
+            font-weight:
+                600;
 
             transition:
-                0.2s ease;
+                all 0.25s ease;
 
         }
 
@@ -266,10 +462,38 @@
         .back-btn:hover {
 
             background:
-                #d71920;
+                var(--red);
 
             border-color:
-                #d71920;
+                var(--red);
+
+            transform:
+                translateY(-1px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(215,25,32,0.25);
+
+        }
+
+
+        /* =====================================================
+           PAGE
+        ====================================================== */
+
+        .page {
+
+            width:
+                100%;
+
+            max-width:
+                1250px;
+
+            margin:
+                auto;
+
+            padding:
+                0 22px 70px;
 
         }
 
@@ -280,25 +504,61 @@
 
         .hero {
 
-            width:
-                100%;
-
-            max-width:
-                1200px;
-
-            margin:
-                auto;
+            position:
+                relative;
 
             padding:
-                55px 20px 30px;
+                68px 20px 38px;
 
             text-align:
                 center;
+
+            overflow:
+                hidden;
+
+        }
+
+
+        .hero::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                360px;
+
+            height:
+                180px;
+
+            left:
+                50%;
+
+            top:
+                25px;
+
+            transform:
+                translateX(-50%);
+
+            background:
+                radial-gradient(
+                    ellipse,
+                    rgba(215,25,32,0.18),
+                    transparent 70%
+                );
+
+            pointer-events:
+                none;
 
         }
 
 
         .hero-badge {
+
+            position:
+                relative;
 
             display:
                 inline-flex;
@@ -310,125 +570,181 @@
                 8px;
 
             padding:
-                8px 15px;
+                8px 14px;
 
             border-radius:
                 999px;
 
             color:
-                #f5c542;
+                var(--gold);
 
             background:
-                rgba(245, 197, 66, 0.08);
+                rgba(245,197,66,0.07);
 
             border:
                 1px solid
-                rgba(245, 197, 66, 0.25);
+                rgba(245,197,66,0.22);
+
+            font-size:
+                10px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                1.2px;
+
+            text-transform:
+                uppercase;
+
+            box-shadow:
+                0 0 25px
+                rgba(245,197,66,0.04);
+
+        }
+
+
+        .hero-badge i {
 
             font-size:
                 12px;
-
-            font-weight:
-                700;
 
         }
 
 
         .hero h2 {
 
+            position:
+                relative;
+
             margin-top:
-                18px;
+                19px;
 
             font-size:
-                clamp(30px, 6vw, 52px);
+                clamp(38px, 7vw, 64px);
 
             line-height:
-                1.1;
+                1;
 
             font-weight:
-                800;
+                900;
+
+            letter-spacing:
+                -2px;
+
+            text-transform:
+                uppercase;
 
         }
 
 
         .hero h2 span {
 
+            display:
+                inline-block;
+
             color:
-                #d71920;
+                var(--red);
+
+            text-shadow:
+                0 0 35px
+                rgba(215,25,32,0.25);
 
         }
 
 
         .hero p {
 
+            position:
+                relative;
+
             max-width:
-                700px;
+                650px;
 
             margin:
-                15px auto 0;
+                18px auto 0;
 
             color:
-                #aaa;
+                #8d8d8d;
 
             font-size:
-                14px;
+                13px;
 
             line-height:
-                1.7;
+                1.8;
 
         }
 
 
         /* =====================================================
-           CONTROLS
+           PERIOD SELECTOR
         ====================================================== */
 
         .controls {
 
-            width:
-                100%;
-
-            max-width:
-                1000px;
-
-            margin:
-                20px auto 35px;
-
-            padding:
-                0 20px;
-
             display:
                 flex;
+
+            align-items:
+                center;
 
             justify-content:
                 center;
 
-            flex-wrap:
-                wrap;
-
             gap:
-                10px;
+                6px;
+
+            width:
+                max-content;
+
+            max-width:
+                100%;
+
+            margin:
+                0 auto 35px;
+
+            padding:
+                5px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            border-radius:
+                15px;
+
+            background:
+                rgba(255,255,255,0.035);
+
+            box-shadow:
+                0 12px 35px
+                rgba(0,0,0,0.25);
 
         }
 
 
         .period-btn {
 
+            position:
+                relative;
+
             border:
-                1px solid
-                rgba(255,255,255,0.12);
+                0;
+
+            outline:
+                none;
 
             background:
-                #111;
+                transparent;
 
             color:
-                #aaa;
+                #777;
 
             padding:
-                10px 18px;
+                11px 23px;
 
             border-radius:
-                10px;
+                11px;
 
             cursor:
                 pointer;
@@ -436,11 +752,14 @@
             font-family:
                 inherit;
 
+            font-size:
+                12px;
+
             font-weight:
-                600;
+                700;
 
             transition:
-                0.2s ease;
+                all 0.25s ease;
 
         }
 
@@ -450,43 +769,331 @@
             color:
                 #fff;
 
-            border-color:
-                #d71920;
-
         }
 
 
         .period-btn.active {
 
-            background:
-                #d71920;
-
             color:
                 #fff;
 
-            border-color:
-                #d71920;
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--red-light),
+                    var(--red-dark)
+                );
+
+            box-shadow:
+                0 7px 20px
+                rgba(215,25,32,0.28);
 
         }
 
 
         /* =====================================================
-           RANKING CONTAINER
+           STATISTICS
         ====================================================== */
 
-        .ranking-container {
+        .stats-grid {
 
-            width:
-                100%;
+            display:
+                grid;
 
-            max-width:
-                1100px;
+            grid-template-columns:
+                repeat(4, 1fr);
 
-            margin:
-                auto;
+            gap:
+                14px;
+
+            margin-bottom:
+                30px;
+
+        }
+
+
+        .stat-card {
+
+            position:
+                relative;
 
             padding:
-                0 20px 60px;
+                20px;
+
+            min-height:
+                110px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                17px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.055),
+                    rgba(255,255,255,0.018)
+                );
+
+            overflow:
+                hidden;
+
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease;
+
+        }
+
+
+        .stat-card:hover {
+
+            transform:
+                translateY(-3px);
+
+            border-color:
+                rgba(215,25,32,0.28);
+
+        }
+
+
+        .stat-card::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                90px;
+
+            height:
+                90px;
+
+            right:
+                -35px;
+
+            bottom:
+                -35px;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(215,25,32,0.08);
+
+        }
+
+
+        .stat-top {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                10px;
+
+        }
+
+
+        .stat-icon {
+
+            width:
+                36px;
+
+            height:
+                36px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                10px;
+
+            background:
+                rgba(215,25,32,0.10);
+
+            color:
+                var(--red);
+
+            font-size:
+                14px;
+
+        }
+
+
+        .stat-label {
+
+            color:
+                #777;
+
+            font-size:
+                9px;
+
+            font-weight:
+                700;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                1px;
+
+        }
+
+
+        .stat-value {
+
+            margin-top:
+                13px;
+
+            font-size:
+                23px;
+
+            font-weight:
+                900;
+
+            line-height:
+                1;
+
+            white-space:
+                nowrap;
+
+            overflow:
+                hidden;
+
+            text-overflow:
+                ellipsis;
+
+        }
+
+
+        .stat-value.gold {
+
+            color:
+                var(--gold);
+
+        }
+
+
+        .stat-value.red {
+
+            color:
+                var(--red-light);
+
+        }
+
+
+        .stat-value.small {
+
+            font-size:
+                16px;
+
+        }
+
+
+        /* =====================================================
+           SECTION TITLE
+        ====================================================== */
+
+        .section-heading {
+
+            display:
+                flex;
+
+            align-items:
+                end;
+
+            justify-content:
+                space-between;
+
+            gap:
+                15px;
+
+            margin:
+                0 0 16px;
+
+        }
+
+
+        .section-title {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                9px;
+
+        }
+
+
+        .section-title-icon {
+
+            width:
+                34px;
+
+            height:
+                34px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                10px;
+
+            color:
+                var(--gold);
+
+            background:
+                rgba(245,197,66,0.08);
+
+            font-size:
+                13px;
+
+        }
+
+
+        .section-title h3 {
+
+            font-size:
+                17px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .section-subtitle {
+
+            color:
+                #666;
+
+            font-size:
+                10px;
 
         }
 
@@ -501,16 +1108,16 @@
                 grid;
 
             grid-template-columns:
-                repeat(3, 1fr);
+                1fr 1.08fr 1fr;
 
             gap:
-                18px;
+                15px;
 
             align-items:
                 end;
 
             margin-bottom:
-                35px;
+                38px;
 
         }
 
@@ -520,6 +1127,34 @@
             position:
                 relative;
 
+            min-height:
+                270px;
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            padding:
+                28px 18px 24px;
+
+            text-align:
+                center;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            border-radius:
+                22px;
+
             background:
                 linear-gradient(
                     145deg,
@@ -527,21 +1162,27 @@
                     #0d0d0d
                 );
 
-            border:
-                1px solid
-                rgba(255,255,255,0.08);
-
-            border-radius:
-                18px;
-
-            padding:
-                28px 20px;
-
-            text-align:
-                center;
+            box-shadow:
+                0 15px 40px
+                rgba(0,0,0,0.25);
 
             overflow:
                 hidden;
+
+            transition:
+                transform 0.3s ease,
+                border-color 0.3s ease;
+
+        }
+
+
+        .rank-card:hover {
+
+            transform:
+                translateY(-5px);
+
+            border-color:
+                rgba(215,25,32,0.28);
 
         }
 
@@ -554,56 +1195,152 @@
             position:
                 absolute;
 
+            top:
+                0;
+
             left:
                 0;
 
             right:
                 0;
 
-            top:
-                0;
-
             height:
                 3px;
 
             background:
-                #d71920;
+                var(--red);
+
+        }
+
+
+        .rank-card::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                180px;
+
+            height:
+                180px;
+
+            top:
+                -100px;
+
+            right:
+                -80px;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(215,25,32,0.08);
 
         }
 
 
         .rank-card.first {
 
+            min-height:
+                315px;
+
+            border-color:
+                rgba(245,197,66,0.32);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #1b1810,
+                    #0d0d0d
+                );
+
+            box-shadow:
+                0 18px 50px
+                rgba(245,197,66,0.08);
+
             transform:
                 translateY(-18px);
 
-            border-color:
-                rgba(245,197,66,0.4);
+        }
+
+
+        .rank-card.first:hover {
+
+            transform:
+                translateY(-23px);
 
         }
 
 
         .rank-card.first::before {
 
+            height:
+                4px;
+
             background:
-                #f5c542;
+                linear-gradient(
+                    90deg,
+                    #d99d16,
+                    var(--gold),
+                    #d99d16
+                );
 
         }
 
 
+        /* =====================================================
+           CROWN
+        ====================================================== */
+
+        .crown {
+
+            position:
+                absolute;
+
+            top:
+                12px;
+
+            right:
+                15px;
+
+            color:
+                var(--gold);
+
+            font-size:
+                17px;
+
+            filter:
+                drop-shadow(
+                    0 0 8px
+                    rgba(245,197,66,0.45)
+                );
+
+        }
+
+
+        /* =====================================================
+           RANK NUMBER
+        ====================================================== */
+
         .rank-number {
 
+            position:
+                relative;
+
+            z-index:
+                2;
+
             width:
-                48px;
+                38px;
 
             height:
-                48px;
+                38px;
 
-            margin:
-                0 auto 15px;
-
-            border-radius:
-                50%;
+            margin-bottom:
+                14px;
 
             display:
                 flex;
@@ -614,42 +1351,72 @@
             justify-content:
                 center;
 
+            border-radius:
+                50%;
+
             background:
-                #222;
+                #242424;
 
             color:
                 #fff;
 
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
             font-size:
-                20px;
+                14px;
 
             font-weight:
-                800;
+                900;
 
         }
 
 
         .first .rank-number {
 
+            width:
+                45px;
+
+            height:
+                45px;
+
             background:
-                #f5c542;
+                var(--gold);
 
             color:
-                #090909;
+                #111;
+
+            border-color:
+                var(--gold);
+
+            box-shadow:
+                0 0 22px
+                rgba(245,197,66,0.20);
 
         }
 
 
+        /* =====================================================
+           AVATAR
+        ====================================================== */
+
         .streamer-avatar {
 
+            position:
+                relative;
+
+            z-index:
+                2;
+
             width:
-                80px;
+                76px;
 
             height:
-                80px;
+                76px;
 
             margin:
-                0 auto 15px;
+                0 auto 13px;
 
             border-radius:
                 50%;
@@ -658,66 +1425,86 @@
                 cover;
 
             background:
-                #222;
+                #202020;
 
             border:
                 3px solid
-                #d71920;
+                var(--red);
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,0.4);
 
         }
 
 
         .first .streamer-avatar {
 
+            width:
+                88px;
+
+            height:
+                88px;
+
             border-color:
-                #f5c542;
+                var(--gold);
+
+            box-shadow:
+                0 0 0 4px
+                rgba(245,197,66,0.07),
+                0 10px 30px
+                rgba(245,197,66,0.12);
 
         }
 
 
         .streamer-name {
 
+            position:
+                relative;
+
+            z-index:
+                2;
+
+            max-width:
+                100%;
+
             font-size:
-                17px;
+                16px;
 
             font-weight:
                 800;
+
+            white-space:
+                nowrap;
+
+            overflow:
+                hidden;
+
+            text-overflow:
+                ellipsis;
+
+        }
+
+
+        .first .streamer-name {
+
+            font-size:
+                18px;
 
         }
 
 
         .tiktok-name {
 
-            color:
-                #888;
+            position:
+                relative;
 
-            font-size:
-                12px;
-
-            margin-top:
-                4px;
-
-        }
-
-
-        .gmr-value {
+            z-index:
+                2;
 
             margin-top:
-                15px;
-
-            color:
-                #f5c542;
-
-            font-size:
-                25px;
-
-            font-weight:
-                800;
-
-        }
-
-
-        .gmr-label {
+                3px;
 
             color:
                 #777;
@@ -725,33 +1512,174 @@
             font-size:
                 10px;
 
+        }
+
+
+        .gmr-value {
+
+            position:
+                relative;
+
+            z-index:
+                2;
+
+            margin-top:
+                15px;
+
+            color:
+                var(--gold);
+
+            font-size:
+                25px;
+
+            font-weight:
+                900;
+
+            letter-spacing:
+                -0.5px;
+
+        }
+
+
+        .first .gmr-value {
+
+            font-size:
+                29px;
+
+        }
+
+
+        .gmr-label {
+
+            position:
+                relative;
+
+            z-index:
+                2;
+
+            color:
+                #666;
+
+            font-size:
+                8px;
+
+            font-weight:
+                700;
+
             text-transform:
                 uppercase;
 
             letter-spacing:
-                1px;
+                1.5px;
 
         }
 
 
         /* =====================================================
-           TABLE
+           TABLE CARD
         ====================================================== */
 
-        .table-wrapper {
-
-            overflow-x:
-                auto;
+        .table-card {
 
             border:
                 1px solid
                 rgba(255,255,255,0.08);
 
             border-radius:
-                16px;
+                20px;
 
             background:
-                #0e0e0e;
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.035),
+                    rgba(255,255,255,0.015)
+                );
+
+            overflow:
+                hidden;
+
+            box-shadow:
+                0 20px 50px
+                rgba(0,0,0,0.22);
+
+        }
+
+
+        .table-header {
+
+            padding:
+                18px 20px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                15px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.06);
+
+            background:
+                rgba(255,255,255,0.02);
+
+        }
+
+
+        .live-indicator {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                7px;
+
+            color:
+                #777;
+
+            font-size:
+                9px;
+
+            font-weight:
+                600;
+
+        }
+
+
+        .live-dot {
+
+            width:
+                7px;
+
+            height:
+                7px;
+
+            border-radius:
+                50%;
+
+            background:
+                var(--green);
+
+            box-shadow:
+                0 0 10px
+                rgba(53,208,127,0.6);
+
+        }
+
+
+        .table-wrapper {
+
+            overflow-x:
+                auto;
 
         }
 
@@ -762,7 +1690,7 @@
                 100%;
 
             min-width:
-                650px;
+                680px;
 
             border-collapse:
                 collapse;
@@ -773,25 +1701,28 @@
         th {
 
             padding:
-                15px;
+                13px 18px;
 
             text-align:
                 left;
 
             color:
-                #888;
+                #666;
 
             font-size:
-                11px;
+                9px;
+
+            font-weight:
+                700;
 
             text-transform:
                 uppercase;
 
             letter-spacing:
-                0.7px;
+                1px;
 
             background:
-                #151515;
+                rgba(0,0,0,0.18);
 
         }
 
@@ -799,33 +1730,79 @@
         td {
 
             padding:
-                16px 15px;
+                14px 18px;
 
             border-top:
                 1px solid
-                rgba(255,255,255,0.06);
+                rgba(255,255,255,0.045);
 
             font-size:
-                13px;
+                12px;
+
+            vertical-align:
+                middle;
 
         }
 
 
-        tr:hover td {
+        tbody tr {
+
+            transition:
+                background 0.2s ease;
+
+        }
+
+
+        tbody tr:hover {
 
             background:
-                rgba(215,25,32,0.05);
+                rgba(215,25,32,0.045);
 
         }
 
 
         .rank-cell {
 
-            font-weight:
-                800;
+            width:
+                70px;
 
             color:
-                #f5c542;
+                var(--gold);
+
+            font-size:
+                12px;
+
+            font-weight:
+                900;
+
+        }
+
+
+        .rank-medal {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            width:
+                27px;
+
+            height:
+                27px;
+
+            border-radius:
+                8px;
+
+            background:
+                rgba(245,197,66,0.08);
+
+            color:
+                var(--gold);
 
         }
 
@@ -839,7 +1816,10 @@
                 center;
 
             gap:
-                12px;
+                11px;
+
+            min-width:
+                220px;
 
         }
 
@@ -847,10 +1827,13 @@
         .table-avatar {
 
             width:
-                42px;
+                40px;
 
             height:
-                42px;
+                40px;
+
+            flex-shrink:
+                0;
 
             border-radius:
                 50%;
@@ -861,6 +1844,18 @@
             background:
                 #222;
 
+            border:
+                2px solid
+                rgba(255,255,255,0.08);
+
+        }
+
+
+        .streamer-info {
+
+            min-width:
+                0;
+
         }
 
 
@@ -869,13 +1864,40 @@
             display:
                 block;
 
+            font-size:
+                12px;
+
+            font-weight:
+                700;
+
+            white-space:
+                nowrap;
+
+            overflow:
+                hidden;
+
+            text-overflow:
+                ellipsis;
+
+            max-width:
+                200px;
+
         }
 
 
         .streamer-cell small {
 
+            display:
+                block;
+
+            margin-top:
+                2px;
+
             color:
-                #777;
+                #666;
+
+            font-size:
+                9px;
 
         }
 
@@ -883,10 +1905,13 @@
         .gmr-cell {
 
             color:
-                #f5c542;
+                var(--gold);
+
+            font-size:
+                14px;
 
             font-weight:
-                800;
+                900;
 
         }
 
@@ -904,16 +1929,16 @@
                 center;
 
             gap:
-                5px;
+                6px;
 
             padding:
-                5px 9px;
+                6px 10px;
 
             border-radius:
                 999px;
 
             font-size:
-                10px;
+                9px;
 
             font-weight:
                 700;
@@ -924,10 +1949,14 @@
         .status.connected {
 
             color:
-                #8ee6a8;
+                #69e69d;
 
             background:
-                rgba(46, 204, 113, 0.10);
+                rgba(53,208,127,0.08);
+
+            border:
+                1px solid
+                rgba(53,208,127,0.12);
 
         }
 
@@ -935,16 +1964,20 @@
         .status.pending {
 
             color:
-                #f5c542;
+                var(--gold);
 
             background:
-                rgba(245,197,66,0.10);
+                rgba(245,197,66,0.08);
+
+            border:
+                1px solid
+                rgba(245,197,66,0.12);
 
         }
 
 
         /* =====================================================
-           MESSAGE
+           EMPTY / MESSAGE
         ====================================================== */
 
         .message {
@@ -953,13 +1986,13 @@
                 100%;
 
             padding:
-                45px 20px;
+                50px 20px;
 
             text-align:
                 center;
 
             color:
-                #777;
+                #666;
 
         }
 
@@ -969,22 +2002,39 @@
             display:
                 block;
 
-            font-size:
-                35px;
-
             margin-bottom:
-                12px;
+                13px;
 
             color:
-                #d71920;
+                var(--red);
+
+            font-size:
+                30px;
 
         }
 
 
         .message p {
 
-            margin:
-                0;
+            font-size:
+                12px;
+
+        }
+
+
+        .message small {
+
+            display:
+                block;
+
+            margin-top:
+                7px;
+
+            color:
+                #444;
+
+            font-size:
+                9px;
 
         }
 
@@ -995,21 +2045,21 @@
 
         footer {
 
-            text-align:
-                center;
-
             padding:
                 30px 20px;
 
+            text-align:
+                center;
+
             color:
-                #666;
+                #555;
 
             font-size:
-                11px;
+                10px;
 
             border-top:
                 1px solid
-                rgba(255,255,255,0.06);
+                rgba(255,255,255,0.05);
 
         }
 
@@ -1017,7 +2067,103 @@
         footer strong {
 
             color:
-                #d71920;
+                var(--red);
+
+        }
+
+
+        /* =====================================================
+           ANIMATION
+        ====================================================== */
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(15px);
+
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        .rank-card {
+
+            animation:
+                fadeUp 0.5s ease both;
+
+        }
+
+
+        .rank-card:nth-child(2) {
+
+            animation-delay:
+                0.08s;
+
+        }
+
+
+        .rank-card:nth-child(3) {
+
+            animation-delay:
+                0.16s;
+
+        }
+
+
+        .stat-card {
+
+            animation:
+                fadeUp 0.45s ease both;
+
+        }
+
+
+        /* =====================================================
+           TABLET
+        ====================================================== */
+
+        @media (max-width: 900px) {
+
+            .stats-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .podium {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+
+                gap:
+                    10px;
+
+            }
+
+
+            .rank-card {
+
+                padding:
+                    24px 12px;
+
+            }
 
         }
 
@@ -1031,23 +2177,7 @@
             .header-container {
 
                 padding:
-                    12px 15px;
-
-            }
-
-
-            .brand-text h1 {
-
-                font-size:
-                    15px;
-
-            }
-
-
-            .brand-text span {
-
-                font-size:
-                    9px;
+                    11px 14px;
 
             }
 
@@ -1055,10 +2185,13 @@
             .brand-icon {
 
                 width:
-                    38px;
+                    39px;
 
                 height:
-                    38px;
+                    39px;
+
+                border-radius:
+                    11px;
 
                 font-size:
                     16px;
@@ -1066,13 +2199,328 @@
             }
 
 
+            .brand-text h1 {
+
+                font-size:
+                    14px;
+
+            }
+
+
+            .brand-text span {
+
+                font-size:
+                    7px;
+
+                letter-spacing:
+                    1px;
+
+            }
+
+
             .back-btn {
 
                 padding:
-                    8px 11px;
+                    8px 10px;
+
+                font-size:
+                    10px;
+
+            }
+
+
+            .back-btn i {
+
+                font-size:
+                    10px;
+
+            }
+
+
+            .page {
+
+                padding:
+                    0 12px 50px;
+
+            }
+
+
+            .hero {
+
+                padding:
+                    48px 8px 28px;
+
+            }
+
+
+            .hero h2 {
+
+                font-size:
+                    40px;
+
+                letter-spacing:
+                    -1.5px;
+
+            }
+
+
+            .hero p {
+
+                font-size:
+                    11px;
+
+                line-height:
+                    1.7;
+
+            }
+
+
+            .hero-badge {
+
+                font-size:
+                    8px;
+
+                padding:
+                    7px 11px;
+
+            }
+
+
+            .controls {
+
+                width:
+                    100%;
+
+                margin-bottom:
+                    25px;
+
+            }
+
+
+            .period-btn {
+
+                flex:
+                    1;
+
+                padding:
+                    10px 8px;
+
+                font-size:
+                    10px;
+
+            }
+
+
+            .stats-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+                gap:
+                    9px;
+
+                margin-bottom:
+                    27px;
+
+            }
+
+
+            .stat-card {
+
+                min-height:
+                    95px;
+
+                padding:
+                    14px;
+
+                border-radius:
+                    14px;
+
+            }
+
+
+            .stat-icon {
+
+                width:
+                    31px;
+
+                height:
+                    31px;
+
+                font-size:
+                    11px;
+
+            }
+
+
+            .stat-label {
+
+                font-size:
+                    7px;
+
+            }
+
+
+            .stat-value {
+
+                margin-top:
+                    10px;
+
+                font-size:
+                    18px;
+
+            }
+
+
+            .stat-value.small {
 
                 font-size:
                     12px;
+
+            }
+
+
+            .section-heading {
+
+                margin-bottom:
+                    12px;
+
+            }
+
+
+            .section-title h3 {
+
+                font-size:
+                    14px;
+
+            }
+
+
+            .section-title-icon {
+
+                width:
+                    30px;
+
+                height:
+                    30px;
+
+                font-size:
+                    11px;
+
+            }
+
+
+            .section-subtitle {
+
+                display:
+                    none;
+
+            }
+
+
+            .podium {
+
+                grid-template-columns:
+                    1fr;
+
+                max-width:
+                    430px;
+
+                margin:
+                    0 auto 30px;
+
+                gap:
+                    10px;
+
+            }
+
+
+            .rank-card,
+            .rank-card.first {
+
+                min-height:
+                    235px;
+
+                transform:
+                    none;
+
+            }
+
+
+            .rank-card.first:hover {
+
+                transform:
+                    translateY(-3px);
+
+            }
+
+
+            .rank-card.first {
+
+                order:
+                    -1;
+
+            }
+
+
+            .streamer-avatar {
+
+                width:
+                    72px;
+
+                height:
+                    72px;
+
+            }
+
+
+            .first .streamer-avatar {
+
+                width:
+                    82px;
+
+                height:
+                    82px;
+
+            }
+
+
+            .table-card {
+
+                border-radius:
+                    15px;
+
+            }
+
+
+            .table-header {
+
+                padding:
+                    15px;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           EXTRA SMALL
+        ====================================================== */
+
+        @media (max-width: 420px) {
+
+            .brand-text span {
+
+                display:
+                    none;
+
+            }
+
+
+            .hero h2 {
+
+                font-size:
+                    34px;
 
             }
 
@@ -1085,100 +2533,34 @@
             }
 
 
-            .hero p {
+            .stats-grid {
+
+                gap:
+                    7px;
+
+            }
+
+
+            .stat-card {
+
+                padding:
+                    12px;
+
+            }
+
+
+            .stat-value {
 
                 font-size:
-                    13px;
+                    16px;
 
             }
 
 
-            .podium {
-
-                grid-template-columns:
-                    1fr;
-
-                max-width:
-                    400px;
-
-                margin-left:
-                    auto;
-
-                margin-right:
-                    auto;
-
-            }
-
-
-            .rank-card.first {
-
-                transform:
-                    none;
-
-                order:
-                    -1;
-
-            }
-
-
-            .controls {
-
-                justify-content:
-                    stretch;
-
-            }
-
-
-            .period-btn {
-
-                flex:
-                    1;
-
-            }
-
-        }
-
-
-        /* =====================================================
-           EXTRA SMALL MOBILE
-        ====================================================== */
-
-        @media (max-width: 420px) {
-
-            .hero h2 {
-
-                font-size:
-                    34px;
-
-            }
-
-
-            .hero-badge {
+            .stat-value.small {
 
                 font-size:
                     10px;
-
-            }
-
-
-            .ranking-container {
-
-                padding-left:
-                    12px;
-
-                padding-right:
-                    12px;
-
-            }
-
-
-            .controls {
-
-                padding-left:
-                    12px;
-
-                padding-right:
-                    12px;
 
             }
 
@@ -1246,92 +2628,263 @@
 
 
     <!-- =====================================================
-         HERO
+         MAIN PAGE
     ====================================================== -->
 
-    <section class="hero">
+    <div class="page">
 
 
-        <div class="hero-badge">
+        <!-- =================================================
+             HERO
+        ================================================== -->
 
-            <i
-                class="fa-brands fa-tiktok"
-            ></i>
+        <section class="hero">
 
-            NDF STREAMER RANKING
+
+            <div class="hero-badge">
+
+                <i
+                    class="fa-brands fa-tiktok"
+                ></i>
+
+                NDF STREAMER RANKING
+
+            </div>
+
+
+            <h2>
+
+                GMR
+
+                <span>
+                    RANKING
+                </span>
+
+            </h2>
+
+
+            <p>
+
+                Track and recognize the performance
+                of NIGHTFALL DEVILS TikTok streamers
+                based on their recorded GMR performance.
+
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             PERIOD
+        ================================================== -->
+
+        <div class="controls">
+
+
+            <button
+                type="button"
+                class="period-btn active"
+                data-period="overall"
+            >
+
+                Overall
+
+            </button>
+
+
+            <button
+                type="button"
+                class="period-btn"
+                data-period="weekly"
+            >
+
+                Weekly
+
+            </button>
+
+
+            <button
+                type="button"
+                class="period-btn"
+                data-period="monthly"
+            >
+
+                Monthly
+
+            </button>
+
 
         </div>
 
 
-        <h2>
+        <!-- =================================================
+             STATISTICS
+        ================================================== -->
 
-            GMR
-            <span>
-                RANKING
-            </span>
-
-        </h2>
+        <section class="stats-grid">
 
 
-        <p>
+            <!-- TOTAL STREAMERS -->
 
-            Track and recognize the performance
-            of NIGHTFALL DEVILS TikTok streamers
-            based on their recorded GMR performance.
+            <div class="stat-card">
 
-        </p>
+                <div class="stat-top">
 
-    </section>
+                    <div class="stat-label">
+                        Total Streamers
+                    </div>
 
+                    <div class="stat-icon">
 
-    <!-- =====================================================
-         PERIOD BUTTONS
-    ====================================================== -->
+                        <i
+                            class="fa-solid fa-users"
+                        ></i>
 
-    <div class="controls">
+                    </div>
 
-
-        <button
-            type="button"
-            class="period-btn active"
-            data-period="overall"
-        >
-
-            Overall
-
-        </button>
+                </div>
 
 
-        <button
-            type="button"
-            class="period-btn"
-            data-period="weekly"
-        >
+                <div
+                    class="stat-value"
+                    id="totalStreamers"
+                >
+                    0
+                </div>
 
-            Weekly
-
-        </button>
-
-
-        <button
-            type="button"
-            class="period-btn"
-            data-period="monthly"
-        >
-
-            Monthly
-
-        </button>
+            </div>
 
 
-    </div>
+            <!-- TOTAL GMR -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-label">
+                        Total GMR
+                    </div>
+
+                    <div class="stat-icon">
+
+                        <i
+                            class="fa-solid fa-chart-line"
+                        ></i>
+
+                    </div>
+
+                </div>
 
 
-    <!-- =====================================================
-         RANKING
-    ====================================================== -->
+                <div
+                    class="stat-value gold"
+                    id="totalGMR"
+                >
+                    0
+                </div>
 
-    <main class="ranking-container">
+            </div>
+
+
+            <!-- TOP STREAMER -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-label">
+                        Top Streamer
+                    </div>
+
+                    <div class="stat-icon">
+
+                        <i
+                            class="fa-solid fa-crown"
+                        ></i>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="stat-value small"
+                    id="topStreamer"
+                >
+                    —
+                </div>
+
+            </div>
+
+
+            <!-- AVERAGE GMR -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-label">
+                        Average GMR
+                    </div>
+
+                    <div class="stat-icon">
+
+                        <i
+                            class="fa-solid fa-chart-column"
+                        ></i>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="stat-value red"
+                    id="averageGMR"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             PODIUM TITLE
+        ================================================== -->
+
+        <div class="section-heading">
+
+
+            <div class="section-title">
+
+                <div class="section-title-icon">
+
+                    <i
+                        class="fa-solid fa-trophy"
+                    ></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Top Performers
+                    </h3>
+
+                    <div class="section-subtitle">
+                        Highest GMR performance
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
 
 
         <!-- =================================================
@@ -1359,72 +2912,118 @@
 
 
         <!-- =================================================
-             FULL RANKING TABLE
+             FULL RANKING
         ================================================== -->
 
-        <div class="table-wrapper">
+        <section class="table-card">
 
 
-            <table>
+            <div class="table-header">
 
 
-                <thead>
+                <div class="section-title">
 
-                    <tr>
+                    <div class="section-title-icon">
 
-                        <th>
-                            Rank
-                        </th>
+                        <i
+                            class="fa-solid fa-list-ol"
+                        ></i>
 
-                        <th>
-                            Streamer
-                        </th>
-
-                        <th>
-                            GMR
-                        </th>
-
-                        <th>
-                            Status
-                        </th>
-
-                    </tr>
-
-                </thead>
+                    </div>
 
 
-                <tbody
-                    id="rankingBody"
-                >
+                    <div>
 
-                    <tr>
+                        <h3>
+                            Full Ranking
+                        </h3>
 
-                        <td colspan="4">
+                    </div>
 
-                            <div class="message">
-
-                                <i
-                                    class="fa-solid fa-spinner fa-spin"
-                                ></i>
-
-                                <p>
-                                    Loading...
-                                </p>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
-                </tbody>
+                </div>
 
 
-            </table>
+                <div class="live-indicator">
 
-        </div>
+                    <span
+                        class="live-dot"
+                    ></span>
 
-    </main>
+                    Live Data
+
+                </div>
+
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Rank
+                            </th>
+
+                            <th>
+                                Streamer
+                            </th>
+
+                            <th>
+                                GMR
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody
+                        id="rankingBody"
+                    >
+
+                        <tr>
+
+                            <td
+                                colspan="4"
+                            >
+
+                                <div class="message">
+
+                                    <i
+                                        class="fa-solid fa-spinner fa-spin"
+                                    ></i>
+
+                                    <p>
+                                        Loading...
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+    </div>
 
 
     <!-- =====================================================
@@ -1454,7 +3053,7 @@
 
 
         /* =====================================================
-           FIREBASE CONFIG IMPORT
+           FIREBASE CONFIG
         ====================================================== */
 
         import {
@@ -1464,9 +3063,6 @@
 
         /* =====================================================
            FIRESTORE
-           
-           Firebase SDK 12.4.0
-           Matches firebase-config.js
         ====================================================== */
 
         import {
@@ -1488,7 +3084,7 @@
 
 
         /* =====================================================
-           DOM ELEMENTS
+           DOM
         ====================================================== */
 
         const podium =
@@ -1503,6 +3099,30 @@
             );
 
 
+        const totalStreamers =
+            document.getElementById(
+                "totalStreamers"
+            );
+
+
+        const totalGMR =
+            document.getElementById(
+                "totalGMR"
+            );
+
+
+        const topStreamer =
+            document.getElementById(
+                "topStreamer"
+            );
+
+
+        const averageGMR =
+            document.getElementById(
+                "averageGMR"
+            );
+
+
         /* =====================================================
            LOAD GMR
         ====================================================== */
@@ -1512,16 +3132,11 @@
 
             try {
 
+
                 console.log(
                     "NDF GMR: Starting Firestore load..."
                 );
 
-
-                /*
-                 * Get all documents from:
-                 *
-                 * gmrStreamers
-                 */
 
                 const snapshot =
                     await getDocs(
@@ -1559,9 +3174,6 @@
                         /*
                          * Only explicitly inactive
                          * streamers are hidden.
-                         *
-                         * If active is missing,
-                         * the streamer remains visible.
                          */
 
                         if (
@@ -1582,7 +3194,6 @@
 
                         });
 
-
                     }
                 );
 
@@ -1600,34 +3211,8 @@
 
 
                 console.error(
-                    "================================"
-                );
-
-
-                console.error(
-                    "NDF GMR FIRESTORE ERROR"
-                );
-
-
-                console.error(
+                    "NDF GMR FIRESTORE ERROR",
                     error
-                );
-
-
-                console.error(
-                    "Error code:",
-                    error?.code
-                );
-
-
-                console.error(
-                    "Error message:",
-                    error?.message
-                );
-
-
-                console.error(
-                    "================================"
                 );
 
 
@@ -1635,110 +3220,13 @@
                     error
                 );
 
-
             }
 
         }
 
 
         /* =====================================================
-           FIREBASE ERROR
-        ====================================================== */
-
-        function showFirebaseError(
-            error
-        ) {
-
-
-            let errorText =
-                "Unable to load GMR rankings.";
-
-
-            if (
-                error &&
-                error.code
-            ) {
-
-                console.error(
-                    "Firebase error code:",
-                    error.code
-                );
-
-            }
-
-
-            if (
-                error &&
-                error.message
-            ) {
-
-                console.error(
-                    "Firebase error message:",
-                    error.message
-                );
-
-            }
-
-
-            podium.innerHTML = `
-
-                <div class="message">
-
-                    <i
-                        class="fa-solid fa-triangle-exclamation"
-                    ></i>
-
-                    <p>
-                        ${escapeHTML(
-                            errorText
-                        )}
-                    </p>
-
-                    <small
-                        style="
-                            display:block;
-                            margin-top:10px;
-                            color:#555;
-                            font-size:10px;
-                        "
-                    >
-                        Please refresh the page and try again.
-                    </small>
-
-                </div>
-
-            `;
-
-
-            rankingBody.innerHTML = `
-
-                <tr>
-
-                    <td colspan="4">
-
-                        <div class="message">
-
-                            <i
-                                class="fa-solid fa-triangle-exclamation"
-                            ></i>
-
-                            <p>
-                                Unable to load GMR data.
-                            </p>
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
-            `;
-
-        }
-
-
-        /* =====================================================
-           GET GMR VALUE
+           GET GMR
         ====================================================== */
 
         function getGMR(
@@ -1750,14 +3238,11 @@
                 0;
 
 
-            /* =================================================
-               WEEKLY
-            ================================================== */
-
             if (
                 currentPeriod ===
                 "weekly"
             ) {
+
 
                 value =
                     streamer.weeklyGMR ??
@@ -1767,14 +3252,11 @@
             }
 
 
-            /* =================================================
-               MONTHLY
-            ================================================== */
-
             else if (
                 currentPeriod ===
                 "monthly"
             ) {
+
 
                 value =
                     streamer.monthlyGMR ??
@@ -1784,11 +3266,8 @@
             }
 
 
-            /* =================================================
-               OVERALL
-            ================================================== */
-
             else {
+
 
                 value =
                     streamer.currentGMR ??
@@ -1799,15 +3278,6 @@
 
             }
 
-
-            /*
-             * Convert string values such as:
-             *
-             * "10,000"
-             * "10000"
-             *
-             * into numbers.
-             */
 
             if (
                 typeof value ===
@@ -1832,6 +3302,89 @@
 
 
         /* =====================================================
+           UPDATE STATISTICS
+        ====================================================== */
+
+        function updateStatistics(
+            sorted
+        ) {
+
+
+            const count =
+                sorted.length;
+
+
+            const values =
+                sorted.map(
+                    streamer =>
+                        getGMR(
+                            streamer
+                        )
+                );
+
+
+            const total =
+                values.reduce(
+                    (
+                        sum,
+                        value
+                    ) =>
+                        sum + value,
+                    0
+                );
+
+
+            const average =
+                count > 0
+                    ? total / count
+                    : 0;
+
+
+            totalStreamers.textContent =
+                count.toLocaleString(
+                    "en-US"
+                );
+
+
+            totalGMR.textContent =
+                formatGMR(
+                    total
+                );
+
+
+            averageGMR.textContent =
+                formatGMR(
+                    average
+                );
+
+
+            if (
+                sorted.length > 0
+            ) {
+
+
+                const first =
+                    sorted[0];
+
+
+                topStreamer.textContent =
+                    first.name ||
+                    first.tiktokUsername ||
+                    "Unknown";
+
+
+            } else {
+
+
+                topStreamer.textContent =
+                    "—";
+
+            }
+
+        }
+
+
+        /* =====================================================
            RENDER RANKING
         ====================================================== */
 
@@ -1851,6 +3404,15 @@
                         getGMR(b) -
                         getGMR(a)
                 );
+
+
+            /*
+             * Update statistics.
+             */
+
+            updateStatistics(
+                sorted
+            );
 
 
             /* =================================================
@@ -1937,7 +3499,7 @@
                             const avatar =
                                 streamer.avatar ||
                                 streamer.photoURL ||
-                                "https://via.placeholder.com/100";
+                                "https://via.placeholder.com/150";
 
 
                             const name =
@@ -1960,12 +3522,26 @@
                                     }"
                                 >
 
+                                    ${
+                                        rank === 1
+                                            ? `
+                                                <div class="crown">
+                                                    <i class="fa-solid fa-crown"></i>
+                                                </div>
+                                            `
+                                            : ""
+                                    }
+
 
                                     <div
                                         class="rank-number"
                                     >
 
-                                        ${rank}
+                                        ${
+                                            rank === 1
+                                                ? "1"
+                                                : rank
+                                        }
 
                                     </div>
 
@@ -1979,7 +3555,7 @@
                                             name
                                         )}"
                                         onerror="
-                                            this.src='https://via.placeholder.com/100';
+                                            this.src='https://via.placeholder.com/150';
                                         "
                                     >
 
@@ -2057,7 +3633,7 @@
                             const avatar =
                                 streamer.avatar ||
                                 streamer.photoURL ||
-                                "https://via.placeholder.com/80";
+                                "https://via.placeholder.com/100";
 
 
                             const name =
@@ -2075,6 +3651,70 @@
                                 true;
 
 
+                            let rankIcon =
+                                `<span class="rank-medal">${rank}</span>`;
+
+
+                            if (
+                                rank === 1
+                            ) {
+
+                                rankIcon =
+                                    `
+                                        <span
+                                            class="rank-medal"
+                                            style="
+                                                color:#f5c542;
+                                                background:rgba(245,197,66,0.10);
+                                            "
+                                        >
+                                            <i class="fa-solid fa-crown"></i>
+                                        </span>
+                                    `;
+
+                            }
+
+
+                            else if (
+                                rank === 2
+                            ) {
+
+                                rankIcon =
+                                    `
+                                        <span
+                                            class="rank-medal"
+                                            style="
+                                                color:#d7d7d7;
+                                                background:rgba(215,215,215,0.08);
+                                            "
+                                        >
+                                            2
+                                        </span>
+                                    `;
+
+                            }
+
+
+                            else if (
+                                rank === 3
+                            ) {
+
+                                rankIcon =
+                                    `
+                                        <span
+                                            class="rank-medal"
+                                            style="
+                                                color:#cd8b55;
+                                                background:rgba(205,139,85,0.08);
+                                            "
+                                        >
+                                            3
+                                        </span>
+                                    `;
+
+                            }
+
+
                             return `
 
                                 <tr>
@@ -2084,7 +3724,7 @@
                                         class="rank-cell"
                                     >
 
-                                        #${rank}
+                                        ${rankIcon}
 
                                     </td>
 
@@ -2106,13 +3746,14 @@
                                                     name
                                                 )}"
                                                 onerror="
-                                                    this.src='https://via.placeholder.com/80';
+                                                    this.src='https://via.placeholder.com/100';
                                                 "
                                             >
 
 
-                                            <div>
-
+                                            <div
+                                                class="streamer-info"
+                                            >
 
                                                 <strong>
 
@@ -2130,7 +3771,6 @@
                                                     )}
 
                                                 </small>
-
 
                                             </div>
 
@@ -2164,7 +3804,6 @@
                                                     : "pending"
                                             }"
                                         >
-
 
                                             <i
                                                 class="fa-solid ${
@@ -2217,6 +3856,91 @@
                         0
                 }
             );
+
+        }
+
+
+        /* =====================================================
+           FIREBASE ERROR
+        ====================================================== */
+
+        function showFirebaseError(
+            error
+        ) {
+
+
+            console.error(
+                "Firebase error code:",
+                error?.code
+            );
+
+
+            console.error(
+                "Firebase error message:",
+                error?.message
+            );
+
+
+            totalStreamers.textContent =
+                "0";
+
+
+            totalGMR.textContent =
+                "0";
+
+
+            averageGMR.textContent =
+                "0";
+
+
+            topStreamer.textContent =
+                "—";
+
+
+            podium.innerHTML = `
+
+                <div class="message">
+
+                    <i
+                        class="fa-solid fa-triangle-exclamation"
+                    ></i>
+
+                    <p>
+                        Unable to load GMR rankings.
+                    </p>
+
+                    <small>
+                        Please refresh the page and try again.
+                    </small>
+
+                </div>
+
+            `;
+
+
+            rankingBody.innerHTML = `
+
+                <tr>
+
+                    <td colspan="4">
+
+                        <div class="message">
+
+                            <i
+                                class="fa-solid fa-triangle-exclamation"
+                            ></i>
+
+                            <p>
+                                Unable to load GMR data.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            `;
 
         }
 
@@ -2329,13 +4053,12 @@
                         }
                     );
 
-
                 }
             );
 
 
         /* =====================================================
-           START GMR SYSTEM
+           START
         ====================================================== */
 
         console.log(
@@ -2350,4 +4073,5 @@
 
 
 </body>
+
 </html>
