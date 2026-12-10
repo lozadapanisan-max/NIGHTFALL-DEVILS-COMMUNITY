@@ -3160,6 +3160,489 @@
 
         }
 
+    
+
+/* =====================================================
+   NDF CARD DESIGN — REFERENCE STYLE
+   Inspired by the supplied NIGHTFALL DEVILS card image.
+   ===================================================== */
+
+.rank-card {
+    min-height: 360px;
+    padding: 18px 18px 16px;
+    justify-content: flex-start;
+    border-radius: 24px;
+    border: 2px solid rgba(255, 38, 61, .78);
+    background:
+        radial-gradient(circle at 18% 18%, rgba(215,25,32,.22), transparent 34%),
+        linear-gradient(145deg, #15171d 0%, #090a0d 55%, #12070a 100%);
+    box-shadow:
+        0 16px 40px rgba(0,0,0,.48),
+        inset 0 0 35px rgba(255,0,32,.055);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.rank-card::before {
+    inset: 0;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,.07), transparent 22%),
+        linear-gradient(315deg, rgba(215,25,32,.13), transparent 32%);
+    z-index: -1;
+}
+
+.rank-card::after {
+    content: "";
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    bottom: 8px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,30,50,.8), transparent);
+    pointer-events: none;
+}
+
+.rank-card.first,
+.rank-card.second,
+.rank-card.third {
+    border-color: rgba(255, 38, 61, .78);
+    background:
+        radial-gradient(circle at 18% 18%, rgba(215,25,32,.22), transparent 34%),
+        linear-gradient(145deg, #15171d 0%, #090a0d 55%, #12070a 100%);
+    box-shadow:
+        0 16px 40px rgba(0,0,0,.48),
+        0 0 22px rgba(215,25,32,.10),
+        inset 0 0 35px rgba(255,0,32,.055);
+}
+
+.rank-card.first {
+    border-color: #ff263d;
+}
+
+/* Top title ribbon */
+.rank-card .card-streamer-type {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    align-self: center;
+    min-width: 150px;
+    padding: 7px 18px;
+    margin-bottom: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #ef1d32, #a70817);
+    border: 1px solid #ff4458;
+    border-radius: 4px 4px 14px 14px;
+    box-shadow: 0 0 18px rgba(215,25,32,.25);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    transform: skewX(-8deg);
+}
+
+.rank-card .card-streamer-type > * {
+    transform: skewX(8deg);
+}
+
+.rank-card .card-main {
+    width: 100%;
+    min-height: 172px;
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr) 92px;
+    gap: 14px;
+    align-items: center;
+}
+
+.rank-card .card-avatar-column {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rank-card .avatar-wrap {
+    margin-top: 0;
+    position: relative;
+}
+
+.rank-card .avatar {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ff263d;
+    background: #151515;
+    box-shadow:
+        0 0 0 5px rgba(215,25,32,.09),
+        0 0 24px rgba(215,25,32,.25),
+        0 10px 22px rgba(0,0,0,.45);
+}
+
+.rank-card.first .avatar,
+.rank-card.second .avatar,
+.rank-card.third .avatar {
+    width: 108px;
+    height: 108px;
+    border-color: #ff263d;
+    box-shadow:
+        0 0 0 5px rgba(215,25,32,.09),
+        0 0 24px rgba(215,25,32,.25),
+        0 10px 22px rgba(0,0,0,.45);
+}
+
+.rank-card .avatar-tiktok-badge {
+    position: absolute;
+    right: -2px;
+    bottom: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #08090b;
+    border: 2px solid #fff;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,.5);
+    font-size: 14px;
+}
+
+.rank-card .card-identity {
+    min-width: 0;
+    text-align: left;
+    align-self: center;
+}
+
+.rank-card .card-identity .streamer-name {
+    margin: 0;
+    color: #fff;
+    font-size: 25px;
+    font-weight: 950;
+    line-height: 1.05;
+    letter-spacing: -.4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rank-card .card-identity .username {
+    margin-top: 7px;
+    color: #d5d7dd;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.rank-card .card-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.rank-card .card-status,
+.rank-card .card-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.rank-card .card-status {
+    color: #baffc9;
+    background: rgba(0, 255, 75, .12);
+    border: 1px solid rgba(0, 255, 75, .45);
+}
+
+.rank-card .card-status.offline {
+    color: #ffb9c0;
+    background: rgba(255, 35, 55, .10);
+    border-color: rgba(255, 35, 55, .38);
+}
+
+.rank-card .card-status i {
+    color: #21ff63;
+}
+
+.rank-card .card-status.offline i {
+    color: #ff5365;
+}
+
+.rank-card .card-date {
+    color: #d8d9de;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.10);
+}
+
+.rank-card .card-date i {
+    color: #fff;
+}
+
+/* Gold global-rank shield */
+.rank-card .rank-shield {
+    position: relative;
+    width: 88px;
+    height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    background: linear-gradient(145deg, #272727, #090909);
+    border: 3px solid #f4bb20;
+    clip-path: polygon(50% 0%, 89% 12%, 100% 32%, 92% 79%, 50% 100%, 8% 79%, 0 32%, 11% 12%);
+    filter: drop-shadow(0 0 10px rgba(245,197,66,.28));
+}
+
+.rank-card .rank-shield::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(255,215,75,.5);
+    clip-path: polygon(50% 0%, 89% 12%, 100% 32%, 92% 79%, 50% 100%, 8% 79%, 0 32%, 11% 12%);
+}
+
+.rank-card .rank-shield-title {
+    position: relative;
+    z-index: 1;
+    color: #f3f3f3;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.rank-card .rank-shield-number {
+    position: relative;
+    z-index: 1;
+    margin-top: 4px;
+    color: #ffd53f;
+    font-size: 28px;
+    font-weight: 950;
+    line-height: 1;
+    text-shadow: 0 0 12px rgba(245,197,66,.45);
+}
+
+.rank-card .rank-shield-type {
+    position: relative;
+    z-index: 1;
+    margin-top: 7px;
+    padding: 3px 8px;
+    color: #171717;
+    background: #f5c542;
+    border-radius: 5px;
+    font-size: 7px;
+    font-weight: 950;
+    letter-spacing: .7px;
+}
+
+/* Hide old standalone elements; the new card uses the compact reference layout. */
+.rank-card > .rank-position-label,
+.rank-card > .crown,
+.rank-card > .rank-badge,
+.rank-card > .avatar-wrap,
+.rank-card > .streamer-name,
+.rank-card > .username,
+.rank-card > .gmr-date,
+.rank-card > .gmr-number,
+.rank-card > .gmr-label {
+    display: none;
+}
+
+.rank-card .card-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 10px;
+}
+
+.rank-card .card-stat {
+    min-width: 0;
+    padding: 10px 8px 9px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.025));
+    border: 1px solid rgba(255,255,255,.11);
+    text-align: center;
+    box-shadow: inset 0 0 15px rgba(255,255,255,.018);
+}
+
+.rank-card .card-stat.current {
+    border-color: rgba(255, 38, 61, .55);
+    background: linear-gradient(145deg, rgba(215,25,32,.16), rgba(255,255,255,.025));
+}
+
+.rank-card .card-stat-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #d4d5da;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.rank-card .card-stat-label i {
+    color: #fff;
+}
+
+.rank-card .card-stat.current .card-stat-label i {
+    color: #ff334a;
+}
+
+.rank-card .card-stat-value {
+    margin-top: 5px;
+    color: #f4f4f4;
+    font-size: 20px;
+    font-weight: 950;
+    line-height: 1;
+}
+
+.rank-card .card-stat.current .card-stat-value {
+    color: #ffd53f;
+    text-shadow: 0 0 12px rgba(245,197,66,.25);
+}
+
+.rank-card .card-stat-unit {
+    margin-top: 4px;
+    color: #9fa1a8;
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+@media (max-width: 900px) {
+    .rank-card .card-main {
+        grid-template-columns: 92px minmax(0,1fr) 78px;
+        gap: 10px;
+    }
+    .rank-card .avatar,
+    .rank-card.first .avatar,
+    .rank-card.second .avatar,
+    .rank-card.third .avatar {
+        width: 82px;
+        height: 82px;
+    }
+    .rank-card .card-identity .streamer-name {
+        font-size: 18px;
+    }
+    .rank-card .rank-shield {
+        width: 74px;
+        height: 98px;
+    }
+    .rank-card .rank-shield-number {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 700px) {
+    .rank-card {
+        min-height: 0;
+        padding: 15px;
+    }
+    .rank-card .card-main {
+        grid-template-columns: 78px minmax(0,1fr) 70px;
+        gap: 9px;
+        min-height: 145px;
+    }
+    .rank-card .avatar,
+    .rank-card.first .avatar,
+    .rank-card.second .avatar,
+    .rank-card.third .avatar {
+        width: 68px;
+        height: 68px;
+        border-width: 3px;
+    }
+    .rank-card .avatar-tiktok-badge {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+    }
+    .rank-card .card-identity .streamer-name {
+        font-size: 17px;
+    }
+    .rank-card .card-identity .username {
+        font-size: 10px;
+    }
+    .rank-card .card-status-row {
+        margin-top: 8px;
+    }
+    .rank-card .card-status,
+    .rank-card .card-date {
+        padding: 5px 8px;
+        font-size: 7px;
+    }
+    .rank-card .rank-shield {
+        width: 66px;
+        height: 88px;
+    }
+    .rank-card .rank-shield-title {
+        font-size: 6px;
+    }
+    .rank-card .rank-shield-number {
+        font-size: 19px;
+    }
+    .rank-card .rank-shield-type {
+        font-size: 5px;
+    }
+    .rank-card .card-stats {
+        gap: 6px;
+    }
+    .rank-card .card-stat {
+        padding: 8px 5px;
+        border-radius: 11px;
+    }
+    .rank-card .card-stat-label {
+        font-size: 6px;
+    }
+    .rank-card .card-stat-value {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 420px) {
+    .rank-card .card-main {
+        grid-template-columns: 66px minmax(0,1fr) 60px;
+        gap: 6px;
+    }
+    .rank-card .avatar,
+    .rank-card.first .avatar,
+    .rank-card.second .avatar,
+    .rank-card.third .avatar {
+        width: 58px;
+        height: 58px;
+    }
+    .rank-card .card-identity .streamer-name {
+        font-size: 14px;
+    }
+    .rank-card .card-status-row {
+        gap: 4px;
+    }
+    .rank-card .card-date {
+        display: none;
+    }
+    .rank-card .rank-shield {
+        width: 58px;
+        height: 78px;
+    }
+    .rank-card .rank-shield-number {
+        font-size: 16px;
+    }
+    .rank-card .card-stat-label {
+        letter-spacing: .2px;
+    }
+    .rank-card .card-stat-value {
+        font-size: 13px;
+    }
+}
+
     </style>
 
 </head>
@@ -4577,385 +5060,187 @@
             sorted
         ) {
 
+            const topThree = sorted.slice(0, 3);
 
-            const topThree =
-                sorted.slice(
-                    0,
-                    3
-                );
+            podium.innerHTML = topThree.map((streamer, index) => {
 
+                const periodPosition = index + 1;
+                const overallRank = getOverallRank(streamer);
+                const displayRank = overallRank > 0 ? overallRank : "—";
 
-            podium.innerHTML =
-                topThree
-                    .map(
-                        (
-                            streamer,
-                            index
-                        ) => {
+                const currentGMR = getOverallGMR(streamer);
+                const weeklyGMR = Number(streamer.weeklyGMR ?? streamer.weekly ?? 0) || 0;
+                const monthlyGMR = Number(streamer.monthlyGMR ?? streamer.monthly ?? 0) || 0;
 
+                const name = streamer.name || streamer.displayName || "Unknown Streamer";
+                const username = streamer.tiktokUsername || streamer.username || "unknown";
+                const avatar = streamer.avatar || streamer.photoURL || "https://via.placeholder.com/200";
+                const date = formatDate(streamer);
+                const isConnected = streamer.connected === true;
+                const isActive = streamer.active !== false;
 
-                            /*
-                             * Position in the selected
-                             * period.
-                             *
-                             * Used ONLY for card styling.
-                             */
+                let cardClass = "third";
+                if (periodPosition === 1) cardClass = "first";
+                else if (periodPosition === 2) cardClass = "second";
 
-                            const periodPosition =
-                                index + 1;
+                return `
+                    <article class="rank-card ${cardClass}">
 
+                        <div class="card-streamer-type">
+                            <i class="fa-solid fa-gem"></i>
+                            <span>GMR STREAMER</span>
+                        </div>
 
-                            /*
-                             * Permanent/global rank.
-                             *
-                             * Used for the displayed
-                             * rank number.
-                             */
+                        <div class="card-main">
 
-                            const overallRank =
-                                getOverallRank(
-                                    streamer
-                                );
-
-
-                            const displayRank =
-                                overallRank > 0
-                                    ? overallRank
-                                    : "—";
-
-
-                            const gmr =
-                                getGMR(
-                                    streamer
-                                );
-
-
-                            const name =
-                                streamer.name ||
-                                streamer.displayName ||
-                                "Unknown Streamer";
-
-
-                            const username =
-                                streamer.tiktokUsername ||
-                                streamer.username ||
-                                "unknown";
-
-
-                            const avatar =
-                                streamer.avatar ||
-                                streamer.photoURL ||
-                                "https://via.placeholder.com/200";
-
-
-                            const date =
-                                formatDate(
-                                    streamer
-                                );
-
-
-                            /*
-                             * Card styling remains based
-                             * on selected-period position.
-                             *
-                             * First card = weekly/monthly/
-                             * overall top performer.
-                             */
-
-                            let cardClass =
-                                "third";
-
-
-                            if (
-                                periodPosition ===
-                                1
-                            ) {
-
-                                cardClass =
-                                    "first";
-
-                            }
-
-
-                            else if (
-                                periodPosition ===
-                                2
-                            ) {
-
-                                cardClass =
-                                    "second";
-
-                            }
-
-
-                            return `
-
-                                <article
-                                    class="
-                                        rank-card
-                                        ${cardClass}
-                                    "
-                                >
-
-
-                                    <!-- RANK LABEL -->
-
-                                    <div
-                                        class="rank-position-label"
+                            <div class="card-avatar-column">
+                                <div class="avatar-wrap">
+                                    <img
+                                        class="avatar"
+                                        src="${escapeAttribute(avatar)}"
+                                        alt="${escapeHTML(name)}"
+                                        onerror="this.src='https://via.placeholder.com/200';"
                                     >
+                                    <div class="avatar-tiktok-badge">
+                                        <i class="fa-brands fa-tiktok"></i>
+                                    </div>
+                                </div>
+                            </div>
 
-                                        GLOBAL #${displayRank}
+                            <div class="card-identity">
+                                <div class="streamer-name">
+                                    ${escapeHTML(name)}
+                                </div>
 
+                                <div class="username">
+                                    <i class="fa-brands fa-tiktok"></i>
+                                    @${escapeHTML(username)}
+                                </div>
+
+                                <div class="card-status-row">
+                                    <div class="card-status ${isActive ? "" : "offline"}">
+                                        <i class="fa-solid ${isActive ? "fa-circle" : "fa-circle-xmark"}"></i>
+                                        ${isActive ? "Active" : "Inactive"}
                                     </div>
 
-
-                                    <!-- CROWN -->
-
-                                    ${
-                                        periodPosition === 1
-                                            ? `
-                                                <div class="crown">
-
-                                                    <i
-                                                        class="fa-solid fa-crown"
-                                                    ></i>
-
-                                                </div>
-                                            `
-                                            : ""
-                                    }
-
-
-                                    <!-- RANK BADGE -->
-
-                                    <div
-                                        class="rank-badge"
-                                    >
-
-                                        ${
-                                            periodPosition === 1
-                                                ? `<i class="fa-solid fa-star"></i>`
-                                                : displayRank
-                                        }
-
+                                    <div class="card-date">
+                                        <i class="fa-regular fa-calendar-days"></i>
+                                        Joined GMR: ${escapeHTML(date)}
                                     </div>
-
-
-                                    <!-- AVATAR -->
-
-                                    <div
-                                        class="avatar-wrap"
-                                    >
-
-                                        <img
-                                            class="avatar"
-                                            src="${escapeAttribute(
-                                                avatar
-                                            )}"
-                                            alt="${escapeHTML(
-                                                name
-                                            )}"
-                                            onerror="
-                                                this.src='https://via.placeholder.com/200';
-                                            "
-                                        >
-
-                                    </div>
-
-
-                                    <!-- NAME -->
-
-                                    <div
-                                        class="streamer-name"
-                                    >
-
-                                        ${escapeHTML(
-                                            name
-                                        )}
-
-                                    </div>
-
-
-                                    <!-- USERNAME -->
-
-                                    <div
-                                        class="username"
-                                    >
-
-                                        @${escapeHTML(
-                                            username
-                                        )}
-
-                                    </div>
-
-
-                                    <!-- DATE -->
-
-                                    <div
-                                        class="gmr-date"
-                                    >
-
-                                        <i
-                                            class="fa-solid fa-calendar-days"
-                                        ></i>
-
-                                        ${escapeHTML(
-                                            date
-                                        )}
-
-                                    </div>
-
-
-                                    <!-- GMR -->
-
-                                    <div
-                                        class="gmr-number"
-                                    >
-
-                                        ${formatGMR(
-                                            gmr
-                                        )}
-
-                                    </div>
-
-
-                                    <div
-                                        class="gmr-label"
-                                    >
-
-                                        GMR
-
-                                    </div>
-
-
-                                </article>
-
-                            `;
-
-                        }
-                    )
-                    .join("");
-
-
-            /*
-             * If fewer than 3 streamers exist,
-             * fill the remaining space with
-             * an empty card/message.
-             */
-
-            while (
-                podium.children.length <
-                3
-            ) {
-
-                const emptyCard =
-                    document.createElement(
-                        "article"
-                    );
-
-
-                emptyCard.className =
-                    "rank-card";
-
-
-                emptyCard.style.opacity =
-                    ".55";
-
-
-                emptyCard.innerHTML = `
-
-                    <div
-                        class="rank-position-label"
-                    >
-
-                        —
-
-                    </div>
-
-
-                    <div
-                        class="rank-badge"
-                    >
-
-                        <i
-                            class="fa-solid fa-user-slash"
-                        ></i>
-
-                    </div>
-
-
-                    <div
-                        class="avatar-wrap"
-                    >
-
-                        <img
-                            class="avatar"
-                            src="https://via.placeholder.com/200"
-                            alt="No streamer"
-                        >
-
-                    </div>
-
-
-                    <div
-                        class="streamer-name"
-                    >
-
-                        No Streamer
-
-                    </div>
-
-
-                    <div
-                        class="username"
-                    >
-
-                        —
-
-                    </div>
-
-
-                    <div
-                        class="gmr-date"
-                    >
-
-                        <i
-                            class="fa-solid fa-calendar-days"
-                        ></i>
-
-                        No record
-
-                    </div>
-
-
-                    <div
-                        class="gmr-number"
-                    >
-
-                        0
-
-                    </div>
-
-
-                    <div
-                        class="gmr-label"
-                    >
-
-                        GMR
-
-                    </div>
-
+                                </div>
+                            </div>
+
+                            <div class="rank-shield">
+                                <div class="rank-shield-title">Global Rank</div>
+                                <div class="rank-shield-number">#${displayRank}</div>
+                                <div class="rank-shield-type">
+                                    <i class="fa-solid fa-globe"></i>
+                                    OVERALL
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="card-stats">
+
+                            <div class="card-stat current">
+                                <div class="card-stat-label">
+                                    <i class="fa-solid fa-chart-column"></i>
+                                    Current GMR
+                                </div>
+                                <div class="card-stat-value">
+                                    ${formatGMR(currentGMR)}
+                                </div>
+                                <div class="card-stat-unit">GMR</div>
+                            </div>
+
+                            <div class="card-stat">
+                                <div class="card-stat-label">
+                                    <i class="fa-regular fa-calendar-days"></i>
+                                    Weekly GMR
+                                </div>
+                                <div class="card-stat-value">
+                                    ${formatGMR(weeklyGMR)}
+                                </div>
+                                <div class="card-stat-unit">GMR</div>
+                            </div>
+
+                            <div class="card-stat">
+                                <div class="card-stat-label">
+                                    <i class="fa-solid fa-chart-simple"></i>
+                                    Monthly GMR
+                                </div>
+                                <div class="card-stat-value">
+                                    ${formatGMR(monthlyGMR)}
+                                </div>
+                                <div class="card-stat-unit">GMR</div>
+                            </div>
+
+                        </div>
+
+                    </article>
                 `;
+            }).join("");
 
+            while (podium.children.length < 3) {
+                const emptyCard = document.createElement("article");
+                emptyCard.className = "rank-card";
+                emptyCard.style.opacity = ".55";
+                emptyCard.innerHTML = `
+                    <div class="card-streamer-type">
+                        <i class="fa-solid fa-gem"></i>
+                        <span>GMR STREAMER</span>
+                    </div>
 
-                podium.appendChild(
-                    emptyCard
-                );
+                    <div class="card-main">
+                        <div class="card-avatar-column">
+                            <div class="avatar-wrap">
+                                <img class="avatar" src="https://via.placeholder.com/200" alt="No streamer">
+                            </div>
+                        </div>
 
+                        <div class="card-identity">
+                            <div class="streamer-name">No Streamer</div>
+                            <div class="username">—</div>
+                            <div class="card-status-row">
+                                <div class="card-status offline">
+                                    <i class="fa-solid fa-circle-xmark"></i>
+                                    No record
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rank-shield">
+                            <div class="rank-shield-title">Global Rank</div>
+                            <div class="rank-shield-number">—</div>
+                            <div class="rank-shield-type">
+                                <i class="fa-solid fa-globe"></i>
+                                OVERALL
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-stats">
+                        <div class="card-stat current">
+                            <div class="card-stat-label">Current GMR</div>
+                            <div class="card-stat-value">0</div>
+                            <div class="card-stat-unit">GMR</div>
+                        </div>
+                        <div class="card-stat">
+                            <div class="card-stat-label">Weekly GMR</div>
+                            <div class="card-stat-value">0</div>
+                            <div class="card-stat-unit">GMR</div>
+                        </div>
+                        <div class="card-stat">
+                            <div class="card-stat-label">Monthly GMR</div>
+                            <div class="card-stat-value">0</div>
+                            <div class="card-stat-unit">GMR</div>
+                        </div>
+                    </div>
+                `;
+                podium.appendChild(emptyCard);
             }
-
         }
-
 
         /* =====================================================
            TABLE
