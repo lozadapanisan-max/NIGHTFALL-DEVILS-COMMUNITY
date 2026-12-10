@@ -3644,6 +3644,31 @@
         let currentPeriod =
             "overall";
 
+        /*
+         * IMPORTANT:
+         *
+         * overallRankMap stores the permanent/global
+         * ranking of every active streamer.
+         *
+         * This ranking is ALWAYS calculated from
+         * Overall GMR.
+         *
+         * Weekly and Monthly are only used for
+         * sorting the displayed performance.
+         *
+         * Example:
+         *
+         * ZERO
+         * Overall GMR = 34,500
+         * Overall Rank = #91
+         *
+         * Even if ZERO becomes #1 in Weekly,
+         * his displayed rank remains #91.
+         */
+
+        let overallRankMap =
+            new Map();
+
 
         /* =====================================================
            DOM
@@ -3692,7 +3717,59 @@
 
 
         /* =====================================================
-           GET GMR VALUE
+           GET OVERALL GMR
+           
+           This function ALWAYS gets the global/overall
+           GMR, regardless of selected tab.
+        ====================================================== */
+
+        function getOverallGMR(
+            streamer
+        ) {
+
+
+            let value =
+
+                streamer.currentGMR ??
+
+                streamer.overallGMR ??
+
+                streamer.gmr ??
+
+                streamer.GMR ??
+
+                0;
+
+
+            if (
+                typeof value ===
+                "string"
+            ) {
+
+                value =
+                    value.replace(
+                        /,/g,
+                        ""
+                    );
+
+            }
+
+
+            return (
+                Number(value) ||
+                0
+            );
+
+        }
+
+
+        /* =====================================================
+           GET PERIOD GMR
+           
+           Used only for:
+           - Weekly sorting
+           - Monthly sorting
+           - Overall display GMR
         ====================================================== */
 
         function getGMR(
@@ -3733,11 +3810,9 @@
             else {
 
                 value =
-                    streamer.currentGMR ??
-                    streamer.overallGMR ??
-                    streamer.gmr ??
-                    streamer.GMR ??
-                    0;
+                    getOverallGMR(
+                        streamer
+                    );
 
             }
 
@@ -3759,6 +3834,119 @@
 
             return (
                 Number(value) ||
+                0
+            );
+
+        }
+
+
+        /* =====================================================
+           BUILD OVERALL RANK MAP
+           
+           IMPORTANT:
+           
+           This is calculated ONCE after loading all
+           active streamers.
+           
+           Every streamer receives a permanent rank
+           based on Overall GMR.
+        ====================================================== */
+
+        function buildOverallRankMap() {
+
+
+            const overallSorted =
+                [...streamers]
+                    .sort(
+                        (
+                            a,
+                            b
+                        ) => {
+
+
+                            const gmrDiff =
+                                getOverallGMR(b) -
+                                getOverallGMR(a);
+
+
+                            if (
+                                gmrDiff !==
+                                0
+                            ) {
+
+                                return gmrDiff;
+
+                            }
+
+
+                            /*
+                             * Tie breaker:
+                             * use streamer name so the
+                             * ranking stays predictable.
+                             */
+
+                            const aName =
+                                String(
+                                    a.name ||
+                                    a.displayName ||
+                                    a.tiktokUsername ||
+                                    ""
+                                )
+                                .toLowerCase();
+
+
+                            const bName =
+                                String(
+                                    b.name ||
+                                    b.displayName ||
+                                    b.tiktokUsername ||
+                                    ""
+                                )
+                                .toLowerCase();
+
+
+                            return aName.localeCompare(
+                                bName
+                            );
+
+                        }
+                    );
+
+
+            overallRankMap.clear();
+
+
+            overallSorted.forEach(
+                (
+                    streamer,
+                    index
+                ) => {
+
+
+                    overallRankMap.set(
+                        streamer.id,
+                        index + 1
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           GET OVERALL RANK
+        ====================================================== */
+
+        function getOverallRank(
+            streamer
+        ) {
+
+
+            return (
+                overallRankMap.get(
+                    streamer.id
+                ) ||
                 0
             );
 
@@ -3825,6 +4013,7 @@
                         dateValue
                     );
 
+
                 if (
                     !isNaN(
                         date.getTime()
@@ -3847,6 +4036,7 @@
                     new Date(
                         dateValue
                     );
+
 
                 if (
                     !isNaN(
@@ -4081,6 +4271,16 @@
                 );
 
 
+                /*
+                 * IMPORTANT:
+                 *
+                 * Build the permanent Overall Rank
+                 * BEFORE rendering any period.
+                 */
+
+                buildOverallRankMap();
+
+
                 renderRanking();
 
 
@@ -4106,6 +4306,22 @@
 
         /* =====================================================
            SORT
+           
+           Overall:
+             Sort by Overall GMR.
+           
+           Weekly:
+             Sort by Weekly GMR.
+           
+           Monthly:
+             Sort by Monthly GMR.
+           
+           IMPORTANT:
+             The displayed rank is NOT taken from
+             this array index.
+             
+             The displayed rank always comes from
+             overallRankMap.
         ====================================================== */
 
         function getSortedStreamers() {
@@ -4119,9 +4335,44 @@
                         b
                     ) => {
 
-                        return (
+
+                        const gmrDiff =
                             getGMR(b) -
-                            getGMR(a)
+                            getGMR(a);
+
+
+                        if (
+                            gmrDiff !==
+                            0
+                        ) {
+
+                            return gmrDiff;
+
+                        }
+
+
+                        /*
+                         * If two streamers have
+                         * the same period GMR,
+                         * use their Overall Rank
+                         * as the tie breaker.
+                         */
+
+                        const overallRankA =
+                            getOverallRank(
+                                a
+                            );
+
+
+                        const overallRankB =
+                            getOverallRank(
+                                b
+                            );
+
+
+                        return (
+                            overallRankA -
+                            overallRankB
                         );
 
                     }
@@ -4254,10 +4505,31 @@
         /* =====================================================
            TOP PERFORMERS
            
-           EXACTLY 3 CARDS IN ONE ROW
+           IMPORTANT:
            
-           Order:
-           #1 | #2 | #3
+           The cards are still the TOP 3 performers
+           of the selected period.
+           
+           BUT the rank displayed on the card is
+           ALWAYS the Overall Rank.
+           
+           Example:
+           
+           Weekly:
+             ZERO = highest Weekly GMR
+           
+           Card position:
+             First card
+           
+           Overall Rank:
+             #91
+           
+           Display:
+             #91
+           
+           The gold first-card styling still indicates
+           that ZERO is the #1 performer for the
+           selected Weekly period.
         ====================================================== */
 
         function renderPodium(
@@ -4281,8 +4553,34 @@
                         ) => {
 
 
-                            const actualRank =
+                            /*
+                             * Position in the selected
+                             * period.
+                             *
+                             * Used ONLY for card styling.
+                             */
+
+                            const periodPosition =
                                 index + 1;
+
+
+                            /*
+                             * Permanent/global rank.
+                             *
+                             * Used for the displayed
+                             * rank number.
+                             */
+
+                            const overallRank =
+                                getOverallRank(
+                                    streamer
+                                );
+
+
+                            const displayRank =
+                                overallRank > 0
+                                    ? overallRank
+                                    : periodPosition;
 
 
                             const gmr =
@@ -4315,12 +4613,20 @@
                                 );
 
 
+                            /*
+                             * Card styling remains based
+                             * on selected-period position.
+                             *
+                             * First card = weekly/monthly/
+                             * overall top performer.
+                             */
+
                             let cardClass =
                                 "third";
 
 
                             if (
-                                actualRank ===
+                                periodPosition ===
                                 1
                             ) {
 
@@ -4331,7 +4637,7 @@
 
 
                             else if (
-                                actualRank ===
+                                periodPosition ===
                                 2
                             ) {
 
@@ -4357,7 +4663,7 @@
                                         class="rank-position-label"
                                     >
 
-                                        #${actualRank}
+                                        #${displayRank}
 
                                     </div>
 
@@ -4365,7 +4671,7 @@
                                     <!-- CROWN -->
 
                                     ${
-                                        actualRank === 1
+                                        periodPosition === 1
                                             ? `
                                                 <div class="crown">
 
@@ -4386,9 +4692,9 @@
                                     >
 
                                         ${
-                                            actualRank === 1
+                                            periodPosition === 1
                                                 ? `<i class="fa-solid fa-star"></i>`
-                                                : actualRank
+                                                : displayRank
                                         }
 
                                     </div>
@@ -4612,6 +4918,12 @@
 
         /* =====================================================
            TABLE
+           
+           IMPORTANT:
+           
+           Table sorting follows the selected period.
+           
+           Rank number ALWAYS shows the Overall Rank.
         ====================================================== */
 
         function renderTable(
@@ -4623,13 +4935,27 @@
                 sorted
                     .map(
                         (
-                            streamer,
-                            index
+                            streamer
                         ) => {
 
 
+                            /*
+                             * NEVER use index + 1 here.
+                             *
+                             * The table rank is always
+                             * the permanent Overall Rank.
+                             */
+
+                            const overallRank =
+                                getOverallRank(
+                                    streamer
+                                );
+
+
                             const rank =
-                                index + 1;
+                                overallRank > 0
+                                    ? overallRank
+                                    : 0;
 
 
                             const gmr =
@@ -4667,6 +4993,18 @@
                                 );
 
 
+                            /*
+                             * Badge color remains based on
+                             * the streamer's Overall Rank.
+                             *
+                             * This means:
+                             *
+                             * Overall Rank #1 = gold
+                             * Overall Rank #3 = bronze
+                             *
+                             * Even while viewing Weekly/Monthly.
+                             */
+
                             let badgeClass =
                                 "";
 
@@ -4680,6 +5018,7 @@
                                     "gold";
 
                             }
+
 
                             else if (
                                 rank ===
