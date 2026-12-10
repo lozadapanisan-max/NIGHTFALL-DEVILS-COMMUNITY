@@ -31,7 +31,7 @@
 
     <link
         rel="preconnect"
-        href="https://fonts.gstatic.com"
+        href="https://fonts.googleapis.com"
         crossorigin
     >
 
@@ -186,6 +186,7 @@
                     rgba(255,255,255,.35) 25%,
                     transparent 25%
                 ),
+
                 linear-gradient(
                     315deg,
                     rgba(0,0,0,.025) 25%,
@@ -1057,7 +1058,7 @@
                 14px;
 
             margin-bottom:
-                28px;
+                30px;
 
         }
 
@@ -1153,6 +1154,15 @@
             font-weight:
                 900;
 
+            white-space:
+                nowrap;
+
+            overflow:
+                hidden;
+
+            text-overflow:
+                ellipsis;
+
         }
 
 
@@ -1231,7 +1241,7 @@
         }
 
 
-        .section-heading h3 {
+        .section-heading-left h3 {
 
             color:
                 #171717;
@@ -1245,7 +1255,7 @@
         }
 
 
-        .section-heading p {
+        .section-heading-left p {
 
             color:
                 #777;
@@ -1257,7 +1267,61 @@
 
 
         /* =====================================================
-           PODIUM
+           PERFORMANCE DATE
+        ====================================================== */
+
+        .performance-period {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                7px;
+
+            padding:
+                7px 12px;
+
+            border-radius:
+                30px;
+
+            background:
+                rgba(255,255,255,.85);
+
+            border:
+                1px solid
+                rgba(0,0,0,.12);
+
+            color:
+                #555;
+
+            font-size:
+                10px;
+
+            font-weight:
+                700;
+
+            box-shadow:
+                0 5px 15px
+                rgba(0,0,0,.08);
+
+        }
+
+
+        .performance-period i {
+
+            color:
+                var(--red);
+
+        }
+
+
+        /* =====================================================
+           PODIUM / TOP PERFORMERS
+           
+           3 CARDS IN ONE ROW
         ====================================================== */
 
         .podium {
@@ -1266,19 +1330,23 @@
                 grid;
 
             grid-template-columns:
-                1fr 1.12fr 1fr;
-
-            align-items:
-                end;
+                repeat(3, 1fr);
 
             gap:
-                14px;
+                18px;
 
             margin-bottom:
                 35px;
 
+            align-items:
+                stretch;
+
         }
 
+
+        /* =====================================================
+           RANK CARD
+        ====================================================== */
 
         .rank-card {
 
@@ -1286,10 +1354,10 @@
                 relative;
 
             min-height:
-                330px;
+                390px;
 
             padding:
-                25px 18px 22px;
+                25px 18px 24px;
 
             text-align:
                 center;
@@ -1310,7 +1378,7 @@
                 hidden;
 
             border-radius:
-                24px 24px 12px 12px;
+                26px;
 
             background:
                 linear-gradient(
@@ -1330,13 +1398,16 @@
             transition:
                 .3s ease;
 
+            animation:
+                cardIn .5s ease both;
+
         }
 
 
         .rank-card:hover {
 
             transform:
-                translateY(-7px);
+                translateY(-8px);
 
         }
 
@@ -1365,18 +1436,33 @@
         }
 
 
+        /* =====================================================
+           SECOND
+        ====================================================== */
+
         .rank-card.second {
 
             border-color:
                 #c7cbd2;
 
+            background:
+                linear-gradient(
+                    145deg,
+                    #292d33,
+                    #111
+                );
+
+            animation-delay:
+                .08s;
+
         }
 
 
-        .rank-card.first {
+        /* =====================================================
+           FIRST
+        ====================================================== */
 
-            min-height:
-                385px;
+        .rank-card.first {
 
             border-color:
                 var(--gold);
@@ -1391,10 +1477,17 @@
 
             box-shadow:
                 0 18px 45px
-                rgba(195,125,0,.25);
+                rgba(195,125,0,.28);
+
+            animation-delay:
+                .02s;
 
         }
 
+
+        /* =====================================================
+           THIRD
+        ====================================================== */
 
         .rank-card.third {
 
@@ -1407,6 +1500,91 @@
                     #3d2418,
                     #17100c
                 );
+
+            animation-delay:
+                .14s;
+
+        }
+
+
+        /* =====================================================
+           RANK LABEL
+        ====================================================== */
+
+        .rank-position-label {
+
+            position:
+                absolute;
+
+            top:
+                15px;
+
+            left:
+                15px;
+
+            padding:
+                5px 10px;
+
+            border-radius:
+                20px;
+
+            color:
+                #fff;
+
+            background:
+                rgba(0,0,0,.35);
+
+            border:
+                1px solid
+                rgba(255,255,255,.12);
+
+            font-size:
+                9px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                1px;
+
+            z-index:
+                5;
+
+        }
+
+
+        .first .rank-position-label {
+
+            color:
+                #6e4300;
+
+            background:
+                var(--gold);
+
+            border-color:
+                #ffe27a;
+
+        }
+
+
+        .second .rank-position-label {
+
+            color:
+                #333;
+
+            background:
+                #d9dce2;
+
+        }
+
+
+        .third .rank-position-label {
+
+            color:
+                #572c15;
+
+            background:
+                #d99561;
 
         }
 
@@ -1421,7 +1599,7 @@
                 absolute;
 
             top:
-                -23px;
+                -5px;
 
             left:
                 50%;
@@ -1433,13 +1611,16 @@
                 var(--gold);
 
             font-size:
-                43px;
+                38px;
 
             filter:
                 drop-shadow(
                     0 5px 8px
                     rgba(0,0,0,.5)
                 );
+
+            z-index:
+                4;
 
         }
 
@@ -1454,7 +1635,7 @@
                 absolute;
 
             top:
-                18px;
+                48px;
 
             left:
                 50%;
@@ -1497,9 +1678,15 @@
             font-size:
                 23px;
 
+            font-weight:
+                900;
+
             box-shadow:
                 0 6px 15px
                 rgba(0,0,0,.45);
+
+            z-index:
+                3;
 
         }
 
@@ -1566,15 +1753,7 @@
                 relative;
 
             margin-top:
-                42px;
-
-        }
-
-
-        .first .avatar-wrap {
-
-            margin-top:
-                50px;
+                62px;
 
         }
 
@@ -1582,10 +1761,10 @@
         .avatar {
 
             width:
-                92px;
+                105px;
 
             height:
-                92px;
+                105px;
 
             border-radius:
                 50%;
@@ -1613,10 +1792,10 @@
         .first .avatar {
 
             width:
-                110px;
+                120px;
 
             height:
-                110px;
+                120px;
 
             border-color:
                 var(--gold);
@@ -1655,14 +1834,26 @@
             margin-top:
                 12px;
 
+            max-width:
+                100%;
+
             color:
                 #fff;
 
             font-size:
-                18px;
+                19px;
 
             font-weight:
                 900;
+
+            white-space:
+                nowrap;
+
+            overflow:
+                hidden;
+
+            text-overflow:
+                ellipsis;
 
         }
 
@@ -1670,12 +1861,15 @@
         .first .streamer-name {
 
             font-size:
-                21px;
+                22px;
 
         }
 
 
         .username {
+
+            margin-top:
+                2px;
 
             color:
                 #aaa;
@@ -1683,19 +1877,103 @@
             font-size:
                 10px;
 
+            white-space:
+                nowrap;
+
+            overflow:
+                hidden;
+
+            text-overflow:
+                ellipsis;
+
+            max-width:
+                90%;
+
         }
 
+
+        /* =====================================================
+           DATE ON CARD
+        ====================================================== */
+
+        .gmr-date {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            gap:
+                6px;
+
+            margin-top:
+                9px;
+
+            padding:
+                5px 10px;
+
+            border-radius:
+                20px;
+
+            color:
+                #cfcfcf;
+
+            background:
+                rgba(255,255,255,.07);
+
+            border:
+                1px solid
+                rgba(255,255,255,.08);
+
+            font-size:
+                9px;
+
+            font-weight:
+                600;
+
+        }
+
+
+        .gmr-date i {
+
+            color:
+                var(--gold);
+
+        }
+
+
+        .first .gmr-date {
+
+            color:
+                #f3e2a2;
+
+            background:
+                rgba(245,197,66,.08);
+
+            border-color:
+                rgba(245,197,66,.18);
+
+        }
+
+
+        /* =====================================================
+           GMR NUMBER
+        ====================================================== */
 
         .gmr-number {
 
             margin-top:
-                13px;
+                12px;
 
             color:
                 var(--gold);
 
             font-size:
-                28px;
+                29px;
 
             font-weight:
                 900;
@@ -1712,7 +1990,7 @@
                 #ffd954;
 
             font-size:
-                34px;
+                36px;
 
             text-shadow:
                 0 0 14px
@@ -1804,6 +2082,9 @@
 
 
         .ranking-row {
+
+            position:
+                relative;
 
             display:
                 grid;
@@ -2053,6 +2334,35 @@
 
 
         /* =====================================================
+           TABLE DATE
+        ====================================================== */
+
+        .row-date {
+
+            margin-top:
+                3px;
+
+            color:
+                #777;
+
+            font-size:
+                8px;
+
+        }
+
+
+        .row-date i {
+
+            margin-right:
+                4px;
+
+            color:
+                var(--red);
+
+        }
+
+
+        /* =====================================================
            STATUS
         ====================================================== */
 
@@ -2131,6 +2441,9 @@
 
         .message {
 
+            width:
+                100%;
+
             padding:
                 55px 20px;
 
@@ -2139,6 +2452,9 @@
 
             color:
                 #888;
+
+            grid-column:
+                1 / -1;
 
         }
 
@@ -2164,6 +2480,23 @@
 
             font-size:
                 12px;
+
+        }
+
+
+        .message small {
+
+            display:
+                block;
+
+            margin-top:
+                6px;
+
+            font-size:
+                9px;
+
+            color:
+                #999;
 
         }
 
@@ -2229,30 +2562,6 @@
         }
 
 
-        .rank-card {
-
-            animation:
-                cardIn .5s ease both;
-
-        }
-
-
-        .rank-card.first {
-
-            animation-delay:
-                .05s;
-
-        }
-
-
-        .rank-card.third {
-
-            animation-delay:
-                .10s;
-
-        }
-
-
         /* =====================================================
            TABLET
         ====================================================== */
@@ -2263,6 +2572,69 @@
 
                 grid-template-columns:
                     repeat(2, 1fr);
+
+            }
+
+
+            .podium {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+
+                gap:
+                    10px;
+
+            }
+
+
+            .rank-card {
+
+                min-height:
+                    360px;
+
+                padding-left:
+                    10px;
+
+                padding-right:
+                    10px;
+
+            }
+
+
+            .avatar {
+
+                width:
+                    85px;
+
+                height:
+                    85px;
+
+            }
+
+
+            .first .avatar {
+
+                width:
+                    95px;
+
+                height:
+                    95px;
+
+            }
+
+
+            .streamer-name {
+
+                font-size:
+                    15px;
+
+            }
+
+
+            .first .streamer-name {
+
+                font-size:
+                    17px;
 
             }
 
@@ -2487,10 +2859,47 @@
             }
 
 
-            .section-heading h3 {
+            /* =================================================
+               MOBILE TOP PERFORMERS
+            ================================================= */
+
+            .section-heading {
+
+                align-items:
+                    flex-start;
+
+                gap:
+                    10px;
+
+            }
+
+
+            .section-heading-left h3 {
 
                 font-size:
                     16px;
+
+            }
+
+
+            .section-heading-left p {
+
+                font-size:
+                    9px;
+
+            }
+
+
+            .performance-period {
+
+                font-size:
+                    8px;
+
+                padding:
+                    6px 8px;
+
+                white-space:
+                    nowrap;
 
             }
 
@@ -2501,7 +2910,7 @@
                     1fr;
 
                 gap:
-                    12px;
+                    14px;
 
             }
 
@@ -2510,7 +2919,7 @@
             .rank-card.first {
 
                 min-height:
-                    300px;
+                    350px;
 
             }
 
@@ -2519,6 +2928,28 @@
 
                 order:
                     -1;
+
+            }
+
+
+            .avatar {
+
+                width:
+                    100px;
+
+                height:
+                    100px;
+
+            }
+
+
+            .first .avatar {
+
+                width:
+                    115px;
+
+                height:
+                    115px;
 
             }
 
@@ -2582,6 +3013,9 @@
 
                 right:
                     13px;
+
+                top:
+                    18px;
 
             }
 
@@ -2689,11 +3123,38 @@
             }
 
 
+            .performance-period {
+
+                display:
+                    flex;
+
+                font-size:
+                    7px;
+
+            }
+
+
             .rank-card,
             .rank-card.first {
 
                 min-height:
-                    285px;
+                    325px;
+
+            }
+
+
+            .gmr-number {
+
+                font-size:
+                    25px;
+
+            }
+
+
+            .first .gmr-number {
+
+                font-size:
+                    31px;
 
             }
 
@@ -2999,20 +3460,22 @@
 
 
         <!-- =================================================
-             TOP PERFORMERS
+             TOP PERFORMERS HEADER
         ================================================== -->
 
         <div class="section-heading">
 
-            <div>
+            <div class="section-heading-left">
 
                 <h3>
+
                     <i
                         class="fa-solid fa-trophy"
                         style="color:#d71920;"
                     ></i>
 
                     Top Performers
+
                 </h3>
 
                 <p>
@@ -3021,11 +3484,29 @@
 
             </div>
 
+
+            <!-- CURRENT PERFORMANCE DATE -->
+
+            <div
+                class="performance-period"
+                id="performancePeriod"
+            >
+
+                <i
+                    class="fa-solid fa-calendar-days"
+                ></i>
+
+                <span>
+                    Date: —
+                </span>
+
+            </div>
+
         </div>
 
 
         <!-- =================================================
-             PODIUM
+             PODIUM / TOP 3
         ================================================== -->
 
         <section
@@ -3204,148 +3685,10 @@
             );
 
 
-        /* =====================================================
-           BADGE SYSTEM
-           
-           Change these URLs later if you have actual
-           NDF badge image files.
-        ====================================================== */
-
-        const BADGES = {
-
-            silver:
-                "https://via.placeholder.com/100/9fa3ab/ffffff?text=★",
-
-            gold:
-                "https://via.placeholder.com/100/f5c542/7b4d00?text=★",
-
-            elite:
-                "https://via.placeholder.com/100/e5a900/ffffff?text=★"
-
-        };
-
-
-        /* =====================================================
-           GET RANK TIER
-        ====================================================== */
-
-        function getRankTier(
-            gmr,
-            rank
-        ) {
-
-
-            if (
-                rank === 1
-            ) {
-
-                return "elite";
-
-            }
-
-
-            if (
-                gmr >= 100000
-            ) {
-
-                return "elite";
-
-            }
-
-
-            if (
-                gmr >= 50000
-            ) {
-
-                return "gold";
-
-            }
-
-
-            return "silver";
-
-        }
-
-
-        /* =====================================================
-           LOAD GMR
-        ====================================================== */
-
-        async function loadGMR() {
-
-
-            try {
-
-
-                console.log(
-                    "NDF GMR: Loading..."
-                );
-
-
-                const snapshot =
-                    await getDocs(
-                        collection(
-                            db,
-                            "gmrStreamers"
-                        )
-                    );
-
-
-                streamers = [];
-
-
-                snapshot.forEach(
-                    docSnapshot => {
-
-
-                        const data =
-                            docSnapshot.data();
-
-
-                        /*
-                         * Hide only explicitly
-                         * inactive streamers.
-                         */
-
-                        if (
-                            data.active === false
-                        ) {
-
-                            return;
-
-                        }
-
-
-                        streamers.push({
-
-                            id:
-                                docSnapshot.id,
-
-                            ...data
-
-                        });
-
-                    }
-                );
-
-
-                renderRanking();
-
-
-            } catch (error) {
-
-
-                console.error(
-                    "NDF GMR ERROR:",
-                    error
-                );
-
-
-                showError();
-
-            }
-
-        }
+        const performancePeriod =
+            document.getElementById(
+                "performancePeriod"
+            );
 
 
         /* =====================================================
@@ -3423,6 +3766,345 @@
 
 
         /* =====================================================
+           GET DATE VALUE
+           
+           Supports multiple possible Firestore fields.
+        ====================================================== */
+
+        function getDateValue(
+            streamer
+        ) {
+
+
+            let dateValue =
+
+                streamer.date ??
+
+                streamer.recordDate ??
+
+                streamer.gmrDate ??
+
+                streamer.performanceDate ??
+
+                streamer.periodDate ??
+
+                streamer.updatedAt ??
+
+                streamer.createdAt ??
+
+                null;
+
+
+            if (
+                dateValue &&
+                typeof dateValue.toDate ===
+                "function"
+            ) {
+
+                return dateValue.toDate();
+
+            }
+
+
+            if (
+                dateValue instanceof Date
+            ) {
+
+                return dateValue;
+
+            }
+
+
+            if (
+                typeof dateValue ===
+                "number"
+            ) {
+
+                const date =
+                    new Date(
+                        dateValue
+                    );
+
+                if (
+                    !isNaN(
+                        date.getTime()
+                    )
+                ) {
+
+                    return date;
+
+                }
+
+            }
+
+
+            if (
+                typeof dateValue ===
+                "string"
+            ) {
+
+                const parsed =
+                    new Date(
+                        dateValue
+                    );
+
+                if (
+                    !isNaN(
+                        parsed.getTime()
+                    )
+                ) {
+
+                    return parsed;
+
+                }
+
+            }
+
+
+            return null;
+
+        }
+
+
+        /* =====================================================
+           FORMAT DATE
+        ====================================================== */
+
+        function formatDate(
+            value
+        ) {
+
+
+            const date =
+                value instanceof Date
+                    ? value
+                    : getDateValue(
+                        value || {}
+                    );
+
+
+            if (
+                !date
+            ) {
+
+                return "Date not available";
+
+            }
+
+
+            return date.toLocaleDateString(
+                "en-US",
+                {
+                    month:
+                        "short",
+
+                    day:
+                        "2-digit",
+
+                    year:
+                        "numeric"
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           GET DISPLAY DATE
+           
+           Gets the most recent available date
+           from the current ranking.
+        ====================================================== */
+
+        function getLatestRankingDate(
+            sorted
+        ) {
+
+
+            const dates =
+                sorted
+
+                    .map(
+                        streamer =>
+                            getDateValue(
+                                streamer
+                            )
+                    )
+
+                    .filter(
+                        Boolean
+                    )
+
+                    .sort(
+                        (
+                            a,
+                            b
+                        ) =>
+                            b.getTime() -
+                            a.getTime()
+                    );
+
+
+            if (
+                dates.length
+            ) {
+
+                return formatDate(
+                    dates[0]
+                );
+
+            }
+
+
+            return "Date not available";
+
+        }
+
+
+        /* =====================================================
+           UPDATE PERIOD DATE
+        ====================================================== */
+
+        function updatePerformanceDate(
+            sorted
+        ) {
+
+
+            const date =
+                getLatestRankingDate(
+                    sorted
+                );
+
+
+            let periodLabel =
+                "Overall";
+
+
+            if (
+                currentPeriod ===
+                "weekly"
+            ) {
+
+                periodLabel =
+                    "Weekly";
+
+            }
+
+
+            else if (
+                currentPeriod ===
+                "monthly"
+            ) {
+
+                periodLabel =
+                    "Monthly";
+
+            }
+
+
+            performancePeriod.innerHTML = `
+
+                <i
+                    class="fa-solid fa-calendar-days"
+                ></i>
+
+                <span>
+                    ${periodLabel} • ${escapeHTML(
+                        date
+                    )}
+                </span>
+
+            `;
+
+        }
+
+
+        /* =====================================================
+           LOAD GMR
+        ====================================================== */
+
+        async function loadGMR() {
+
+
+            try {
+
+
+                console.log(
+                    "NDF GMR: Loading..."
+                );
+
+
+                const snapshot =
+                    await getDocs(
+                        collection(
+                            db,
+                            "gmrStreamers"
+                        )
+                    );
+
+
+                streamers = [];
+
+
+                snapshot.forEach(
+                    docSnapshot => {
+
+
+                        const data =
+                            docSnapshot.data();
+
+
+                        /*
+                         * Hide only explicitly
+                         * inactive streamers.
+                         */
+
+                        if (
+                            data.active === false
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        streamers.push({
+
+                            id:
+                                docSnapshot.id,
+
+                            ...data
+
+                        });
+
+                    }
+                );
+
+
+                renderRanking();
+
+
+            }
+
+            catch (
+                error
+            ) {
+
+
+                console.error(
+                    "NDF GMR ERROR:",
+                    error
+                );
+
+
+                showError();
+
+            }
+
+        }
+
+
+        /* =====================================================
            SORT
         ====================================================== */
 
@@ -3430,6 +4112,7 @@
 
 
             return [...streamers]
+
                 .sort(
                     (
                         a,
@@ -3448,7 +4131,7 @@
 
 
         /* =====================================================
-           RENDER
+           RENDER RANKING
         ====================================================== */
 
         function renderRanking() {
@@ -3459,6 +4142,11 @@
 
 
             updateStatistics(
+                sorted
+            );
+
+
+            updatePerformanceDate(
                 sorted
             );
 
@@ -3564,7 +4252,12 @@
 
 
         /* =====================================================
-           PODIUM
+           TOP PERFORMERS
+           
+           EXACTLY 3 CARDS IN ONE ROW
+           
+           Order:
+           #1 | #2 | #3
         ====================================================== */
 
         function renderPodium(
@@ -3579,43 +4272,17 @@
                 );
 
 
-            /*
-             * We display:
-             *
-             * #2
-             * #1
-             * #3
-             *
-             * like the reference design.
-             */
-
-            const order = [
-
-                topThree[1],
-
-                topThree[0],
-
-                topThree[2]
-
-            ];
-
-
             podium.innerHTML =
-                order
-                    .filter(
-                        Boolean
-                    )
+                topThree
                     .map(
                         (
                             streamer,
-                            visualIndex
+                            index
                         ) => {
 
 
                             const actualRank =
-                                sorted.indexOf(
-                                    streamer
-                                ) + 1;
+                                index + 1;
 
 
                             const gmr =
@@ -3642,8 +4309,14 @@
                                 "https://via.placeholder.com/200";
 
 
+                            const date =
+                                formatDate(
+                                    streamer
+                                );
+
+
                             let cardClass =
-                                "";
+                                "third";
 
 
                             if (
@@ -3668,14 +4341,6 @@
                             }
 
 
-                            else {
-
-                                cardClass =
-                                    "third";
-
-                            }
-
-
                             return `
 
                                 <article
@@ -3686,16 +4351,35 @@
                                 >
 
 
+                                    <!-- RANK LABEL -->
+
+                                    <div
+                                        class="rank-position-label"
+                                    >
+
+                                        #${actualRank}
+
+                                    </div>
+
+
+                                    <!-- CROWN -->
+
                                     ${
                                         actualRank === 1
                                             ? `
                                                 <div class="crown">
-                                                    <i class="fa-solid fa-crown"></i>
+
+                                                    <i
+                                                        class="fa-solid fa-crown"
+                                                    ></i>
+
                                                 </div>
                                             `
                                             : ""
                                     }
 
+
+                                    <!-- RANK BADGE -->
 
                                     <div
                                         class="rank-badge"
@@ -3709,6 +4393,8 @@
 
                                     </div>
 
+
+                                    <!-- AVATAR -->
 
                                     <div
                                         class="avatar-wrap"
@@ -3730,6 +4416,8 @@
                                     </div>
 
 
+                                    <!-- NAME -->
+
                                     <div
                                         class="streamer-name"
                                     >
@@ -3741,6 +4429,8 @@
                                     </div>
 
 
+                                    <!-- USERNAME -->
+
                                     <div
                                         class="username"
                                     >
@@ -3751,6 +4441,25 @@
 
                                     </div>
 
+
+                                    <!-- DATE -->
+
+                                    <div
+                                        class="gmr-date"
+                                    >
+
+                                        <i
+                                            class="fa-solid fa-calendar-days"
+                                        ></i>
+
+                                        ${escapeHTML(
+                                            date
+                                        )}
+
+                                    </div>
+
+
+                                    <!-- GMR -->
 
                                     <div
                                         class="gmr-number"
@@ -3780,6 +4489,124 @@
                     )
                     .join("");
 
+
+            /*
+             * If fewer than 3 streamers exist,
+             * fill the remaining space with
+             * an empty card/message.
+             */
+
+            while (
+                podium.children.length <
+                3
+            ) {
+
+                const emptyCard =
+                    document.createElement(
+                        "article"
+                    );
+
+
+                emptyCard.className =
+                    "rank-card";
+
+
+                emptyCard.style.opacity =
+                    ".55";
+
+
+                emptyCard.innerHTML = `
+
+                    <div
+                        class="rank-position-label"
+                    >
+
+                        —
+
+                    </div>
+
+
+                    <div
+                        class="rank-badge"
+                    >
+
+                        <i
+                            class="fa-solid fa-user-slash"
+                        ></i>
+
+                    </div>
+
+
+                    <div
+                        class="avatar-wrap"
+                    >
+
+                        <img
+                            class="avatar"
+                            src="https://via.placeholder.com/200"
+                            alt="No streamer"
+                        >
+
+                    </div>
+
+
+                    <div
+                        class="streamer-name"
+                    >
+
+                        No Streamer
+
+                    </div>
+
+
+                    <div
+                        class="username"
+                    >
+
+                        —
+
+                    </div>
+
+
+                    <div
+                        class="gmr-date"
+                    >
+
+                        <i
+                            class="fa-solid fa-calendar-days"
+                        ></i>
+
+                        No record
+
+                    </div>
+
+
+                    <div
+                        class="gmr-number"
+                    >
+
+                        0
+
+                    </div>
+
+
+                    <div
+                        class="gmr-label"
+                    >
+
+                        GMR
+
+                    </div>
+
+                `;
+
+
+                podium.appendChild(
+                    emptyCard
+                );
+
+            }
+
         }
 
 
@@ -3791,13 +4618,6 @@
             sorted
         ) {
 
-
-            /*
-             * Reference design shows the
-             * remaining rankings below podium.
-             *
-             * We show all streamers here.
-             */
 
             rankingBody.innerHTML =
                 sorted
@@ -3841,10 +4661,9 @@
                                 true;
 
 
-                            const tier =
-                                getRankTier(
-                                    gmr,
-                                    rank
+                            const date =
+                                formatDate(
+                                    streamer
                                 );
 
 
@@ -3853,8 +4672,8 @@
 
 
                             if (
-                                tier ===
-                                "gold"
+                                rank ===
+                                1
                             ) {
 
                                 badgeClass =
@@ -3862,14 +4681,13 @@
 
                             }
 
-
-                            if (
-                                tier ===
-                                "elite"
+                            else if (
+                                rank ===
+                                3
                             ) {
 
                                 badgeClass =
-                                    "gold";
+                                    "bronze";
 
                             }
 
@@ -3880,6 +4698,8 @@
                                     class="ranking-row"
                                 >
 
+
+                                    <!-- RANK -->
 
                                     <div
                                         class="row-rank"
@@ -3907,6 +4727,8 @@
 
                                     </div>
 
+
+                                    <!-- STREAMER -->
 
                                     <div
                                         class="row-streamer"
@@ -3948,11 +4770,28 @@
 
                                             </small>
 
+
+                                            <div
+                                                class="row-date"
+                                            >
+
+                                                <i
+                                                    class="fa-solid fa-calendar-days"
+                                                ></i>
+
+                                                ${escapeHTML(
+                                                    date
+                                                )}
+
+                                            </div>
+
                                         </div>
 
 
                                     </div>
 
+
+                                    <!-- GMR -->
 
                                     <div
                                         class="row-gmr"
@@ -3964,6 +4803,8 @@
 
                                     </div>
 
+
+                                    <!-- STATUS -->
 
                                     <div
                                         class="row-status"
@@ -4021,6 +4862,19 @@
         function showEmpty() {
 
 
+            performancePeriod.innerHTML = `
+
+                <i
+                    class="fa-solid fa-calendar-xmark"
+                ></i>
+
+                <span>
+                    No performance date
+                </span>
+
+            `;
+
+
             podium.innerHTML = `
 
                 <div class="message">
@@ -4064,6 +4918,19 @@
         function showError() {
 
 
+            performancePeriod.innerHTML = `
+
+                <i
+                    class="fa-solid fa-triangle-exclamation"
+                ></i>
+
+                <span>
+                    Unable to load date
+                </span>
+
+            `;
+
+
             podium.innerHTML = `
 
                 <div class="message">
@@ -4105,7 +4972,7 @@
 
 
         /* =====================================================
-           FORMAT
+           FORMAT GMR
         ====================================================== */
 
         function formatGMR(
