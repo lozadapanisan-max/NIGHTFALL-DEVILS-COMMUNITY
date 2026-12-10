@@ -3734,6 +3734,10 @@
 
                 streamer.overallGMR ??
 
+                streamer.overall ??
+
+                streamer.totalGMR ??
+
                 streamer.gmr ??
 
                 streamer.GMR ??
@@ -3923,10 +3927,21 @@
                 ) => {
 
 
+                    const rankKey =
+                        streamer.id ||
+                        streamer.memberId ||
+                        streamer.uid ||
+                        streamer.tiktokUsername ||
+                        streamer.username ||
+                        `streamer-${index}`;
+
                     overallRankMap.set(
-                        streamer.id,
+                        rankKey,
                         index + 1
                     );
+
+                    // Keep the calculated global rank directly on the object too.
+                    streamer.globalRank = index + 1;
 
                 }
             );
@@ -3943,10 +3958,16 @@
         ) {
 
 
+            const rankKey =
+                streamer.id ||
+                streamer.memberId ||
+                streamer.uid ||
+                streamer.tiktokUsername ||
+                streamer.username;
+
             return (
-                overallRankMap.get(
-                    streamer.id
-                ) ||
+                Number(streamer.globalRank) ||
+                overallRankMap.get(rankKey) ||
                 0
             );
 
@@ -4580,7 +4601,7 @@
                             const displayRank =
                                 overallRank > 0
                                     ? overallRank
-                                    : periodPosition;
+                                    : "—";
 
 
                             const gmr =
@@ -4663,7 +4684,7 @@
                                         class="rank-position-label"
                                     >
 
-                                        #${displayRank}
+                                        GLOBAL #${displayRank}
 
                                     </div>
 
@@ -4691,11 +4712,7 @@
                                         class="rank-badge"
                                     >
 
-                                        ${
-                                            periodPosition === 1
-                                                ? `<i class="fa-solid fa-star"></i>`
-                                                : displayRank
-                                        }
+                                        ${displayRank}
 
                                     </div>
 
@@ -5061,7 +5078,7 @@
 
 
                                         <span>
-                                            #${rank}
+                                            GLOBAL #${rank}
                                         </span>
 
                                     </div>
