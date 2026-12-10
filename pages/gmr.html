@@ -3859,72 +3859,34 @@
         function buildOverallRankMap() {
 
 
-            const overallSorted =
-                [...streamers]
-                    .sort(
-                        (
-                            a,
-                            b
-                        ) => {
-
-
-                            const gmrDiff =
-                                getOverallGMR(b) -
-                                getOverallGMR(a);
-
-
-                            if (
-                                gmrDiff !==
-                                0
-                            ) {
-
-                                return gmrDiff;
-
-                            }
-
-
-                            /*
-                             * Tie breaker:
-                             * use streamer name so the
-                             * ranking stays predictable.
-                             */
-
-                            const aName =
-                                String(
-                                    a.name ||
-                                    a.displayName ||
-                                    a.tiktokUsername ||
-                                    ""
-                                )
-                                .toLowerCase();
-
-
-                            const bName =
-                                String(
-                                    b.name ||
-                                    b.displayName ||
-                                    b.tiktokUsername ||
-                                    ""
-                                )
-                                .toLowerCase();
-
-
-                            return aName.localeCompare(
-                                bName
-                            );
-
-                        }
-                    );
-
+            /*
+             * IMPORTANT:
+             *
+             * The official Global Rank comes directly from
+             * gmrStreamers.overallRank, which is maintained
+             * in NDF GMR Management.
+             *
+             * DO NOT calculate Global Rank from currentGMR.
+             * The gmrStreamers collection contains NFD records,
+             * while the official global rank may include many
+             * streamers outside NFD.
+             *
+             * Example:
+             * ZERO -> currentGMR: 34,500 -> overallRank: 91
+             */
 
             overallRankMap.clear();
 
 
-            overallSorted.forEach(
-                (
-                    streamer,
-                    index
-                ) => {
+            streamers.forEach(
+                streamer => {
+
+                    const rank =
+                        Number(
+                            streamer.overallRank ??
+                            streamer.globalRank ??
+                            0
+                        );
 
 
                     const rankKey =
@@ -3932,16 +3894,21 @@
                         streamer.memberId ||
                         streamer.uid ||
                         streamer.tiktokUsername ||
-                        streamer.username ||
-                        `streamer-${index}`;
+                        streamer.username;
 
-                    overallRankMap.set(
-                        rankKey,
-                        index + 1
-                    );
 
-                    // Keep the calculated global rank directly on the object too.
-                    streamer.globalRank = index + 1;
+                    if (
+                        rankKey &&
+                        Number.isInteger(rank) &&
+                        rank > 0
+                    ) {
+
+                        overallRankMap.set(
+                            rankKey,
+                            rank
+                        );
+
+                    }
 
                 }
             );
@@ -3950,12 +3917,36 @@
 
 
         /* =====================================================
-           GET OVERALL RANK
+           GET OFFICIAL GLOBAL RANK
+
+           SOURCE OF TRUTH:
+             gmrStreamers.overallRank
+
+           This MUST match the rank entered in
+           NDF GMR Management.
         ====================================================== */
 
         function getOverallRank(
             streamer
         ) {
+
+
+            const directRank =
+                Number(
+                    streamer.overallRank ??
+                    streamer.globalRank ??
+                    0
+                );
+
+
+            if (
+                Number.isInteger(directRank) &&
+                directRank > 0
+            ) {
+
+                return directRank;
+
+            }
 
 
             const rankKey =
@@ -3965,11 +3956,17 @@
                 streamer.tiktokUsername ||
                 streamer.username;
 
-            return (
-                Number(streamer.globalRank) ||
-                overallRankMap.get(rankKey) ||
-                0
-            );
+
+            const mappedRank =
+                Number(
+                    overallRankMap.get(rankKey) ||
+                    0
+                );
+
+
+            return mappedRank > 0
+                ? mappedRank
+                : 0;
 
         }
 
@@ -4357,14 +4354,75 @@
                     ) => {
 
 
+                        /*
+                         * OVERALL TAB
+                         *
+                         * Sort by the official Global Rank from
+                         * GMR Management. This guarantees that
+                         * the Overall tab follows the exact same
+                         * ranking source as the admin page.
+                         */
+
+                        if (
+                            currentPeriod ===
+                            "overall"
+                        ) {
+
+                            const rankA =
+                                getOverallRank(a);
+
+                            const rankB =
+                                getOverallRank(b);
+
+
+                            if (
+                                rankA > 0 &&
+                                rankB > 0 &&
+                                rankA !== rankB
+                            ) {
+
+                                return rankA - rankB;
+
+                            }
+
+
+                            if (
+                                rankA > 0 &&
+                                rankB <= 0
+                            ) {
+
+                                return -1;
+
+                            }
+
+
+                            if (
+                                rankA <= 0 &&
+                                rankB > 0
+                            ) {
+
+                                return 1;
+
+                            }
+
+                        }
+
+
+                        /*
+                         * WEEKLY / MONTHLY TABS
+                         *
+                         * Sort by the selected period's GMR,
+                         * but ALWAYS use official Global Rank
+                         * as the tie-breaker.
+                         */
+
                         const gmrDiff =
                             getGMR(b) -
                             getGMR(a);
 
 
                         if (
-                            gmrDiff !==
-                            0
+                            gmrDiff !== 0
                         ) {
 
                             return gmrDiff;
@@ -4372,29 +4430,27 @@
                         }
 
 
-                        /*
-                         * If two streamers have
-                         * the same period GMR,
-                         * use their Overall Rank
-                         * as the tie breaker.
-                         */
-
                         const overallRankA =
-                            getOverallRank(
-                                a
-                            );
-
+                            getOverallRank(a);
 
                         const overallRankB =
-                            getOverallRank(
-                                b
+                            getOverallRank(b);
+
+
+                        if (
+                            overallRankA > 0 &&
+                            overallRankB > 0
+                        ) {
+
+                            return (
+                                overallRankA -
+                                overallRankB
                             );
 
+                        }
 
-                        return (
-                            overallRankA -
-                            overallRankB
-                        );
+
+                        return 0;
 
                     }
                 );
@@ -4973,7 +5029,7 @@
                             const rank =
                                 overallRank > 0
                                     ? overallRank
-                                    : 0;
+                                    : null;
 
 
                             const gmr =
