@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -28,54 +30,35 @@
         }
 
         :root {
-
             --red: #d71920;
             --red-dark: #a90000;
-
             --gold: #f5c542;
             --gold-dark: #d99d00;
-
-            --orange: #f97316;
-
             --green: #22c55e;
             --blue: #3b82f6;
 
             --bg: #eef1f5;
-            --bg2: #e3e7ec;
-
             --card: #ffffff;
-            --card2: #f8fafc;
-
             --text: #151515;
             --muted: #6b7280;
-
             --border: #d9dee6;
 
-            --shadow:
-                0 10px 35px rgba(15, 23, 42, 0.08);
-
-            --shadow-hover:
-                0 18px 45px rgba(15, 23, 42, 0.14);
+            --shadow: 0 10px 35px rgba(15,23,42,.08);
+            --shadow-hover: 0 18px 45px rgba(15,23,42,.14);
         }
 
-
-        /* =========================================
-           BODY
-        ========================================= */
-
         body {
-
             font-family: "Poppins", sans-serif;
 
             background:
                 radial-gradient(
                     circle at top left,
-                    rgba(245,197,66,0.18),
+                    rgba(245,197,66,.18),
                     transparent 28%
                 ),
                 radial-gradient(
                     circle at top right,
-                    rgba(215,25,32,0.10),
+                    rgba(215,25,32,.10),
                     transparent 30%
                 ),
                 linear-gradient(
@@ -86,86 +69,62 @@
                 );
 
             color: var(--text);
-
             min-height: 100vh;
         }
-
 
         a {
             text-decoration: none;
             color: inherit;
         }
 
-
         button,
-        input {
+        input,
+        select {
             font-family: inherit;
         }
 
-
-        /* =========================================
-           HEADER
-        ========================================= */
+        /* HEADER */
 
         .header {
-
             position: sticky;
             top: 0;
-
             z-index: 1000;
 
-            background:
-                rgba(255,255,255,0.92);
-
-            border-bottom:
-                1px solid rgba(0,0,0,0.08);
+            background: rgba(255,255,255,.92);
+            border-bottom: 1px solid rgba(0,0,0,.08);
 
             backdrop-filter: blur(15px);
 
             box-shadow:
-                0 4px 20px rgba(0,0,0,0.05);
+                0 4px 20px rgba(0,0,0,.05);
         }
 
-
         .header-inner {
-
             max-width: 1500px;
-
             margin: auto;
 
             padding: 15px 25px;
 
             display: flex;
-
             align-items: center;
-
             justify-content: space-between;
-
             gap: 20px;
         }
 
-
         .brand {
-
             display: flex;
-
             align-items: center;
-
             gap: 13px;
         }
 
-
         .brand-icon {
-
             width: 50px;
             height: 50px;
 
             border-radius: 15px;
 
             display: flex;
-
             align-items: center;
-
             justify-content: center;
 
             background:
@@ -176,45 +135,29 @@
                 );
 
             color: white;
-
             font-size: 21px;
 
             box-shadow:
-                0 8px 22px
-                rgba(215,25,32,0.25);
+                0 8px 22px rgba(215,25,32,.25);
         }
-
 
         .brand-text h1 {
-
             font-size: 18px;
-
             font-weight: 800;
-
-            letter-spacing: 0.5px;
+            letter-spacing: .5px;
         }
-
 
         .brand-text p {
-
             color: var(--muted);
-
             font-size: 10px;
-
             margin-top: 2px;
-
             font-weight: 600;
-
-            letter-spacing: 0.7px;
+            letter-spacing: .7px;
         }
 
-
         .back-btn {
-
             display: inline-flex;
-
             align-items: center;
-
             gap: 8px;
 
             padding: 10px 16px;
@@ -222,344 +165,202 @@
             border-radius: 11px;
 
             background: white;
-
-            border:
-                1px solid var(--border);
+            border: 1px solid var(--border);
 
             color: #333;
-
             font-size: 12px;
-
             font-weight: 700;
 
-            transition: 0.2s ease;
-
-            box-shadow:
-                0 3px 12px rgba(0,0,0,0.04);
+            transition: .2s ease;
         }
 
-
         .back-btn:hover {
-
             border-color: var(--red);
-
             color: var(--red);
-
             transform: translateY(-1px);
         }
 
-
-        /* =========================================
-           CONTAINER
-        ========================================= */
+        /* CONTAINER */
 
         .container {
-
             max-width: 1500px;
-
             margin: auto;
-
             padding: 30px 25px 55px;
         }
 
-
         .page-title {
-
             margin-bottom: 25px;
         }
 
-
         .page-title h2 {
-
             font-size: 29px;
-
             font-weight: 800;
-
             color: #111827;
-
-            letter-spacing: -0.5px;
         }
 
-
         .page-title p {
-
             color: var(--muted);
-
             font-size: 12px;
-
             margin-top: 5px;
         }
 
-
-        /* =========================================
-           STATS
-        ========================================= */
+        /* STATS */
 
         .stats {
-
             display: grid;
-
-            grid-template-columns:
-                repeat(4, 1fr);
-
+            grid-template-columns: repeat(4,1fr);
             gap: 17px;
-
             margin-bottom: 25px;
         }
 
-
         .stat-card {
-
             position: relative;
-
             overflow: hidden;
 
-            background:
-                rgba(255,255,255,0.95);
-
-            border:
-                1px solid rgba(0,0,0,0.07);
-
+            background: rgba(255,255,255,.95);
+            border: 1px solid rgba(0,0,0,.07);
             border-radius: 18px;
 
             padding: 20px;
 
             display: flex;
-
             align-items: center;
-
             gap: 15px;
 
             box-shadow: var(--shadow);
-
-            transition: 0.25s ease;
+            transition: .25s ease;
         }
-
-
-        .stat-card::after {
-
-            content: "";
-
-            position: absolute;
-
-            width: 80px;
-            height: 80px;
-
-            right: -25px;
-            bottom: -35px;
-
-            border-radius: 50%;
-
-            background:
-                rgba(245,197,66,0.10);
-        }
-
 
         .stat-card:hover {
-
             transform: translateY(-3px);
-
             box-shadow: var(--shadow-hover);
         }
 
-
         .stat-icon {
-
             width: 53px;
             height: 53px;
-
             flex-shrink: 0;
 
             display: flex;
-
             align-items: center;
-
             justify-content: center;
 
             border-radius: 15px;
 
-            background:
-                rgba(215,25,32,0.09);
-
+            background: rgba(215,25,32,.09);
             color: var(--red);
 
             font-size: 20px;
         }
 
-
-        .stat-card:nth-child(2)
-        .stat-icon {
-
+        .stat-card:nth-child(2) .stat-icon {
             color: var(--green);
-
-            background:
-                rgba(34,197,94,0.10);
+            background: rgba(34,197,94,.10);
         }
 
-
-        .stat-card:nth-child(3)
-        .stat-icon {
-
+        .stat-card:nth-child(3) .stat-icon {
             color: var(--blue);
-
-            background:
-                rgba(59,130,246,0.10);
+            background: rgba(59,130,246,.10);
         }
 
-
-        .stat-card:nth-child(4)
-        .stat-icon {
-
+        .stat-card:nth-child(4) .stat-icon {
             color: var(--gold-dark);
-
-            background:
-                rgba(245,197,66,0.16);
+            background: rgba(245,197,66,.16);
         }
-
 
         .stat-info span {
-
             display: block;
-
             color: var(--muted);
-
             font-size: 10px;
-
             text-transform: uppercase;
-
-            letter-spacing: 0.7px;
-
+            letter-spacing: .7px;
             font-weight: 600;
         }
 
-
         .stat-info strong {
-
             display: block;
-
             margin-top: 2px;
-
             font-size: 24px;
-
             font-weight: 800;
-
             color: #111827;
         }
 
-
-        /* =========================================
-           TOOLBAR
-        ========================================= */
+        /* TOOLBAR */
 
         .toolbar {
-
             display: flex;
-
             align-items: center;
-
             justify-content: space-between;
-
             gap: 15px;
-
             margin-bottom: 18px;
         }
 
-
         .search-box {
-
             position: relative;
-
             flex: 1;
-
             max-width: 520px;
         }
 
-
         .search-box i {
-
             position: absolute;
-
             left: 15px;
-
             top: 50%;
-
-            transform:
-                translateY(-50%);
-
+            transform: translateY(-50%);
             color: #8b95a5;
-
             font-size: 14px;
         }
 
-
         .search-box input {
-
             width: 100%;
-
             height: 46px;
 
-            padding:
-                0 15px 0 43px;
+            padding: 0 15px 0 43px;
 
             border-radius: 12px;
-
-            border:
-                1px solid var(--border);
+            border: 1px solid var(--border);
 
             background: white;
-
             color: #111827;
 
             outline: none;
-
             font-size: 12px;
-
-            box-shadow:
-                0 4px 15px
-                rgba(0,0,0,0.04);
         }
 
-
         .search-box input:focus {
-
             border-color: var(--red);
 
             box-shadow:
-                0 0 0 3px
-                rgba(215,25,32,0.08);
+                0 0 0 3px rgba(215,25,32,.08);
         }
 
-
         .btn {
-
             height: 46px;
 
             border: none;
-
             border-radius: 12px;
 
             padding: 0 18px;
 
             display: inline-flex;
-
             align-items: center;
-
             justify-content: center;
-
             gap: 8px;
 
             cursor: pointer;
 
             font-size: 12px;
-
             font-weight: 700;
 
-            transition: 0.2s ease;
+            transition: .2s ease;
         }
 
+        .btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
 
         .btn-primary {
-
             background:
                 linear-gradient(
                     135deg,
@@ -570,123 +371,70 @@
             color: white;
 
             box-shadow:
-                0 7px 18px
-                rgba(215,25,32,0.20);
+                0 7px 18px rgba(215,25,32,.20);
         }
-
 
         .btn-primary:hover {
-
             transform: translateY(-2px);
-
-            box-shadow:
-                0 10px 25px
-                rgba(215,25,32,0.28);
         }
-
 
         .btn-secondary {
-
             background: white;
-
             color: #444;
-
-            border:
-                1px solid var(--border);
+            border: 1px solid var(--border);
         }
 
-
-        .btn-secondary:hover {
-
-            border-color: #aaa;
-        }
-
-
-        /* =========================================
-           TABLE CARD
-        ========================================= */
+        /* TABLE */
 
         .table-card {
-
-            background:
-                rgba(255,255,255,0.97);
-
-            border:
-                1px solid rgba(0,0,0,0.07);
-
+            background: rgba(255,255,255,.97);
+            border: 1px solid rgba(0,0,0,.07);
             border-radius: 18px;
-
             overflow: hidden;
-
             box-shadow: var(--shadow);
         }
 
-
         .table-header {
-
             padding: 18px 20px;
 
             display: flex;
-
             align-items: center;
-
             justify-content: space-between;
 
-            border-bottom:
-                1px solid var(--border);
+            border-bottom: 1px solid var(--border);
         }
 
-
         .table-header-title {
-
             display: flex;
-
             align-items: center;
-
             gap: 10px;
         }
 
-
         .table-header-title i {
-
             color: var(--red);
         }
 
-
         .table-header-title strong {
-
             font-size: 13px;
-
             font-weight: 800;
         }
 
-
         .table-header-title span {
-
             color: var(--muted);
-
             font-size: 10px;
         }
 
-
         .table-wrapper {
-
             overflow-x: auto;
         }
 
-
         table {
-
             width: 100%;
-
             min-width: 1250px;
-
             border-collapse: collapse;
         }
 
-
         thead {
-
             background:
                 linear-gradient(
                     180deg,
@@ -695,81 +443,49 @@
                 );
         }
 
-
         th {
-
             padding: 14px 15px;
-
             text-align: left;
 
             color: #687386;
-
             font-size: 9px;
-
             text-transform: uppercase;
+            letter-spacing: .7px;
 
-            letter-spacing: 0.7px;
-
-            border-bottom:
-                1px solid var(--border);
+            border-bottom: 1px solid var(--border);
         }
 
-
         td {
-
             padding: 14px 15px;
 
-            border-bottom:
-                1px solid #edf0f4;
+            border-bottom: 1px solid #edf0f4;
 
             font-size: 12px;
-
             color: #374151;
         }
 
-
-        tbody tr {
-
-            transition: 0.18s ease;
-        }
-
-
         tbody tr:hover {
-
             background:
                 linear-gradient(
                     90deg,
-                    rgba(245,197,66,0.05),
-                    rgba(215,25,32,0.025)
+                    rgba(245,197,66,.05),
+                    rgba(215,25,32,.025)
                 );
         }
 
-
-        tbody tr:last-child td {
-
-            border-bottom: none;
-        }
-
-
-        /* =========================================
-           RANK
-        ========================================= */
+        /* RANK */
 
         .rank-badge {
-
             width: 45px;
             height: 45px;
 
             display: flex;
-
             align-items: center;
-
             justify-content: center;
 
             border-radius: 13px;
 
             font-size: 14px;
-
             font-weight: 800;
 
             position: relative;
@@ -784,28 +500,16 @@
                 );
 
             color: #525866;
-
-            box-shadow:
-                inset 0 1px 0 white;
         }
-
 
         .rank-badge i {
-
             position: absolute;
-
             top: -7px;
-
             right: -6px;
-
             font-size: 12px;
-
-            color: #7c8490;
         }
 
-
         .rank-1 {
-
             color: #7a4f00;
 
             background:
@@ -816,40 +520,26 @@
                     #d99d00
                 );
 
-            border-color:
-                #e0a900;
-
-            box-shadow:
-                0 5px 15px
-                rgba(245,197,66,0.28);
+            border-color: #e0a900;
         }
 
-
         .rank-1 i {
-
             color: #b77900;
         }
 
-
         .rank-2 {
-
             color: #4b5563;
 
             background:
                 linear-gradient(
                     145deg,
-                    #ffffff,
+                    #fff,
                     #d9dde4,
                     #aeb5c0
                 );
-
-            border-color:
-                #aeb5c0;
         }
 
-
         .rank-3 {
-
             color: #78350f;
 
             background:
@@ -859,36 +549,22 @@
                     #d99048,
                     #a85d1b
                 );
-
-            border-color:
-                #bd722e;
         }
 
-
         .rank-number {
-
             font-size: 14px;
-
             font-weight: 800;
         }
 
-
-        /* =========================================
-           STREAMER
-        ========================================= */
+        /* STREAMER */
 
         .streamer {
-
             display: flex;
-
             align-items: center;
-
             gap: 11px;
         }
 
-
         .avatar {
-
             width: 44px;
             height: 44px;
 
@@ -898,317 +574,178 @@
 
             background: #e5e7eb;
 
-            border:
-                2px solid #fff;
+            border: 2px solid #fff;
 
             box-shadow:
-                0 2px 10px
-                rgba(0,0,0,0.12);
+                0 2px 10px rgba(0,0,0,.12);
         }
 
-
         .streamer-name {
-
             font-weight: 800;
-
             color: #111827;
-
             font-size: 12px;
         }
 
-
         .streamer-tiktok {
-
             color: var(--muted);
-
             font-size: 10px;
-
             margin-top: 2px;
         }
 
-
-        /* =========================================
-           GMR VALUES
-        ========================================= */
+        /* GMR */
 
         .gmr-number {
-
             font-weight: 800;
-
             font-size: 14px;
-
             color: #111827;
         }
 
-
         .gmr-small {
-
             color: #4b5563;
-
             font-weight: 600;
-
             font-size: 11px;
         }
 
-
         .gmr-top {
-
-            color:
-                #a56b00;
-
-            font-weight: 800;
+            color: #a56b00;
         }
 
-
-        /* =========================================
-           DATE
-        ========================================= */
-
         .gmr-date {
-
             display: flex;
-
             flex-direction: column;
-
             gap: 2px;
         }
 
-
         .gmr-date strong {
-
             font-size: 11px;
-
             color: #374151;
         }
 
-
         .gmr-date span {
-
             font-size: 9px;
-
             color: #8a93a2;
         }
 
-
-        /* =========================================
-           BADGES
-        ========================================= */
+        /* BADGES */
 
         .badge {
-
             display: inline-flex;
-
             align-items: center;
-
             gap: 5px;
 
-            padding:
-                6px 9px;
+            padding: 6px 9px;
 
             border-radius: 999px;
 
             font-size: 9px;
-
             font-weight: 700;
 
             white-space: nowrap;
         }
 
-
         .badge-connected {
-
             color: #15803d;
-
-            background:
-                rgba(34,197,94,0.10);
-
-            border:
-                1px solid rgba(34,197,94,0.18);
+            background: rgba(34,197,94,.10);
+            border: 1px solid rgba(34,197,94,.18);
         }
-
 
         .badge-disconnected {
-
             color: #dc2626;
-
-            background:
-                rgba(239,68,68,0.08);
-
-            border:
-                1px solid rgba(239,68,68,0.15);
+            background: rgba(239,68,68,.08);
+            border: 1px solid rgba(239,68,68,.15);
         }
-
 
         .badge-active {
-
             color: #2563eb;
-
-            background:
-                rgba(59,130,246,0.10);
-
-            border:
-                1px solid rgba(59,130,246,0.18);
+            background: rgba(59,130,246,.10);
+            border: 1px solid rgba(59,130,246,.18);
         }
-
 
         .badge-inactive {
-
             color: #6b7280;
-
-            background:
-                rgba(107,114,128,0.08);
-
-            border:
-                1px solid rgba(107,114,128,0.15);
+            background: rgba(107,114,128,.08);
+            border: 1px solid rgba(107,114,128,.15);
         }
 
-
-        /* =========================================
-           ACTIONS
-        ========================================= */
+        /* ACTIONS */
 
         .actions {
-
             display: flex;
-
             gap: 6px;
         }
 
-
         .action-btn {
-
             width: 34px;
             height: 34px;
 
             display: flex;
-
             align-items: center;
-
             justify-content: center;
 
             border-radius: 9px;
 
-            border:
-                1px solid var(--border);
+            border: 1px solid var(--border);
 
             background: white;
-
             color: #667085;
 
             cursor: pointer;
 
-            transition: 0.2s ease;
+            transition: .2s ease;
         }
 
-
         .action-btn:hover {
-
             border-color: var(--red);
-
             color: var(--red);
-
             transform: translateY(-1px);
         }
 
-
         .action-btn.toggle:hover {
-
             color: var(--green);
-
             border-color: var(--green);
         }
 
-
         .action-btn.delete:hover {
-
-            background:
-                rgba(215,25,32,0.06);
-
             color: var(--red);
-
             border-color: var(--red);
+            background: rgba(215,25,32,.06);
         }
 
+        /* EMPTY / LOADING */
 
-        /* =========================================
-           EMPTY / LOADING
-        ========================================= */
-
-        .empty-state {
-
+        .empty-state,
+        .loading {
             padding: 70px 20px;
-
             text-align: center;
-
             color: var(--muted);
         }
 
-
         .empty-state i {
-
             font-size: 42px;
-
             margin-bottom: 15px;
-
             color: #c2c8d0;
         }
 
-
         .empty-state h3 {
-
             color: #1f2937;
-
             font-size: 16px;
-
             margin-bottom: 5px;
         }
 
-
         .empty-state p {
-
             font-size: 11px;
         }
 
-
-        .loading {
-
-            padding: 60px 20px;
-
-            text-align: center;
-
-            color: var(--muted);
-        }
-
-
         .loading i {
-
             font-size: 25px;
-
-            animation:
-                spin 1s linear infinite;
-
             color: var(--red);
-
             margin-bottom: 10px;
         }
 
-
-        @keyframes spin {
-
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-
-        /* =========================================
-           MODAL
-        ========================================= */
+        /* MODAL */
 
         .modal-overlay {
-
             position: fixed;
-
             inset: 0;
 
             z-index: 2000;
@@ -1216,56 +753,40 @@
             display: none;
 
             align-items: center;
-
             justify-content: center;
 
             padding: 20px;
 
-            background:
-                rgba(15,23,42,0.60);
+            background: rgba(15,23,42,.60);
 
-            backdrop-filter:
-                blur(7px);
+            backdrop-filter: blur(7px);
         }
 
-
         .modal-overlay.show {
-
             display: flex;
         }
 
-
         .modal {
-
             width: 100%;
-
             max-width: 680px;
-
             max-height: 92vh;
 
             overflow-y: auto;
 
             background: white;
 
-            border:
-                1px solid rgba(255,255,255,0.7);
-
             border-radius: 20px;
 
             box-shadow:
-                0 30px 100px
-                rgba(0,0,0,0.25);
+                0 30px 100px rgba(0,0,0,.25);
 
-            animation:
-                modalIn 0.2s ease;
+            animation: modalIn .2s ease;
         }
 
-
         @keyframes modalIn {
-
             from {
                 opacity: 0;
-                transform: translateY(15px) scale(0.98);
+                transform: translateY(15px) scale(.98);
             }
 
             to {
@@ -1274,19 +795,14 @@
             }
         }
 
-
         .modal-header {
-
             padding: 20px 22px;
 
             display: flex;
-
             align-items: center;
-
             justify-content: space-between;
 
-            border-bottom:
-                1px solid var(--border);
+            border-bottom: 1px solid var(--border);
 
             background:
                 linear-gradient(
@@ -1296,110 +812,72 @@
                 );
         }
 
-
         .modal-header h3 {
-
             font-size: 18px;
-
             color: #111827;
         }
 
-
         .modal-header p {
-
             color: var(--muted);
-
             font-size: 10px;
-
             margin-top: 2px;
         }
 
-
         .close-btn {
-
             width: 35px;
             height: 35px;
 
-            border:
-                1px solid var(--border);
-
+            border: 1px solid var(--border);
             border-radius: 9px;
 
             background: white;
-
             color: #6b7280;
 
             cursor: pointer;
         }
 
-
         .close-btn:hover {
-
             color: var(--red);
-
             border-color: var(--red);
         }
 
-
         .modal-body {
-
             padding: 22px;
         }
 
-
         .form-grid {
-
             display: grid;
-
-            grid-template-columns:
-                1fr 1fr;
-
+            grid-template-columns: 1fr 1fr;
             gap: 16px;
         }
 
-
         .form-group {
-
             display: flex;
-
             flex-direction: column;
-
             gap: 7px;
         }
 
-
         .form-group.full {
-
             grid-column: 1 / -1;
         }
 
-
         .form-group label {
-
             color: #4b5563;
-
             font-size: 10px;
-
             font-weight: 700;
         }
 
-
-        .form-group input {
-
+        .form-group input,
+        .form-group select {
             width: 100%;
-
             height: 44px;
 
-            padding:
-                0 13px;
+            padding: 0 13px;
 
             background: #f8fafc;
-
             color: #111827;
 
-            border:
-                1px solid var(--border);
-
+            border: 1px solid var(--border);
             border-radius: 10px;
 
             outline: none;
@@ -1407,105 +885,64 @@
             font-size: 12px;
         }
 
-
-        .form-group input:focus {
-
+        .form-group input:focus,
+        .form-group select:focus {
             background: white;
-
             border-color: var(--red);
 
             box-shadow:
-                0 0 0 3px
-                rgba(215,25,32,0.07);
+                0 0 0 3px rgba(215,25,32,.07);
         }
 
+        .form-group input[readonly] {
+            background: #eef1f5;
+            color: #4b5563;
+            cursor: not-allowed;
+        }
 
         .form-help {
-
             color: #8a93a2;
-
             font-size: 9px;
-
             margin-top: -3px;
         }
 
-
-        /* =========================================
-           DATE INPUT
-        ========================================= */
-
-        input[type="date"] {
-
-            cursor: pointer;
-        }
-
-
-        /* =========================================
-           CHECKBOX
-        ========================================= */
-
         .checkbox-group {
-
             display: flex;
-
             gap: 15px;
-
             align-items: center;
-
             flex-wrap: wrap;
-
             margin-top: 4px;
         }
 
-
         .checkbox-item {
-
             display: flex;
-
             align-items: center;
-
             gap: 8px;
 
             color: #374151;
-
             font-size: 11px;
 
             cursor: pointer;
 
-            padding:
-                8px 12px;
+            padding: 8px 12px;
 
             background: #f8fafc;
 
-            border:
-                1px solid var(--border);
-
+            border: 1px solid var(--border);
             border-radius: 9px;
         }
 
-
         .checkbox-item input {
-
             width: 16px;
-
             height: 16px;
-
             accent-color: var(--red);
         }
 
-
-        /* =========================================
-           RANK INFO BOX
-        ========================================= */
-
         .rank-info {
-
             grid-column: 1 / -1;
 
             display: flex;
-
             align-items: center;
-
             gap: 12px;
 
             padding: 13px;
@@ -1515,136 +952,93 @@
             background:
                 linear-gradient(
                     135deg,
-                    rgba(245,197,66,0.12),
-                    rgba(215,25,32,0.05)
+                    rgba(245,197,66,.12),
+                    rgba(215,25,32,.05)
                 );
 
-            border:
-                1px solid rgba(245,197,66,0.25);
+            border: 1px solid rgba(245,197,66,.25);
         }
 
-
         .rank-info i {
-
             color: var(--gold-dark);
-
             font-size: 18px;
         }
 
-
         .rank-info strong {
-
             display: block;
-
             font-size: 11px;
-
             color: #4b5563;
         }
 
-
         .rank-info span {
-
             display: block;
-
             font-size: 9px;
-
             color: #7b8491;
-
             margin-top: 2px;
         }
 
-
         .modal-footer {
-
-            padding:
-                17px 22px;
+            padding: 17px 22px;
 
             display: flex;
-
             justify-content: flex-end;
-
             gap: 10px;
 
-            border-top:
-                1px solid var(--border);
+            border-top: 1px solid var(--border);
 
             background: #fafbfc;
         }
 
-
-        /* =========================================
-           TOAST
-        ========================================= */
+        /* TOAST */
 
         .toast-container {
-
             position: fixed;
 
             right: 20px;
-
             bottom: 20px;
 
             z-index: 5000;
 
             display: flex;
-
             flex-direction: column;
-
             gap: 10px;
         }
 
-
         .toast {
-
             min-width: 280px;
-
             max-width: 400px;
 
-            padding:
-                14px 16px;
+            padding: 14px 16px;
 
             display: flex;
-
             align-items: center;
-
             gap: 10px;
 
             border-radius: 11px;
 
             background: white;
 
-            border:
-                1px solid var(--border);
+            border: 1px solid var(--border);
 
             color: #111827;
 
             font-size: 11px;
 
             box-shadow:
-                0 10px 40px
-                rgba(0,0,0,0.15);
+                0 10px 40px rgba(0,0,0,.15);
 
-            animation:
-                toastIn 0.25s ease;
+            animation: toastIn .25s ease;
         }
-
 
         .toast.success {
-
-            border-left:
-                3px solid var(--green);
+            border-left: 3px solid var(--green);
         }
-
 
         .toast.error {
-
-            border-left:
-                3px solid var(--red);
+            border-left: 3px solid var(--red);
         }
 
-
         @keyframes toastIn {
-
             from {
                 opacity: 0;
                 transform: translateY(10px);
@@ -1656,207 +1050,134 @@
             }
         }
 
-
-        /* =========================================
-           MOBILE
-        ========================================= */
+        /* MOBILE */
 
         @media (max-width: 1000px) {
 
             .stats {
-
-                grid-template-columns:
-                    repeat(2, 1fr);
+                grid-template-columns: repeat(2,1fr);
             }
 
         }
 
-
         @media (max-width: 700px) {
 
             .container {
-
-                padding:
-                    22px 15px 40px;
+                padding: 22px 15px 40px;
             }
-
 
             .header-inner {
-
-                padding:
-                    13px 15px;
+                padding: 13px 15px;
             }
 
-
             .brand-text h1 {
-
                 font-size: 14px;
             }
 
-
             .brand-text p {
-
                 font-size: 8px;
             }
 
-
             .brand-icon {
-
                 width: 41px;
                 height: 41px;
-
                 border-radius: 12px;
-
                 font-size: 17px;
             }
 
-
             .back-btn span {
-
                 display: none;
             }
 
-
             .back-btn {
-
                 width: 40px;
                 height: 40px;
-
                 padding: 0;
-
                 justify-content: center;
             }
 
-
             .page-title h2 {
-
                 font-size: 22px;
             }
 
-
             .stats {
-
-                grid-template-columns:
-                    1fr 1fr;
-
+                grid-template-columns: 1fr 1fr;
                 gap: 10px;
             }
 
-
             .stat-card {
-
                 padding: 14px;
-
                 gap: 9px;
-
                 border-radius: 14px;
             }
 
-
             .stat-icon {
-
                 width: 40px;
                 height: 40px;
-
                 font-size: 15px;
             }
 
-
             .stat-info strong {
-
                 font-size: 18px;
             }
 
-
             .stat-info span {
-
                 font-size: 8px;
             }
 
-
             .toolbar {
-
                 flex-direction: column;
-
                 align-items: stretch;
             }
 
-
             .search-box {
-
                 max-width: none;
             }
 
-
             .form-grid {
-
-                grid-template-columns:
-                    1fr;
+                grid-template-columns: 1fr;
             }
 
-
-            .form-group.full {
-
-                grid-column: auto;
-            }
-
-
+            .form-group.full,
             .rank-info {
-
                 grid-column: auto;
             }
-
 
             .modal {
-
                 max-height: 94vh;
-
                 border-radius: 17px;
             }
 
-
             .modal-body {
-
                 padding: 17px;
             }
 
-
             .modal-footer {
-
-                padding:
-                    14px 17px;
+                padding: 14px 17px;
             }
 
-
             .toast-container {
-
                 left: 15px;
-
                 right: 15px;
-
                 bottom: 15px;
             }
 
-
             .toast {
-
                 min-width: 0;
-
                 width: 100%;
             }
 
         }
 
     </style>
+
 </head>
 
 
 <body>
 
 
-<!-- =========================================
-     HEADER
-========================================= -->
+<!-- HEADER -->
 
 <header class="header">
 
@@ -1865,11 +1186,8 @@
         <div class="brand">
 
             <div class="brand-icon">
-
                 <i class="fa-solid fa-trophy"></i>
-
             </div>
-
 
             <div class="brand-text">
 
@@ -1905,9 +1223,7 @@
 
 
 
-<!-- =========================================
-     MAIN
-========================================= -->
+<!-- MAIN -->
 
 <main class="container">
 
@@ -1919,17 +1235,15 @@
         </h2>
 
         <p>
-            Manage TikTok streamers, GMR entry dates,
-            ranking numbers, connection and activity.
+            Manage NDF members, TikTok streamers,
+            GMR rankings, connection and activity.
         </p>
 
     </div>
 
 
 
-    <!-- =========================================
-         STATS
-    ========================================= -->
+    <!-- STATS -->
 
     <section class="stats">
 
@@ -1937,9 +1251,7 @@
         <div class="stat-card">
 
             <div class="stat-icon">
-
                 <i class="fa-solid fa-users"></i>
-
             </div>
 
             <div class="stat-info">
@@ -1961,9 +1273,7 @@
         <div class="stat-card">
 
             <div class="stat-icon">
-
                 <i class="fa-solid fa-circle-check"></i>
-
             </div>
 
             <div class="stat-info">
@@ -1985,9 +1295,7 @@
         <div class="stat-card">
 
             <div class="stat-icon">
-
                 <i class="fa-solid fa-toggle-on"></i>
-
             </div>
 
             <div class="stat-info">
@@ -2009,9 +1317,7 @@
         <div class="stat-card">
 
             <div class="stat-icon">
-
                 <i class="fa-solid fa-ranking-star"></i>
-
             </div>
 
             <div class="stat-info">
@@ -2033,12 +1339,9 @@
 
 
 
-    <!-- =========================================
-         TOOLBAR
-    ========================================= -->
+    <!-- TOOLBAR -->
 
     <section class="toolbar">
-
 
         <div class="search-box">
 
@@ -2047,7 +1350,7 @@
             <input
                 type="text"
                 id="searchInput"
-                placeholder="Search streamer or TikTok username..."
+                placeholder="Search member or TikTok username..."
             >
 
         </div>
@@ -2065,14 +1368,11 @@
 
         </button>
 
-
     </section>
 
 
 
-    <!-- =========================================
-         TABLE
-    ========================================= -->
+    <!-- TABLE -->
 
     <section class="table-card">
 
@@ -2110,7 +1410,7 @@
                         </th>
 
                         <th>
-                            Streamer
+                            Member / Streamer
                         </th>
 
                         <th>
@@ -2146,9 +1446,7 @@
                 </thead>
 
 
-                <tbody
-                    id="streamersTableBody"
-                >
+                <tbody id="streamersTableBody">
 
                     <tr>
 
@@ -2156,7 +1454,7 @@
 
                             <div class="loading">
 
-                                <i class="fa-solid fa-spinner"></i>
+                                <i class="fa-solid fa-spinner fa-spin"></i>
 
                                 <div>
                                     Loading GMR records...
@@ -2176,13 +1474,12 @@
 
     </section>
 
+
 </main>
 
 
 
-<!-- =========================================
-     MODAL
-========================================= -->
+<!-- MODAL -->
 
 <div
     class="modal-overlay"
@@ -2202,7 +1499,7 @@
                 </h3>
 
                 <p>
-                    Add the streamer to the NDF GMR ranking.
+                    Select an NDF member and add GMR information.
                 </p>
 
             </div>
@@ -2231,6 +1528,34 @@
                 <div class="form-grid">
 
 
+                    <!-- MEMBER -->
+
+                    <div class="form-group full">
+
+                        <label for="memberId">
+                            Select NDF Member
+                        </label>
+
+                        <select
+                            id="memberId"
+                            name="memberId"
+                            required
+                        >
+
+                            <option value="">
+                                Loading NDF members...
+                            </option>
+
+                        </select>
+
+                        <div class="form-help">
+                            Select an existing NDF member. Name, TikTok username and avatar will be loaded automatically.
+                        </div>
+
+                    </div>
+
+
+
                     <!-- NAME -->
 
                     <div class="form-group">
@@ -2243,9 +1568,10 @@
                             type="text"
                             id="name"
                             name="name"
+                            readonly
                             required
                             maxlength="100"
-                            placeholder="Enter streamer name"
+                            placeholder="Automatically loaded"
                         >
 
                     </div>
@@ -2264,16 +1590,17 @@
                             type="text"
                             id="tiktokUsername"
                             name="tiktokUsername"
+                            readonly
                             required
                             maxlength="100"
-                            placeholder="@username"
+                            placeholder="Automatically loaded"
                         >
 
                     </div>
 
 
 
-                    <!-- GMR ENTRY DATE -->
+                    <!-- DATE -->
 
                     <div class="form-group">
 
@@ -2289,14 +1616,14 @@
                         >
 
                         <div class="form-help">
-                            Date when the streamer officially entered GMR.
+                            Date when the member officially entered GMR.
                         </div>
 
                     </div>
 
 
 
-                    <!-- CURRENT GMR -->
+                    <!-- OVERALL -->
 
                     <div class="form-group">
 
@@ -2374,8 +1701,9 @@
                             type="url"
                             id="avatar"
                             name="avatar"
+                            readonly
                             maxlength="500"
-                            placeholder="https://..."
+                            placeholder="Automatically loaded from member"
                         >
 
                     </div>
@@ -2395,8 +1723,7 @@
                             </strong>
 
                             <span>
-                                Rank is automatically calculated according
-                                to the streamer's Overall GMR.
+                                Rank is automatically calculated according to the streamer's Overall GMR.
                             </span>
 
                         </div>
@@ -2468,9 +1795,7 @@
                     class="btn btn-secondary"
                     id="cancelBtn"
                 >
-
                     Cancel
-
                 </button>
 
 
@@ -2498,9 +1823,7 @@
 
 
 
-<!-- =========================================
-     TOAST
-========================================= -->
+<!-- TOAST -->
 
 <div
     class="toast-container"
@@ -2509,759 +1832,1159 @@
 
 
 
-<!-- =========================================
-     FIREBASE
-========================================= -->
-
 <script type="module">
 
 
-    import {
-        onAuthStateChanged
-    } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+/* =========================================
+   FIREBASE IMPORTS
+========================================= */
+
+import {
+    onAuthStateChanged
+}
+from
+    "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 
 
-    import {
-        collection,
-        getDocs,
-        addDoc,
-        updateDoc,
-        deleteDoc,
-        doc,
-        serverTimestamp
-    } from
-        "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+import {
+    collection,
+    getDocs,
+    addDoc,
+    updateDoc,
+    deleteDoc,
+    doc,
+    serverTimestamp
+}
+from
+    "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
 
-    import {
-        auth,
-        db
-    } from "../firebase-config.js";
-
-
-
-    /* =========================================
-       ADMIN EMAILS
-    ========================================= */
-
-    const ADMIN_EMAILS = [
-
-        "nightfalldevils@gmail.com",
-
-        "richmond009hari@gmail.com"
-
-    ];
+import {
+    auth,
+    db
+}
+from "../firebase-config.js";
 
 
 
-    /* =========================================
-       COLLECTION
-    ========================================= */
+/* =========================================
+   ADMIN EMAILS
+========================================= */
 
-    const collectionName =
-        "gmrStreamers";
+const ADMIN_EMAILS = [
 
+    "nightfalldevils@gmail.com",
 
+    "richmond009hari@gmail.com"
 
-    /* =========================================
-       VARIABLES
-    ========================================= */
-
-    let streamers = [];
-
-    let editingId = null;
+];
 
 
 
-    /* =========================================
-       DOM
-    ========================================= */
+/* =========================================
+   COLLECTIONS
+========================================= */
 
-    const modal =
-        document.getElementById(
-            "streamerModal"
-        );
+const GMR_COLLECTION =
+    "gmrStreamers";
 
-
-    const modalTitle =
-        document.getElementById(
-            "modalTitle"
-        );
-
-
-    const streamerForm =
-        document.getElementById(
-            "streamerForm"
-        );
-
-
-    const tableBody =
-        document.getElementById(
-            "streamersTableBody"
-        );
-
-
-    const searchInput =
-        document.getElementById(
-            "searchInput"
-        );
-
-
-    const saveBtn =
-        document.getElementById(
-            "saveBtn"
-        );
-
-
-    const addStreamerBtn =
-        document.getElementById(
-            "addStreamerBtn"
-        );
-
-
-    const closeModalBtn =
-        document.getElementById(
-            "closeModalBtn"
-        );
-
-
-    const cancelBtn =
-        document.getElementById(
-            "cancelBtn"
-        );
+const MEMBERS_COLLECTION =
+    "members";
 
 
 
-    /* =========================================
-       AUTH
-    ========================================= */
+/* =========================================
+   VARIABLES
+========================================= */
 
-    onAuthStateChanged(
-        auth,
-        async (user) => {
+let streamers = [];
 
-            if (!user) {
+let members = [];
 
-                window.location.href =
-                    "../index.html";
-
-                return;
-            }
+let editingId = null;
 
 
-            const email =
-                (
-                    user.email || ""
-                ).toLowerCase();
+
+/* =========================================
+   DOM
+========================================= */
+
+const modal =
+    document.getElementById(
+        "streamerModal"
+    );
 
 
-            if (
-                !ADMIN_EMAILS.includes(email)
-            ) {
-
-                alert(
-                    "You are not authorized to access this page."
-                );
-
-                window.location.href =
-                    "../index.html";
-
-                return;
-            }
+const modalTitle =
+    document.getElementById(
+        "modalTitle"
+    );
 
 
-            await loadStreamers();
+const streamerForm =
+    document.getElementById(
+        "streamerForm"
+    );
 
-        }
+
+const tableBody =
+    document.getElementById(
+        "streamersTableBody"
+    );
+
+
+const searchInput =
+    document.getElementById(
+        "searchInput"
+    );
+
+
+const saveBtn =
+    document.getElementById(
+        "saveBtn"
+    );
+
+
+const addStreamerBtn =
+    document.getElementById(
+        "addStreamerBtn"
+    );
+
+
+const closeModalBtn =
+    document.getElementById(
+        "closeModalBtn"
+    );
+
+
+const cancelBtn =
+    document.getElementById(
+        "cancelBtn"
+    );
+
+
+const memberSelect =
+    document.getElementById(
+        "memberId"
     );
 
 
 
-    /* =========================================
-       LOAD STREAMERS
-    ========================================= */
+/* =========================================
+   AUTH
+========================================= */
 
-    async function loadStreamers() {
+onAuthStateChanged(
+    auth,
+    async (user) => {
 
-        try {
+        if (!user) {
 
-            tableBody.innerHTML = `
+            window.location.href =
+                "../index.html";
 
-                <tr>
-
-                    <td colspan="9">
-
-                        <div class="loading">
-
-                            <i class="fa-solid fa-spinner"></i>
-
-                            <div>
-                                Loading GMR records...
-                            </div>
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
-            `;
-
-
-            const snapshot =
-                await getDocs(
-                    collection(
-                        db,
-                        collectionName
-                    )
-                );
-
-
-            streamers = [];
-
-
-            snapshot.forEach(
-                (item) => {
-
-                    const data =
-                        item.data();
-
-
-                    streamers.push({
-
-                        id: item.id,
-
-                        ...data
-
-                    });
-
-                }
-            );
-
-
-            updateStats();
-
-            renderTable();
-
-
-        } catch (error) {
-
-            console.error(
-                "Unable to load GMR records:",
-                error
-            );
-
-
-            tableBody.innerHTML = `
-
-                <tr>
-
-                    <td colspan="9">
-
-                        <div class="empty-state">
-
-                            <i class="fa-solid fa-triangle-exclamation"></i>
-
-                            <h3>
-                                Unable to Load GMR Records
-                            </h3>
-
-                            <p>
-                                ${escapeHTML(
-                                    error.message ||
-                                    "Please check Firebase configuration and Firestore rules."
-                                )}
-                            </p>
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
-            `;
-
-
-            showToast(
-                "Unable to load GMR records.",
-                "error"
-            );
+            return;
 
         }
 
+
+        const email =
+            (
+                user.email || ""
+            ).toLowerCase();
+
+
+        if (
+            !ADMIN_EMAILS.includes(email)
+        ) {
+
+            alert(
+                "You are not authorized to access this page."
+            );
+
+            window.location.href =
+                "../index.html";
+
+            return;
+
+        }
+
+
+        await loadMembers();
+
+        await loadStreamers();
+
     }
+);
 
 
 
-    /* =========================================
-       GET RANKED STREAMERS
-    ========================================= */
+/* =========================================
+   LOAD MEMBERS
+========================================= */
 
-    function getRankedStreamers() {
+async function loadMembers() {
 
-        return [...streamers].sort(
-            (a, b) => {
+    try {
 
-                const gmrA =
-                    Number(
-                        a.currentGMR
-                    ) || 0;
+        memberSelect.innerHTML = `
 
+            <option value="">
+                Loading NDF members...
+            </option>
 
-                const gmrB =
-                    Number(
-                        b.currentGMR
-                    ) || 0;
+        `;
 
 
-                if (
-                    gmrB !== gmrA
-                ) {
-
-                    return gmrB - gmrA;
-
-                }
-
-
-                const dateA =
-                    String(
-                        a.gmrEntryDate || ""
-                    );
+        const snapshot =
+            await getDocs(
+                collection(
+                    db,
+                    MEMBERS_COLLECTION
+                )
+            );
 
 
-                const dateB =
-                    String(
-                        b.gmrEntryDate || ""
-                    );
+        members = [];
 
 
-                return dateA.localeCompare(
-                    dateB
+        snapshot.forEach(
+            item => {
+
+                const data =
+                    item.data();
+
+
+                members.push({
+
+                    id: item.id,
+
+                    ...data
+
+                });
+
+            }
+        );
+
+
+        members.sort(
+            (a,b) => {
+
+                const nameA =
+                    getMemberName(a)
+                        .toLowerCase();
+
+
+                const nameB =
+                    getMemberName(b)
+                        .toLowerCase();
+
+
+                return nameA.localeCompare(
+                    nameB
                 );
 
             }
         );
 
-    }
+
+        memberSelect.innerHTML = `
+
+            <option value="">
+                -- Select NDF Member --
+            </option>
+
+        `;
 
 
+        members.forEach(
+            member => {
 
-    /* =========================================
-       UPDATE STATS
-    ========================================= */
-
-    function updateStats() {
-
-        const total =
-            streamers.length;
+                const option =
+                    document.createElement(
+                        "option"
+                    );
 
 
-        const connected =
-            streamers.filter(
-                item =>
-                    item.connected === true
-            ).length;
+                option.value =
+                    member.id;
 
 
-        const active =
-            streamers.filter(
-                item =>
-                    item.active !== false
-            ).length;
+                const name =
+                    getMemberName(
+                        member
+                    );
 
 
-        const topGMR =
-            streamers.length
-                ? Math.max(
-                    ...streamers.map(
-                        item =>
-                            Number(
-                                item.currentGMR
-                            ) || 0
-                    )
-                )
-                : 0;
+                const username =
+                    getMemberUsername(
+                        member
+                    );
 
 
-        document.getElementById(
-            "totalStreamers"
-        ).textContent =
-            total;
+                option.textContent =
+                    username
+
+                        ? `${name} — @${username}`
+
+                        : name;
 
 
-        document.getElementById(
-            "connectedStreamers"
-        ).textContent =
-            connected;
-
-
-        document.getElementById(
-            "activeStreamers"
-        ).textContent =
-            active;
-
-
-        document.getElementById(
-            "topGMR"
-        ).textContent =
-            formatNumber(topGMR);
-
-    }
-
-
-
-    /* =========================================
-       RENDER TABLE
-    ========================================= */
-
-    function renderTable() {
-
-        const search =
-            searchInput.value
-                .trim()
-                .toLowerCase();
-
-
-        const ranked =
-            getRankedStreamers();
-
-
-        let filtered =
-            [...ranked];
-
-
-        if (search) {
-
-            filtered =
-                filtered.filter(
-                    item => {
-
-                        const name =
-                            String(
-                                item.name || ""
-                            ).toLowerCase();
-
-
-                        const username =
-                            String(
-                                item.tiktokUsername || ""
-                            ).toLowerCase();
-
-
-                        return (
-                            name.includes(search) ||
-                            username.includes(search)
-                        );
-
-                    }
+                memberSelect.appendChild(
+                    option
                 );
 
-        }
+            }
+        );
 
 
-        if (!filtered.length) {
+        if (!members.length) {
 
-            tableBody.innerHTML = `
+            memberSelect.innerHTML = `
 
-                <tr>
-
-                    <td colspan="9">
-
-                        <div class="empty-state">
-
-                            <i class="fa-solid fa-users-slash"></i>
-
-                            <h3>
-                                No Streamers Found
-                            </h3>
-
-                            <p>
-                                ${
-                                    search
-                                        ? "No streamer matches your search."
-                                        : "No GMR streamers have been added yet."
-                                }
-                            </p>
-
-                        </div>
-
-                    </td>
-
-                </tr>
+                <option value="">
+                    No NDF members found
+                </option>
 
             `;
 
+        }
+
+    }
+    catch (error) {
+
+        console.error(
+            "Load members error:",
+            error
+        );
+
+
+        memberSelect.innerHTML = `
+
+            <option value="">
+                Unable to load members
+            </option>
+
+        `;
+
+
+        showToast(
+            "Unable to load NDF members.",
+            "error"
+        );
+
+    }
+
+}
+
+
+
+/* =========================================
+   MEMBER NAME
+========================================= */
+
+function getMemberName(
+    member
+) {
+
+    return String(
+
+        member.displayName ||
+
+        member.name ||
+
+        member.fullName ||
+
+        member.memberName ||
+
+        member.realName ||
+
+        "Unnamed Member"
+
+    ).trim();
+
+}
+
+
+
+/* =========================================
+   MEMBER TIKTOK
+========================================= */
+
+function getMemberUsername(
+    member
+) {
+
+    return String(
+
+        member.tiktokUsername ||
+
+        member.username ||
+
+        member.tiktok ||
+
+        member.tiktokName ||
+
+        ""
+
+    )
+    .trim()
+    .replace(
+        /^@+/,
+        ""
+    );
+
+}
+
+
+
+/* =========================================
+   MEMBER AVATAR
+========================================= */
+
+function getMemberAvatar(
+    member
+) {
+
+    return String(
+
+        member.avatar ||
+
+        member.photoURL ||
+
+        member.photoUrl ||
+
+        member.profileImage ||
+
+        member.profileImageUrl ||
+
+        member.profilePhoto ||
+
+        member.image ||
+
+        ""
+
+    ).trim();
+
+}
+
+
+
+/* =========================================
+   MEMBER SELECT
+========================================= */
+
+memberSelect.addEventListener(
+    "change",
+    () => {
+
+        const memberId =
+            memberSelect.value;
+
+
+        const member =
+            members.find(
+                item =>
+                    item.id === memberId
+            );
+
+
+        if (!member) {
+
+            document.getElementById(
+                "name"
+            ).value = "";
+
+
+            document.getElementById(
+                "tiktokUsername"
+            ).value = "";
+
+
+            document.getElementById(
+                "avatar"
+            ).value = "";
+
+
             return;
+
         }
 
 
+        document.getElementById(
+            "name"
+        ).value =
+            getMemberName(
+                member
+            );
 
-        tableBody.innerHTML =
-            filtered.map(
-                (item) => {
 
-                    const globalRank =
-                        ranked.findIndex(
-                            streamer =>
-                                streamer.id ===
-                                item.id
-                        ) + 1;
+        document.getElementById(
+            "tiktokUsername"
+        ).value =
+            getMemberUsername(
+                member
+            );
+
+
+        document.getElementById(
+            "avatar"
+        ).value =
+            getMemberAvatar(
+                member
+            );
+
+    }
+);
+
+
+
+/* =========================================
+   LOAD GMR STREAMERS
+========================================= */
+
+async function loadStreamers() {
+
+    try {
+
+        tableBody.innerHTML = `
+
+            <tr>
+
+                <td colspan="9">
+
+                    <div class="loading">
+
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+
+                        <div>
+                            Loading GMR records...
+                        </div>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+
+        const snapshot =
+            await getDocs(
+                collection(
+                    db,
+                    GMR_COLLECTION
+                )
+            );
+
+
+        streamers = [];
+
+
+        snapshot.forEach(
+            item => {
+
+                streamers.push({
+
+                    id: item.id,
+
+                    ...item.data()
+
+                });
+
+            }
+        );
+
+
+        updateStats();
+
+        renderTable();
+
+    }
+    catch (error) {
+
+        console.error(
+            "Unable to load GMR records:",
+            error
+        );
+
+
+        tableBody.innerHTML = `
+
+            <tr>
+
+                <td colspan="9">
+
+                    <div class="empty-state">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        <h3>
+                            Unable to Load GMR Records
+                        </h3>
+
+                        <p>
+                            ${escapeHTML(
+                                error.message ||
+                                "Please check Firebase configuration."
+                            )}
+                        </p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+
+        showToast(
+            "Unable to load GMR records.",
+            "error"
+        );
+
+    }
+
+}
+
+
+
+/* =========================================
+   GET MEMBER FOR GMR
+========================================= */
+
+function getLinkedMember(
+    item
+) {
+
+    if (!item.memberId) {
+
+        return null;
+
+    }
+
+
+    return members.find(
+        member =>
+            member.id === item.memberId
+    ) || null;
+
+}
+
+
+
+/* =========================================
+   GET DISPLAY DATA
+========================================= */
+
+function getDisplayData(
+    item
+) {
+
+    const member =
+        getLinkedMember(item);
+
+
+    if (!member) {
+
+        return {
+
+            name:
+                item.name ||
+                "Unnamed Streamer",
+
+            username:
+                normalizeTikTokUsername(
+                    item.tiktokUsername ||
+                    ""
+                ),
+
+            avatar:
+                item.avatar ||
+                ""
+
+        };
+
+    }
+
+
+    return {
+
+        name:
+            getMemberName(member),
+
+        username:
+            getMemberUsername(member),
+
+        avatar:
+            getMemberAvatar(member) ||
+            item.avatar ||
+            ""
+
+    };
+
+}
+
+
+
+/* =========================================
+   RANK
+========================================= */
+
+function getRankedStreamers() {
+
+    return [...streamers].sort(
+        (a,b) => {
+
+            const gmrA =
+                Number(
+                    a.currentGMR
+                ) || 0;
+
+
+            const gmrB =
+                Number(
+                    b.currentGMR
+                ) || 0;
+
+
+            if (
+                gmrB !== gmrA
+            ) {
+
+                return gmrB - gmrA;
+
+            }
+
+
+            const dateA =
+                String(
+                    a.gmrEntryDate || ""
+                );
+
+
+            const dateB =
+                String(
+                    b.gmrEntryDate || ""
+                );
+
+
+            return dateA.localeCompare(
+                dateB
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================
+   STATS
+========================================= */
+
+function updateStats() {
+
+    const total =
+        streamers.length;
+
+
+    const connected =
+        streamers.filter(
+            item =>
+                item.connected === true
+        ).length;
+
+
+    const active =
+        streamers.filter(
+            item =>
+                item.active !== false
+        ).length;
+
+
+    const topGMR =
+        streamers.length
+
+            ? Math.max(
+                ...streamers.map(
+                    item =>
+                        Number(
+                            item.currentGMR
+                        ) || 0
+                )
+            )
+
+            : 0;
+
+
+    document.getElementById(
+        "totalStreamers"
+    ).textContent =
+        total;
+
+
+    document.getElementById(
+        "connectedStreamers"
+    ).textContent =
+        connected;
+
+
+    document.getElementById(
+        "activeStreamers"
+    ).textContent =
+        active;
+
+
+    document.getElementById(
+        "topGMR"
+    ).textContent =
+        formatNumber(
+            topGMR
+        );
+
+}
+
+
+
+/* =========================================
+   RENDER TABLE
+========================================= */
+
+function renderTable() {
+
+    const search =
+        searchInput.value
+            .trim()
+            .toLowerCase();
+
+
+    const ranked =
+        getRankedStreamers();
+
+
+    let filtered =
+        [...ranked];
+
+
+    if (search) {
+
+        filtered =
+            filtered.filter(
+                item => {
+
+                    const display =
+                        getDisplayData(
+                            item
+                        );
 
 
                     const name =
-                        escapeHTML(
-                            item.name ||
-                            "Unnamed Streamer"
-                        );
+                        String(
+                            display.name ||
+                            ""
+                        ).toLowerCase();
 
 
                     const username =
-                        escapeHTML(
-                            normalizeTikTokUsername(
-                                item.tiktokUsername ||
-                                ""
-                            )
-                        );
+                        String(
+                            display.username ||
+                            ""
+                        ).toLowerCase();
 
 
-                    const avatar =
-                        safeImageUrl(
-                            item.avatar
-                        );
+                    return (
+                        name.includes(search) ||
+                        username.includes(search)
+                    );
+
+                }
+            );
+
+    }
 
 
-                    const currentGMR =
-                        Number(
-                            item.currentGMR
-                        ) || 0;
+    if (!filtered.length) {
+
+        tableBody.innerHTML = `
+
+            <tr>
+
+                <td colspan="9">
+
+                    <div class="empty-state">
+
+                        <i class="fa-solid fa-users-slash"></i>
+
+                        <h3>
+                            No Streamers Found
+                        </h3>
+
+                        <p>
+                            ${
+                                search
+                                    ? "No streamer matches your search."
+                                    : "No GMR streamers have been added yet."
+                            }
+                        </p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+
+    }
 
 
-                    const weeklyGMR =
-                        Number(
-                            item.weeklyGMR
-                        ) || 0;
+    tableBody.innerHTML =
+        filtered.map(
+            item => {
+
+                const globalRank =
+                    ranked.findIndex(
+                        streamer =>
+                            streamer.id ===
+                            item.id
+                    ) + 1;
 
 
-                    const monthlyGMR =
-                        Number(
-                            item.monthlyGMR
-                        ) || 0;
+                const display =
+                    getDisplayData(
+                        item
+                    );
 
 
-                    const connected =
-                        item.connected === true;
+                const name =
+                    escapeHTML(
+                        display.name
+                    );
 
 
-                    const active =
-                        item.active !== false;
+                const username =
+                    escapeHTML(
+                        display.username
+                    );
 
 
-                    const date =
-                        formatDate(
-                            item.gmrEntryDate
-                        );
+                const avatar =
+                    safeImageUrl(
+                        display.avatar
+                    );
 
 
-                    let rankClass =
-                        "";
+                const currentGMR =
+                    Number(
+                        item.currentGMR
+                    ) || 0;
 
 
-                    let rankIcon =
-                        "fa-ranking-star";
+                const weeklyGMR =
+                    Number(
+                        item.weeklyGMR
+                    ) || 0;
 
 
-                    if (
-                        globalRank === 1
-                    ) {
-
-                        rankClass =
-                            "rank-1";
-
-                        rankIcon =
-                            "fa-crown";
-
-                    }
-                    else if (
-                        globalRank === 2
-                    ) {
-
-                        rankClass =
-                            "rank-2";
-
-                        rankIcon =
-                            "fa-star";
-
-                    }
-                    else if (
-                        globalRank === 3
-                    ) {
-
-                        rankClass =
-                            "rank-3";
-
-                        rankIcon =
-                            "fa-star";
-
-                    }
+                const monthlyGMR =
+                    Number(
+                        item.monthlyGMR
+                    ) || 0;
 
 
-                    return `
+                const connected =
+                    item.connected === true;
 
-                        <tr>
+
+                const active =
+                    item.active !== false;
 
 
-                            <!-- RANK -->
+                const date =
+                    formatDate(
+                        item.gmrEntryDate
+                    );
 
-                            <td>
 
-                                <div
-                                    class="rank-badge ${rankClass}"
-                                    title="GMR Rank #${globalRank}"
+                let rankClass = "";
+
+                let rankIcon =
+                    "fa-ranking-star";
+
+
+                if (
+                    globalRank === 1
+                ) {
+
+                    rankClass =
+                        "rank-1";
+
+                    rankIcon =
+                        "fa-crown";
+
+                }
+                else if (
+                    globalRank === 2
+                ) {
+
+                    rankClass =
+                        "rank-2";
+
+                    rankIcon =
+                        "fa-star";
+
+                }
+                else if (
+                    globalRank === 3
+                ) {
+
+                    rankClass =
+                        "rank-3";
+
+                    rankIcon =
+                        "fa-star";
+
+                }
+
+
+                return `
+
+                    <tr>
+
+                        <td>
+
+                            <div
+                                class="rank-badge ${rankClass}"
+                                title="GMR Rank #${globalRank}"
+                            >
+
+                                <i
+                                    class="fa-solid ${rankIcon}"
+                                ></i>
+
+                                <span class="rank-number">
+                                    #${globalRank}
+                                </span>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="streamer">
+
+                                <img
+                                    class="avatar"
+                                    src="${avatar}"
+                                    alt="${name}"
+                                    onerror="this.src='https://placehold.co/100x100/e5e7eb/555?text=NDF'"
                                 >
 
-                                    <i class="fa-solid ${rankIcon}"></i>
+                                <div>
 
-                                    <span class="rank-number">
-                                        #${globalRank}
-                                    </span>
+                                    <div class="streamer-name">
+                                        ${name}
+                                    </div>
 
-                                </div>
+                                    <div class="streamer-tiktok">
 
-                            </td>
-
-
-
-                            <!-- STREAMER -->
-
-                            <td>
-
-                                <div class="streamer">
-
-                                    <img
-                                        class="avatar"
-                                        src="${avatar}"
-                                        alt="${name}"
-                                        onerror="this.src='https://placehold.co/100x100/e5e7eb/555?text=NDF'"
-                                    >
-
-                                    <div>
-
-                                        <div class="streamer-name">
-                                            ${name}
-                                        </div>
-
-                                        <div class="streamer-tiktok">
-                                            @${username.replace(
-                                                /^@/,
-                                                ""
-                                            )}
-                                        </div>
+                                        ${
+                                            username
+                                                ? "@" + username.replace(/^@/,"")
+                                                : "No TikTok username"
+                                        }
 
                                     </div>
 
                                 </div>
 
-                            </td>
+                            </div>
+
+                        </td>
 
 
+                        <td>
 
-                            <!-- ENTRY DATE -->
+                            <div class="gmr-date">
 
-                            <td>
+                                <strong>
+                                    ${date}
+                                </strong>
 
-                                <div class="gmr-date">
-
-                                    <strong>
-                                        ${date}
-                                    </strong>
-
+                                <span>
                                     ${
                                         item.gmrEntryDate
-                                            ? `
-                                                <span>
-                                                    GMR Entry
-                                                </span>
-                                            `
-                                            : `
-                                                <span>
-                                                    No date set
-                                                </span>
-                                            `
+                                            ? "GMR Entry"
+                                            : "No date set"
                                     }
-
-                                </div>
-
-                            </td>
-
-
-
-                            <!-- OVERALL -->
-
-                            <td>
-
-                                <span
-                                    class="gmr-number ${
-                                        globalRank <= 3
-                                            ? "gmr-top"
-                                            : ""
-                                    }"
-                                >
-
-                                    ${formatNumber(
-                                        currentGMR
-                                    )}
-
                                 </span>
 
-                            </td>
+                            </div>
+
+                        </td>
 
 
+                        <td>
 
-                            <!-- WEEKLY -->
+                            <span
+                                class="gmr-number ${
+                                    globalRank <= 3
+                                        ? "gmr-top"
+                                        : ""
+                                }"
+                            >
 
-                            <td>
+                                ${formatNumber(
+                                    currentGMR
+                                )}
 
-                                <span class="gmr-small">
+                            </span>
 
-                                    ${formatNumber(
-                                        weeklyGMR
-                                    )}
-
-                                </span>
-
-                            </td>
-
-
-
-                            <!-- MONTHLY -->
-
-                            <td>
-
-                                <span class="gmr-small">
-
-                                    ${formatNumber(
-                                        monthlyGMR
-                                    )}
-
-                                </span>
-
-                            </td>
+                        </td>
 
 
+                        <td>
 
-                            <!-- CONNECTION -->
+                            <span class="gmr-small">
 
-                            <td>
+                                ${formatNumber(
+                                    weeklyGMR
+                                )}
 
-                                ${
-                                    connected
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="gmr-small">
+
+                                ${formatNumber(
+                                    monthlyGMR
+                                )}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            ${
+                                connected
 
                                     ? `
 
-                                        <span
-                                            class="badge badge-connected"
-                                        >
+                                        <span class="badge badge-connected">
 
                                             <i class="fa-solid fa-circle"></i>
 
@@ -3273,9 +2996,7 @@
 
                                     : `
 
-                                        <span
-                                            class="badge badge-disconnected"
-                                        >
+                                        <span class="badge badge-disconnected">
 
                                             <i class="fa-solid fa-circle"></i>
 
@@ -3284,24 +3005,19 @@
                                         </span>
 
                                     `
-                                }
+                            }
 
-                            </td>
+                        </td>
 
 
+                        <td>
 
-                            <!-- STATUS -->
-
-                            <td>
-
-                                ${
-                                    active
+                            ${
+                                active
 
                                     ? `
 
-                                        <span
-                                            class="badge badge-active"
-                                        >
+                                        <span class="badge badge-active">
 
                                             <i class="fa-solid fa-eye"></i>
 
@@ -3313,9 +3029,7 @@
 
                                     : `
 
-                                        <span
-                                            class="badge badge-inactive"
-                                        >
+                                        <span class="badge badge-inactive">
 
                                             <i class="fa-solid fa-eye-slash"></i>
 
@@ -3324,598 +3038,581 @@
                                         </span>
 
                                     `
-                                }
+                            }
 
-                            </td>
-
-
-
-                            <!-- ACTIONS -->
-
-                            <td>
-
-                                <div class="actions">
+                        </td>
 
 
-                                    <button
-                                        type="button"
-                                        class="action-btn"
-                                        title="Edit Streamer"
-                                        onclick="editStreamer('${item.id}')"
-                                    >
+                        <td>
 
-                                        <i class="fa-solid fa-pen"></i>
-
-                                    </button>
+                            <div class="actions">
 
 
+                                <button
+                                    type="button"
+                                    class="action-btn"
+                                    title="Edit Streamer"
+                                    onclick="editStreamer('${item.id}')"
+                                >
 
-                                    <button
-                                        type="button"
-                                        class="action-btn toggle"
-                                        title="${
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="action-btn toggle"
+                                    title="${
+                                        active
+                                            ? "Deactivate"
+                                            : "Activate"
+                                    }"
+                                    onclick="toggleStreamer('${item.id}')"
+                                >
+
+                                    <i
+                                        class="fa-solid ${
                                             active
-                                                ? "Deactivate"
-                                                : "Activate"
+                                                ? "fa-toggle-on"
+                                                : "fa-toggle-off"
                                         }"
-                                        onclick="toggleStreamer('${item.id}')"
-                                    >
+                                    ></i>
 
-                                        <i
-                                            class="fa-solid ${
-                                                active
-                                                    ? "fa-toggle-on"
-                                                    : "fa-toggle-off"
-                                            }"
-                                        ></i>
-
-                                    </button>
+                                </button>
 
 
+                                <button
+                                    type="button"
+                                    class="action-btn delete"
+                                    title="Delete Streamer"
+                                    onclick="deleteStreamer('${item.id}')"
+                                >
 
-                                    <button
-                                        type="button"
-                                        class="action-btn delete"
-                                        title="Delete Streamer"
-                                        onclick="deleteStreamer('${item.id}')"
-                                    >
+                                    <i class="fa-solid fa-trash"></i>
 
-                                        <i class="fa-solid fa-trash"></i>
-
-                                    </button>
-
-
-                                </div>
-
-                            </td>
+                                </button>
 
 
-                        </tr>
+                            </div>
 
-                    `;
+                        </td>
 
-                }
-            ).join("");
+                    </tr>
 
-    }
+                `;
+
+            }
+        )
+        .join("");
+
+}
 
 
 
-    /* =========================================
-       OPEN ADD MODAL
-    ========================================= */
+/* =========================================
+   OPEN ADD MODAL
+========================================= */
 
-    function openAddModal() {
+function openAddModal() {
 
-        editingId = null;
+    editingId = null;
+
+
+    modalTitle.textContent =
+        "Add Streamer";
+
+
+    saveBtn.innerHTML = `
+
+        <i class="fa-solid fa-floppy-disk"></i>
+
+        Save Streamer
+
+    `;
+
+
+    streamerForm.reset();
+
+
+    memberSelect.value = "";
+
+
+    document.getElementById(
+        "name"
+    ).value = "";
+
+
+    document.getElementById(
+        "tiktokUsername"
+    ).value = "";
+
+
+    document.getElementById(
+        "avatar"
+    ).value = "";
+
+
+    document.getElementById(
+        "gmrEntryDate"
+    ).value =
+        getTodayDate();
+
+
+    document.getElementById(
+        "currentGMR"
+    ).value = 0;
+
+
+    document.getElementById(
+        "weeklyGMR"
+    ).value = 0;
+
+
+    document.getElementById(
+        "monthlyGMR"
+    ).value = 0;
+
+
+    document.getElementById(
+        "connected"
+    ).checked = false;
+
+
+    document.getElementById(
+        "active"
+    ).checked = true;
+
+
+    modal.classList.add(
+        "show"
+    );
+
+
+    setTimeout(
+        () => {
+
+            memberSelect.focus();
+
+        },
+        100
+    );
+
+}
+
+
+
+/* =========================================
+   EDIT
+========================================= */
+
+window.editStreamer =
+    function(id) {
+
+        const item =
+            streamers.find(
+                streamer =>
+                    streamer.id === id
+            );
+
+
+        if (!item) {
+
+            showToast(
+                "Streamer record not found.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        editingId = id;
 
 
         modalTitle.textContent =
-            "Add Streamer";
+            "Edit Streamer";
 
 
         saveBtn.innerHTML = `
 
-            <i class="fa-solid fa-floppy-disk"></i>
+            <i class="fa-solid fa-pen"></i>
 
-            Save Streamer
+            Update Streamer
 
         `;
 
 
-        streamerForm.reset();
+        memberSelect.value =
+            item.memberId || "";
+
+
+        const member =
+            getLinkedMember(
+                item
+            );
+
+
+        const display =
+            getDisplayData(
+                item
+            );
+
+
+        document.getElementById(
+            "name"
+        ).value =
+            display.name || "";
+
+
+        document.getElementById(
+            "tiktokUsername"
+        ).value =
+            display.username || "";
 
 
         document.getElementById(
             "gmrEntryDate"
         ).value =
+            item.gmrEntryDate ||
             getTodayDate();
 
 
         document.getElementById(
             "currentGMR"
-        ).value = 0;
+        ).value =
+            Number(
+                item.currentGMR
+            ) || 0;
 
 
         document.getElementById(
             "weeklyGMR"
-        ).value = 0;
+        ).value =
+            Number(
+                item.weeklyGMR
+            ) || 0;
 
 
         document.getElementById(
             "monthlyGMR"
-        ).value = 0;
+        ).value =
+            Number(
+                item.monthlyGMR
+            ) || 0;
+
+
+        document.getElementById(
+            "avatar"
+        ).value =
+            display.avatar || "";
 
 
         document.getElementById(
             "connected"
-        ).checked = false;
+        ).checked =
+            item.connected === true;
 
 
         document.getElementById(
             "active"
-        ).checked = true;
+        ).checked =
+            item.active !== false;
 
 
         modal.classList.add(
             "show"
         );
 
-
-        setTimeout(
-            () => {
-
-                document.getElementById(
-                    "name"
-                ).focus();
-
-            },
-            100
-        );
-
-    }
+    };
 
 
 
-    /* =========================================
-       EDIT
-    ========================================= */
+/* =========================================
+   SAVE / UPDATE
+========================================= */
 
-    window.editStreamer =
-        function(id) {
+streamerForm.addEventListener(
+    "submit",
+    async event => {
 
-            const item =
-                streamers.find(
-                    streamer =>
-                        streamer.id === id
-                );
+        event.preventDefault();
 
 
-            if (!item) {
-
-                showToast(
-                    "Streamer record not found.",
-                    "error"
-                );
-
-                return;
-            }
+        const user =
+            auth.currentUser;
 
 
-            editingId = id;
+        if (!user) {
+
+            showToast(
+                "Your session has expired.",
+                "error"
+            );
+
+            return;
+
+        }
 
 
-            modalTitle.textContent =
-                "Edit Streamer";
+        const memberId =
+            memberSelect.value;
 
 
-            saveBtn.innerHTML = `
+        if (!memberId) {
 
-                <i class="fa-solid fa-pen"></i>
+            showToast(
+                "Please select an NDF member.",
+                "error"
+            );
 
-                Update Streamer
+            memberSelect.focus();
 
-            `;
+            return;
 
-
-            document.getElementById(
-                "name"
-            ).value =
-                item.name || "";
-
-
-            document.getElementById(
-                "tiktokUsername"
-            ).value =
-                item.tiktokUsername || "";
+        }
 
 
+        const member =
+            members.find(
+                item =>
+                    item.id === memberId
+            );
+
+
+        if (!member) {
+
+            showToast(
+                "Selected NDF member could not be found.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        /*
+         * IMPORTANT:
+         * Always get the official information
+         * from the members collection.
+         */
+
+        const name =
+            getMemberName(
+                member
+            );
+
+
+        const tiktokUsername =
+            getMemberUsername(
+                member
+            );
+
+
+        const avatar =
+            getMemberAvatar(
+                member
+            );
+
+
+        const gmrEntryDate =
             document.getElementById(
                 "gmrEntryDate"
-            ).value =
-                item.gmrEntryDate ||
-                getTodayDate();
+            ).value;
 
 
-            document.getElementById(
-                "currentGMR"
-            ).value =
+        const currentGMR =
+            Math.max(
+                0,
                 Number(
-                    item.currentGMR
-                ) || 0;
+                    document.getElementById(
+                        "currentGMR"
+                    ).value
+                ) || 0
+            );
 
 
-            document.getElementById(
-                "weeklyGMR"
-            ).value =
+        const weeklyGMR =
+            Math.max(
+                0,
                 Number(
-                    item.weeklyGMR
-                ) || 0;
+                    document.getElementById(
+                        "weeklyGMR"
+                    ).value
+                ) || 0
+            );
 
 
-            document.getElementById(
-                "monthlyGMR"
-            ).value =
+        const monthlyGMR =
+            Math.max(
+                0,
                 Number(
-                    item.monthlyGMR
-                ) || 0;
+                    document.getElementById(
+                        "monthlyGMR"
+                    ).value
+                ) || 0
+            );
 
 
-            document.getElementById(
-                "avatar"
-            ).value =
-                item.avatar || "";
-
-
+        const connected =
             document.getElementById(
                 "connected"
-            ).checked =
-                item.connected === true;
+            ).checked;
 
 
+        const active =
             document.getElementById(
                 "active"
-            ).checked =
-                item.active !== false;
+            ).checked;
 
 
-            modal.classList.add(
-                "show"
+        if (!name) {
+
+            showToast(
+                "The selected member has no name.",
+                "error"
             );
+
+            return;
+
+        }
+
+
+        if (!tiktokUsername) {
+
+            showToast(
+                "The selected member has no TikTok username.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (!gmrEntryDate) {
+
+            showToast(
+                "Please select GMR entry date.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        const payload = {
+
+            /*
+             * LINK TO MEMBERS COLLECTION
+             */
+
+            memberId,
+
+
+            /*
+             * SNAPSHOT OF MEMBER DATA
+             */
+
+            name,
+
+            tiktokUsername,
+
+            avatar,
+
+
+            /*
+             * GMR DATA
+             */
+
+            gmrEntryDate,
+
+            currentGMR,
+
+            weeklyGMR,
+
+            monthlyGMR,
+
+
+            /*
+             * SETTINGS
+             */
+
+            connected,
+
+            active,
+
+
+            /*
+             * AUDIT
+             */
+
+            updatedBy:
+                user.email || "",
+
+            updatedAt:
+                serverTimestamp()
 
         };
 
 
+        try {
 
-    /* =========================================
-       SAVE / UPDATE
-    ========================================= */
+            saveBtn.disabled =
+                true;
 
-    streamerForm.addEventListener(
-        "submit",
-        async (event) => {
 
-            event.preventDefault();
+            saveBtn.innerHTML = `
 
+                <i class="fa-solid fa-spinner fa-spin"></i>
 
-            const user =
-                auth.currentUser;
+                Saving...
 
+            `;
 
-            if (!user) {
 
-                showToast(
-                    "Your session has expired.",
-                    "error"
-                );
-
-                return;
-            }
-
-
-            const name =
-                document.getElementById(
-                    "name"
-                ).value.trim();
-
-
-            const tiktokUsername =
-                normalizeTikTokUsername(
-                    document.getElementById(
-                        "tiktokUsername"
-                    ).value.trim()
-                );
-
-
-            const gmrEntryDate =
-                document.getElementById(
-                    "gmrEntryDate"
-                ).value;
-
-
-            const currentGMR =
-                Math.max(
-                    0,
-                    Number(
-                        document.getElementById(
-                            "currentGMR"
-                        ).value
-                    ) || 0
-                );
-
-
-            const weeklyGMR =
-                Math.max(
-                    0,
-                    Number(
-                        document.getElementById(
-                            "weeklyGMR"
-                        ).value
-                    ) || 0
-                );
-
-
-            const monthlyGMR =
-                Math.max(
-                    0,
-                    Number(
-                        document.getElementById(
-                            "monthlyGMR"
-                        ).value
-                    ) || 0
-                );
-
-
-            const avatar =
-                document.getElementById(
-                    "avatar"
-                ).value.trim();
-
-
-            const connected =
-                document.getElementById(
-                    "connected"
-                ).checked;
-
-
-            const active =
-                document.getElementById(
-                    "active"
-                ).checked;
-
-
-
-            if (!name) {
-
-                showToast(
-                    "Please enter streamer name.",
-                    "error"
-                );
-
-                return;
-            }
-
-
-            if (!tiktokUsername) {
-
-                showToast(
-                    "Please enter TikTok username.",
-                    "error"
-                );
-
-                return;
-            }
-
-
-            if (!gmrEntryDate) {
-
-                showToast(
-                    "Please select GMR entry date.",
-                    "error"
-                );
-
-                return;
-            }
-
-
-
-            const payload = {
-
-                name,
-
-                tiktokUsername,
-
-                gmrEntryDate,
-
-                currentGMR,
-
-                weeklyGMR,
-
-                monthlyGMR,
-
-                avatar,
-
-                connected,
-
-                active,
-
-                updatedBy:
-                    user.email || "",
-
-                updatedAt:
-                    serverTimestamp()
-
-            };
-
-
-
-            try {
-
-                saveBtn.disabled =
-                    true;
-
-
-                saveBtn.innerHTML = `
-
-                    <i class="fa-solid fa-spinner fa-spin"></i>
-
-                    Saving...
-
-                `;
-
-
-
-                if (editingId) {
-
-
-                    await updateDoc(
-
-                        doc(
-                            db,
-                            collectionName,
-                            editingId
-                        ),
-
-                        payload
-
-                    );
-
-
-                    showToast(
-                        "Streamer updated successfully.",
-                        "success"
-                    );
-
-
-                } else {
-
-
-                    await addDoc(
-
-                        collection(
-                            db,
-                            collectionName
-                        ),
-
-                        {
-
-                            ...payload,
-
-                            createdBy:
-                                user.email || "",
-
-                            createdAt:
-                                serverTimestamp()
-
-                        }
-
-                    );
-
-
-                    showToast(
-                        "Streamer added successfully.",
-                        "success"
-                    );
-
-                }
-
-
-                closeModal();
-
-
-                await loadStreamers();
-
-
-            } catch (error) {
-
-                console.error(
-                    "Save streamer error:",
-                    error
-                );
-
-
-                showToast(
-                    error.message ||
-                    "Unable to save streamer.",
-                    "error"
-                );
-
-
-            } finally {
-
-                saveBtn.disabled =
-                    false;
-
-
-                saveBtn.innerHTML = `
-
-                    <i class="fa-solid fa-floppy-disk"></i>
-
-                    ${
-                        editingId
-                            ? "Update Streamer"
-                            : "Save Streamer"
-                    }
-
-                `;
-
-            }
-
-        }
-    );
-
-
-
-    /* =========================================
-       TOGGLE
-    ========================================= */
-
-    window.toggleStreamer =
-        async function(id) {
-
-            const item =
-                streamers.find(
-                    streamer =>
-                        streamer.id === id
-                );
-
-
-            if (!item) {
-
-                showToast(
-                    "Streamer record not found.",
-                    "error"
-                );
-
-                return;
-            }
-
-
-            const newStatus =
-                item.active === false;
-
-
-            try {
+            if (editingId) {
 
                 await updateDoc(
 
                     doc(
                         db,
-                        collectionName,
-                        id
+                        GMR_COLLECTION,
+                        editingId
+                    ),
+
+                    payload
+
+                );
+
+
+                showToast(
+                    "GMR streamer updated successfully.",
+                    "success"
+                );
+
+            }
+            else {
+
+                await addDoc(
+
+                    collection(
+                        db,
+                        GMR_COLLECTION
                     ),
 
                     {
 
-                        active:
-                            newStatus,
+                        ...payload,
 
-                        updatedAt:
-                            serverTimestamp(),
+                        createdBy:
+                            user.email || "",
 
-                        updatedBy:
-                            auth.currentUser
-                                ?.email || ""
+                        createdAt:
+                            serverTimestamp()
 
                     }
 
@@ -3923,416 +3620,423 @@
 
 
                 showToast(
-
-                    newStatus
-                        ? "Streamer activated."
-                        : "Streamer deactivated.",
-
-                    "success"
-
-                );
-
-
-                await loadStreamers();
-
-
-            } catch (error) {
-
-                console.error(
-                    "Toggle streamer error:",
-                    error
-                );
-
-
-                showToast(
-                    error.message ||
-                    "Unable to update streamer status.",
-                    "error"
-                );
-
-            }
-
-        };
-
-
-
-    /* =========================================
-       DELETE
-    ========================================= */
-
-    window.deleteStreamer =
-        async function(id) {
-
-            const item =
-                streamers.find(
-                    streamer =>
-                        streamer.id === id
-                );
-
-
-            if (!item) {
-
-                showToast(
-                    "Streamer record not found.",
-                    "error"
-                );
-
-                return;
-            }
-
-
-            const streamerName =
-                item.name ||
-                "this streamer";
-
-
-            const confirmed =
-                confirm(
-                    `Are you sure you want to delete "${streamerName}"?\n\nThis action cannot be undone.`
-                );
-
-
-            if (!confirmed) {
-
-                return;
-
-            }
-
-
-            try {
-
-                await deleteDoc(
-
-                    doc(
-                        db,
-                        collectionName,
-                        id
-                    )
-
-                );
-
-
-                showToast(
-                    "Streamer deleted successfully.",
+                    "GMR streamer added successfully.",
                     "success"
                 );
 
-
-                await loadStreamers();
-
-
-            } catch (error) {
-
-                console.error(
-                    "Delete streamer error:",
-                    error
-                );
-
-
-                showToast(
-                    error.message ||
-                    "Unable to delete streamer.",
-                    "error"
-                );
-
             }
 
-        };
+
+            closeModal();
 
 
-
-    /* =========================================
-       CLOSE MODAL
-    ========================================= */
-
-    function closeModal() {
-
-        modal.classList.remove(
-            "show"
-        );
-
-
-        editingId = null;
-
-
-        streamerForm.reset();
-
-    }
-
-
-
-    /* =========================================
-       EVENTS
-    ========================================= */
-
-    addStreamerBtn.addEventListener(
-        "click",
-        openAddModal
-    );
-
-
-    closeModalBtn.addEventListener(
-        "click",
-        closeModal
-    );
-
-
-    cancelBtn.addEventListener(
-        "click",
-        closeModal
-    );
-
-
-    modal.addEventListener(
-        "click",
-        (event) => {
-
-            if (
-                event.target === modal
-            ) {
-
-                closeModal();
-
-            }
+            await loadStreamers();
 
         }
-    );
+        catch (error) {
 
-
-    document.addEventListener(
-        "keydown",
-        (event) => {
-
-            if (
-                event.key === "Escape" &&
-                modal.classList.contains("show")
-            ) {
-
-                closeModal();
-
-            }
-
-        }
-    );
-
-
-    searchInput.addEventListener(
-        "input",
-        renderTable
-    );
-
-
-
-    /* =========================================
-       HELPERS
-    ========================================= */
-
-    function normalizeTikTokUsername(
-        value
-    ) {
-
-        return String(
-            value || ""
-        )
-        .trim()
-        .replace(
-            /^@+/,
-            ""
-        );
-
-    }
-
-
-
-    function formatNumber(
-        value
-    ) {
-
-        const number =
-            Number(value) || 0;
-
-
-        return number.toLocaleString(
-            "en-US",
-            {
-                maximumFractionDigits: 0
-            }
-        );
-
-    }
-
-
-
-    function getTodayDate() {
-
-        const date =
-            new Date();
-
-
-        const year =
-            date.getFullYear();
-
-
-        const month =
-            String(
-                date.getMonth() + 1
-            ).padStart(
-                2,
-                "0"
+            console.error(
+                "Save GMR streamer error:",
+                error
             );
 
 
-        const day =
-            String(
-                date.getDate()
-            ).padStart(
-                2,
-                "0"
+            showToast(
+                error.message ||
+                "Unable to save GMR streamer.",
+                "error"
+            );
+
+        }
+        finally {
+
+            saveBtn.disabled =
+                false;
+
+
+            saveBtn.innerHTML = `
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                ${
+                    editingId
+                        ? "Update Streamer"
+                        : "Save Streamer"
+                }
+
+            `;
+
+        }
+
+    }
+);
+
+
+
+/* =========================================
+   TOGGLE
+========================================= */
+
+window.toggleStreamer =
+    async function(id) {
+
+        const item =
+            streamers.find(
+                streamer =>
+                    streamer.id === id
             );
 
 
-        return `${year}-${month}-${day}`;
+        if (!item) {
 
-    }
+            showToast(
+                "Streamer record not found.",
+                "error"
+            );
 
-
-
-    function formatDate(
-        value
-    ) {
-
-        if (!value) {
-
-            return "—";
+            return;
 
         }
 
 
-        const parts =
-            String(value).split("-");
+        const newStatus =
+            item.active === false;
 
 
-        if (
-            parts.length !== 3
-        ) {
+        try {
 
-            return escapeHTML(
-                value
+            await updateDoc(
+
+                doc(
+                    db,
+                    GMR_COLLECTION,
+                    id
+                ),
+
+                {
+
+                    active:
+                        newStatus,
+
+                    updatedAt:
+                        serverTimestamp(),
+
+                    updatedBy:
+                        auth.currentUser
+                            ?.email || ""
+
+                }
+
+            );
+
+
+            showToast(
+
+                newStatus
+
+                    ? "Streamer activated."
+
+                    : "Streamer deactivated.",
+
+                "success"
+
+            );
+
+
+            await loadStreamers();
+
+        }
+        catch (error) {
+
+            console.error(
+                "Toggle streamer error:",
+                error
+            );
+
+
+            showToast(
+                error.message ||
+                "Unable to update streamer status.",
+                "error"
             );
 
         }
 
-
-        const [
-            year,
-            month,
-            day
-        ] = parts;
+    };
 
 
-        const date =
-            new Date(
-                Number(year),
-                Number(month) - 1,
-                Number(day)
+
+/* =========================================
+   DELETE
+========================================= */
+
+window.deleteStreamer =
+    async function(id) {
+
+        const item =
+            streamers.find(
+                streamer =>
+                    streamer.id === id
             );
 
 
-        return date.toLocaleDateString(
-            "en-US",
-            {
-                month: "short",
-                day: "numeric",
-                year: "numeric"
-            }
-        );
+        if (!item) {
 
-    }
+            showToast(
+                "Streamer record not found.",
+                "error"
+            );
 
+            return;
 
-
-    function safeImageUrl(
-        url
-    ) {
-
-        const fallback =
-            "https://placehold.co/100x100/e5e7eb/555?text=NDF";
+        }
 
 
-        if (!url) {
+        const display =
+            getDisplayData(
+                item
+            );
 
-            return fallback;
+
+        const streamerName =
+            display.name ||
+            "this streamer";
+
+
+        const confirmed =
+            confirm(
+
+                `Are you sure you want to delete "${streamerName}"?\n\nThis action cannot be undone.`
+
+            );
+
+
+        if (!confirmed) {
+
+            return;
 
         }
 
 
         try {
 
-            const parsed =
-                new URL(url);
+            await deleteDoc(
 
+                doc(
+                    db,
+                    GMR_COLLECTION,
+                    id
+                )
 
-            if (
-                parsed.protocol !==
-                    "http:" &&
-                parsed.protocol !==
-                    "https:"
-            ) {
-
-                return fallback;
-
-            }
-
-
-            return escapeAttribute(
-                parsed.href
             );
 
 
-        } catch {
+            showToast(
+                "Streamer deleted successfully.",
+                "success"
+            );
 
-            return fallback;
+
+            await loadStreamers();
+
+        }
+        catch (error) {
+
+            console.error(
+                "Delete streamer error:",
+                error
+            );
+
+
+            showToast(
+                error.message ||
+                "Unable to delete streamer.",
+                "error"
+            );
+
+        }
+
+    };
+
+
+
+/* =========================================
+   CLOSE MODAL
+========================================= */
+
+function closeModal() {
+
+    modal.classList.remove(
+        "show"
+    );
+
+
+    editingId = null;
+
+    streamerForm.reset();
+
+
+    memberSelect.value = "";
+
+}
+
+
+
+/* =========================================
+   EVENTS
+========================================= */
+
+addStreamerBtn.addEventListener(
+    "click",
+    openAddModal
+);
+
+
+closeModalBtn.addEventListener(
+    "click",
+    closeModal
+);
+
+
+cancelBtn.addEventListener(
+    "click",
+    closeModal
+);
+
+
+modal.addEventListener(
+    "click",
+    event => {
+
+        if (
+            event.target === modal
+        ) {
+
+            closeModal();
 
         }
 
     }
+);
+
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "Escape" &&
+            modal.classList.contains("show")
+        ) {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+searchInput.addEventListener(
+    "input",
+    renderTable
+);
 
 
 
-    function escapeHTML(
-        value
-    ) {
+/* =========================================
+   HELPERS
+========================================= */
 
-        return String(
-            value ?? ""
+function normalizeTikTokUsername(
+    value
+) {
+
+    return String(
+        value || ""
+    )
+    .trim()
+    .replace(
+        /^@+/,
+        ""
+    );
+
+}
+
+
+
+function formatNumber(
+    value
+) {
+
+    const number =
+        Number(value) || 0;
+
+
+    return number.toLocaleString(
+        "en-US",
+        {
+            maximumFractionDigits: 0
+        }
+    );
+
+}
+
+
+
+function getTodayDate() {
+
+    const date =
+        new Date();
+
+
+    const year =
+        date.getFullYear();
+
+
+    const month =
+        String(
+            date.getMonth() + 1
         )
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-        .replace(
-            /</g,
-            "&lt;"
-        )
-        .replace(
-            />/g,
-            "&gt;"
-        )
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-        .replace(
-            /'/g,
-            "&#039;"
+        .padStart(
+            2,
+            "0"
         );
+
+
+    const day =
+        String(
+            date.getDate()
+        )
+        .padStart(
+            2,
+            "0"
+        );
+
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+
+function formatDate(
+    value
+) {
+
+    if (!value) {
+
+        return "—";
 
     }
 
 
+    const parts =
+        String(value).split("-");
 
-    function escapeAttribute(
-        value
+
+    if (
+        parts.length !== 3
     ) {
 
         return escapeHTML(
@@ -4342,80 +4046,199 @@
     }
 
 
-
-    /* =========================================
-       TOAST
-    ========================================= */
-
-    function showToast(
-        message,
-        type = "success"
-    ) {
-
-        const container =
-            document.getElementById(
-                "toastContainer"
-            );
+    const [
+        year,
+        month,
+        day
+    ] = parts;
 
 
-        const toast =
-            document.createElement(
-                "div"
-            );
-
-
-        toast.className =
-            `toast ${type}`;
-
-
-        const icon =
-            type === "success"
-                ? "fa-circle-check"
-                : "fa-circle-exclamation";
-
-
-        toast.innerHTML = `
-
-            <i
-                class="fa-solid ${icon}"
-            ></i>
-
-            <span>
-                ${escapeHTML(message)}
-            </span>
-
-        `;
-
-
-        container.appendChild(
-            toast
+    const date =
+        new Date(
+            Number(year),
+            Number(month) - 1,
+            Number(day)
         );
 
 
-        setTimeout(
-            () => {
+    return date.toLocaleDateString(
+        "en-US",
+        {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+        }
+    );
 
-                toast.style.opacity =
-                    "0";
-
-                toast.style.transform =
-                    "translateY(10px)";
+}
 
 
-                setTimeout(
-                    () => {
 
-                        toast.remove();
+function safeImageUrl(
+    url
+) {
 
-                    },
-                    250
-                );
+    const fallback =
+        "https://placehold.co/100x100/e5e7eb/555?text=NDF";
 
-            },
-            3500
+
+    if (!url) {
+
+        return fallback;
+
+    }
+
+
+    try {
+
+        const parsed =
+            new URL(url);
+
+
+        if (
+            parsed.protocol !== "http:" &&
+            parsed.protocol !== "https:"
+        ) {
+
+            return fallback;
+
+        }
+
+
+        return escapeAttribute(
+            parsed.href
         );
 
     }
+    catch {
+
+        return fallback;
+
+    }
+
+}
+
+
+
+function escapeHTML(
+    value
+) {
+
+    return String(
+        value ?? ""
+    )
+    .replace(
+        /&/g,
+        "&amp;"
+    )
+    .replace(
+        /</g,
+        "&lt;"
+    )
+    .replace(
+        />/g,
+        "&gt;"
+    )
+    .replace(
+        /"/g,
+        "&quot;"
+    )
+    .replace(
+        /'/g,
+        "&#039;"
+    );
+
+}
+
+
+
+function escapeAttribute(
+    value
+) {
+
+    return escapeHTML(
+        value
+    );
+
+}
+
+
+
+/* =========================================
+   TOAST
+========================================= */
+
+function showToast(
+    message,
+    type = "success"
+) {
+
+    const container =
+        document.getElementById(
+            "toastContainer"
+        );
+
+
+    const toast =
+        document.createElement(
+            "div"
+        );
+
+
+    toast.className =
+        `toast ${type}`;
+
+
+    const icon =
+        type === "success"
+
+            ? "fa-circle-check"
+
+            : "fa-circle-exclamation";
+
+
+    toast.innerHTML = `
+
+        <i
+            class="fa-solid ${icon}"
+        ></i>
+
+        <span>
+            ${escapeHTML(message)}
+        </span>
+
+    `;
+
+
+    container.appendChild(
+        toast
+    );
+
+
+    setTimeout(
+        () => {
+
+            toast.style.opacity =
+                "0";
+
+            toast.style.transform =
+                "translateY(10px)";
+
+
+            setTimeout(
+                () => {
+
+                    toast.remove();
+
+                },
+                250
+            );
+
+        },
+        3500
+    );
+
+}
 
 
 </script>
