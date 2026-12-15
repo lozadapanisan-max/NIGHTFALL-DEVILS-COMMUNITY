@@ -529,6 +529,13 @@ tbody tr:hover{background:rgba(215,25,32,.035)}
           <div class="form-group">
             <label>Logo / Profile Image URL</label>
             <input id="supporterLogo" type="url" placeholder="https://...">
+            <div class="form-help">You can use a public image URL, or upload an image below.</div>
+          </div>
+
+          <div class="form-group">
+            <label>Upload Logo / Profile Image</label>
+            <input id="supporterLogoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+            <div class="form-help">JPG, PNG, WEBP or GIF • Maximum 5MB. Uploaded images are stored in Firebase Storage so they work on other devices.</div>
           </div>
 
           <div class="form-group">
@@ -581,7 +588,7 @@ tbody tr:hover{background:rgba(215,25,32,.035)}
 <div class="toast-container" id="toastContainer"></div>
 
 <script type="module">
-import { auth, db } from "../firebase-config.js";
+import { app, auth, db } from "../firebase-config.js";
 
 import {
   onAuthStateChanged,
@@ -598,6 +605,13 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL
+} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-storage.js";
+
 const ADMIN_EMAILS = [
   "nightfalldevils@gmail.com",
   "richmond009hari@gmail.com"
@@ -610,7 +624,40 @@ let supporterFilter = "all";
 let editingSupporterId = null;
 let editingId = null;
 
+const storage = getStorage(app);
+
 const $ = id => document.getElementById(id);
+
+async function uploadSupporterImage(file) {
+  if (!file) return "";
+
+  const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+  if (!allowed.includes(file.type)) {
+    throw new Error("Please upload JPG, PNG, WEBP or GIF only.");
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("Image size must not exceed 5MB.");
+  }
+
+  if (!currentUser) {
+    throw new Error("Admin session is not active.");
+  }
+
+  const safeName = file.name
+    .replace(/[^a-zA-Z0-9._-]/g, "_")
+    .replace(/\s+/g, "_");
+
+  const storagePath = `charitySupporters/${currentUser.uid}/${Date.now()}_${safeName}`;
+  const storageRef = ref(storage, storagePath);
+
+  await uploadBytes(storageRef, file, {
+    contentType: file.type,
+    cacheControl: "public,max-age=31536000"
+  });
+
+  return await getDownloadURL(storageRef);
+}
 
 const sidebar = $("sidebar");
 const mobileMenu = $("mobileMenu");
@@ -851,6 +898,7 @@ function resetSupporterForm() {
   $("supporterVisible").value = "true";
   $("supporterAnonymous").value = "false";
   $("supporterShowAmount").value = "false";
+  $("supporterLogoFile").value = "";
   editingSupporterId = null;
   $("supporterModalTitle").textContent = "Add Supporter";
   $("saveSupporterBtn").innerHTML = `<i class="fa-solid fa-floppy-disk"></i>Save Supporter`;
@@ -931,9 +979,18 @@ $("supporterForm").addEventListener("submit", async e => {
     return;
   }
 
+  const selectedFile = $("supporterLogoFile").files?.[0] || null;
+
   $("saveSupporterBtn").disabled = true;
 
   try {
+    if (selectedFile) {
+      $("saveSupporterBtn").innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>Uploading image...`;
+      data.logoUrl = await uploadSupporterImage(selectedFile);
+    }
+
+    $("saveSupporterBtn").innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>Saving...`;
+
     if (editingSupporterId) {
       await updateDoc(doc(db, "charitySupporters", editingSupporterId), {
         ...data, updatedAt: serverTimestamp(), updatedBy: currentUser.email || ""
