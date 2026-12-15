@@ -1990,6 +1990,7 @@
             background:#171717;
             border:1px solid rgba(245,197,66,.3);
             margin:0;
+            display:block;
         }
         .sponsor-logo.fallback{
             display:grid;place-items:center;color:var(--gold);font-size:22px;
@@ -3420,6 +3421,14 @@
 
             charitySupporters = supporters;
 
+            console.info("NDF Charity supporters loaded:", supporters.map(item => ({
+                id: item.id,
+                name: item.displayName || item.name || "",
+                type: item.type || "",
+                logoUrl: getSupporterLogoUrl(item),
+                visible: item.visible
+            })));
+
             const sponsors =
                 supporters.filter(item =>
                     String(item.type || "").toLowerCase() === "sponsor"
@@ -3510,6 +3519,24 @@
     }
 
 
+    function getSupporterLogoUrl(item) {
+
+        const candidates = [
+            item.logoUrl,
+            item.imageUrl,
+            item.photoUrl,
+            item.logo,
+            item.profileImage,
+            item.profilePhoto
+        ];
+
+        return candidates
+            .map(value => String(value || "").trim())
+            .find(value => /^https?:\/\//i.test(value)) || "";
+
+    }
+
+
     function renderSponsor(item) {
 
         const name =
@@ -3517,12 +3544,19 @@
             item.name ||
             "Community Sponsor";
 
+        const logoUrl = getSupporterLogoUrl(item);
+
         const logo =
-            item.logoUrl
+            logoUrl
                 ? `<img class="sponsor-logo"
-                        src="${escapeHTML(item.logoUrl)}"
+                        src="${escapeHTML(logoUrl)}"
                         alt="${escapeHTML(name)}"
-                        onerror="this.outerHTML='<div class=&quot;sponsor-logo fallback&quot;><i class=&quot;fa-solid fa-handshake&quot;></i></div>'">`
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+                   <div class="sponsor-logo fallback" style="display:none">
+                        <i class="fa-solid fa-handshake"></i>
+                   </div>`
                 : `<div class="sponsor-logo fallback">
                         <i class="fa-solid fa-handshake"></i>
                    </div>`;
