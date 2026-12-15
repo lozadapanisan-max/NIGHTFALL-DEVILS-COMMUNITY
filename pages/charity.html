@@ -1962,17 +1962,20 @@
             gap:14px;
         }
         .sponsor-card{
-            min-height:150px;
+            min-height:96px;
             border:1px solid var(--line);
             border-radius:18px;
-            padding:20px;
+            padding:14px 16px;
             background:rgba(0,0,0,.25);
             display:flex;
-            flex-direction:column;
+            flex-direction:row;
             align-items:center;
-            justify-content:center;
-            text-align:center;
+            justify-content:flex-start;
+            gap:14px;
+            text-align:left;
             transition:.25s ease;
+            text-decoration:none;
+            color:inherit;
         }
         .sponsor-card:hover{
             transform:translateY(-4px);
@@ -1980,14 +1983,25 @@
             box-shadow:0 16px 35px rgba(0,0,0,.25);
         }
         .sponsor-logo{
-            width:64px;height:64px;border-radius:16px;object-fit:cover;
-            background:#171717;border:1px solid rgba(245,197,66,.3);
-            margin-bottom:12px;
+            width:64px;height:64px;
+            min-width:64px;
+            border-radius:16px;
+            object-fit:cover;
+            background:#171717;
+            border:1px solid rgba(245,197,66,.3);
+            margin:0;
         }
         .sponsor-logo.fallback{
             display:grid;place-items:center;color:var(--gold);font-size:22px;
         }
-        .sponsor-name{font-weight:800;font-size:14px}
+        .sponsor-info{
+            min-width:0;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            flex:1;
+        }
+        .sponsor-name{font-weight:800;font-size:14px;line-height:1.35;word-break:break-word}
         .sponsor-tier{
             margin-top:5px;color:var(--gold);font-size:9px;
             text-transform:uppercase;letter-spacing:1px;font-weight:800;
@@ -2028,6 +2042,8 @@
             .support-block{padding:18px}
             .sponsor-grid,.donor-list{grid-template-columns:1fr}
             .support-block-head{align-items:flex-start;flex-direction:column}
+            .sponsor-card{padding:13px;gap:12px}
+            .sponsor-logo{width:56px;height:56px;min-width:56px;border-radius:14px}
         }
 
 
@@ -3471,13 +3487,15 @@
 
         const content = `
             ${logo}
-            <div class="sponsor-name">${escapeHTML(name)}</div>
-            ${item.tier
-                ? `<div class="sponsor-tier">${escapeHTML(item.tier)}</div>`
-                : ""}
-            ${publicAmount(item)
-                ? `<div class="sponsor-tier">${publicAmount(item)}</div>`
-                : ""}
+            <div class="sponsor-info">
+                <div class="sponsor-name">${escapeHTML(name)}</div>
+                ${item.tier
+                    ? `<div class="sponsor-tier">${escapeHTML(item.tier)}</div>`
+                    : ""}
+                ${publicAmount(item)
+                    ? `<div class="sponsor-tier">${publicAmount(item)}</div>`
+                    : ""}
+            </div>
         `;
 
         if (item.websiteUrl) {
