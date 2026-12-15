@@ -2002,9 +2002,24 @@
             flex:1;
         }
         .sponsor-name{font-weight:800;font-size:14px;line-height:1.35;word-break:break-word}
+        .sponsor-meta{
+            display:flex;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:8px;
+            margin-top:7px;
+        }
         .sponsor-tier{
-            margin-top:5px;color:var(--gold);font-size:9px;
+            color:var(--gold);font-size:9px;
             text-transform:uppercase;letter-spacing:1px;font-weight:800;
+        }
+        .sponsor-amount{
+            padding-left:9px;
+            border-left:1px solid rgba(245,197,66,.55);
+            color:#fff;
+            font-size:12px;
+            font-weight:900;
+            letter-spacing:.2px;
         }
         .donor-list{
             display:grid;
@@ -3461,8 +3476,10 @@
 
         const amount = getSupporterAmount(item);
 
-        return item.showAmount === true && amount > 0
-            ? ` • ₱${formatNumber(amount, true)}`
+        // Show the sponsor amount whenever an amount is saved.
+        // This matches the sponsor sample layout.
+        return amount > 0
+            ? `₱${formatNumber(amount, true)}`
             : "";
 
     }
@@ -3489,11 +3506,11 @@
             ${logo}
             <div class="sponsor-info">
                 <div class="sponsor-name">${escapeHTML(name)}</div>
-                ${item.tier
-                    ? `<div class="sponsor-tier">${escapeHTML(item.tier)}</div>`
-                    : ""}
-                ${publicAmount(item)
-                    ? `<div class="sponsor-tier">${publicAmount(item)}</div>`
+                ${(item.tier || publicAmount(item))
+                    ? `<div class="sponsor-meta">
+                        ${item.tier ? `<div class="sponsor-tier">${escapeHTML(item.tier)}</div>` : ""}
+                        ${publicAmount(item) ? `<div class="sponsor-amount">${publicAmount(item)}</div>` : ""}
+                       </div>`
                     : ""}
             </div>
         `;
