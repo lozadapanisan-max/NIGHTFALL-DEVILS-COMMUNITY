@@ -529,13 +529,10 @@ tbody tr:hover{background:rgba(215,25,32,.035)}
           <div class="form-group">
             <label>Logo / Profile Image URL</label>
             <input id="supporterLogo" type="url" placeholder="https://...">
-            <div class="form-help">You can use a public image URL, or upload an image below.</div>
-          </div>
-
-          <div class="form-group">
-            <label>Upload Logo / Profile Image</label>
-            <input id="supporterLogoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
-            <div class="form-help">JPG, PNG, WEBP or GIF • Maximum 5MB. Uploaded images are stored in Firebase Storage so they work on other devices.</div>
+            <div class="form-help">Use a direct/public image URL ending in .jpg, .jpeg, .png, .webp, or another URL that opens the image itself.</div>
+            <div class="preview" id="supporterLogoPreview">
+              <img id="supporterLogoPreviewImg" alt="Sponsor image preview" referrerpolicy="no-referrer">
+            </div>
           </div>
 
           <div class="form-group">
@@ -588,7 +585,7 @@ tbody tr:hover{background:rgba(215,25,32,.035)}
 <div class="toast-container" id="toastContainer"></div>
 
 <script type="module">
-import { app, auth, db } from "../firebase-config.js";
+import { auth, db } from "../firebase-config.js";
 
 import {
   onAuthStateChanged,
@@ -605,13 +602,6 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
-import {
-  getStorage,
-  ref,
-  uploadBytes,
-  getDownloadURL
-} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-storage.js";
-
 const ADMIN_EMAILS = [
   "nightfalldevils@gmail.com",
   "richmond009hari@gmail.com"
@@ -624,40 +614,7 @@ let supporterFilter = "all";
 let editingSupporterId = null;
 let editingId = null;
 
-const storage = getStorage(app);
-
 const $ = id => document.getElementById(id);
-
-async function uploadSupporterImage(file) {
-  if (!file) return "";
-
-  const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-  if (!allowed.includes(file.type)) {
-    throw new Error("Please upload JPG, PNG, WEBP or GIF only.");
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    throw new Error("Image size must not exceed 5MB.");
-  }
-
-  if (!currentUser) {
-    throw new Error("Admin session is not active.");
-  }
-
-  const safeName = file.name
-    .replace(/[^a-zA-Z0-9._-]/g, "_")
-    .replace(/\s+/g, "_");
-
-  const storagePath = `charitySupporters/${currentUser.uid}/${Date.now()}_${safeName}`;
-  const storageRef = ref(storage, storagePath);
-
-  await uploadBytes(storageRef, file, {
-    contentType: file.type,
-    cacheControl: "public,max-age=31536000"
-  });
-
-  return await getDownloadURL(storageRef);
-}
 
 const sidebar = $("sidebar");
 const mobileMenu = $("mobileMenu");
@@ -844,6 +801,37 @@ function supporterBadge(type) {
   </span>`;
 }
 
+function getSupporterLogoUrl(item) {
+  const candidates = [
+    item.logoUrl,
+    item.imageUrl,
+    item.photoUrl,
+    item.logo,
+    item.profileImage,
+    item.profilePhoto
+  ];
+
+  return candidates
+    .map(value => String(value || "").trim())
+    .find(value => /^https?:\/\//i.test(value)) || "";
+}
+
+function renderLogoPreview(url) {
+  const preview = $("supporterLogoPreview");
+  const image = $("supporterLogoPreviewImg");
+  if (!preview || !image) return;
+
+  const cleanUrl = String(url || "").trim();
+  if (!/^https?:\/\//i.test(cleanUrl)) {
+    preview.style.display = "none";
+    image.removeAttribute("src");
+    return;
+  }
+
+  image.src = cleanUrl;
+  preview.style.display = "block";
+}
+
 function renderSupporters() {
   const filtered = supporters.filter(item =>
     supporterFilter === "all" ||
@@ -862,8 +850,10 @@ function renderSupporters() {
   $("supporterTable").innerHTML = filtered.map(item => {
     const name = item.name || item.displayName || "Supporter";
     const displayName = item.anonymous ? "Anonymous Supporter" : name;
-    const img = item.logoUrl
-      ? `<img class="supporter-logo" src="${escapeHtml(item.logoUrl)}" alt="" onerror="this.style.display='none'">`
+    const logoUrl = getSupporterLogoUrl(item);
+    const img = logoUrl
+      ? `<img class="supporter-logo" src="${escapeHtml(logoUrl)}" alt="${escapeHtml(displayName)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+         <div class="supporter-logo" style="display:none;place-items:center;color:#f5c542"><i class="fa-solid fa-heart"></i></div>`
       : `<div class="supporter-logo" style="display:grid;place-items:center;color:#f5c542"><i class="fa-solid fa-heart"></i></div>`;
     const amount = Number(item.amount || 0) > 0 ? Number(item.amount).toLocaleString() : "—";
     return `<tr>
@@ -894,11 +884,11 @@ function renderSupporters() {
 
 function resetSupporterForm() {
   $("supporterForm").reset();
+  renderLogoPreview("");
   $("supporterType").value = "sponsor";
   $("supporterVisible").value = "true";
   $("supporterAnonymous").value = "false";
   $("supporterShowAmount").value = "false";
-  $("supporterLogoFile").value = "";
   editingSupporterId = null;
   $("supporterModalTitle").textContent = "Add Supporter";
   $("saveSupporterBtn").innerHTML = `<i class="fa-solid fa-floppy-disk"></i>Save Supporter`;
@@ -911,7 +901,8 @@ function fillSupporterForm(item) {
   $("supporterTier").value = item.tier || "";
   $("supporterEvent").value = item.eventTitle || "";
   $("supporterAmount").value = item.amount ?? "";
-  $("supporterLogo").value = item.logoUrl || "";
+  $("supporterLogo").value = getSupporterLogoUrl(item);
+  renderLogoPreview(getSupporterLogoUrl(item));
   $("supporterWebsite").value = item.websiteUrl || "";
   $("supporterVisible").value = item.visible === false ? "false" : "true";
   $("supporterAnonymous").value = item.anonymous ? "true" : "false";
@@ -929,6 +920,15 @@ function updateSupporterFieldVisibility() {
   $("anonymousGroup").style.display = isSponsor ? "none" : "";
   $("showAmountGroup").style.display = isSponsor ? "none" : "";
 }
+
+$("supporterLogo").addEventListener("input", e => {
+  renderLogoPreview(e.target.value);
+});
+
+$("supporterLogoPreviewImg").addEventListener("error", () => {
+  $("supporterLogoPreview").style.display = "block";
+  showToast("Image URL problem", "The URL does not return a viewable image. Use a direct/public image URL.", "error");
+});
 
 function openSupporterAdd() {
   resetSupporterForm();
@@ -958,6 +958,7 @@ function collectSupporterData() {
     eventTitle: $("supporterEvent").value.trim(),
     amount: Number($("supporterAmount").value || 0),
     logoUrl: $("supporterLogo").value.trim(),
+    imageUrl: $("supporterLogo").value.trim(),
     websiteUrl: $("supporterWebsite").value.trim(),
     visible: $("supporterVisible").value === "true",
     anonymous: type === "donator" && $("supporterAnonymous").value === "true",
@@ -979,18 +980,14 @@ $("supporterForm").addEventListener("submit", async e => {
     return;
   }
 
-  const selectedFile = $("supporterLogoFile").files?.[0] || null;
+  if (data.logoUrl && !/^https?:\/\//i.test(data.logoUrl)) {
+    showToast("Invalid image URL", "Please use a complete http:// or https:// image URL.", "error");
+    return;
+  }
 
   $("saveSupporterBtn").disabled = true;
 
   try {
-    if (selectedFile) {
-      $("saveSupporterBtn").innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>Uploading image...`;
-      data.logoUrl = await uploadSupporterImage(selectedFile);
-    }
-
-    $("saveSupporterBtn").innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>Saving...`;
-
     if (editingSupporterId) {
       await updateDoc(doc(db, "charitySupporters", editingSupporterId), {
         ...data, updatedAt: serverTimestamp(), updatedBy: currentUser.email || ""
