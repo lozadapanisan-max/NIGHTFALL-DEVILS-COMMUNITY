@@ -289,6 +289,11 @@ body{
 .logout-btn:hover{background:linear-gradient(135deg,var(--red),#9f1015)}
 
 .main{background:transparent}
+.main{position:relative;isolation:isolate}
+.main::before{
+  content:"";position:fixed;inset:78px 0 0 250px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));
+}
 .topbar{
   background:rgba(5,5,5,.90);
   border-bottom:1px solid rgba(215,25,32,.35);
@@ -447,7 +452,11 @@ tbody tr:hover{background:rgba(215,25,32,.045)}
   --line-red:rgba(215,25,32,.38);
 }
 body{
-  background:linear-gradient(135deg,#1a1a1a 0%,#121212 52%,#190b0c 100%);
+  background:
+    radial-gradient(circle at 18% 22%,rgba(255,0,55,.92) 0%,rgba(255,0,55,.38) 22%,transparent 48%),
+    radial-gradient(circle at 82% 28%,rgba(255,112,0,.94) 0%,rgba(255,92,0,.48) 24%,transparent 52%),
+    linear-gradient(135deg,#ff003b 0%,#ff2d1a 38%,#ff6500 68%,#ff003b 100%);
+  background-attachment:fixed;
   color:var(--text);
 }
 .sidebar{
@@ -470,6 +479,11 @@ body{
 }
 .sidebar-bottom{background:#151515;border-top:1px solid rgba(255,255,255,.12)}
 .main{background:transparent}
+.main{position:relative;isolation:isolate}
+.main::before{
+  content:"";position:fixed;inset:78px 0 0 250px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));
+}
 .topbar{
   background:rgba(25,25,25,.94);
   border-bottom:1px solid rgba(215,25,32,.38);
@@ -541,7 +555,13 @@ tbody tr:hover{background:rgba(215,25,32,.08)}
 .toast{background:#252525;border-color:rgba(255,255,255,.15)}
 .empty-state{color:#999}.empty-state h3{color:#ddd}.empty-state i{color:#d71920}
 @media(max-width:760px){
-  body{background:linear-gradient(160deg,#1b1b1b,#111 65%,#190b0c)}
+  body{
+    background:
+      radial-gradient(circle at 20% 15%,rgba(255,0,55,.95) 0%,rgba(255,0,55,.35) 28%,transparent 55%),
+      radial-gradient(circle at 85% 25%,rgba(255,112,0,.95) 0%,rgba(255,92,0,.45) 28%,transparent 58%),
+      linear-gradient(160deg,#ff003b 0%,#ff4210 55%,#ff003b 100%);
+    background-attachment:fixed;
+  }
   .topbar{background:rgba(25,25,25,.97)}
   .stat-card{background:linear-gradient(145deg,#252525,#1d1d1d)}
   .table-container,.supporter-section{border-radius:15px}
