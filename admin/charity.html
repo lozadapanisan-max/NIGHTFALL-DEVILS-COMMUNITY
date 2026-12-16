@@ -227,6 +227,207 @@ tbody tr:hover{background:rgba(215,25,32,.035)}
   .toast-container{left:10px;right:10px}
   .toast{min-width:0;max-width:none}
 }
+
+
+/* =========================================================
+   NDF PUBLIC CHARITY THEME — ADMIN VISUAL SYNC
+   Keeps the admin layout/functions, but matches page/charity.html.
+========================================================= */
+:root{
+  --red:#d71920;
+  --red-dark:#8f0e13;
+  --red-soft:rgba(215,25,32,.15);
+  --gold:#f5c542;
+  --gold-soft:rgba(245,197,66,.12);
+  --black:#030303;
+  --bg:#080808;
+  --panel:#101010;
+  --panel-2:#151515;
+  --white:#fff;
+  --text:#eee;
+  --muted:#a7a7a7;
+  --line:rgba(255,255,255,.10);
+  --line-red:rgba(215,25,32,.42);
+  --shadow:0 20px 60px rgba(0,0,0,.38);
+  --radius:18px;
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(circle at top,#2a0909 0%,#090909 42%,#030303 100%);
+  color:var(--text);
+}
+
+.sidebar{
+  background:rgba(5,5,5,.96);
+  border-right:1px solid rgba(215,25,32,.32);
+  box-shadow:12px 0 40px rgba(0,0,0,.22);
+}
+.sidebar-brand{
+  border-bottom:1px solid rgba(215,25,32,.28);
+}
+.sidebar-link{
+  border:1px solid transparent;
+}
+.sidebar-link:hover{
+  background:rgba(215,25,32,.10);
+  color:#fff;
+  border-color:rgba(215,25,32,.18);
+}
+.sidebar-link.active{
+  background:linear-gradient(90deg,rgba(215,25,32,.20),rgba(215,25,32,.04));
+  color:#fff;
+  border-left:3px solid var(--red);
+  border-top-color:rgba(215,25,32,.18);
+  border-right-color:rgba(215,25,32,.18);
+  border-bottom-color:rgba(215,25,32,.18);
+}
+.sidebar-icon{color:var(--gold)}
+.sidebar-bottom{border-top:1px solid rgba(215,25,32,.24)}
+.logout-btn{border-color:rgba(215,25,32,.42);background:rgba(215,25,32,.08)}
+.logout-btn:hover{background:linear-gradient(135deg,var(--red),#9f1015)}
+
+.main{background:transparent}
+.topbar{
+  background:rgba(5,5,5,.90);
+  border-bottom:1px solid rgba(215,25,32,.35);
+  backdrop-filter:blur(16px);
+}
+.page-heading h1 span{color:var(--red)}
+.page-heading p{color:var(--muted)}
+.content{padding:28px}
+
+.stat-card{
+  border:1px solid var(--line-red);
+  border-radius:var(--radius);
+  background:linear-gradient(145deg,rgba(215,25,32,.16),rgba(255,255,255,.025));
+  box-shadow:0 14px 35px rgba(0,0,0,.20);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.stat-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(245,197,66,.55);
+  box-shadow:0 18px 45px rgba(215,25,32,.12);
+}
+.stat-icon{
+  border-color:rgba(215,25,32,.28);
+  background:rgba(215,25,32,.12);
+  color:var(--gold);
+}
+
+.toolbar{margin-bottom:18px}
+.search-box input{
+  height:44px;
+  background:rgba(255,255,255,.045);
+  border-color:var(--line);
+  border-radius:10px;
+}
+.search-box input:focus{
+  border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(215,25,32,.08);
+}
+.btn{border-radius:10px;min-height:42px}
+.btn-primary{
+  border:1px solid var(--red);
+  background:linear-gradient(135deg,var(--red),#9f1015);
+  box-shadow:0 10px 30px rgba(215,25,32,.20);
+}
+.btn-primary:hover{background:linear-gradient(135deg,#ef2028,#a90f15)}
+.btn-secondary{
+  border:1px solid rgba(245,197,66,.35);
+  background:rgba(245,197,66,.06);
+  color:var(--gold);
+}
+.btn-secondary:hover{background:rgba(245,197,66,.11);border-color:var(--gold);color:#fff}
+.btn-danger{background:#7f1115;border:1px solid rgba(215,25,32,.35)}
+
+.table-container,.supporter-section{
+  background:linear-gradient(145deg,rgba(215,25,32,.07),rgba(10,10,10,.96));
+  border:1px solid var(--line-red);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.table-container{overflow:auto}
+table{background:transparent}
+th{background:rgba(16,16,16,.96);color:#9b9b9b;border-bottom:1px solid rgba(215,25,32,.18)}
+td{border-bottom:1px solid rgba(255,255,255,.07)}
+tbody tr:hover{background:rgba(215,25,32,.045)}
+.event-thumb,.supporter-logo{
+  border:1px solid rgba(215,25,32,.28);
+  border-radius:10px;
+  background:#111;
+  box-shadow:0 8px 20px rgba(0,0,0,.22);
+}
+.badge{border-radius:999px}
+.empty-state{padding:70px 20px}
+.empty-state i{color:var(--red)}
+
+.supporter-section{padding:22px;margin-top:24px}
+.supporter-head{margin-bottom:18px}
+.supporter-head h2{font-size:18px}
+.supporter-head p{color:var(--muted)}
+.supporter-tabs{margin-bottom:16px}
+.supporter-tab{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.035);
+  color:#cfcfcf;
+  border-radius:999px;
+  padding:8px 13px;
+}
+.supporter-tab:hover,.supporter-tab.active{
+  border-color:var(--red);
+  background:rgba(215,25,32,.13);
+  color:var(--gold);
+}
+.supporter-table{
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:12px;
+  overflow:auto;
+}
+
+.modal{
+  background:rgba(0,0,0,.78);
+  backdrop-filter:blur(8px);
+}
+.modal-box{
+  border:1px solid var(--red);
+  border-radius:20px;
+  background:linear-gradient(145deg,#170708,#090909 55%);
+  box-shadow:0 30px 100px rgba(0,0,0,.65);
+}
+.modal-header,.modal-footer{
+  background:rgba(10,10,10,.96);
+  border-color:var(--line);
+}
+.modal-header h2{font-size:18px}
+.close-btn{border-color:rgba(255,255,255,.12);background:#151515}
+.close-btn:hover{background:var(--red);border-color:var(--red)}
+.form-group label{color:#c7c7c7}
+.form-group input,.form-group textarea,.form-group select{
+  background:#090909;
+  border-color:rgba(255,255,255,.12);
+  border-radius:10px;
+}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{
+  border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(215,25,32,.08);
+}
+.preview{border-color:rgba(215,25,32,.24);background:#070707}
+
+.toast{border-radius:12px;background:#101010;border-color:rgba(255,255,255,.12)}
+.toast.success{border-color:rgba(34,197,94,.5)}
+.toast.error{border-color:rgba(215,25,32,.65)}
+
+@media(max-width:760px){
+  body{background:radial-gradient(circle at top,#250808 0%,#090909 38%,#030303 100%)}
+  .content{padding:15px}
+  .topbar{background:rgba(5,5,5,.96)}
+  .sidebar{box-shadow:15px 0 50px rgba(0,0,0,.55)}
+  .stat-card{border-radius:15px}
+  .table-container,.supporter-section{border-radius:15px}
+}
+
 </style>
 </head>
 
@@ -599,7 +800,8 @@ import {
   updateDoc,
   deleteDoc,
   doc,
-  serverTimestamp
+  serverTimestamp,
+  deleteField
 } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
 const ADMIN_EMAILS = [
@@ -728,7 +930,7 @@ function renderTable() {
 
   table.innerHTML = filtered.map(event => {
     const img = event.imageUrl
-      ? `<img class="event-thumb" src="${escapeHtml(event.imageUrl)}" alt="" onerror="this.style.display='none'">`
+      ? `<img class="event-thumb" src="${escapeHtml(event.imageUrl)}" alt="" onerror="this.onerror=null;this.src='https://placehold.co/96x96/101010/f5c542?text=NDF'">`
       : `<div class="event-thumb" style="display:grid;place-items:center;color:#777"><i class="fa-solid fa-heart"></i></div>`;
 
     const impact = Number(event.beneficiaries || 0).toLocaleString();
@@ -1177,7 +1379,7 @@ async function toggleVisibility(id) {
   try {
     await updateDoc(doc(db, "charityEvents", id), {
       status: nextStatus,
-      previousStatus: event.status === "hidden" ? undefined : event.status,
+      previousStatus: event.status === "hidden" ? deleteField() : event.status,
       updatedAt: serverTimestamp(),
       updatedBy: currentUser?.email || ""
     });
