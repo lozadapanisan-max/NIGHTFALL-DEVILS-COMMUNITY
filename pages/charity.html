@@ -2405,6 +2405,87 @@
             color: var(--red) !important;
         }
 
+
+        /* =========================================================
+           DONATION PROGRESS
+        ========================================================= */
+
+        .donation-progress-card {
+            position: relative;
+            z-index: 1;
+            margin-top: 20px;
+            padding: 18px;
+            border: 1px solid rgba(215,25,32,.20);
+            border-radius: 16px;
+            background: rgba(0,0,0,.16);
+        }
+
+        .donation-progress-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .donation-progress-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #111111;
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .donation-progress-label i { color: var(--red) !important; }
+        .donation-progress-percent { color: var(--red); font-size: 18px; font-weight: 900; }
+
+        .donation-progress-amounts {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .donation-collected { color: #111111; font-size: 20px; font-weight: 900; }
+        .donation-goal { color: #555555; font-size: 11px; font-weight: 700; text-align: right; }
+
+        .donation-progress-track {
+            width: 100%;
+            height: 12px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #ececec;
+            border: 1px solid rgba(0,0,0,.08);
+        }
+
+        .donation-progress-bar {
+            width: 0%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #d71920, #f5c542);
+            transition: width .45s ease;
+        }
+
+        .donation-progress-note { margin-top: 8px; color: #666666; font-size: 10px; line-height: 1.5; }
+        .donation-progress-live { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: #555555; font-size: 10px; font-weight: 700; }
+        .donation-progress-live i { color: #d71920 !important; }
+
+        .event-mini-progress {
+            margin-top: 15px;
+            padding: 10px 11px;
+            border: 1px solid rgba(215,25,32,.16);
+            border-radius: 10px;
+            background: rgba(215,25,32,.035);
+        }
+
+        .event-mini-progress-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #777; font-size: 9px; font-weight: 700; }
+        .event-mini-progress-head i { color: var(--red); margin-right: 4px; }
+        .event-mini-progress-head strong { color: #222; font-size: 9px; }
+        .event-mini-progress-track { width: 100%; height: 7px; margin-top: 7px; overflow: hidden; border-radius: 999px; background: #ececec; }
+        .event-mini-progress-bar { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), var(--gold)); }
+
         /* Modal */
         .modal,
         .modal-overlay,
@@ -2610,6 +2691,14 @@
             .transparency-summary {
                 grid-template-columns: 1fr;
             }
+
+            .donation-progress-amounts {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .donation-goal { text-align: left; }
+            .donation-progress-card { padding: 15px; }
         }
 
     </style>
@@ -3086,6 +3175,36 @@
                 <i class="fa-solid fa-file-circle-check"></i>
                 <strong>Final Report</strong>
                 <small>Final charity report</small>
+            </div>
+
+        </div>
+
+        <div class="donation-progress-card" aria-live="polite">
+
+            <div class="donation-progress-head">
+                <div class="donation-progress-label">
+                    <i class="fa-solid fa-heart-circle-check"></i>
+                    LIVE DONATION COLLECTION
+                </div>
+                <strong class="donation-progress-percent" id="donationProgressPercent">0%</strong>
+            </div>
+
+            <div class="donation-progress-amounts">
+                <div class="donation-collected" id="donationCollectedAmount">₱0.00 collected</div>
+                <div class="donation-goal" id="donationGoalAmount">Goal: ₱0.00</div>
+            </div>
+
+            <div class="donation-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Donation collection progress">
+                <div class="donation-progress-bar" id="donationProgressBar"></div>
+            </div>
+
+            <div class="donation-progress-note" id="donationProgressNote">
+                Collected amount is calculated from published donator records.
+            </div>
+
+            <div class="donation-progress-live">
+                <i class="fa-solid fa-rotate"></i>
+                Automatically updated from Firestore records
             </div>
 
         </div>
@@ -3731,15 +3850,59 @@
     }
 
 
+    function getSupporterEventId(item) {
+
+        return String(
+            item.eventId ||
+            item.charityEventId ||
+            item.eventID ||
+            ""
+        ).trim();
+
+    }
+
+
+    function getPublicDonators() {
+
+        return charitySupporters.filter(item =>
+            item.visible !== false &&
+            String(item.type || "").toLowerCase() === "donator" &&
+            getSupporterAmount(item) > 0
+        );
+
+    }
+
+
+    function getEventCollectedAmount(event) {
+
+        const eventId = String(event?.id || "").trim();
+
+        if (!eventId) return 0;
+
+        return getPublicDonators()
+            .filter(item => getSupporterEventId(item) === eventId)
+            .reduce((total, item) => total + getSupporterAmount(item), 0);
+
+    }
+
+
+    function getManualRaisedForEventsWithoutDonations() {
+
+        return charityEvents.reduce((total, event) => {
+
+            if (getEventCollectedAmount(event) > 0) return total;
+
+            return total + numberValue(event.amountRaised);
+
+        }, 0);
+
+    }
+
+
     function updateTransparencyAmounts() {
 
         const totalGoal = charityEvents.reduce(
             (total, event) => total + numberValue(event.donationGoal),
-            0
-        );
-
-        const totalRaised = charityEvents.reduce(
-            (total, event) => total + numberValue(event.amountRaised),
             0
         );
 
@@ -3749,11 +3912,7 @@
             item.showAmount === true
         );
 
-        const publicDonators = charitySupporters.filter(item =>
-            item.visible !== false &&
-            String(item.type || "").toLowerCase() === "donator" &&
-            item.showAmount === true
-        );
+        const publicDonators = getPublicDonators();
 
         const sponsorContributions = publicSponsors.reduce(
             (total, item) => total + getSupporterAmount(item),
@@ -3764,6 +3923,15 @@
             (total, item) => total + getSupporterAmount(item),
             0
         );
+
+        // Donator records are the primary source for the live collection total.
+        // Existing manual event.amountRaised values remain a fallback only for
+        // events that have no linked donator records.
+        const manualRaisedFallback =
+            getManualRaisedForEventsWithoutDonations();
+
+        const totalRaised =
+            donatorContributions + manualRaisedFallback;
 
         const supporterContributions =
             sponsorContributions + donatorContributions;
@@ -3782,6 +3950,12 @@
         const donatorTotalEl = document.getElementById("transparencyDonatorTotal");
         const supporterTotalEl = document.getElementById("transparencySupporterTotal");
 
+        const donationCollectedEl = document.getElementById("donationCollectedAmount");
+        const donationGoalEl = document.getElementById("donationGoalAmount");
+        const donationProgressPercentEl = document.getElementById("donationProgressPercent");
+        const donationProgressBarEl = document.getElementById("donationProgressBar");
+        const donationProgressNoteEl = document.getElementById("donationProgressNote");
+
         if (goalEl) {
             goalEl.textContent = totalGoal > 0
                 ? `Goal: ₱${formatNumber(totalGoal, true)}`
@@ -3789,9 +3963,7 @@
         }
 
         if (raisedEl) {
-            raisedEl.textContent = totalRaised > 0
-                ? `Raised: ₱${formatNumber(totalRaised, true)}`
-                : "Amount Raised: Not recorded";
+            raisedEl.textContent = `Amount Collected: ₱${formatNumber(totalRaised, true)}`;
         }
 
         if (progressEl) {
@@ -3800,28 +3972,46 @@
                 : "Progress will appear when a goal is recorded";
         }
 
-        if (totalGoalEl) {
-            totalGoalEl.textContent = `₱${formatNumber(totalGoal, true)}`;
+        if (totalGoalEl) totalGoalEl.textContent = `₱${formatNumber(totalGoal, true)}`;
+        if (totalRaisedEl) totalRaisedEl.textContent = `₱${formatNumber(totalRaised, true)}`;
+        if (overallProgressEl) overallProgressEl.textContent = `${progress.toFixed(0)}%`;
+        if (sponsorTotalEl) sponsorTotalEl.textContent = `₱${formatNumber(sponsorContributions, true)}`;
+        if (donatorTotalEl) donatorTotalEl.textContent = `₱${formatNumber(donatorContributions, true)}`;
+        if (supporterTotalEl) supporterTotalEl.textContent = `₱${formatNumber(supporterContributions, true)}`;
+
+        if (donationCollectedEl) {
+            donationCollectedEl.textContent = `₱${formatNumber(totalRaised, true)} collected`;
         }
 
-        if (totalRaisedEl) {
-            totalRaisedEl.textContent = `₱${formatNumber(totalRaised, true)}`;
+        if (donationGoalEl) {
+            donationGoalEl.textContent = totalGoal > 0
+                ? `Goal: ₱${formatNumber(totalGoal, true)}`
+                : "Goal: Not recorded";
         }
 
-        if (overallProgressEl) {
-            overallProgressEl.textContent = `${progress.toFixed(0)}%`;
+        if (donationProgressPercentEl) {
+            donationProgressPercentEl.textContent = `${progress.toFixed(0)}%`;
         }
 
-        if (sponsorTotalEl) {
-            sponsorTotalEl.textContent = `₱${formatNumber(sponsorContributions, true)}`;
+        if (donationProgressBarEl) {
+            donationProgressBarEl.style.width = `${progress}%`;
         }
 
-        if (donatorTotalEl) {
-            donatorTotalEl.textContent = `₱${formatNumber(donatorContributions, true)}`;
+        const progressTrack = donationProgressBarEl?.parentElement;
+        if (progressTrack) {
+            progressTrack.setAttribute("aria-valuenow", progress.toFixed(0));
         }
 
-        if (supporterTotalEl) {
-            supporterTotalEl.textContent = `₱${formatNumber(supporterContributions, true)}`;
+        if (donationProgressNoteEl) {
+            if (totalGoal > 0) {
+                const remaining = Math.max(0, totalGoal - totalRaised);
+                donationProgressNoteEl.textContent = remaining > 0
+                    ? `₱${formatNumber(remaining, true)} remaining to reach the published goal.`
+                    : "The published donation goal has been reached.";
+            } else {
+                donationProgressNoteEl.textContent =
+                    "Collected amount is calculated from published donator records.";
+            }
         }
 
     }
@@ -4150,6 +4340,35 @@
                     </div>
 
 
+                    ${
+                        numberValue(event.donationGoal) > 0
+                            ? `
+                                <div class="event-mini-progress" aria-label="Donation progress">
+                                    <div class="event-mini-progress-head">
+                                        <span>
+                                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                                            Collected
+                                        </span>
+                                        <strong>${escapeHTML(
+                                            formatNumber(
+                                                getEventCollectedAmount(event) > 0
+                                                    ? getEventCollectedAmount(event)
+                                                    : numberValue(event.amountRaised),
+                                                true
+                                            )
+                                        )} / ${escapeHTML(
+                                            formatNumber(numberValue(event.donationGoal), true)
+                                        )}</strong>
+                                    </div>
+                                    <div class="event-mini-progress-track">
+                                        <div class="event-mini-progress-bar" style="width:${Math.min(100, ((getEventCollectedAmount(event) > 0 ? getEventCollectedAmount(event) : numberValue(event.amountRaised)) / numberValue(event.donationGoal)) * 100)}%"></div>
+                                    </div>
+                                </div>
+                            `
+                            : ""
+                    }
+
+
                     <div class="event-footer">
 
                         <div class="beneficiary">
@@ -4337,10 +4556,15 @@
                 }
 
                 ${
-                    event.amountRaised
+                    (getEventCollectedAmount(event) > 0 || numberValue(event.amountRaised) > 0)
                         ? infoBox(
-                            "Amount Raised",
-                            `₱${formatNumber(event.amountRaised, true)}`
+                            "Amount Collected",
+                            `₱${formatNumber(
+                                getEventCollectedAmount(event) > 0
+                                    ? getEventCollectedAmount(event)
+                                    : numberValue(event.amountRaised),
+                                true
+                            )}`
                         )
                         : ""
                 }
