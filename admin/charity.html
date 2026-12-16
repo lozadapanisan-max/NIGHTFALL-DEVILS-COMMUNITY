@@ -567,6 +567,54 @@ tbody tr:hover{background:rgba(215,25,32,.08)}
   .table-container,.supporter-section{border-radius:15px}
 }
 
+
+
+/* =========================================================
+   NDF EVENT VIEW — RESPONSIVE POPUP
+========================================================= */
+.view-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.62);backdrop-filter:blur(8px);z-index:5000}
+.view-modal.show{display:flex}
+.view-box{width:min(900px,100%);max-height:min(90vh,820px);overflow:auto;background:linear-gradient(145deg,#303030,#1d1d1d);border:1px solid rgba(245,197,66,.42);border-radius:22px;box-shadow:0 25px 80px rgba(0,0,0,.55);color:#fff}
+.view-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 22px;background:linear-gradient(90deg,#d71920,#ff6a00);border-bottom:1px solid rgba(255,255,255,.18)}
+.view-head h2{font-size:20px;font-weight:800;line-height:1.2}
+.view-close{width:40px;height:40px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(0,0,0,.2);color:#fff;font-size:18px}
+.view-content{padding:22px}
+.view-hero{display:grid;grid-template-columns:260px 1fr;gap:22px;margin-bottom:22px}
+.view-image{width:100%;height:260px;border-radius:18px;object-fit:cover;background:#222;border:1px solid rgba(255,255,255,.13)}
+.view-image-empty{width:100%;height:260px;border-radius:18px;background:linear-gradient(135deg,#d71920,#ff6a00);display:grid;place-items:center;font-size:64px;color:#fff}
+.view-title{font-size:28px;font-weight:800;margin-bottom:8px}
+.view-subtitle{color:#bbb;line-height:1.6;margin-bottom:14px}
+.view-badges{display:flex;gap:8px;flex-wrap:wrap}
+.view-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.view-item{padding:15px;border-radius:14px;background:#242424;border:1px solid rgba(255,255,255,.1)}
+.view-item label{display:block;color:#999;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:6px}
+.view-item strong{display:block;color:#fff;font-size:14px;line-height:1.5;word-break:break-word}
+.view-description{margin-top:12px;padding:17px;border-radius:14px;background:#242424;border:1px solid rgba(255,255,255,.1)}
+.view-description label{display:block;color:#f5c542;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.view-description p{color:#ddd;line-height:1.75;white-space:pre-wrap}
+.view-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.view-links a{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border-radius:10px;background:#303030;border:1px solid rgba(255,255,255,.13);color:#fff;font-weight:700;font-size:12px}
+.view-links a:hover{border-color:#f5c542;color:#f5c542}
+.view-footer{display:flex;justify-content:flex-end;gap:10px;padding:16px 22px;background:#222;border-top:1px solid rgba(255,255,255,.1);position:sticky;bottom:0}
+.view-footer .btn{min-width:110px}
+@media(max-width:700px){
+  .view-modal{padding:8px}
+  .view-box{max-height:94vh;border-radius:16px}
+  .view-head{padding:14px 15px}
+  .view-head h2{font-size:16px}
+  .view-content{padding:14px}
+  .view-hero{grid-template-columns:1fr;gap:14px}
+  .view-image,.view-image-empty{height:210px}
+  .view-title{font-size:22px}
+  .view-grid{grid-template-columns:1fr}
+  .view-footer{padding:12px 14px;display:grid;grid-template-columns:1fr 1fr}
+  .view-footer .btn{width:100%;min-width:0}
+}
+@media(min-width:701px) and (max-width:1100px){
+  .view-box{width:min(760px,100%)}
+  .view-hero{grid-template-columns:210px 1fr}
+  .view-image,.view-image-empty{height:210px}
+}
 </style>
 </head>
 
@@ -708,6 +756,20 @@ tbody tr:hover{background:rgba(215,25,32,.08)}
     </section>
   </section>
 </main>
+
+<div class="view-modal" id="eventViewModal" aria-hidden="true">
+  <div class="view-box" role="dialog" aria-modal="true" aria-labelledby="eventViewTitle">
+    <div class="view-head">
+      <h2><i class="fa-solid fa-hand-holding-heart"></i> Charity Event Details</h2>
+      <button class="view-close" id="closeEventView" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="view-content" id="eventViewContent"></div>
+    <div class="view-footer">
+      <button class="btn btn-secondary" id="closeEventViewBtn" type="button"><i class="fa-solid fa-xmark"></i> Close</button>
+      <button class="btn btn-primary" id="editFromViewBtn" type="button"><i class="fa-solid fa-pen"></i> Edit Event</button>
+    </div>
+  </div>
+</div>
 
 <div class="modal" id="charityModal">
   <div class="modal-box">
@@ -968,6 +1030,9 @@ const form = $("charityForm");
 const saveBtn = $("saveBtn");
 const imagePreview = $("imagePreview");
 const previewImg = $("previewImg");
+const eventViewModal = $("eventViewModal");
+const eventViewContent = $("eventViewContent");
+let viewingEventId = null;
 
 const fields = [
   "eventTitle","eventType","beneficiary","eventDate","location","organizer",
@@ -1090,8 +1155,8 @@ function renderTable() {
       <td>${impact} supported</td>
       <td>
         <div class="actions">
-          <button class="btn btn-secondary btn-small" data-edit="${event.id}" title="Edit">
-            <i class="fa-solid fa-pen"></i>
+          <button class="btn btn-primary btn-small" data-view="${event.id}" title="View details">
+            <i class="fa-solid fa-eye"></i>
           </button>
           <button class="btn btn-secondary btn-small" data-toggle="${event.id}" title="Toggle visibility">
             <i class="fa-solid ${event.status === "hidden" ? "fa-eye" : "fa-eye-slash"}"></i>
@@ -1106,6 +1171,10 @@ function renderTable() {
 
   table.querySelectorAll("[data-edit]").forEach(btn => {
     btn.addEventListener("click", () => openEdit(btn.dataset.edit));
+  });
+
+  table.querySelectorAll("[data-view]").forEach(btn => {
+    btn.addEventListener("click", () => openEventView(btn.dataset.view));
   });
 
   table.querySelectorAll("[data-toggle]").forEach(btn => {
@@ -1388,6 +1457,66 @@ async function deleteSupporter(id) {
   }
 }
 
+function openEventView(id) {
+  const event = charityEvents.find(x => x.id === id);
+  if (!event) return;
+  viewingEventId = id;
+
+  const image = event.imageUrl
+    ? `<img class="view-image" src="${escapeHtml(event.imageUrl)}" alt="${escapeHtml(event.eventTitle || "Charity Event")}" onerror="this.onerror=null;this.src='https://placehold.co/900x600/d71920/ffffff?text=NDF+CHARITY'">`
+    : `<div class="view-image-empty"><i class="fa-solid fa-hand-holding-heart"></i></div>`;
+
+  const amountRaised = Number(event.amountRaised || 0);
+  const donationGoal = Number(event.donationGoal || 0);
+  const progress = donationGoal > 0 ? Math.min(100, (amountRaised / donationGoal) * 100) : 0;
+
+  eventViewContent.innerHTML = `
+    <div class="view-hero">
+      ${image}
+      <div>
+        <div class="view-title" id="eventViewTitle">${escapeHtml(event.eventTitle || "Untitled Charity Event")}</div>
+        <div class="view-subtitle">${escapeHtml(event.description || "No description provided.")}</div>
+        <div class="view-badges">
+          ${statusBadge(event.status)}
+          <span class="badge badge-ongoing"><i class="fa-solid fa-calendar"></i>${escapeHtml(formatDate(event.eventDate))}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="view-grid">
+      <div class="view-item"><label>Event Type</label><strong>${escapeHtml(event.eventType || "—")}</strong></div>
+      <div class="view-item"><label>Beneficiary</label><strong>${escapeHtml(event.beneficiary || "—")}</strong></div>
+      <div class="view-item"><label>Location</label><strong>${escapeHtml(event.location || "—")}</strong></div>
+      <div class="view-item"><label>Organizer</label><strong>${escapeHtml(event.organizer || "NIGHTFALL DEVILS")}</strong></div>
+      <div class="view-item"><label>People Supported</label><strong>${Number(event.beneficiaries || 0).toLocaleString()}</strong></div>
+      <div class="view-item"><label>Donation Goal</label><strong>${donationGoal > 0 ? "₱" + donationGoal.toLocaleString() : "—"}</strong></div>
+      <div class="view-item"><label>Amount Raised</label><strong>${amountRaised > 0 ? "₱" + amountRaised.toLocaleString() : "₱0"}</strong></div>
+      <div class="view-item"><label>Collection Progress</label><strong>${donationGoal > 0 ? progress.toFixed(1) + "%" : "No goal set"}</strong></div>
+    </div>
+
+    ${donationGoal > 0 ? `<div style="margin-top:14px"><div style="height:10px;border-radius:999px;background:#111;overflow:hidden;border:1px solid rgba(255,255,255,.1)"><div style="width:${progress}%;height:100%;background:linear-gradient(90deg,#d71920,#ff6a00,#f5c542);border-radius:999px"></div></div></div>` : ""}
+
+    <div class="view-description"><label>Description</label><p>${escapeHtml(event.description || "No description provided.")}</p></div>
+
+    <div class="view-links">
+      ${event.imageUrl ? `<a href="${escapeHtml(event.imageUrl)}" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i> Event Image</a>` : ""}
+      ${event.reportUrl ? `<a href="${escapeHtml(event.reportUrl)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> Report</a>` : ""}
+      ${event.videoUrl ? `<a href="${escapeHtml(event.videoUrl)}" target="_blank" rel="noopener"><i class="fa-solid fa-video"></i> Video</a>` : ""}
+    </div>
+  `;
+
+  eventViewModal.classList.add("show");
+  eventViewModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeEventView() {
+  eventViewModal.classList.remove("show");
+  eventViewModal.setAttribute("aria-hidden", "true");
+  viewingEventId = null;
+  document.body.style.overflow = "";
+}
+
 function resetForm() {
   form.reset();
   $("organizer").value = "NIGHTFALL DEVILS";
@@ -1570,6 +1699,20 @@ $("closeModal").addEventListener("click", closeModal);
 $("cancelBtn").addEventListener("click", closeModal);
 modal.addEventListener("click", e => {
   if (e.target === modal) closeModal();
+});
+
+$("closeEventView").addEventListener("click", closeEventView);
+$("closeEventViewBtn").addEventListener("click", closeEventView);
+eventViewModal.addEventListener("click", e => {
+  if (e.target === eventViewModal) closeEventView();
+});
+$("editFromViewBtn").addEventListener("click", () => {
+  const id = viewingEventId;
+  closeEventView();
+  if (id) openEdit(id);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && eventViewModal.classList.contains("show")) closeEventView();
 });
 
 $("imageUrl").addEventListener("input", () => {
