@@ -1362,7 +1362,8 @@
             collection,
             getDocs,
             query,
-            where
+            where,
+            onSnapshot
         } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
         import {
@@ -1397,6 +1398,14 @@
         let currentUser = null;
         let currentMember = null;
         let currentMemberId = null;
+
+        /*
+         * REAL-TIME MEMBER PROFILE LISTENER
+         *
+         * This keeps the Member Portal synchronized with
+         * members/{memberDocumentId} in Firestore.
+         */
+        let memberProfileUnsubscribe = null;
 
 
         /* =========================================================
@@ -1532,8 +1541,7 @@
                 getMemberStatus(member);
 
             return status
-                .charAt(0)
-                .toUpperCase() +
+                .charAt(0).toUpperCase() +
                 status.slice(1);
         }
 
@@ -1557,6 +1565,11 @@
         ========================================================= */
 
         async function redirectToLogin(message = "") {
+
+            /*
+             * Stop Firestore listener before leaving.
+             */
+            stopMemberProfileListener();
 
             if (message) {
 
@@ -1665,6 +1678,144 @@
 
 
         /* =========================================================
+           REAL-TIME MEMBER PROFILE
+        ========================================================= */
+
+        function stopMemberProfileListener() {
+
+            if (typeof memberProfileUnsubscribe === "function") {
+
+                try {
+                    memberProfileUnsubscribe();
+                } catch (error) {
+                    console.warn(
+                        "Unable to stop member listener:",
+                        error
+                    );
+                }
+
+                memberProfileUnsubscribe = null;
+            }
+        }
+
+
+        function listenToMemberProfile() {
+
+            /*
+             * Always stop an old listener first.
+             */
+            stopMemberProfileListener();
+
+            if (!currentMemberId) {
+                return;
+            }
+
+            const memberRef =
+                doc(
+                    db,
+                    "members",
+                    currentMemberId
+                );
+
+
+            memberProfileUnsubscribe =
+                onSnapshot(
+                    memberRef,
+
+                    async snapshot => {
+
+                        /*
+                         * Member document was deleted.
+                         */
+                        if (!snapshot.exists()) {
+
+                            await redirectToLogin(
+                                "Your member profile is no longer available. Please contact the NIGHTFALL DEVILS administrator."
+                            );
+
+                            return;
+                        }
+
+
+                        const updatedMember = {
+                            id: snapshot.id,
+                            ...snapshot.data()
+                        };
+
+
+                        /*
+                         * Check account status again
+                         * whenever Admin changes it.
+                         */
+                        if (!isMemberActive(updatedMember)) {
+
+                            const status =
+                                getDisplayStatus(
+                                    updatedMember
+                                );
+
+                            await redirectToLogin(
+                                `Your member account is ${status}. Please contact the NIGHTFALL DEVILS administrator.`
+                            );
+
+                            return;
+                        }
+
+
+                        /*
+                         * Update local member data.
+                         */
+                        currentMember =
+                            updatedMember;
+
+
+                        /*
+                         * Re-render everything.
+                         *
+                         * This includes the profile photo.
+                         */
+                        renderMember();
+
+
+                        /*
+                         * IMPORTANT:
+                         *
+                         * If Admin changes:
+                         *
+                         * photoURL
+                         *
+                         * the following automatically update:
+                         *
+                         * #topAvatar
+                         * #profilePhoto
+                         */
+                        const photo =
+                            getPhotoURL(
+                                currentMember
+                            );
+
+                        document.getElementById(
+                            "topAvatar"
+                        ).src = photo;
+
+                        document.getElementById(
+                            "profilePhoto"
+                        ).src = photo;
+
+                    },
+
+                    error => {
+
+                        console.error(
+                            "Real-time member profile listener error:",
+                            error
+                        );
+                    }
+                );
+        }
+
+
+        /* =========================================================
            LOAD MEMBER
         ========================================================= */
 
@@ -1747,6 +1898,7 @@
 
             const photo =
                 getPhotoURL(member);
+
 
             /*
              * SIDEBAR
@@ -2498,6 +2650,11 @@
 
         async function logoutMember() {
 
+            /*
+             * Stop real-time listener before logout.
+             */
+            stopMemberProfileListener();
+
             try {
 
                 await signOut(auth);
@@ -2550,6 +2707,8 @@
 
                 if (!user) {
 
+                    stopMemberProfileListener();
+
                     window.location.href =
                         "member-login.html";
 
@@ -2574,6 +2733,15 @@
                  */
 
                 renderMember();
+
+
+                /*
+                 * START REAL-TIME MEMBER PROFILE
+                 *
+                 * This is the important part for
+                 * automatic profile-photo synchronization.
+                 */
+                listenToMemberProfile();
 
 
                 /*
