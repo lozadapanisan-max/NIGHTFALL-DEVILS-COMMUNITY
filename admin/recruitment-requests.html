@@ -1620,6 +1620,100 @@
 
         }
 
+
+
+        /* =====================================================
+           APPROVE MEMBER MODAL FIELDS
+        ====================================================== */
+
+        #memberApproveModal .modal-content {
+            max-width: 560px;
+        }
+
+        #memberApproveModal .modal-field {
+            margin-bottom: 16px;
+        }
+
+        #memberApproveModal .modal-label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--black);
+        }
+
+        #memberApproveModal .modal-input,
+        #memberApproveModal .modal-select {
+            width: 100%;
+            height: 42px;
+            padding: 0 12px;
+            border: 1px solid #999;
+            border-radius: 9px;
+            background: #eeeeee;
+            color: #111;
+            outline: none;
+        }
+
+        #memberApproveModal .modal-input:focus,
+        #memberApproveModal .modal-select:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 0 2px rgba(215,25,32,.12);
+        }
+
+        #memberApproveModal .password-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        #memberApproveModal .password-row .modal-input {
+            flex: 1;
+        }
+
+        #memberApproveModal .generate-password-btn {
+            height: 42px;
+            padding: 0 12px;
+            border: none;
+            border-radius: 9px;
+            background: var(--red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        #memberApproveModal .generate-password-btn:hover {
+            background: var(--red-dark);
+        }
+
+        #memberApproveModal .field-help {
+            margin-top: 6px;
+            font-size: 10px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        #memberApproveModal .account-summary {
+            margin-bottom: 18px;
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 10px;
+            background: #e8e8e8;
+        }
+
+        #memberApproveModal .account-summary strong {
+            color: var(--red);
+        }
+
+        @media (max-width: 600px) {
+            #memberApproveModal .password-row {
+                flex-direction: column;
+            }
+
+            #memberApproveModal .generate-password-btn {
+                width: 100%;
+            }
+        }
+
     </style>
 </head>
 
@@ -2142,6 +2236,110 @@
 </div>
 
 
+
+
+<!-- =========================================================
+     CREATE MEMBER ACCOUNT MODAL
+========================================================== -->
+
+<div class="modal" id="memberApproveModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div class="modal-title">
+                Create Member Account
+            </div>
+
+            <button
+                class="modal-close"
+                type="button"
+                onclick="closeModal('memberApproveModal')">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div class="account-summary" id="memberApproveInfo"></div>
+
+            <div class="modal-field">
+                <label class="modal-label" for="memberCodeInput">Member Code</label>
+                <input
+                    type="text"
+                    id="memberCodeInput"
+                    class="modal-input"
+                    maxlength="40"
+                >
+            </div>
+
+            <div class="modal-field">
+                <label class="modal-label" for="memberEmailInput">Login Email</label>
+                <input
+                    type="email"
+                    id="memberEmailInput"
+                    class="modal-input"
+                    autocomplete="email"
+                >
+                <div class="field-help">This email will be used for Firebase Authentication.</div>
+            </div>
+
+            <div class="modal-field">
+                <label class="modal-label" for="memberPasswordInput">Password</label>
+                <div class="password-row">
+                    <input
+                        type="password"
+                        id="memberPasswordInput"
+                        class="modal-input"
+                        minlength="6"
+                        autocomplete="new-password"
+                        placeholder="Minimum 6 characters"
+                    >
+                    <button
+                        type="button"
+                        class="generate-password-btn"
+                        id="generatePasswordBtn"
+                    >Generate</button>
+                </div>
+                <div class="field-help">Password is used only to create the Firebase Authentication account and is not saved in Firestore.</div>
+            </div>
+
+            <div class="modal-field">
+                <label class="modal-label" for="memberRoleInput">Member Role</label>
+                <select id="memberRoleInput" class="modal-select">
+                    <option value="member">Member</option>
+                    <option value="streamer">Streamer</option>
+                    <option value="moderator">Moderator</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+            <button
+                class="btn btn-gray"
+                type="button"
+                onclick="closeModal('memberApproveModal')">
+                Cancel
+            </button>
+
+            <button
+                class="btn btn-green"
+                type="button"
+                id="confirmMemberApproveBtn"
+            >
+                ✓ Create Account & Approve
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
 <!-- =========================================================
      APPLICATION MODAL
 ========================================================== -->
@@ -2263,7 +2461,10 @@
 
     import {
         getAuth,
-        onAuthStateChanged
+        onAuthStateChanged,
+        createUserWithEmailAndPassword,
+        signOut as signOutSecondary,
+        deleteUser
     }
     from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 
@@ -2275,7 +2476,11 @@
         orderBy,
         onSnapshot,
         doc,
+        getDoc,
+        getDocs,
+        setDoc,
         updateDoc,
+        where,
         serverTimestamp
     }
     from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
@@ -2370,6 +2575,47 @@
     const refreshBtn =
         document.getElementById(
             "refreshBtn"
+        );
+
+
+    const memberApproveModal =
+        document.getElementById(
+            "memberApproveModal"
+        );
+
+    const memberApproveInfo =
+        document.getElementById(
+            "memberApproveInfo"
+        );
+
+    const memberCodeInput =
+        document.getElementById(
+            "memberCodeInput"
+        );
+
+    const memberEmailInput =
+        document.getElementById(
+            "memberEmailInput"
+        );
+
+    const memberPasswordInput =
+        document.getElementById(
+            "memberPasswordInput"
+        );
+
+    const memberRoleInput =
+        document.getElementById(
+            "memberRoleInput"
+        );
+
+    const generatePasswordBtn =
+        document.getElementById(
+            "generatePasswordBtn"
+        );
+
+    const confirmMemberApproveBtn =
+        document.getElementById(
+            "confirmMemberApproveBtn"
         );
 
 
@@ -3437,98 +3683,318 @@
 
 
     /* =====================================================
-       APPROVE APPLICATION
+       APPROVE APPLICATION / CREATE MEMBER ACCOUNT
     ====================================================== */
 
+    function generateMemberCode(application) {
+
+        const name = String(
+            application.displayName ||
+            application.tiktokUsername ||
+            "MEMBER"
+        )
+        .trim()
+        .toUpperCase();
+
+        const parts = name
+            .replace(/[^A-Z0-9 ]/g, " ")
+            .split(/\s+/)
+            .filter(Boolean);
+
+        const initials = parts.length >= 2
+            ? parts[0].charAt(0) + parts[1].charAt(0)
+            : (parts[0]?.substring(0, 2) || "MB");
+
+        const randomNumber = Math.floor(1000 + Math.random() * 9000);
+
+        return `NFD-26-MEM-${initials}${randomNumber}`;
+    }
+
+
+    async function memberCodeExists(memberCode) {
+
+        const snapshot = await getDocs(
+            query(
+                collection(db, "members"),
+                where("memberCode", "==", memberCode)
+            )
+        );
+
+        return !snapshot.empty;
+    }
+
+
+    function generatePassword() {
+
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+        let password = "NFD-";
+
+        for (let i = 0; i < 10; i++) {
+            password += chars.charAt(
+                Math.floor(Math.random() * chars.length)
+            );
+        }
+
+        memberPasswordInput.value = password;
+        memberPasswordInput.type = "text";
+        generatePasswordBtn.textContent = "Generated";
+
+        setTimeout(() => {
+            generatePasswordBtn.textContent = "Generate";
+        }, 1200);
+    }
+
+
+    async function createMemberAuthAccount(email, password) {
+
+        const secondaryApp = initializeApp(
+            auth.app.options,
+            "MemberCreation-" + Date.now()
+        );
+
+        const secondaryAuth = getAuth(secondaryApp);
+
+        try {
+            const result = await createUserWithEmailAndPassword(
+                secondaryAuth,
+                email,
+                password
+            );
+
+            return {
+                user: result.user,
+                secondaryAuth
+            };
+
+        } catch (error) {
+
+            try {
+                await signOutSecondary(secondaryAuth);
+            } catch (_) {}
+
+            throw error;
+        }
+    }
+
+
+    function openMemberApproveModal(application) {
+
+        selectedApplicationForApproval = application;
+
+        memberApproveInfo.innerHTML = `
+            <div><strong>Applicant:</strong> ${escapeHtml(application.displayName || "Unknown")}</div>
+            <div style="margin-top:5px"><strong>TikTok:</strong> @${escapeHtml(cleanTikTokUsername(application.tiktokUsername || ""))}</div>
+            <div style="margin-top:5px"><strong>Email:</strong> ${escapeHtml(application.email || "Not provided")}</div>
+        `;
+
+        memberCodeInput.value =
+            application.memberCode ||
+            generateMemberCode(application);
+
+        memberEmailInput.value =
+            application.email ||
+            "";
+
+        memberPasswordInput.value = "";
+        memberPasswordInput.type = "password";
+        memberRoleInput.value = application.role || "member";
+        generatePasswordBtn.textContent = "Generate";
+
+        openModal("memberApproveModal");
+        lucide.createIcons();
+    }
+
+
+    let selectedApplicationForApproval = null;
+
+
     window.approveApplication =
-        async function (id) {
+        function (id) {
 
-            const application =
-                applications.find(
-                    (item) =>
-                        item.id === id
-                );
-
+            const application = applications.find(
+                (item) => item.id === id
+            );
 
             if (!application) {
-
-                showToast(
-                    "Application not found.",
-                    false
-                );
-
+                showToast("Application not found.", false);
                 return;
             }
 
-
-            const name =
-                application.displayName ||
-                "this applicant";
-
-
-            const confirmed =
-                confirm(
-                    `Approve ${name} as an NFD applicant?`
-                );
-
-
-            if (!confirmed) {
+            if (normalizeStatus(application.status) === "approved") {
+                showToast("This application is already approved.", false);
                 return;
             }
 
+            openMemberApproveModal(application);
+        };
+
+
+    confirmMemberApproveBtn.addEventListener(
+        "click",
+        async () => {
+
+            const application = selectedApplicationForApproval;
+
+            if (!application) {
+                return;
+            }
+
+            const memberCode = memberCodeInput.value.trim().toUpperCase();
+            const email = memberEmailInput.value.trim().toLowerCase();
+            const password = memberPasswordInput.value;
+            const role = memberRoleInput.value || "member";
+
+            if (!memberCode) {
+                showToast("Member code is required.", false);
+                memberCodeInput.focus();
+                return;
+            }
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showToast("Please enter a valid login email.", false);
+                memberEmailInput.focus();
+                return;
+            }
+
+            if (!password || password.length < 6) {
+                showToast("Password must be at least 6 characters.", false);
+                memberPasswordInput.focus();
+                return;
+            }
+
+            confirmMemberApproveBtn.disabled = true;
+            confirmMemberApproveBtn.textContent = "Creating Login...";
+
+            let createdAuthUser = null;
+            let secondaryAuth = null;
 
             try {
 
-                const applicationRef =
-                    doc(
-                        db,
-                        "memberRequests",
-                        id
-                    );
+                const freshSnapshot = await getDoc(
+                    doc(db, "memberRequests", application.id)
+                );
 
+                if (!freshSnapshot.exists()) {
+                    throw new Error("This application no longer exists.");
+                }
 
-                await updateDoc(
-                    applicationRef,
+                const freshApplication = freshSnapshot.data();
+
+                if (normalizeStatus(freshApplication.status) !== "pending") {
+                    throw new Error("This application has already been processed.");
+                }
+
+                if (await memberCodeExists(memberCode)) {
+                    throw new Error("That member code already exists. Please use another code.");
+                }
+
+                const authResult = await createMemberAuthAccount(email, password);
+                createdAuthUser = authResult.user;
+                secondaryAuth = authResult.secondaryAuth;
+
+                if (!createdAuthUser?.uid) {
+                    throw new Error("Firebase could not create the member account.");
+                }
+
+                confirmMemberApproveBtn.textContent = "Adding to Members...";
+
+                await setDoc(
+                    doc(db, "members", createdAuthUser.uid),
                     {
-
-                        status:
-                            "approved",
-
-                        reviewedBy:
-                            currentAdminEmail,
-
-                        reviewedAt:
-                            serverTimestamp(),
-
-                        reviewReason:
-                            "Application approved by NDF Admin."
-
+                        uid: createdAuthUser.uid,
+                        memberCode: memberCode,
+                        displayName: freshApplication.displayName || "",
+                        tiktokUsername: cleanTikTokUsername(freshApplication.tiktokUsername || ""),
+                        email: email,
+                        photoURL: freshApplication.photoURL || "",
+                        role: role,
+                        status: "approved",
+                        active: true,
+                        referredBy: freshApplication.referredBy || "",
+                        requestId: application.id,
+                        accountCreated: true,
+                        joinedAt: serverTimestamp(),
+                        approvedAt: serverTimestamp(),
+                        approvedByEmail: currentAdminEmail,
+                        createdAt: serverTimestamp(),
+                        updatedAt: serverTimestamp()
                     }
                 );
 
+                confirmMemberApproveBtn.textContent = "Updating Request...";
+
+                await updateDoc(
+                    doc(db, "memberRequests", application.id),
+                    {
+                        status: "approved",
+                        uid: createdAuthUser.uid,
+                        memberCode: memberCode,
+                        email: email,
+                        role: role,
+                        accountCreated: true,
+                        reviewedBy: currentAdminEmail,
+                        reviewedAt: serverTimestamp(),
+                        reviewReason: "Application approved and member account created.",
+                        updatedAt: serverTimestamp()
+                    }
+                );
+
+                if (secondaryAuth) {
+                    try {
+                        await signOutSecondary(secondaryAuth);
+                    } catch (_) {}
+                }
+
+                closeModal("memberApproveModal");
+                selectedApplicationForApproval = null;
+                memberPasswordInput.value = "";
 
                 showToast(
-                    "Application approved successfully.",
+                    "Approved successfully. Login account created and member added automatically.",
                     true
                 );
 
+            } catch (error) {
 
+                console.error("Approve application error:", error);
+
+                // If Auth was created but member document failed, remove the newly created Auth user.
+                if (createdAuthUser) {
+                    try {
+                        if (secondaryAuth?.currentUser) {
+                            await deleteUser(secondaryAuth.currentUser);
+                        }
+                    } catch (cleanupError) {
+                        console.warn("Auth cleanup failed:", cleanupError);
+                    }
+                }
+
+                let message = error?.message || "Failed to approve application.";
+
+                if (error?.code === "auth/email-already-in-use") {
+                    message = "This email is already registered in Firebase Authentication.";
+                } else if (error?.code === "auth/invalid-email") {
+                    message = "The email address is invalid.";
+                } else if (error?.code === "auth/weak-password") {
+                    message = "The password is too weak. Use at least 6 characters.";
+                } else if (error?.code === "permission-denied") {
+                    message = "Firestore permission denied. Check your Firebase security rules.";
+                }
+
+                showToast(message, false);
+
+            } finally {
+                confirmMemberApproveBtn.disabled = false;
+                confirmMemberApproveBtn.textContent = "✓ Create Account & Approve";
             }
-            catch (error) {
-
-                console.error(
-                    error
-                );
+        }
+    );
 
 
-                showToast(
-                    "Failed to approve application.",
-                    false
-                );
-
-            }
-
-        };
+    generatePasswordBtn.addEventListener(
+        "click",
+        generatePassword
+    );
 
 
     /* =====================================================
